@@ -22,7 +22,7 @@ Historical series stay annual: one definition, every country-year the publisher 
 
 1. Read the public record in the press and on social media. Store both. Set `interest_findings.channel` to `press` or `social`. A post can choose a topic. It cannot supply a country-year figure unless it is itself a published statistical table. Do not delete older findings.
 2. The home rail lists only reports with a finding on that date. Do not pad it with a starter series. Past dates stay in `interest_findings`, `topic_context`, `story_snapshots`, and `series_index`. The slider and the calendar read those dates back.
-3. For the lead topic, look for a public country-year table of that measure. Import every country-year in it, or append new years of that same table. One file per pass.
+3. For the lead topic, look for a public country-year table of that measure. Import every country-year in it, or append new years of that same table. One file per pass. Record the choice in `source_intake`: `added` or `rejected`, with the reason. A rejected source stays in the log. It is not imported. Every pass adds that row. Do not skip it.
 4. If the lead is an incident and no such table exists, write `topic_context` with the sourced count and `aligned = false`. Do not copy the count into a starter series.
 5. If a starter series is the same measure, write `topic_context` with `aligned = true` and name the series. Still do not replace the series with the day's headline number.
 6. Refresh `series_index` for every series, not only the lead. Insert today's coverage row: year span, countries, points, and a quality note. Do not delete an older check. If nothing new was published, write that the cell was left empty.
