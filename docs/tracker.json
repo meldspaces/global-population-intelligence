@@ -163,6 +163,14 @@
           "reason": "completed",
           "labels": ["area:warehouse", "area:automation"],
           "body": "series_index stores a dated coverage check for every series: year span, countries, and points. Older checks are not deleted. The daily pass reads press and social. A social post can name a topic. It does not become a country-year figure. The 29 November check left 2026 conflict preliminary, left 2026 temperature empty, and kept the Kunar count out of the battle-death series. An Al Jazeera English post of that blast is stored as social."
+        },
+        {
+          "key": "dated-topics",
+          "title": "Dated topic pages with fact checks and request counts",
+          "state": "closed",
+          "reason": "completed",
+          "labels": ["area:ui", "area:automation"],
+          "body": "Each topic on a recorded day has /days/YYYY-MM-DD/slug and a JSON copy. A topic that stays on the timeline keeps a streak instead of a new page. 29 November stores the Kunar fact check (10 deaths are not the 743 preliminary battle-death cell) and the Gaza fact check (2025 total 14505). Social posts recorded that day are listed. Requests are counted by path and day. A country code is stored only when the host sends one. No address is stored."
         }
       ]
     }

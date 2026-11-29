@@ -10,11 +10,20 @@ export const Route = createFileRoute("/sitemap.xml")({
         const rows = await sql<{ slug: string; as_of: string }>`
           select slug, as_of from reports order by priority desc
         `;
+        const days = await sql<{ day: string; slug: string }>`
+          select observed_on::text as day, report_slug as slug
+          from topic_trends
+          order by observed_on, report_slug
+        `;
         const urls = [
-          { loc: `${SITE_URL}/`, lastmod: rows[0]?.as_of ?? "2026-11-28" },
+          { loc: `${SITE_URL}/`, lastmod: rows[0]?.as_of ?? "2026-11-29" },
           ...rows.map((row) => ({
             loc: `${SITE_URL}/reports/${row.slug}`,
             lastmod: String(row.as_of).slice(0, 10),
+          })),
+          ...days.map((row) => ({
+            loc: `${SITE_URL}/days/${String(row.day).slice(0, 10)}/${row.slug}`,
+            lastmod: String(row.day).slice(0, 10),
           })),
         ];
         const body = `<?xml version="1.0" encoding="UTF-8"?>

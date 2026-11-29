@@ -89,8 +89,8 @@ export function TopicBoard({
               <Link
                 key={report.slug}
                 id={`card-${report.slug}`}
-                to="/reports/$slug"
-                params={{ slug: report.slug }}
+                to="/days/$day/$slug"
+                params={{ day: day ?? report.asOf, slug: report.slug }}
                 role="tabpanel"
                 aria-labelledby={`tab-${report.slug}`}
                 className={`report-card span-${report.span}${active === report.slug ? " is-active" : ""}`}
@@ -116,7 +116,7 @@ export function TopicBoard({
         </>
       )}
       <p className="fine topic-note">
-        Each day keeps its topics. The slider and the calendar read them back. A later pass does not delete an earlier day. Nothing about a visitor is stored.
+        Each day keeps its topics, including a topic that stays on top. The slider and the calendar read them back. A request is counted by page and day only. No address is stored.
       </p>
     </section>
   );

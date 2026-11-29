@@ -257,3 +257,107 @@ export const getReport = createServerFn({ method: "GET" })
       finding: findings[0]?.summary ?? null,
     };
   });
+
+export type TopicPost = {
+  title: string;
+  url: string;
+  account: string | null;
+  excerpt: string | null;
+  publishedOn: string | null;
+};
+
+export type TopicDayPage = {
+  day: string;
+  slug: string;
+  label: string;
+  summary: string;
+  daysOnRecord: number;
+  streak: number;
+  labelStreak: number;
+  trendNote: string;
+  factCheck: string;
+  posts: TopicPost[];
+  requests: { country: string; hits: number }[];
+};
+
+export const getTopicDay = createServerFn({ method: "GET" })
+  .validator((input: { day: string; slug: string }) => {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(input.day)) throw new Error("Bad day");
+    if (!/^[a-z0-9-]{1,80}$/.test(input.slug)) throw new Error("Unknown report");
+    return input;
+  })
+  .handler(async ({ data }): Promise<TopicDayPage | null> => {
+    const { getSql } = await import("@/lib/db");
+    const sql = await getSql();
+    const rows = await sql<Record<string, unknown>>`
+      select t.observed_on::text as day, t.report_slug, t.label, t.days_on_record, t.streak,
+             t.label_streak, t.trend_note, t.fact_check, f.summary
+      from topic_trends t
+      join interest_findings f on f.report_slug = t.report_slug and f.observed_on = t.observed_on
+      where t.observed_on = cast(${data.day} as date)
+        and t.report_slug = ${data.slug}
+      order by f.priority desc
+      limit 1
+    `;
+    const row = rows[0];
+    if (!row) return null;
+    const posts = await sql<Record<string, unknown>>`
+      select l.title, l.url, l.account, l.excerpt, l.published_on::text as published_on
+      from report_links l
+      join reports r on r.id = l.report_id
+      join interest_findings f on f.report_slug = r.slug and f.source_url = l.url
+      where r.slug = ${data.slug}
+        and f.observed_on = cast(${data.day} as date)
+        and f.channel = 'social'
+      order by l.relevance desc
+    `;
+    const path = `/days/${data.day}/${data.slug}`;
+    const requests = await sql<{ country: string; hits: number }>`
+      select country, hits from page_days
+      where observed_on = current_date and path = ${path}
+      order by hits desc
+    `;
+    return {
+      day: String(row.day).slice(0, 10),
+      slug: String(row.report_slug),
+      label: String(row.label),
+      summary: String(row.summary),
+      daysOnRecord: Number(row.days_on_record),
+      streak: Number(row.streak),
+      labelStreak: Number(row.label_streak),
+      trendNote: String(row.trend_note),
+      factCheck: String(row.fact_check),
+      posts: posts.map((post) => ({
+        title: String(post.title),
+        url: String(post.url),
+        account: post.account ? String(post.account) : null,
+        excerpt: post.excerpt ? String(post.excerpt) : null,
+        publishedOn: post.published_on ? String(post.published_on).slice(0, 10) : null,
+      })),
+      requests: requests.map((item) => ({
+        country: item.country || "not sent",
+        hits: Number(item.hits),
+      })),
+    };
+  });
+
+export async function notePage(path: string) {
+  try {
+    const { getRequestHeader } = await import("@tanstack/react-start/server");
+    const raw =
+      getRequestHeader("cf-ipcountry") || getRequestHeader("x-vercel-ip-country") || "";
+    const country = /^[A-Za-z]{2}$/.test(raw) ? raw.toUpperCase() : "";
+    const { getSql } = await import("@/lib/db");
+    const sql = await getSql();
+    const day = new Date().toISOString().slice(0, 10);
+    await sql`
+      insert into page_days (observed_on, path, country, hits)
+      values (cast(${day} as date), ${path}, ${country}, 1)
+      on conflict (observed_on, path, country)
+      do update set hits = page_days.hits + 1
+    `;
+  } catch (error) {
+    console.error("[page_days]", error);
+  }
+}
+

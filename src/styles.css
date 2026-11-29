@@ -516,6 +516,23 @@ table button {
   border: 0;
 }
 
+.topic-day {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 1.25rem 1rem 0;
+}
+
+.topic-day h1,
+.topic-day h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+}
+
+.topic-day h2 {
+  font-size: 1.2rem;
+  margin: 1rem 0 0.35rem;
+}
+
 .series-index {
   max-width: 76rem;
   margin: 0 auto;
