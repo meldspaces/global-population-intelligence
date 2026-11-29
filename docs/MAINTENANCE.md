@@ -14,14 +14,15 @@ The topic picks which subject to look at. It does not pick the result.
 - If the source has no row, leave the cell empty and say so. Do not estimate a number to fill a gap.
 - The left/right scale on a report is about the author, the account, and the post. It is never applied to a figure. No published rating means Unrated. Do not invent one.
 
-## What one pass may add
+## What one pass does
 
-At most one of these, and only when a top story that day justifies it:
+The starter series are not the default. A topic comes first. A series is attached only when it is the same measure.
 
-- Append newly published years of a series already in the warehouse, from that same source.
-- Or add one new country-year series, if a stable public CSV exists and the definition is written down.
-
-Record the choice in `source_intake`: `added`, `rejected`, or `queued`, with the reason. A rejection is kept. The warehouse grows by rows, not by deleting old ones.
+1. Name today's topics, up to ten. The home rail lists only reports with a finding on that date. Do not pad the rail with homicide, calories, income, or alcohol because those files were loaded first.
+2. For the lead topic, look for a public country-year table of that measure. Import every country-year in it, or append new years of that same table. One file per pass.
+3. If the lead is an incident and no such table exists, write `topic_context` with the sourced count and `aligned = false`. Do not copy the count into a starter series.
+4. If a starter series is the same measure, write `topic_context` with `aligned = true` and name the series. Still do not replace the series with the day's headline number.
+5. Set the tab label to the topic, not to the dataset name.
 
 ## Data that stays
 

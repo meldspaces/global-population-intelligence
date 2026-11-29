@@ -29,7 +29,7 @@ export function TopicBoard({ reports }: { reports: ReportCard[] }) {
             }}
           >
             <TopicIcon name={report.iconKey} />
-            <span>{report.tabLabel}</span>
+            <span>{report.contextLabel ?? report.tabLabel}</span>
           </button>
         ))}
       </div>
@@ -52,13 +52,21 @@ export function TopicBoard({ reports }: { reports: ReportCard[] }) {
             </span>
             <strong>{report.title}</strong>
             <span className="report-dek">{report.dek}</span>
+            {report.contextValue && (
+              <span className="report-context">
+                {report.contextValue}
+                {report.contextAligned ? " · same measure" : " · not the series"}
+              </span>
+            )}
             <span className="report-meta">
               Evidence {report.evidence} · {report.asOf}
             </span>
           </Link>
         ))}
       </div>
-      <p className="fine topic-note">Nothing about a person using this app is stored. Rankings change. Reports stay.</p>
+      <p className="fine topic-note">
+        Tabs are today's topics. A starter series is used only when it measures that topic. Nothing about a visitor is stored.
+      </p>
     </section>
   );
 }

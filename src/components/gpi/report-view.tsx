@@ -24,9 +24,11 @@ const MODES: { id: ChartMode; label: string }[] = [
 ];
 
 export function ReportView({ report }: { report: ReportDetail }) {
-  const seriesList = report.seriesCodes.length ? report.seriesCodes : [INDICATORS[0].code];
-  const [code, setCode] = useState(seriesList[0]);
-  const [year, setYear] = useState(() => report.focusYear ?? defaultYear(seriesList[0]));
+  const seriesList = report.seriesCodes;
+  const [code, setCode] = useState(seriesList[0] ?? "");
+  const [year, setYear] = useState(() =>
+    report.focusYear ?? (seriesList[0] ? defaultYear(seriesList[0]) : 2024),
+  );
   const [focus, setFocus] = useState(report.focusIso ?? "USA");
   const [mode, setMode] = useState<ChartMode>("trend");
   const [compare, setCompare] = useState<string | null>(seriesList[1] ?? null);
@@ -34,16 +36,6 @@ export function ReportView({ report }: { report: ReportDetail }) {
   const [query, setQuery] = useState("");
   const [MapView, setMapView] = useState<ComponentType<MapViewProps> | null>(null);
   const [Chart, setChart] = useState<ComponentType<TrendChartProps> | null>(null);
-
-  const bounds = coverageFor(code);
-  const clampedYear = Math.min(bounds.maxYear, Math.max(bounds.minYear, year));
-  const focusCountry = countryByCode(focus);
-  const matches = searchCountries(query);
-  const indicator = indicatorByCode(code);
-  const tone = sentimentFor(code, clampedYear);
-  const logAllowed = mode === "trend" || mode === "bars";
-  const articles = report.links.filter((link) => link.kind !== "data");
-  const sources = report.links.filter((link) => link.kind === "data");
 
   useEffect(() => {
     let live = true;
@@ -57,6 +49,31 @@ export function ReportView({ report }: { report: ReportDetail }) {
       live = false;
     };
   }, []);
+
+  if (!code) {
+    return (
+      <article className="report-page">
+        <h1>{report.title}</h1>
+        <p className="lede">{report.dek}</p>
+        {report.contextValue && (
+          <p className="finding">
+            {report.contextLabel}: {report.contextValue}. {report.contextNote}
+          </p>
+        )}
+        <p>No country-year series matches this topic. A starter series was not substituted.</p>
+      </article>
+    );
+  }
+
+  const bounds = coverageFor(code);
+  const clampedYear = Math.min(bounds.maxYear, Math.max(bounds.minYear, year));
+  const focusCountry = countryByCode(focus);
+  const matches = searchCountries(query);
+  const indicator = indicatorByCode(code);
+  const tone = sentimentFor(code, clampedYear);
+  const logAllowed = mode === "trend" || mode === "bars";
+  const articles = report.links.filter((link) => link.kind !== "data");
+  const sources = report.links.filter((link) => link.kind === "data");
 
   function selectSeries(next: string) {
     const nextBounds = coverageFor(next);
@@ -73,6 +90,11 @@ export function ReportView({ report }: { report: ReportDetail }) {
       <h1>{report.title}</h1>
       <p className="lede">{report.dek}</p>
       {report.finding && <p className="finding">Why this is ranked here: {report.finding}</p>}
+      {report.contextValue && (
+        <p className="finding">
+          {report.contextLabel}: {report.contextValue}. {report.contextNote}
+        </p>
+      )}
       <p className="tone">
         <strong>{tone.label}.</strong> {tone.method}
       </p>

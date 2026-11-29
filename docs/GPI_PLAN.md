@@ -95,4 +95,4 @@ GitHub Projects are not available to the automation token. Grouping is a milesto
 - 2026-11-25 railway: Dockerfile image replaced the old app. Health check serves this service.
 - 2026-11-25 reports: year, country, map click, and chart mode recompute the figures.
 - 2026-11-25 map: the canvas was clipped because the MapLibre stylesheet collapsed the frame. The frame now keeps its height.
-- 2026-11-29 start: first daily pass. Kunar school blast leads. Those deaths are not battle deaths and were not added. Ranks moved. Reports stayed.
+- 2026-11-29 tabs: the rail lists only that day's topics. Kunar is an incident count, not battle deaths. Gaza keeps the battle-death series because it is the same measure.

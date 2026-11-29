@@ -139,6 +139,14 @@
           "reason": "completed",
           "labels": ["area:automation", "area:warehouse"],
           "body": "Start date of the daily pass. The Wikipedia page for 29 November was empty. The story still leading was a mining-depot explosion beside a school in Asadabad, Kunar (BBC: 10 students killed, 110 injured). That incident was rejected as a battle-death source and was not added to Afghanistan's 2026 cell. Report rank moved. No report was deleted. Gaza stays the series-backed war."
+        },
+        {
+          "key": "topic-alignment",
+          "title": "Home tabs follow the day's topics, not the starter series",
+          "state": "closed",
+          "reason": "completed",
+          "labels": ["area:ui", "area:warehouse"],
+          "body": "The rail now lists only reports with a finding on the latest date. Each card states whether the figure is the same measure as a series. Kunar shows 10 killed and 110 injured as an incident count and does not enter the battle-death series. Gaza keeps battle deaths because that is the same measure. A report with no matching series no longer falls back to homicide."
         }
       ]
     }

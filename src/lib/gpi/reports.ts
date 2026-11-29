@@ -11,6 +11,10 @@ export type ReportCard = {
   asOf: string;
   span: string;
   seriesCodes: string[];
+  contextLabel: string | null;
+  contextValue: string | null;
+  contextAligned: boolean | null;
+  contextNote: string | null;
 };
 
 export type AnalysisBlock =
@@ -72,6 +76,10 @@ function card(row: Record<string, unknown>): ReportCard {
     asOf: String(row.as_of).slice(0, 10),
     span: String(row.span),
     seriesCodes: asArray(row.series_codes),
+    contextLabel: row.context_label ? String(row.context_label) : null,
+    contextValue: row.context_value ? String(row.context_value) : null,
+    contextAligned: row.context_aligned == null ? null : Boolean(row.context_aligned),
+    contextNote: row.context_note ? String(row.context_note) : null,
   };
 }
 
@@ -79,9 +87,19 @@ export const listReports = createServerFn({ method: "GET" }).handler(async () =>
   const { getSql } = await import("@/lib/db");
     const sql = await getSql();
   const rows = await sql<Record<string, unknown>>`
-    select slug, title, dek, tab_label, category, icon_key, priority, evidence, as_of, span, series_codes
-    from reports
-    order by priority desc, evidence desc
+    select r.slug, r.title, r.dek, r.tab_label, r.category, r.icon_key, r.priority, r.evidence,
+           r.as_of, r.span, r.series_codes,
+           c.label as context_label, c.value_text as context_value,
+           c.aligned as context_aligned, c.note as context_note
+    from reports r
+    join (
+      select distinct on (report_slug) report_slug, priority, observed_on
+      from interest_findings
+      where observed_on = (select max(observed_on) from interest_findings)
+      order by report_slug, priority desc
+    ) f on f.report_slug = r.slug
+    left join topic_context c on c.report_slug = r.slug and c.observed_on = f.observed_on
+    order by r.priority desc, f.priority desc
     limit 10
   `;
   return rows.map(card);
@@ -96,10 +114,15 @@ export const getReport = createServerFn({ method: "GET" })
     const { getSql } = await import("@/lib/db");
     const sql = await getSql();
     const rows = await sql<Record<string, unknown>>`
-      select slug, title, dek, tab_label, category, icon_key, priority, evidence, as_of, span,
-             series_codes, focus_iso, focus_year, analysis
-      from reports
-      where slug = ${slug}
+      select r.slug, r.title, r.dek, r.tab_label, r.category, r.icon_key, r.priority, r.evidence,
+             r.as_of, r.span, r.series_codes, r.focus_iso, r.focus_year, r.analysis,
+             c.label as context_label, c.value_text as context_value,
+             c.aligned as context_aligned, c.note as context_note
+      from reports r
+      left join topic_context c on c.report_slug = r.slug
+      where r.slug = ${slug}
+      order by c.observed_on desc nulls last
+      limit 1
     `;
     const row = rows[0];
     if (!row) return null;
