@@ -2,7 +2,9 @@
 
 One daily pass. It keeps the page, grows the warehouse by the day's topics, and does not rebuild the product.
 
-The Grok schedule expires after seven days. That is the plan limit. Recreate it when fewer than two days remain. One task, once a day. No parallel jobs and no full reload of a series.
+The Grok schedule is one durable task, once a day. It expires after seven days. Recreate it when fewer than two days remain. No second job and no full reload of a series.
+
+That task is the research pass. It reads the press and public social posts, mines one source for each topic, writes the fact checks, refreshes the warehouse index, and ships. It does not run beside another pass. The 29 November 2026 pass is already done.
 
 ## No data bias
 

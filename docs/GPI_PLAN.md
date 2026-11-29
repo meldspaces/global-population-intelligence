@@ -95,4 +95,4 @@ GitHub Projects are not available to the automation token. Grouping is a milesto
 - 2026-11-25 railway: Dockerfile image replaced the old app. Health check serves this service.
 - 2026-11-25 reports: year, country, map click, and chart mode recompute the figures.
 - 2026-11-25 map: the canvas was clipped because the MapLibre stylesheet collapsed the frame. The frame now keeps its height.
-- 2026-11-29 first pass: Reuters says 7 dead at the Kunar school and the BBC says 10. Neither count enters the series. A social post on Khan Younis is stored as a post.
+- 2026-11-29 automation: one Grok task runs the daily research and warehouse pass. It is not a second process.
