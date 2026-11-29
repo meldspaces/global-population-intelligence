@@ -71,13 +71,6 @@
           "body": "The choropleth was drawn into a canvas and then clipped. MapLibre's stylesheet set the container to position:relative with no height, so the frame looked empty. The container now fills the frame. Confirmed by forcing that rule against the live page before the fix shipped."
         },
         {
-          "key": "daily-interest",
-          "title": "Write each day's public-interest finding and re-rank",
-          "state": "open",
-          "labels": ["area:automation"],
-          "body": "Open. The table exists and the first day's rows are seeded. A pass still has to search current public topics, insert a new interest_findings row, and update report priority without deleting reports or findings."
-        },
-        {
           "key": "bias-raters",
           "title": "Record a published bias rater where one exists",
           "state": "open",
@@ -103,7 +96,20 @@
           "title": "Refugee or food-insecurity series",
           "state": "open",
           "labels": ["area:warehouse"],
-          "body": "Open. Add only if a stable public CSV is found. Same database, new indicator rows."
+          "body": "Open. Add only if a stable public CSV is found. Same database, new indicator rows. The 28 November FAO/WFP warning is a citation, not a country-year series."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-28",
+      "items": [
+        {
+          "key": "daily-interest",
+          "title": "Write each day's public-interest finding and re-rank",
+          "state": "closed",
+          "reason": "completed",
+          "labels": ["area:automation"],
+          "body": "Shipped for 28 November 2026. The pass stored seven findings (Gaza clinic strike, the day's other wars, Sudan and Yemen in the FAO/WFP hunger warning, calorie supply, El Niño floods, and Ukraine no longer the lead). Report priority was updated. The 25 November findings, and every report, were kept."
         }
       ]
     }

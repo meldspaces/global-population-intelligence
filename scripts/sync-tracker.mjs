@@ -103,15 +103,17 @@ for (const run of runs) {
       console.log(`${item.state} #${created.number} ${item.title}`);
       continue;
     }
-    api("PATCH", `/issues/${current.number}`, {
+    const patch = {
       title: item.title,
       body,
       labels,
       milestone,
       assignees: [assignee],
       state: item.state === "closed" ? "closed" : "open",
-      state_reason: item.state === "closed" ? item.reason ?? "completed" : "reopened",
-    });
+    };
+    if (item.state === "closed") patch.state_reason = item.reason ?? "completed";
+    else if (current.state === "CLOSED") patch.state_reason = "reopened";
+    api("PATCH", `/issues/${current.number}`, patch);
     console.log(`updated #${current.number} ${item.title}`);
   }
 }
