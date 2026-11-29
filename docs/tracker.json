@@ -155,6 +155,14 @@
           "reason": "completed",
           "labels": ["area:ui"],
           "body": "The home page has a slider and a calendar over recorded days. Each day keeps its findings, context, and snapshots. Choosing a date shows that day's topics. A date with no pass snaps to the nearest recorded day. Nothing is deleted."
+        },
+        {
+          "key": "series-index",
+          "title": "Index every series and take social posts as interest only",
+          "state": "closed",
+          "reason": "completed",
+          "labels": ["area:warehouse", "area:automation"],
+          "body": "series_index stores a dated coverage check for every series: year span, countries, and points. Older checks are not deleted. The daily pass reads press and social. A social post can name a topic. It does not become a country-year figure. The 29 November check left 2026 conflict preliminary, left 2026 temperature empty, and kept the Kunar count out of the battle-death series. An Al Jazeera English post of that blast is stored as social."
         }
       ]
     }

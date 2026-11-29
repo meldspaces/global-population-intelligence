@@ -516,6 +516,38 @@ table button {
   border: 0;
 }
 
+.series-index {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem 0;
+}
+
+.series-index h2 {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.series-index ul {
+  list-style: none;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.series-index li {
+  display: grid;
+  gap: 0.15rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.series-index a {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
 .topic-tab span {
   max-width: 9rem;
   overflow: hidden;

@@ -18,16 +18,19 @@ The topic picks which subject to look at. It does not pick the result.
 
 The starter series are not the default. A topic comes first. A series is attached only when it is the same measure.
 
-1. Name today's topics, up to ten. The home rail lists only reports with a finding on that date. Do not pad it with a starter series. Past dates stay in `interest_findings`, `topic_context`, and `story_snapshots`. Do not delete them. The slider and the calendar read those dates back.
-2. For the lead topic, look for a public country-year table of that measure. Import every country-year in it, or append new years of that same table. One file per pass.
-3. If the lead is an incident and no such table exists, write `topic_context` with the sourced count and `aligned = false`. Do not copy the count into a starter series.
-4. If a starter series is the same measure, write `topic_context` with `aligned = true` and name the series. Still do not replace the series with the day's headline number.
-5. Set the tab label to the topic, not to the dataset name.
+1. Read the public record in the press and on social media. Store both. Set `interest_findings.channel` to `press` or `social`. A post can choose a topic. It cannot supply a country-year figure unless it is itself a published statistical table. Do not delete older findings.
+2. The home rail lists only reports with a finding on that date. Do not pad it with a starter series. Past dates stay in `interest_findings`, `topic_context`, `story_snapshots`, and `series_index`. The slider and the calendar read those dates back.
+3. For the lead topic, look for a public country-year table of that measure. Import every country-year in it, or append new years of that same table. One file per pass.
+4. If the lead is an incident and no such table exists, write `topic_context` with the sourced count and `aligned = false`. Do not copy the count into a starter series.
+5. If a starter series is the same measure, write `topic_context` with `aligned = true` and name the series. Still do not replace the series with the day's headline number.
+6. Refresh `series_index` for every series, not only the lead. Insert today's coverage row: year span, countries, points, and a quality note. Do not delete an older check. If nothing new was published, write that the cell was left empty.
+7. Set the tab label to the topic, not to the dataset name.
 
 ## Data that stays
 
 - `story_snapshots` keeps that day's ranks. A later re-rank does not remove them.
-- `interest_findings` and `reports` are never deleted.
+- `interest_findings` and `reports` are never deleted. Press and social are both kept.
+- `series_index` keeps each check of every series. Historical years and the current end of the file both stay.
 - 2026 battle deaths stay preliminary. 2026 temperature stays empty until the source publishes it.
 - Palestine has no calorie-supply row in the FAO series. It stays empty.
 

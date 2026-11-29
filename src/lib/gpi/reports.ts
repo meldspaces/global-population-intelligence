@@ -146,26 +146,39 @@ export const listTopicDay = createServerFn({ method: "GET" })
     return { day, days, reports: rows.map(card) };
   });
 
-export const listReports = createServerFn({ method: "GET" }).handler(async () => {
+export type SeriesIndexRow = {
+  code: string;
+  minYear: number;
+  maxYear: number;
+  countries: number;
+  points: number;
+  latestCountries: number;
+  sourceUrl: string;
+  note: string;
+  checkedOn: string;
+};
+
+export const listSeriesIndex = createServerFn({ method: "GET" }).handler(async (): Promise<SeriesIndexRow[]> => {
   const { getSql } = await import("@/lib/db");
-    const sql = await getSql();
+  const sql = await getSql();
   const rows = await sql<Record<string, unknown>>`
-    select r.slug, r.title, r.dek, r.tab_label, r.category, r.icon_key, r.priority, r.evidence,
-           r.as_of, r.span, r.series_codes,
-           c.label as context_label, c.value_text as context_value,
-           c.aligned as context_aligned, c.note as context_note
-    from reports r
-    join (
-      select distinct on (report_slug) report_slug, priority, observed_on
-      from interest_findings
-      where observed_on = (select max(observed_on) from interest_findings)
-      order by report_slug, priority desc
-    ) f on f.report_slug = r.slug
-    left join topic_context c on c.report_slug = r.slug and c.observed_on = f.observed_on
-    order by r.priority desc, f.priority desc
-    limit 10
+    select distinct on (series_code)
+           series_code, min_year, max_year, countries, points, latest_countries,
+           source_url, quality_note, observed_on::text as checked_on
+    from series_index
+    order by series_code, observed_on desc
   `;
-  return rows.map(card);
+  return rows.map((row) => ({
+    code: String(row.series_code),
+    minYear: Number(row.min_year),
+    maxYear: Number(row.max_year),
+    countries: Number(row.countries),
+    points: Number(row.points),
+    latestCountries: Number(row.latest_countries),
+    sourceUrl: String(row.source_url),
+    note: String(row.quality_note),
+    checkedOn: String(row.checked_on).slice(0, 10),
+  }));
 });
 
 export const getReport = createServerFn({ method: "GET" })

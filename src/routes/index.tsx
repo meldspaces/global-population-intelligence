@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Dashboard } from "@/components/gpi/dashboard";
 import { TopicBoard } from "@/components/gpi/topic-board";
-import { listTopicDay } from "@/lib/gpi/reports";
+import { SeriesIndex } from "@/components/gpi/series-index";
+import { listSeriesIndex, listTopicDay } from "@/lib/gpi/reports";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 
 export const Route = createFileRoute("/")({
@@ -14,10 +15,12 @@ export const Route = createFileRoute("/")({
   loaderDeps: ({ search }) => ({ day: search.day }),
   loader: async ({ deps }) => {
     try {
-      return await listTopicDay({ data: deps.day ?? null });
+      const topics = await listTopicDay({ data: deps.day ?? null });
+      const index = await listSeriesIndex().catch(() => []);
+      return { ...topics, index };
     } catch (error) {
       console.error("[reports] unavailable", error);
-      return { day: null, days: [] as string[], reports: [] };
+      return { day: null, days: [] as string[], reports: [], index: [] };
     }
   },
   head: ({ loaderData }) => {
@@ -42,7 +45,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { day, days, reports } = Route.useLoaderData();
+  const { day, days, reports, index } = Route.useLoaderData();
   const navigate = useNavigate({ from: Route.fullPath });
   return (
     <>
@@ -58,6 +61,7 @@ function Home() {
           });
         }}
       />
+      <SeriesIndex rows={index} />
       <Dashboard />
     </>
   );

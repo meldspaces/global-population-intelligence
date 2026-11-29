@@ -95,4 +95,4 @@ GitHub Projects are not available to the automation token. Grouping is a milesto
 - 2026-11-25 railway: Dockerfile image replaced the old app. Health check serves this service.
 - 2026-11-25 reports: year, country, map click, and chart mode recompute the figures.
 - 2026-11-25 map: the canvas was clipped because the MapLibre stylesheet collapsed the frame. The frame now keeps its height.
-- 2026-11-29 timelapse: the home page can move through recorded days. Older findings stay. A missing calendar day snaps to the nearest recorded one.
+- 2026-11-29 index: every series has a coverage row. Social posts are stored as interest, not as figures. Older checks stay.
