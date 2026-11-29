@@ -15,6 +15,13 @@ export type ReportCard = {
   contextValue: string | null;
   contextAligned: boolean | null;
   contextNote: string | null;
+  findingSummary: string | null;
+};
+
+export type TopicDay = {
+  day: string | null;
+  days: string[];
+  reports: ReportCard[];
 };
 
 export type AnalysisBlock =
@@ -80,8 +87,64 @@ function card(row: Record<string, unknown>): ReportCard {
     contextValue: row.context_value ? String(row.context_value) : null,
     contextAligned: row.context_aligned == null ? null : Boolean(row.context_aligned),
     contextNote: row.context_note ? String(row.context_note) : null,
+    findingSummary: row.finding_summary ? String(row.finding_summary) : null,
   };
 }
+
+function snapDay(days: string[], requested: string | null): string {
+  const latest = days[days.length - 1];
+  if (!requested) return latest;
+  if (days.includes(requested)) return requested;
+  const target = Date.parse(requested);
+  let best = latest;
+  let bestDist = Infinity;
+  for (const day of days) {
+    const dist = Math.abs(Date.parse(day) - target);
+    if (dist < bestDist) {
+      best = day;
+      bestDist = dist;
+    }
+  }
+  return best;
+}
+
+export const listTopicDay = createServerFn({ method: "GET" })
+  .validator((day: string | null) => {
+    if (day !== null && !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Bad day");
+    return day;
+  })
+  .handler(async ({ data: requested }): Promise<TopicDay> => {
+    const { getSql } = await import("@/lib/db");
+    const sql = await getSql();
+    const dayRows = await sql<{ day: string }>`
+      select observed_on::text as day
+      from interest_findings
+      group by observed_on
+      order by observed_on
+    `;
+    const days = dayRows.map((row) => String(row.day).slice(0, 10));
+    if (!days.length) return { day: null, days: [], reports: [] };
+    const day = snapDay(days, requested);
+    const rows = await sql<Record<string, unknown>>`
+      select r.slug, r.title, r.dek, coalesce(c.label, f.topic) as tab_label,
+             r.category, r.icon_key, f.priority, r.evidence,
+             f.observed_on::text as as_of, r.span, r.series_codes,
+             c.label as context_label, c.value_text as context_value,
+             c.aligned as context_aligned, c.note as context_note,
+             f.summary as finding_summary
+      from reports r
+      join (
+        select distinct on (report_slug) report_slug, priority, observed_on, topic, summary
+        from interest_findings
+        where observed_on = cast(${day} as date)
+        order by report_slug, priority desc
+      ) f on f.report_slug = r.slug
+      left join topic_context c on c.report_slug = r.slug and c.observed_on = f.observed_on
+      order by f.priority desc
+      limit 10
+    `;
+    return { day, days, reports: rows.map(card) };
+  });
 
 export const listReports = createServerFn({ method: "GET" }).handler(async () => {
   const { getSql } = await import("@/lib/db");

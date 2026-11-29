@@ -1,38 +1,63 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Dashboard } from "@/components/gpi/dashboard";
 import { TopicBoard } from "@/components/gpi/topic-board";
-import { listReports } from "@/lib/gpi/reports";
+import { listTopicDay } from "@/lib/gpi/reports";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 
 export const Route = createFileRoute("/")({
-  loader: async () => {
+  validateSearch: (search: Record<string, unknown>) => {
+    const day = search.day;
+    return {
+      day: typeof day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(day) ? day : undefined,
+    };
+  },
+  loaderDeps: ({ search }) => ({ day: search.day }),
+  loader: async ({ deps }) => {
     try {
-      return await listReports();
+      return await listTopicDay({ data: deps.day ?? null });
     } catch (error) {
       console.error("[reports] unavailable", error);
-      return [];
+      return { day: null, days: [] as string[], reports: [] };
     }
   },
-  head: () => ({
-    meta: [
-      { title: `${SITE_NAME} — country-year evidence for the day's news` },
-      { name: "description", content: SITE_DESCRIPTION },
-      { property: "og:title", content: SITE_NAME },
-      { property: "og:description", content: SITE_DESCRIPTION },
-      { property: "og:type", content: "website" },
-      { property: "og:url", content: SITE_URL },
-      { name: "twitter:card", content: "summary" },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
-  }),
+  head: ({ loaderData }) => {
+    const latest = loaderData?.days.at(-1);
+    const day = loaderData?.day;
+    const url = day && day !== latest ? `${SITE_URL}/?day=${day}` : `${SITE_URL}/`;
+    const title = day ? `${SITE_NAME} — ${day}` : `${SITE_NAME} — country-year evidence for the day's news`;
+    return {
+      meta: [
+        { title },
+        { name: "description", content: SITE_DESCRIPTION },
+        { property: "og:title", content: title },
+        { property: "og:description", content: SITE_DESCRIPTION },
+        { property: "og:type", content: "website" },
+        { property: "og:url", content: url },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: url }],
+    };
+  },
   component: Home,
 });
 
 function Home() {
-  const reports = Route.useLoaderData();
+  const { day, days, reports } = Route.useLoaderData();
+  const navigate = useNavigate({ from: Route.fullPath });
   return (
     <>
-      <TopicBoard reports={reports} />
+      <TopicBoard
+        day={day}
+        days={days}
+        reports={reports}
+        onDay={(next) => {
+          const latest = days.at(-1);
+          void navigate({
+            search: { day: next === latest ? undefined : next },
+            replace: true,
+          });
+        }}
+      />
       <Dashboard />
     </>
   );

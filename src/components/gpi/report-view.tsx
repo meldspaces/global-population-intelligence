@@ -310,7 +310,7 @@ export function ReportView({ report }: { report: ReportDetail }) {
         above and are calculated when the page loads.
       </p>
       <p>
-        <Link to="/" className="text-button">
+        <Link to="/" search={{ day: undefined }} className="text-button">
           Back to the atlas
         </Link>
       </p>

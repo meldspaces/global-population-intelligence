@@ -147,6 +147,14 @@
           "reason": "completed",
           "labels": ["area:ui", "area:warehouse"],
           "body": "The rail now lists only reports with a finding on the latest date. Each card states whether the figure is the same measure as a series. Kunar shows 10 killed and 110 injured as an incident count and does not enter the battle-death series. Gaza keeps battle deaths because that is the same measure. A report with no matching series no longer falls back to homicide."
+        },
+        {
+          "key": "topic-timelapse",
+          "title": "Timelapse topics by date",
+          "state": "closed",
+          "reason": "completed",
+          "labels": ["area:ui"],
+          "body": "The home page has a slider and a calendar over recorded days. Each day keeps its findings, context, and snapshots. Choosing a date shows that day's topics. A date with no pass snaps to the nearest recorded day. Nothing is deleted."
         }
       ]
     }

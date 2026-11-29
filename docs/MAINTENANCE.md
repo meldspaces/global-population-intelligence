@@ -18,7 +18,7 @@ The topic picks which subject to look at. It does not pick the result.
 
 The starter series are not the default. A topic comes first. A series is attached only when it is the same measure.
 
-1. Name today's topics, up to ten. The home rail lists only reports with a finding on that date. Do not pad the rail with homicide, calories, income, or alcohol because those files were loaded first.
+1. Name today's topics, up to ten. The home rail lists only reports with a finding on that date. Do not pad it with a starter series. Past dates stay in `interest_findings`, `topic_context`, and `story_snapshots`. Do not delete them. The slider and the calendar read those dates back.
 2. For the lead topic, look for a public country-year table of that measure. Import every country-year in it, or append new years of that same table. One file per pass.
 3. If the lead is an incident and no such table exists, write `topic_context` with the sourced count and `aligned = false`. Do not copy the count into a starter series.
 4. If a starter series is the same measure, write `topic_context` with `aligned = true` and name the series. Still do not replace the series with the day's headline number.
@@ -33,7 +33,7 @@ The starter series are not the default. A topic comes first. A series is attache
 
 ## Page and SEO
 
-- Home order follows `reports.priority`. The featured strip may change its words. Its figures come from the warehouse.
+- The topic rail follows the selected day's findings. The featured strip may change its words. Its figures come from the warehouse.
 - Paper, ink, copper. No account. Nothing about a visitor is stored.
 - One canonical URL per page on the Railway host. `/sitemap.xml` lists the home page and every report. `/robots.txt` skips `/api/`.
 

@@ -466,6 +466,63 @@ table button {
   padding: 1.25rem 1rem 0;
 }
 
+.day-controls {
+  display: grid;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.day-readout {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+}
+
+.day-slider input,
+.day-calendar input {
+  width: 100%;
+  min-height: 2.75rem;
+  accent-color: var(--color-copper);
+}
+
+.day-calendar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+}
+
+.day-calendar input {
+  flex: 1;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  padding: 0.35rem 0.85rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.topic-tab span {
+  max-width: 9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .topic-rail {
   display: flex;
   gap: 0.45rem;
