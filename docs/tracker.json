@@ -179,6 +179,14 @@
           "reason": "completed",
           "labels": ["area:warehouse", "run:2026-11-29"],
           "body": "Reuters reports 7 students killed and up to 99 injured at the Kunar school. The BBC reports at least 10 killed and 110 injured. Both cite the interior ministry. Neither count was written into battle deaths. An Al Jazeera English post reporting one death in Khan Younis is stored as social on the Gaza page. A BBC podcast headline about Myanmar was rejected because it is not a country-year table."
+        },
+        {
+          "key": "annual-and-daily",
+          "title": "Keep annual series separate from the daily news cycle",
+          "state": "closed",
+          "reason": "completed",
+          "labels": ["area:warehouse", "area:ui", "run:2026-11-29"],
+          "body": "Historical series stay annual. Priority follows the day's public interest. A dated page opens on the country that story is about, lists that day's sources first, and keeps older sources under Earlier on this page. The Reuters count of the Kunar blast is now a source on the page. It was not imported."
         }
       ]
     }

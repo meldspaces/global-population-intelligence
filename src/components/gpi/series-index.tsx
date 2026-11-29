@@ -7,7 +7,7 @@ export function SeriesIndex({ rows }: { rows: SeriesIndexRow[] }) {
     <section className="series-index" aria-label="Data index">
       <h2>Data index</h2>
       <p className="fine">
-        Every series stays indexed, including years that are not today's topic. A later check adds a row. It does not remove the earlier one.
+        Every row is an annual series. The day's priority comes from the news cycle, not from these tables. A later check adds a row. It does not remove the earlier one.
       </p>
       <ul>
         {rows.map((row) => {

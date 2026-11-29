@@ -46,6 +46,7 @@ export type ReportLink = {
   biasPost: string;
   biasRater: string | null;
   biasCheckedOn: string | null;
+  forDay: boolean;
 };
 
 export type ReportPerson = {
@@ -62,6 +63,7 @@ export type ReportDetail = ReportCard & {
   links: ReportLink[];
   people: ReportPerson[];
   finding: string | null;
+  observedDay: string | null;
 };
 
 function asArray(value: unknown): string[] {
@@ -181,63 +183,109 @@ export const listSeriesIndex = createServerFn({ method: "GET" }).handler(async (
   }));
 });
 
+function nearDay(published: string | null, day: string | null): boolean {
+  if (!published || !day) return false;
+  const a = Date.parse(`${published}T00:00:00Z`);
+  const b = Date.parse(`${day}T00:00:00Z`);
+  if (Number.isNaN(a) || Number.isNaN(b)) return false;
+  return Math.abs(a - b) <= 86_400_000;
+}
+
 export const getReport = createServerFn({ method: "GET" })
-  .validator((slug: string) => {
+  .validator((input: string | { slug: string; day?: string }) => {
+    const slug = typeof input === "string" ? input : input.slug;
+    const day = typeof input === "string" ? undefined : input.day;
     if (!/^[a-z0-9-]{1,80}$/.test(slug)) throw new Error("Unknown report");
-    return slug;
+    if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Bad day");
+    return { slug, day: day ?? null };
   })
-  .handler(async ({ data: slug }): Promise<ReportDetail | null> => {
+  .handler(async ({ data }): Promise<ReportDetail | null> => {
     const { getSql } = await import("@/lib/db");
     const sql = await getSql();
     const rows = await sql<Record<string, unknown>>`
       select r.slug, r.title, r.dek, r.tab_label, r.category, r.icon_key, r.priority, r.evidence,
              r.as_of, r.span, r.series_codes, r.focus_iso, r.focus_year, r.analysis,
              c.label as context_label, c.value_text as context_value,
-             c.aligned as context_aligned, c.note as context_note
+             c.aligned as context_aligned, c.note as context_note,
+             c.focus_iso as context_focus_iso, c.focus_year as context_focus_year,
+             c.source_url as context_source, c.observed_on::text as context_day
       from reports r
-      left join topic_context c on c.report_slug = r.slug
-      where r.slug = ${slug}
-      order by c.observed_on desc nulls last
-      limit 1
+      left join lateral (
+        select *
+        from topic_context c
+        where c.report_slug = r.slug
+          and (${data.day}::text is null or c.observed_on = cast(${data.day} as date))
+        order by c.observed_on desc
+        limit 1
+      ) c on true
+      where r.slug = ${data.slug}
     `;
     const row = rows[0];
     if (!row) return null;
+    const observedDay = row.context_day ? String(row.context_day).slice(0, 10) : data.day;
     const links = await sql<Record<string, unknown>>`
       select l.kind, l.title, l.url, l.author, l.account, l.published_on, l.excerpt,
              l.relevance, l.relevance_reason, l.bias_author, l.bias_account, l.bias_post,
              l.bias_rater, l.bias_checked_on
       from report_links l
       join reports r on r.id = l.report_id
-      where r.slug = ${slug}
-      order by l.relevance desc, l.title
+      where r.slug = ${data.slug}
+      order by l.published_on desc nulls last, l.relevance desc, l.title
     `;
+    const cited = await sql<{ source_url: string }>`
+      select source_url from interest_findings
+      where report_slug = ${data.slug}
+        and source_url is not null
+        and (${observedDay}::text is null or observed_on = cast(${observedDay} as date))
+    `;
+    const citedUrls = new Set(cited.map((item) => item.source_url));
+    if (row.context_source) citedUrls.add(String(row.context_source));
     const people = await sql<Record<string, unknown>>`
       select p.name, p.role, p.source_title, p.source_url
       from report_people p
       join reports r on r.id = p.report_id
-      where r.slug = ${slug}
+      where r.slug = ${data.slug}
       order by p.name
     `;
     const findings = await sql<{ summary: string }>`
       select summary from interest_findings
-      where report_slug = ${slug}
-      order by observed_on desc, priority desc
+      where report_slug = ${data.slug}
+        and (${observedDay}::text is null or observed_on = cast(${observedDay} as date))
+      order by priority desc
       limit 1
     `;
     const analysis = Array.isArray(row.analysis) ? (row.analysis as AnalysisBlock[]) : [];
+    const focusIso = row.context_focus_iso
+      ? String(row.context_focus_iso)
+      : data.day
+        ? null
+        : row.focus_iso
+          ? String(row.focus_iso)
+          : null;
+    const focusYear =
+      row.context_focus_year == null
+        ? data.day
+          ? null
+          : row.focus_year == null
+            ? null
+            : Number(row.focus_year)
+        : Number(row.context_focus_year);
     return {
       ...card(row),
-      focusIso: row.focus_iso ? String(row.focus_iso) : null,
-      focusYear: row.focus_year == null ? null : Number(row.focus_year),
+      focusIso,
+      focusYear,
       analysis,
-      links: links
-        .map((link) => ({
-          kind: String(link.kind),
+      links: links.map((link) => {
+        const publishedOn = link.published_on ? String(link.published_on).slice(0, 10) : null;
+        const url = String(link.url);
+        const kind = String(link.kind);
+        return {
+          kind,
           title: String(link.title),
-          url: String(link.url),
+          url,
           author: link.author ? String(link.author) : null,
           account: link.account ? String(link.account) : null,
-          publishedOn: link.published_on ? String(link.published_on).slice(0, 10) : null,
+          publishedOn,
           excerpt: link.excerpt ? String(link.excerpt) : null,
           relevance: Number(link.relevance),
           relevanceReason: String(link.relevance_reason),
@@ -246,8 +294,9 @@ export const getReport = createServerFn({ method: "GET" })
           biasPost: String(link.bias_post),
           biasRater: link.bias_rater ? String(link.bias_rater) : null,
           biasCheckedOn: link.bias_checked_on ? String(link.bias_checked_on).slice(0, 10) : null,
-        }))
-        .filter((link) => link.relevance >= 60),
+          forDay: kind !== "data" && (citedUrls.has(url) || nearDay(publishedOn, observedDay)),
+        };
+      }),
       people: people.map((person) => ({
         name: String(person.name),
         role: String(person.role),
@@ -255,6 +304,7 @@ export const getReport = createServerFn({ method: "GET" })
         sourceUrl: String(person.source_url),
       })),
       finding: findings[0]?.summary ?? null,
+      observedDay,
     };
   });
 

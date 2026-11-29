@@ -10,7 +10,7 @@ export const Route = createFileRoute("/days/$day/$slug")({
     const topic = await getTopicDay({ data: params });
     if (!topic) throw notFound();
     await notePage({ data: `/days/${params.day}/${params.slug}` });
-    const report = await getReport({ data: params.slug });
+    const report = await getReport({ data: { slug: params.slug, day: params.day } });
     if (!report) throw notFound();
     return { topic, report };
   },
@@ -62,7 +62,7 @@ function DayTopicPage() {
   return (
     <>
       <TopicDay topic={topic} />
-      <ReportView report={report} />
+      <ReportView report={report} embedded />
     </>
   );
 }

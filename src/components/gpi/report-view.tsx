@@ -11,6 +11,7 @@ import {
   indicatorByCode,
   INDICATORS,
   isPreliminary,
+  ranking,
   searchCountries,
   type ChartMode,
 } from "@/lib/gpi/model";
@@ -23,15 +24,20 @@ const MODES: { id: ChartMode; label: string }[] = [
   { id: "bars", label: "Rank" },
 ];
 
-export function ReportView({ report }: { report: ReportDetail }) {
+export function ReportView({
+  report,
+  embedded = false,
+}: {
+  report: ReportDetail;
+  embedded?: boolean;
+}) {
   const seriesList = report.seriesCodes;
+  const openingYear = report.focusYear ?? (seriesList[0] ? defaultYear(seriesList[0]) : 2024);
   const [code, setCode] = useState(seriesList[0] ?? "");
-  const [year, setYear] = useState(() =>
-    report.focusYear ?? (seriesList[0] ? defaultYear(seriesList[0]) : 2024),
-  );
-  const [focus, setFocus] = useState(report.focusIso ?? "USA");
+  const [year, setYear] = useState(openingYear);
+  const [focus, setFocus] = useState(report.focusIso ?? ranking(seriesList[0] ?? "", openingYear)[0]?.iso3 ?? "USA");
   const [mode, setMode] = useState<ChartMode>("trend");
-  const [compare, setCompare] = useState<string | null>(seriesList[1] ?? null);
+  const [compare, setCompare] = useState<string | null>(embedded ? null : (seriesList[1] ?? null));
   const [log, setLog] = useState(false);
   const [query, setQuery] = useState("");
   const [MapView, setMapView] = useState<ComponentType<MapViewProps> | null>(null);
@@ -72,8 +78,10 @@ export function ReportView({ report }: { report: ReportDetail }) {
   const indicator = indicatorByCode(code);
   const tone = sentimentFor(code, clampedYear);
   const logAllowed = mode === "trend" || mode === "bars";
-  const articles = report.links.filter((link) => link.kind !== "data");
+  const dayLinks = report.links.filter((link) => link.kind !== "data" && link.forDay);
+  const earlier = report.links.filter((link) => link.kind !== "data" && !link.forDay);
   const sources = report.links.filter((link) => link.kind === "data");
+  const compareCodes = embedded ? seriesList : INDICATORS.map((item) => item.code);
 
   function selectSeries(next: string) {
     const nextBounds = coverageFor(next);
@@ -84,19 +92,27 @@ export function ReportView({ report }: { report: ReportDetail }) {
 
   return (
     <article className="report-page">
-      <p className="kicker">
-        <TopicIcon name={report.iconKey} /> {report.category} · {report.asOf}
-      </p>
-      <h1>{report.title}</h1>
-      <p className="lede">{report.dek}</p>
-      {report.finding && <p className="finding">Why this is ranked here: {report.finding}</p>}
-      {report.contextValue && (
-        <p className="finding">
-          {report.contextLabel}: {report.contextValue}. {report.contextNote}
-        </p>
+      {!embedded && (
+        <>
+          <p className="kicker">
+            <TopicIcon name={report.iconKey} /> {report.category} · {report.observedDay ?? report.asOf}
+          </p>
+          <h1>{report.contextLabel ?? report.title}</h1>
+          <p className="lede">{report.dek}</p>
+          {report.finding && <p className="finding">{report.finding}</p>}
+          {report.contextValue && (
+            <p className="finding">
+              {report.contextLabel}: {report.contextValue}. {report.contextNote}
+            </p>
+          )}
+        </>
       )}
       <p className="tone">
-        <strong>{tone.label}.</strong> {tone.method}
+        <strong>Annual series.</strong> {indicator.short} is a country-year measure.
+        {report.contextAligned
+          ? " Today's topic uses that measure."
+          : " Today's topic is not that measure, so the headline was not written into the chart."}{" "}
+        {tone.label}. {tone.method}
       </p>
 
       <section className="toolbar" aria-label="Year and series">
@@ -132,7 +148,7 @@ export function ReportView({ report }: { report: ReportDetail }) {
         </label>
       </section>
 
-      <Analysis blocks={report.analysis} year={clampedYear} iso={focus} />
+      {!embedded && <Analysis blocks={report.analysis} year={clampedYear} iso={focus} />}
 
       <div className="stage">
         <section className="panel" aria-label="Map">
@@ -192,7 +208,7 @@ export function ReportView({ report }: { report: ReportDetail }) {
 
         <section className="panel" aria-label="Chart">
           <div className="panel-head">
-            <h2>{indicator.short}</h2>
+            <h2>Annual series</h2>
             <p>Computed from the warehouse</p>
           </div>
           <div className="chart-tools">
@@ -213,7 +229,7 @@ export function ReportView({ report }: { report: ReportDetail }) {
               Compare
               <select value={compare ?? ""} onChange={(event) => setCompare(event.target.value || null)}>
                 <option value="">None</option>
-                {INDICATORS.filter((item) => item.code !== code).map((item) => (
+                {INDICATORS.filter((item) => compareCodes.includes(item.code) && item.code !== code).map((item) => (
                   <option key={item.code} value={item.code}>
                     {item.short}
                   </option>
@@ -250,7 +266,7 @@ export function ReportView({ report }: { report: ReportDetail }) {
       </div>
 
       <section className="panel">
-        <h2>Data sources</h2>
+        <h2>Annual source</h2>
         <ul className="link-list">
           {sources.map((link) => (
             <li key={link.url}>
@@ -266,28 +282,37 @@ export function ReportView({ report }: { report: ReportDetail }) {
         </ul>
       </section>
       <section className="panel">
-        <h2>Related articles and posts</h2>
+        <h2>Sources for {report.observedDay ?? "this page"}</h2>
         <ul className="link-list">
-          {articles.map((link) => (
+          {dayLinks.map((link) => (
             <li key={link.url}>
-              <a href={link.url} target="_blank" rel="noreferrer">
-                {link.title}
-              </a>
+              <a href={link.url}>{link.title}</a>
               <span>
                 {link.author ?? link.account ?? "Unsigned"}
-                {link.publishedOn ? ` · ${link.publishedOn}` : ""} · relevance {link.relevance}. {link.relevanceReason}
+                {link.publishedOn ? ` · ${link.publishedOn}` : ""}. {link.relevanceReason}
               </span>
               {link.excerpt && <span>{link.excerpt}</span>}
-              <span className="bias">
-                Author {link.biasAuthor} · account {link.biasAccount} · post {link.biasPost}
-                {link.biasRater ? ` · ${link.biasRater}` : " · no published rating on file"}
-                {link.biasCheckedOn ? `, checked ${link.biasCheckedOn}` : ""}
-              </span>
             </li>
           ))}
-          {articles.length === 0 && <li>No article or post cleared the relevance check today.</li>}
+          {dayLinks.length === 0 && <li>No press or social source was stored for this day.</li>}
         </ul>
       </section>
+      {earlier.length > 0 && (
+        <section className="panel">
+          <h2>Earlier on this page</h2>
+          <ul className="link-list">
+            {earlier.map((link) => (
+              <li key={link.url}>
+                <a href={link.url}>{link.title}</a>
+                <span>
+                  {link.author ?? link.account ?? "Unsigned"}
+                  {link.publishedOn ? ` · ${link.publishedOn}` : ""}. {link.relevanceReason}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {report.people.length > 0 && (
         <section className="panel">
           <h2>People named in the sources</h2>
@@ -310,7 +335,7 @@ export function ReportView({ report }: { report: ReportDetail }) {
         above and are calculated when the page loads.
       </p>
       <p>
-        <Link to="/" search={{ day: undefined }} className="text-button">
+        <Link to="/" search={{ day: report.observedDay ?? undefined }} className="text-button">
           Back to the atlas
         </Link>
       </p>

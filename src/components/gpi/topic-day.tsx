@@ -5,7 +5,7 @@ export function TopicDay({ topic }: { topic: TopicDayPage }) {
   return (
     <article className="topic-day">
       <p className="kicker">
-        {topic.day} · {topic.label}
+        {topic.day} · news cycle
       </p>
       <h1>{topic.label}</h1>
       <p className="lede">{topic.summary}</p>
@@ -17,25 +17,6 @@ export function TopicDay({ topic }: { topic: TopicDayPage }) {
       <section aria-label="Fact check">
         <h2>Fact check</h2>
         <p>{topic.factCheck}</p>
-      </section>
-      <section aria-label="Social posts">
-        <h2>Posts recorded this day</h2>
-        {topic.posts.length === 0 ? (
-          <p className="fine">No social post was stored for this topic on this day.</p>
-        ) : (
-          <ul className="link-list">
-            {topic.posts.map((post) => (
-              <li key={post.url}>
-                <a href={post.url}>{post.title}</a>
-                <span>
-                  {post.account ? `@${post.account}` : "Social"}
-                  {post.publishedOn ? ` · ${post.publishedOn}` : ""}
-                  {post.excerpt ? ` · ${post.excerpt}` : ""}
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
       </section>
       <p className="fine">
         Requests for this page today: {total}
