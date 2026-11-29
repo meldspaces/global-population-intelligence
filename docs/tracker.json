@@ -117,7 +117,15 @@
           "state": "closed",
           "reason": "completed",
           "labels": ["area:automation", "area:warehouse"],
-          "body": "Shipped for 28 November 2026. Story snapshots archive that day's ranks. Series gaps record what was filled and what was left empty. Calorie supply gained the newly published FAO years for countries already in the series; Palestine was not estimated. Canonical URLs, article markup, sitemap.xml, and robots.txt are on the Railway host. The daily pass is documented in docs/MAINTENANCE.md and is one Grok task, which expires after seven days and must be recreated."
+          "body": "Shipped for 28 November 2026. Story snapshots archive that day's ranks. Series gaps record what was filled and what was left empty. Calorie supply gained the newly published FAO years for countries already in the series; Palestine was not estimated. Canonical URLs, article markup, sitemap.xml, and robots.txt are on the Railway host. The daily pass is one Grok task, once a day, and expires after seven days."
+        },
+        {
+          "key": "no-data-bias",
+          "title": "Daily source intake grows the warehouse without biasing the figures",
+          "state": "closed",
+          "reason": "completed",
+          "labels": ["area:warehouse", "area:automation"],
+          "body": "Shipped as a rule, not a new estimate. source_intake records each source the daily pass considers. A topic may choose the subject. It may not drop countries, years, or zeros, and it may not mix a second measure into a series. The left/right scale stays on authors and posts. One source decision per daily run, inside the plan limit."
         }
       ]
     }

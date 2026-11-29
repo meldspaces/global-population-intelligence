@@ -64,7 +64,8 @@ GitHub Projects are not available to the automation token. Grouping is a milesto
 
 - Public-interest research is the input. Statistical trend reporting is the output.
 - 2026 conflict deaths are preliminary and partial. Never describe them as a finished year.
-- Numbers are computed. Bias ratings are cited or Unrated. People and posts are real or omitted.
+- Numbers are computed. A topic may choose which subject to research. It may not choose which countries, years, or values are kept. No data bias.
+- The left/right scale rates authors and posts only. It is never applied to a figure. Unrated unless a published rater is named.
 - Missing on purpose until a clean table exists: stimulant and benzodiazepine prevalence, city drilldown.
 
 ## Done
@@ -94,4 +95,4 @@ GitHub Projects are not available to the automation token. Grouping is a milesto
 - 2026-11-25 railway: Dockerfile image replaced the old app. Health check serves this service.
 - 2026-11-25 reports: year, country, map click, and chart mode recompute the figures.
 - 2026-11-25 map: the canvas was clipped because the MapLibre stylesheet collapsed the frame. The frame now keeps its height.
-- 2026-11-28 maintenance: calorie supply extended with published FAO years. Palestine left empty. Story snapshots and the gap log start here. Sitemap and canonical URLs are on the Railway host.
+- 2026-11-28 rule: the daily pass may add one topic-aligned source. Same definition for every country. No estimated cells. No second measure mixed into a series.
