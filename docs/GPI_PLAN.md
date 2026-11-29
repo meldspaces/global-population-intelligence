@@ -95,4 +95,4 @@ GitHub Projects are not available to the automation token. Grouping is a milesto
 - 2026-11-25 railway: Dockerfile image replaced the old app. Health check serves this service.
 - 2026-11-25 reports: year, country, map click, and chart mode recompute the figures.
 - 2026-11-25 map: the canvas was clipped because the MapLibre stylesheet collapsed the frame. The frame now keeps its height.
-- 2026-11-29 design: annual series stay annual. The news cycle is recorded daily and sets priority. A dated page leads with that day's sources.
+- 2026-11-29 rule: a day's topic chooses the table. No series already on file is the default. Historical rows stay annual. From that day forward the record is daily. Warehouse rows are appended or corrected, not deleted.

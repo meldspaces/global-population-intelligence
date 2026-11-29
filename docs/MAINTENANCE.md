@@ -18,23 +18,25 @@ The topic picks which subject to look at. It does not pick the result.
 
 ## What one pass does
 
-Historical series stay annual: one definition, every country-year the publisher released. The news cycle is daily. Priority follows that day's public interest, not the size of an old series. A daily count is not written into an annual cell.
+Historical rows are annual: one definition, every country-year the publisher released. From the present forward, the news cycle is recorded daily. Priority follows that day's public interest. A daily count is not written into an annual cell.
+
+The day's topics and their context choose the search. Do not start from a table already on file, and do not treat any current series as the default. A new subject gets its own series. Append every country-year, or correct a cell and keep the prior row. Do not delete warehouse data.
 
 1. Read the public record in the press and on social media. Store both. Set `interest_findings.channel` to `press` or `social`. A post can choose a topic. It cannot supply a country-year figure unless it is itself a published statistical table. Do not delete older findings.
-2. The home rail lists only reports with a finding on that date. Do not pad it with a starter series. Past dates stay in `interest_findings`, `topic_context`, `story_snapshots`, and `series_index`. The slider and the calendar read those dates back.
-3. For the lead topic, look for a public country-year table of that measure. Import every country-year in it, or append new years of that same table. One file per pass. Record the choice in `source_intake`: `added` or `rejected`, with the reason. A rejected source stays in the log. It is not imported. Every pass adds that row. Do not skip it.
-4. If the lead is an incident and no such table exists, write `topic_context` with the sourced count and `aligned = false`. Do not copy the count into a starter series.
-5. If a starter series is the same measure, write `topic_context` with `aligned = true` and name the series. Still do not replace the series with the day's headline number.
-6. Refresh `series_index` for every series, not only the lead. Insert today's coverage row: year span, countries, points, and a quality note. Do not delete an older check. If nothing new was published, write that the cell was left empty.
-7. Set the tab label to the topic, not to the dataset name.
-8. Write `topic_trends` for each topic that day: how many recorded days it has been on the timeline, whether the label is new, and a fact check that uses the series already stored. A topic that stays on top keeps the same page. Do not delete the earlier day. Sources tied to that day lead the page. Older sources on the same report stay under “Earlier on this page.”
+2. The home rail lists only reports with a finding on that date. Do not pad it with a series already on file. Past dates stay in `interest_findings`, `topic_context`, `story_snapshots`, and `series_index`. The slider and the calendar read those dates back.
+3. For each topic that day, search for a public country-year table of that subject, using the day's context rather than the series list. One file for the lead topic. If the table is new, add it under its own code and record `source_intake` as `added`. If it extends a series that is the same measure, append or correct and record `added`. If it is a different measure, or two sources disagree, record `rejected` and leave the cells unchanged. Every pass writes that row.
+4. If no such table exists, write `topic_context` with `aligned = false`. The day page shows the sources and does not present another series as the annual table.
+5. If a series already stored is the same measure, write `topic_context` with `aligned = true` and name it. Do not replace its cells with the day's headline.
+6. Refresh `series_index` for every series on file, not as a way to choose the topic. Insert today's coverage row. Do not delete an older check. A series with nothing new still gets a note.
+7. Set the tab label to the topic, not to a dataset name.
+8. Write `topic_trends` for each topic that day. A topic that stays on top keeps the same page. Do not delete the earlier day. Sources tied to that day lead the page. Older sources stay under "Earlier on this page." A series that does not match the topic is labeled on file, not as the annual table.
 9. Dated pages are `/days/YYYY-MM-DD/slug`, listed in the sitemap, with a JSON copy at `/api/topics/YYYY-MM-DD/slug`. Count requests in `page_days` by path and day. Store a country code only when the host sends one. Never store an address or a precise location.
 
 ## Data that stays
 
 - `story_snapshots` keeps that day's ranks. A later re-rank does not remove them.
 - `interest_findings` and `reports` are never deleted. Press and social are both kept.
-- `series_index` keeps each check of every series. Historical years and the current end of the file both stay.
+- Nothing in the warehouse is deleted. A correction updates a cell or appends a row and names the source. The prior check stays in `series_index`.
 - 2026 battle deaths stay preliminary. 2026 temperature stays empty until the source publishes it.
 - Palestine has no calorie-supply row in the FAO series. It stays empty.
 

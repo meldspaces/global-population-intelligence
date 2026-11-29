@@ -81,6 +81,7 @@ export function ReportView({
   const dayLinks = report.links.filter((link) => link.kind !== "data" && link.forDay);
   const earlier = report.links.filter((link) => link.kind !== "data" && !link.forDay);
   const sources = report.links.filter((link) => link.kind === "data");
+  const showSeries = !(embedded && report.contextAligned !== true);
   const compareCodes = embedded ? seriesList : INDICATORS.map((item) => item.code);
 
   function selectSeries(next: string) {
@@ -108,13 +109,23 @@ export function ReportView({
         </>
       )}
       <p className="tone">
-        <strong>Annual series.</strong> {indicator.short} is a country-year measure.
-        {report.contextAligned
-          ? " Today's topic uses that measure."
-          : " Today's topic is not that measure, so the headline was not written into the chart."}{" "}
-        {tone.label}. {tone.method}
+        {showSeries && report.contextAligned ? (
+          <>
+            <strong>Annual table for this topic.</strong> {indicator.short}. Historical years stay annual. The day's count was not written over them. {tone.label}. {tone.method}
+          </>
+        ) : showSeries ? (
+          <>
+            <strong>{indicator.short} is on file.</strong> A day's topic chooses its own table. This is not the table for every topic.
+          </>
+        ) : (
+          <>
+            <strong>No annual table matches this topic.</strong> The day's subject chooses the search. A series already on file was not put in its place.
+          </>
+        )}
       </p>
 
+      {showSeries && (
+      <>
       <section className="toolbar" aria-label="Year and series">
         {seriesList.length > 1 && (
           <div className="chip-row" role="group" aria-label="Series">
@@ -264,9 +275,11 @@ export function ReportView({
           )}
         </section>
       </div>
+      </>
+      )}
 
       <section className="panel">
-        <h2>Annual source</h2>
+        <h2>{showSeries && report.contextAligned ? "Annual source" : "On file, not this topic"}</h2>
         <ul className="link-list">
           {sources.map((link) => (
             <li key={link.url}>
