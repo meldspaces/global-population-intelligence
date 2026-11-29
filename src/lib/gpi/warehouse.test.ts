@@ -41,3 +41,10 @@ test("United States has a 2020 row for every indicator, including an explicit co
   const conflict = (warehouse.series.conflict_deaths.USA ?? []).find((point) => point[0] === 2020);
   assert.equal(conflict?.[1], 0);
 });
+
+test("calorie supply gains published years and does not invent Palestine", () => {
+  const sudan = warehouse.series.calorie_supply.SDN ?? [];
+  assert.ok(sudan.some((point) => point[0] === 2022));
+  assert.ok(sudan.some((point) => point[0] === 2024));
+  assert.equal(warehouse.series.calorie_supply.PSE, undefined);
+});

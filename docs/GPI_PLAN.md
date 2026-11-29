@@ -94,4 +94,4 @@ GitHub Projects are not available to the automation token. Grouping is a milesto
 - 2026-11-25 railway: Dockerfile image replaced the old app. Health check serves this service.
 - 2026-11-25 reports: year, country, map click, and chart mode recompute the figures.
 - 2026-11-25 map: the canvas was clipped because the MapLibre stylesheet collapsed the frame. The frame now keeps its height.
-- 2026-11-28 interest: Gaza, the day’s other wars, the FAO/WFP hunger warning, and El Niño floods re-ranked the existing reports. Nothing was deleted.
+- 2026-11-28 maintenance: calorie supply extended with published FAO years. Palestine left empty. Story snapshots and the gap log start here. Sitemap and canonical URLs are on the Railway host.

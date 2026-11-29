@@ -1,0 +1,35 @@
+import { createFileRoute } from "@tanstack/react-router";
+import { SITE_URL } from "@/lib/gpi/site";
+
+export const Route = createFileRoute("/sitemap.xml")({
+  server: {
+    handlers: {
+      GET: async () => {
+        const { getSql } = await import("@/lib/db");
+        const sql = await getSql();
+        const rows = await sql<{ slug: string; as_of: string }>`
+          select slug, as_of from reports order by priority desc
+        `;
+        const urls = [
+          { loc: `${SITE_URL}/`, lastmod: rows[0]?.as_of ?? "2026-11-28" },
+          ...rows.map((row) => ({
+            loc: `${SITE_URL}/reports/${row.slug}`,
+            lastmod: String(row.as_of).slice(0, 10),
+          })),
+        ];
+        const body = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls
+  .map(
+    (url) => `  <url><loc>${url.loc}</loc><lastmod>${url.lastmod}</lastmod></url>`,
+  )
+  .join("\n")}
+</urlset>
+`;
+        return new Response(body, {
+          headers: { "content-type": "application/xml; charset=utf-8" },
+        });
+      },
+    },
+  },
+});

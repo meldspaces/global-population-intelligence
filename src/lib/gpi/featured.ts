@@ -23,15 +23,15 @@ export type Spot = {
  * The autopilot may edit this object: headline, news, and which spots to show.
  */
 export const FEATURED = {
-  asOf: "2026-11-25",
+  asOf: "2026-11-28",
   kicker: "Public interest",
-  headline: "Climate talks stalled. The wars in the headlines are where battle deaths concentrate.",
-  news: "On 25 Nov 2026, coverage clusters on the COP31 deadlock in Antalya and on fighting in Sudan, Yemen, and Ukraine. Headlines are not causes. Every figure in this strip is calculated from the warehouse.",
+  headline: "Gaza leads the day. Hunger warnings, not the climate talks, are the other story.",
+  news: "On 28 Nov 2026 the public record leads with a strike on a clinic in Gaza City, with Sudan and Yemen named in a new FAO and WFP hunger warning, and with El Niño floods in Peru and Ecuador. Headlines are not causes. Every figure in this strip is calculated from the warehouse. Palestine has no calorie-supply row, so none is shown.",
   spots: [
-    { code: "temperature_anomaly", year: 2024, label: "2024 temperature" },
+    { code: "conflict_deaths", year: 2025, label: "2025 conflict", focus: "PSE" },
+    { code: "conflict_deaths", year: 2025, label: "2025 conflict", focus: "SDN" },
+    { code: "calorie_supply", year: 2024, label: "2024 calorie supply", focus: "SDN" },
     { code: "temperature_anomaly", year: 2025, label: "2025 temperature" },
-    { code: "conflict_deaths", year: 2025, label: "2025 conflict", focus: "UKR" },
-    { code: "conflict_deaths", year: 2026, label: "2026 conflict, preliminary", focus: "YEM" },
   ] as Spot[],
 };
 

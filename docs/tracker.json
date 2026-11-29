@@ -110,6 +110,14 @@
           "reason": "completed",
           "labels": ["area:automation"],
           "body": "Shipped for 28 November 2026. The pass stored seven findings (Gaza clinic strike, the day's other wars, Sudan and Yemen in the FAO/WFP hunger warning, calorie supply, El Niño floods, and Ukraine no longer the lead). Report priority was updated. The 25 November findings, and every report, were kept."
+        },
+        {
+          "key": "maintenance",
+          "title": "Daily maintenance: data gaps, story archive, SEO",
+          "state": "closed",
+          "reason": "completed",
+          "labels": ["area:automation", "area:warehouse"],
+          "body": "Shipped for 28 November 2026. Story snapshots archive that day's ranks. Series gaps record what was filled and what was left empty. Calorie supply gained the newly published FAO years for countries already in the series; Palestine was not estimated. Canonical URLs, article markup, sitemap.xml, and robots.txt are on the Railway host. The daily pass is documented in docs/MAINTENANCE.md and is one Grok task, which expires after seven days and must be recreated."
         }
       ]
     }
