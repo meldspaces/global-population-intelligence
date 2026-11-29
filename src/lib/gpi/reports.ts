@@ -127,6 +127,7 @@ export const listTopicDay = createServerFn({ method: "GET" })
     const days = dayRows.map((row) => String(row.day).slice(0, 10));
     if (!days.length) return { day: null, days: [], reports: [] };
     const day = snapDay(days, requested);
+    // At most 10 tabs. The daily pass records at least 5, from that day's public interest.
     const rows = await sql<Record<string, unknown>>`
       select r.slug, r.title, r.dek, coalesce(c.label, f.topic) as tab_label,
              r.category, r.icon_key, f.priority, r.evidence,

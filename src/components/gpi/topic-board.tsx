@@ -19,6 +19,7 @@ export function TopicBoard({
     setActive(reports[0]?.slug ?? "");
   }, [day]);
 
+  const tabs = reports.slice(0, 10);
   const index = day ? days.indexOf(day) : -1;
   const first = days[0];
   const last = days[days.length - 1];
@@ -58,10 +59,10 @@ export function TopicBoard({
           </label>
         </div>
       )}
-      {reports.length > 0 && (
+      {tabs.length > 0 && (
         <>
           <div className="topic-rail" role="tablist" aria-label="Topics on this day">
-            {reports.map((report) => (
+            {tabs.map((report) => (
               <button
                 key={report.slug}
                 type="button"
@@ -85,7 +86,7 @@ export function TopicBoard({
             ))}
           </div>
           <div className="mosaic">
-            {reports.map((report) => (
+            {tabs.map((report) => (
               <Link
                 key={report.slug}
                 id={`card-${report.slug}`}

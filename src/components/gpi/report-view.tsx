@@ -57,16 +57,51 @@ export function ReportView({
   }, []);
 
   if (!code) {
+    const dayLinks = report.links.filter((link) => link.forDay || link.kind === "data");
+    const earlier = report.links.filter((link) => link.kind !== "data" && !link.forDay);
     return (
       <article className="report-page">
-        <h1>{report.title}</h1>
-        <p className="lede">{report.dek}</p>
+        {!embedded && (
+          <>
+            <h1>{report.contextLabel ?? report.title}</h1>
+            <p className="lede">{report.dek}</p>
+          </>
+        )}
+        <p className="tone">
+          <strong>No annual table matches this topic.</strong> The day's subject chooses the search. A series already on file was not put in its place.
+        </p>
         {report.contextValue && (
           <p className="finding">
             {report.contextLabel}: {report.contextValue}. {report.contextNote}
           </p>
         )}
-        <p>No country-year series matches this topic. A starter series was not substituted.</p>
+        <section className="panel">
+          <h2>Sources for {report.observedDay ?? "this page"}</h2>
+          <ul className="link-list">
+            {dayLinks.map((link) => (
+              <li key={link.url}>
+                <a href={link.url}>{link.title}</a>
+                <span>
+                  {link.author ?? "Unsigned"}
+                  {link.publishedOn ? ` · ${link.publishedOn}` : ""}. {link.relevanceReason}
+                </span>
+              </li>
+            ))}
+            {dayLinks.length === 0 && <li>No press or social source was stored for this day.</li>}
+          </ul>
+        </section>
+        {earlier.length > 0 && (
+          <section className="panel">
+            <h2>Earlier on this page</h2>
+            <ul className="link-list">
+              {earlier.map((link) => (
+                <li key={link.url}>
+                  <a href={link.url}>{link.title}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </article>
     );
   }
