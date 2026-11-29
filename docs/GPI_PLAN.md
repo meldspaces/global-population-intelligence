@@ -50,8 +50,8 @@ The execution date is the group. One pass does one slice, then deploys.
 
 1. If the live app is blank, the map is missing, the status bar is stuck, a known series shows as missing, or a report violates the contract, fix that first.
 2. Otherwise search the public web for what is trending now in conflict, crime, drugs, diet, climate, income, and topics clearly tied to those.
-3. Insert one `interest_findings` row for that search. Do not delete older findings. Re-rank `reports.priority` from the finding. Do not delete a report.
-4. Do the first unfinished backlog item that this search justifies. One slice only.
+3. Insert the day's `interest_findings`. Do not delete older findings. Re-rank `reports.priority`. Copy that day's ranks into `story_snapshots`. Do not delete a report.
+4. One source decision, tied to a top story, recorded in `source_intake`. Append published years of an existing series, or add one new country-year series from a stable public CSV. If the source has no row, leave the cell empty. Do not estimate. Do not drop a country, a year, or a zero to suit the story. Do not mix a second measure into a series. See `docs/MAINTENANCE.md`.
 5. Keep the paper / ink / copper UI. No auth wall. No emoji. No second database. No personal data about people who use the app.
 6. Ship gate: `node scripts/gpi-ship.mjs` when the slice touches the warehouse or the build. `npm run typecheck` at minimum for a UI slice.
 7. Update `docs/tracker.json` so the execution date lists every item touched, with `state` of `closed` only when the work is on `main`. Then `node scripts/sync-tracker.mjs`.
