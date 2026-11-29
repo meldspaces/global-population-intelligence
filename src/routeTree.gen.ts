@@ -14,6 +14,8 @@ import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ReportsSlugRouteImport } from './routes/reports/$slug'
+import { Route as DaysDaySlugRouteImport } from './routes/days/$day/$slug'
+import { Route as ApiTopicsDaySlugRouteImport } from './routes/api/topics/$day/$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,6 +42,16 @@ const ReportsSlugRoute = ReportsSlugRouteImport.update({
   path: '/reports/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DaysDaySlugRoute = DaysDaySlugRouteImport.update({
+  id: '/days/$day/$slug',
+  path: '/days/$day/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTopicsDaySlugRoute = ApiTopicsDaySlugRouteImport.update({
+  id: '/api/topics/$day/$slug',
+  path: '/api/topics/$day/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -47,6 +59,8 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
   '/reports/$slug': typeof ReportsSlugRoute
+  '/days/$day/$slug': typeof DaysDaySlugRoute
+  '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -54,6 +68,8 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
   '/reports/$slug': typeof ReportsSlugRoute
+  '/days/$day/$slug': typeof DaysDaySlugRoute
+  '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,13 +78,28 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
   '/reports/$slug': typeof ReportsSlugRoute
+  '/days/$day/$slug': typeof DaysDaySlugRoute
+  '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/robots.txt' | '/sitemap.xml' | '/api/health' | '/reports/$slug'
+    | '/'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/api/health'
+    | '/reports/$slug'
+    | '/days/$day/$slug'
+    | '/api/topics/$day/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/robots.txt' | '/sitemap.xml' | '/api/health' | '/reports/$slug'
+  to:
+    | '/'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/api/health'
+    | '/reports/$slug'
+    | '/days/$day/$slug'
+    | '/api/topics/$day/$slug'
   id:
     | '__root__'
     | '/'
@@ -76,6 +107,8 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/api/health'
     | '/reports/$slug'
+    | '/days/$day/$slug'
+    | '/api/topics/$day/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -84,6 +117,8 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ReportsSlugRoute: typeof ReportsSlugRoute
+  DaysDaySlugRoute: typeof DaysDaySlugRoute
+  ApiTopicsDaySlugRoute: typeof ApiTopicsDaySlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -123,6 +158,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReportsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/days/$day/$slug': {
+      id: '/days/$day/$slug'
+      path: '/days/$day/$slug'
+      fullPath: '/days/$day/$slug'
+      preLoaderRoute: typeof DaysDaySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/topics/$day/$slug': {
+      id: '/api/topics/$day/$slug'
+      path: '/api/topics/$day/$slug'
+      fullPath: '/api/topics/$day/$slug'
+      preLoaderRoute: typeof ApiTopicsDaySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -132,6 +181,8 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiHealthRoute: ApiHealthRoute,
   ReportsSlugRoute: ReportsSlugRoute,
+  DaysDaySlugRoute: DaysDaySlugRoute,
+  ApiTopicsDaySlugRoute: ApiTopicsDaySlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
