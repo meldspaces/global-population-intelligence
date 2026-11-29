@@ -70,6 +70,28 @@ export function ReportView({
         <p className="tone">
           <strong>No annual table matches this topic.</strong> The day's subject chooses the search. A series already on file was not put in its place.
         </p>
+        <section className="panel" aria-label="Map">
+          <div className="panel-head">
+            <h2>Map</h2>
+            <p>{countryByCode(focus)?.name ?? "Country in this story"}</p>
+          </div>
+          {MapView ? (
+            <MapView code="" year={year} focus={focus} onSelect={setFocus} />
+          ) : (
+            <div className="map-frame">
+              <p className="map-fallback">Preparing the map.</p>
+            </div>
+          )}
+        </section>
+        <section className="panel" aria-label="Chart">
+          <div className="panel-head">
+            <h2>Chart</h2>
+            <p>No annual table is linked yet</p>
+          </div>
+          <div className="chart-frame">
+            <p className="chart-empty">The warehouse has no table for this subject. Nothing else was put in its place.</p>
+          </div>
+        </section>
         {report.contextValue && (
           <p className="finding">
             {report.contextLabel}: {report.contextValue}. {report.contextNote}
@@ -116,7 +138,7 @@ export function ReportView({
   const dayLinks = report.links.filter((link) => link.kind !== "data" && link.forDay);
   const earlier = report.links.filter((link) => link.kind !== "data" && !link.forDay);
   const sources = report.links.filter((link) => link.kind === "data");
-  const showSeries = !(embedded && report.contextAligned !== true);
+  const showSeries = true;
   const compareCodes = embedded ? seriesList : INDICATORS.map((item) => item.code);
 
   function selectSeries(next: string) {
@@ -150,7 +172,7 @@ export function ReportView({
           </>
         ) : showSeries ? (
           <>
-            <strong>{indicator.short} is on file.</strong> A day's topic chooses its own table. This is not the table for every topic.
+            <strong>Context on file.</strong> {indicator.short} is not this day's count. The map is on the country in the story. The headline was not written into the table.
           </>
         ) : (
           <>

@@ -18,14 +18,14 @@ The topic picks which subject to look at. It does not pick the result.
 
 ## What one pass does
 
-Historical rows are annual: one definition, every country-year the publisher released. From the present forward, the news cycle is recorded daily. Priority follows that day's public interest. A daily count is not written into an annual cell.
+Before a topic is published, name the country or countries in the story and set `topic_context.focus_iso`. The map opens on those countries. Link a warehouse series only when it is relevant context for that subject. If the day's count is not that measure, leave `aligned` false and do not write the count into the table. Update a warehouse cell only when it is missing or wrong. Do not delete a row to make the page look complete.
 
 The day's topics and their context choose the search. Do not start from a table already on file, and do not treat any current series as the default. A new subject gets its own series. Append every country-year, or correct a cell and keep the prior row. Do not delete warehouse data.
 
 1. Read the public record in the press and on social media. Store both. Set `interest_findings.channel` to `press` or `social`. A post can choose a topic. It cannot supply a country-year figure unless it is itself a published statistical table. Do not delete older findings.
 2. The home rail lists 5 to 10 topics with a finding on that date, ordered by that day's public interest. Ten is the maximum shown. Five is the minimum recorded. Do not pad the rail with a series already on file, and do not invent a topic to reach five. If the day is still short, keep searching the public record. Past dates stay in `interest_findings`, `topic_context`, `story_snapshots`, and `series_index`. The slider and the calendar read those dates back.
 3. For each topic that day, search for a public country-year table of that subject, using the day's context rather than the series list. One file for the lead topic. If the table is new, add it under its own code and record `source_intake` as `added`. If it extends a series that is the same measure, append or correct and record `added`. If it is a different measure, or two sources disagree, record `rejected` and leave the cells unchanged. Every pass writes that row.
-4. If no such table exists, write `topic_context` with `aligned = false`. The day page shows the sources and does not present another series as the annual table.
+4. If no such table exists, write `topic_context` with `aligned = false` and the country in `focus_iso`. The map still opens on that country. A series linked only as context is labeled context on file. It is not presented as the day's count.
 5. If a series already stored is the same measure, write `topic_context` with `aligned = true` and name it. Do not replace its cells with the day's headline.
 6. Refresh `series_index` for every series on file, not as a way to choose the topic. Insert today's coverage row. Do not delete an older check. A series with nothing new still gets a note.
 7. Set the tab label to the topic, not to a dataset name.

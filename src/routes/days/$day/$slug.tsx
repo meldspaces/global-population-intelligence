@@ -1,4 +1,4 @@
-import { createFileRoute, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
 import { ReportView } from "@/components/gpi/report-view";
 import { TopicDay } from "@/components/gpi/topic-day";
 import { notePage } from "@/lib/gpi/page-count";
@@ -40,6 +40,8 @@ export const Route = createFileRoute("/days/$day/$slug")({
         { property: "og:type", content: "article" },
         { property: "og:url", content: url },
         { name: "twitter:card", content: "summary" },
+        { name: "twitter:title", content: title },
+        { name: "twitter:description", content: description },
       ],
       links: [
         { rel: "canonical", href: url },
@@ -59,9 +61,15 @@ export const Route = createFileRoute("/days/$day/$slug")({
 
 function DayTopicPage() {
   const { topic, report } = Route.useLoaderData();
+  const navigate = useNavigate();
   return (
     <>
-      <TopicDay topic={topic} />
+      <TopicDay
+        topic={topic}
+        onDay={(next) => {
+          void navigate({ to: "/days/$day/$slug", params: { day: next, slug: topic.slug } });
+        }}
+      />
       <ReportView report={report} embedded />
     </>
   );

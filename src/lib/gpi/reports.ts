@@ -328,6 +328,7 @@ export type TopicDayPage = {
   trendNote: string;
   factCheck: string;
   posts: TopicPost[];
+  days: string[];
   requests: { country: string; hits: number }[];
 };
 
@@ -352,6 +353,12 @@ export const getTopicDay = createServerFn({ method: "GET" })
     `;
     const row = rows[0];
     if (!row) return null;
+    const days = await sql<{ day: string }>`
+      select observed_on::text as day
+      from topic_trends
+      where report_slug = ${data.slug}
+      order by observed_on
+    `;
     const posts = await sql<Record<string, unknown>>`
       select l.title, l.url, l.account, l.excerpt, l.published_on::text as published_on
       from report_links l
@@ -362,6 +369,25 @@ export const getTopicDay = createServerFn({ method: "GET" })
         and f.channel = 'social'
       order by l.relevance desc
     `;
+    const lead =
+      posts.length > 0
+        ? posts
+        : await sql<Record<string, unknown>>`
+            select l.title, l.url, l.account, l.excerpt, l.published_on::text as published_on
+            from report_links l
+            join reports r on r.id = l.report_id
+            where r.slug = ${data.slug}
+              and l.kind <> 'data'
+              and (
+                l.published_on between cast(${data.day} as date) - 1 and cast(${data.day} as date)
+                or l.url in (
+                  select source_url from interest_findings
+                  where report_slug = ${data.slug} and observed_on = cast(${data.day} as date)
+                )
+              )
+            order by l.relevance desc
+            limit 5
+          `;
     const path = `/days/${data.day}/${data.slug}`;
     const requests = await sql<{ country: string; hits: number }>`
       select country, hits from page_days
@@ -378,7 +404,8 @@ export const getTopicDay = createServerFn({ method: "GET" })
       labelStreak: Number(row.label_streak),
       trendNote: String(row.trend_note),
       factCheck: String(row.fact_check),
-      posts: posts.map((post) => ({
+      days: days.map((item) => String(item.day).slice(0, 10)),
+      posts: lead.map((post) => ({
         title: String(post.title),
         url: String(post.url),
         account: post.account ? String(post.account) : null,

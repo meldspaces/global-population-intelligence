@@ -56,7 +56,54 @@ function escapeHtml(value: string): string {
   });
 }
 
-function paintWorld(code: string, year: number) {
+const HIGHLIGHT = "#b4532a";
+
+function boundsFor(iso3: string): [[number, number], [number, number]] | null {
+  const feature = WORLD.features.find((item) => item.properties.iso3 === iso3);
+  if (!feature) return null;
+  const box = { minX: 180, minY: 90, maxX: -180, maxY: -90, n: 0 };
+  const walk = (node: unknown) => {
+    if (!Array.isArray(node) || node.length === 0) return;
+    if (typeof node[0] === "number" && typeof node[1] === "number") {
+      const x = node[0] as number;
+      const y = node[1] as number;
+      box.minX = Math.min(box.minX, x);
+      box.maxX = Math.max(box.maxX, x);
+      box.minY = Math.min(box.minY, y);
+      box.maxY = Math.max(box.maxY, y);
+      box.n += 1;
+      return;
+    }
+    for (const child of node) walk(child);
+  };
+  walk(feature.geometry.coordinates);
+  if (!box.n || box.maxX - box.minX > 120) return null;
+  return [
+    [box.minX, box.minY],
+    [box.maxX, box.maxY],
+  ];
+}
+
+function paintWorld(code: string, year: number, focus: string) {
+  if (!code) {
+    return {
+      indicator: null,
+      stats: null,
+      data: {
+        type: "FeatureCollection" as const,
+        features: WORLD.features.map((feature) => {
+          const on = feature.properties.iso3 === focus;
+          const properties: FeatureProps = {
+            iso3: feature.properties.iso3,
+            name: feature.properties.name,
+            color: on ? HIGHLIGHT : NO_DATA,
+            valueLabel: on ? "In this story" : "",
+          };
+          return { ...feature, properties };
+        }),
+      },
+    };
+  }
   const indicator = indicatorByCode(code);
   const rows = ranking(code, year);
   const stats = colorStats(
@@ -92,7 +139,7 @@ export function MapView({ code, year, focus, onSelect }: MapViewProps) {
   const dataRef = useRef<ReturnType<typeof paintWorld>["data"] | null>(null);
   const [ready, setReady] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
-  const painted = useMemo(() => paintWorld(code, year), [code, year]);
+  const painted = useMemo(() => paintWorld(code, year, focus), [code, year, focus]);
   const focusCountry = countryByCode(focus);
 
   selectRef.current = onSelect;
@@ -215,6 +262,8 @@ export function MapView({ code, year, focus, onSelect }: MapViewProps) {
     if (map.getLayer("focus-line")) {
       map.setFilter("focus-line", ["==", ["get", "iso3"], focus]);
     }
+    const bounds = boundsFor(focus);
+    if (bounds) map.fitBounds(bounds, { padding: 36, duration: 0, maxZoom: 5 });
   }, [painted, focus, ready]);
 
   useEffect(() => {
@@ -225,7 +274,7 @@ export function MapView({ code, year, focus, onSelect }: MapViewProps) {
     return () => observer.disconnect();
   }, []);
 
-  const indicator: Indicator = painted.indicator;
+  const indicator: Indicator | null = painted.indicator;
 
   return (
     <div className="map-card">
@@ -234,17 +283,21 @@ export function MapView({ code, year, focus, onSelect }: MapViewProps) {
         {!ready && !mapError && <p className="map-fallback">Drawing countries…</p>}
         {mapError && <p className="map-fallback">Map failed to start. {mapError}</p>}
       </div>
-      <div className="legend-row">
-        <div className={indicator.scale === "diverging" ? "legend legend-div" : "legend legend-seq"} />
-        <div className="legend-labels">
-          <span>{painted.stats ? formatWithUnit(painted.stats.low, indicator) : "Low"}</span>
-          <span>{indicator.scale === "diverging" ? "baseline" : "darker is higher"}</span>
-          <span>
-            {painted.stats ? formatWithUnit(painted.stats.high, indicator) : "High"}
-            {painted.stats && painted.stats.max > painted.stats.high ? " · top 5% capped" : ""}
-          </span>
+      {indicator ? (
+        <div className="legend-row">
+          <div className={indicator.scale === "diverging" ? "legend legend-div" : "legend legend-seq"} />
+          <div className="legend-labels">
+            <span>{painted.stats ? formatWithUnit(painted.stats.low, indicator) : "Low"}</span>
+            <span>{indicator.scale === "diverging" ? "baseline" : "darker is higher"}</span>
+            <span>
+              {painted.stats ? formatWithUnit(painted.stats.high, indicator) : "High"}
+              {painted.stats && painted.stats.max > painted.stats.high ? " · top 5% capped" : ""}
+            </span>
+          </div>
         </div>
-      </div>
+      ) : (
+        <p className="fine">The highlighted country is the one this story is about. No annual table is linked, so the other countries stay unmarked.</p>
+      )}
       <p className="fine">
         Click a country to read it. Scroll to zoom. Gray has no row this year — a light tint can still be a real zero.
         {focusCountry && !focusCountry.mapped ? ` ${focusCountry.name} has no polygon on this map.` : ""} Boundaries: Natural Earth, public domain.
