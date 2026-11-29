@@ -16,6 +16,7 @@ export type ReportCard = {
   contextAligned: boolean | null;
   contextNote: string | null;
   findingSummary: string | null;
+  pageDay?: string | null;
 };
 
 export type TopicDay = {
@@ -148,6 +149,33 @@ export const listTopicDay = createServerFn({ method: "GET" })
     `;
     return { day, days, reports: rows.map(card) };
   });
+
+export const listMaintained = createServerFn({ method: "GET" }).handler(async (): Promise<ReportCard[]> => {
+  const { getSql } = await import("@/lib/db");
+  const sql = await getSql();
+  const rows = await sql<Record<string, unknown>>`
+    select r.slug, r.title, r.dek, r.tab_label, r.category, r.icon_key, r.priority, r.evidence,
+           coalesce(f.observed_on, r.as_of)::text as as_of, r.span, r.series_codes,
+           c.label as context_label, c.value_text as context_value,
+           c.aligned as context_aligned, c.note as context_note,
+           f.summary as finding_summary,
+           f.observed_on::text as page_day
+    from reports r
+    left join lateral (
+      select topic, summary, observed_on
+      from interest_findings
+      where report_slug = r.slug
+      order by observed_on desc, priority desc
+      limit 1
+    ) f on true
+    left join topic_context c on c.report_slug = r.slug and c.observed_on = f.observed_on
+    order by r.priority desc, r.slug
+  `;
+  return rows.map((row) => ({
+    ...card(row),
+    pageDay: row.page_day ? String(row.page_day).slice(0, 10) : null,
+  }));
+});
 
 export type SeriesIndexRow = {
   code: string;

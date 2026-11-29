@@ -1,4 +1,3 @@
-import { useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import type { ReportCard } from "@/lib/gpi/reports";
 import { TopicIcon } from "@/components/gpi/topic-icon";
@@ -7,25 +6,24 @@ export function TopicBoard({
   day,
   days,
   reports,
+  catalog,
   onDay,
 }: {
   day: string | null;
   days: string[];
   reports: ReportCard[];
+  catalog: ReportCard[];
   onDay: (day: string) => void;
 }) {
-  const [active, setActive] = useState(reports[0]?.slug ?? "");
-  useEffect(() => {
-    setActive(reports[0]?.slug ?? "");
-  }, [day]);
-
   const tabs = reports.slice(0, 10);
   const index = day ? days.indexOf(day) : -1;
   const first = days[0];
   const last = days[days.length - 1];
+  const today = new Set(tabs.map((report) => report.slug));
+  const rollup = catalog.length ? catalog : tabs;
 
   return (
-    <section className="topic-board" aria-label="Topics by day">
+    <section className="topic-board" aria-label="Topics">
       {days.length > 0 && day && (
         <div className="day-controls">
           <div className="day-readout">
@@ -59,65 +57,62 @@ export function TopicBoard({
           </label>
         </div>
       )}
-      {tabs.length > 0 && (
-        <>
-          <div className="topic-rail" role="tablist" aria-label="Topics on this day">
-            {tabs.map((report) => (
-              <button
-                key={report.slug}
-                type="button"
-                role="tab"
-                id={`tab-${report.slug}`}
-                aria-selected={active === report.slug}
-                aria-controls={`card-${report.slug}`}
-                className="topic-tab"
-                onClick={() => {
-                  setActive(report.slug);
-                  document.getElementById(`card-${report.slug}`)?.scrollIntoView({
-                    behavior: "smooth",
-                    block: "nearest",
-                    inline: "nearest",
-                  });
-                }}
-              >
-                <TopicIcon name={report.iconKey} />
-                <span>{report.contextLabel ?? report.tabLabel}</span>
-              </button>
-            ))}
-          </div>
-          <div className="mosaic">
-            {tabs.map((report) => (
-              <Link
-                key={report.slug}
-                id={`card-${report.slug}`}
-                to="/days/$day/$slug"
-                params={{ day: day ?? report.asOf, slug: report.slug }}
-                role="tabpanel"
-                aria-labelledby={`tab-${report.slug}`}
-                className={`report-card span-${report.span}${active === report.slug ? " is-active" : ""}`}
-                data-category={report.category}
-              >
-                <span className="report-kicker">
-                  <TopicIcon name={report.iconKey} />
-                  {report.category}
-                  <span className="report-rank">Priority {report.priority}</span>
-                </span>
-                <strong>{report.contextLabel ?? report.tabLabel}</strong>
-                <span className="report-dek">{report.findingSummary ?? report.dek}</span>
-                {report.contextValue && (
-                  <span className="report-context">
-                    {report.contextValue}
-                    {report.contextAligned ? " · same measure" : " · not the series"}
-                  </span>
-                )}
-                <span className="report-meta">{report.asOf}</span>
-              </Link>
-            ))}
-          </div>
-        </>
+      {tabs.length > 0 && day && (
+        <nav className="topic-rail" aria-label="Topics on this day">
+          {tabs.map((report) => (
+            <Link
+              key={report.slug}
+              to="/days/$day/$slug"
+              params={{ day, slug: report.slug }}
+              className="topic-tab"
+            >
+              <TopicIcon name={report.iconKey} />
+              <span>{report.contextLabel ?? report.tabLabel}</span>
+            </Link>
+          ))}
+        </nav>
       )}
+      <h2>All topics</h2>
+      <div className="mosaic">
+        {rollup.map((report) => {
+          const pageDay = report.pageDay ?? (today.has(report.slug) ? day : null);
+          const body = (
+            <>
+              <span className="report-kicker">
+                <TopicIcon name={report.iconKey} />
+                {report.category}
+                {today.has(report.slug) && <span className="report-rank">Today</span>}
+              </span>
+              <strong>{report.contextLabel ?? report.tabLabel}</strong>
+              <span className="report-dek">{report.findingSummary ?? report.dek}</span>
+              <span className="report-meta">{pageDay ?? report.asOf}</span>
+            </>
+          );
+          return pageDay ? (
+            <Link
+              key={report.slug}
+              to="/days/$day/$slug"
+              params={{ day: pageDay, slug: report.slug }}
+              className={`report-card span-${report.span}${today.has(report.slug) ? " is-active" : ""}`}
+              data-category={report.category}
+            >
+              {body}
+            </Link>
+          ) : (
+            <Link
+              key={report.slug}
+              to="/reports/$slug"
+              params={{ slug: report.slug }}
+              className={`report-card span-${report.span}`}
+              data-category={report.category}
+            >
+              {body}
+            </Link>
+          );
+        })}
+      </div>
       <p className="fine topic-note">
-        Each day keeps its topics, including a topic that stays on top. The slider and the calendar read them back. A request is counted by page and day only. No address is stored.
+        The tabs are this day's topics and open the topic. The grid is every topic the warehouse still keeps.
       </p>
     </section>
   );

@@ -2,7 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { Dashboard } from "@/components/gpi/dashboard";
 import { TopicBoard } from "@/components/gpi/topic-board";
 import { SeriesIndex } from "@/components/gpi/series-index";
-import { listSeriesIndex, listTopicDay } from "@/lib/gpi/reports";
+import { listMaintained, listSeriesIndex, listTopicDay } from "@/lib/gpi/reports";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 
 export const Route = createFileRoute("/")({
@@ -16,11 +16,12 @@ export const Route = createFileRoute("/")({
   loader: async ({ deps }) => {
     try {
       const topics = await listTopicDay({ data: deps.day ?? null });
+      const catalog = await listMaintained().catch(() => []);
       const index = await listSeriesIndex().catch(() => []);
-      return { ...topics, index };
+      return { ...topics, catalog, index };
     } catch (error) {
       console.error("[reports] unavailable", error);
-      return { day: null, days: [] as string[], reports: [], index: [] };
+      return { day: null, days: [] as string[], reports: [], catalog: [], index: [] };
     }
   },
   head: ({ loaderData }) => {
@@ -45,7 +46,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { day, days, reports, index } = Route.useLoaderData();
+  const { day, days, reports, catalog, index } = Route.useLoaderData();
   const navigate = useNavigate({ from: Route.fullPath });
   return (
     <>
@@ -53,6 +54,7 @@ function Home() {
         day={day}
         days={days}
         reports={reports}
+        catalog={catalog}
         onDay={(next) => {
           const latest = days.at(-1);
           void navigate({

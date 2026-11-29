@@ -177,6 +177,42 @@ export function defaultYear(code: string): number {
   return best ?? index.maxYear;
 }
 
+export type CountrySource = {
+  code: string;
+  short: string;
+  category: string;
+  relevance: number;
+  latestYear: number | null;
+  latestValue: number | null;
+  priorYear: number | null;
+  priorValue: number | null;
+};
+
+/** Every warehouse series for one country, highest relevance first. A missing row stays empty. */
+export function sourcesForCountry(iso3: string, preferred: string[] = [], category = ""): CountrySource[] {
+  const prefer = new Set(preferred);
+  const rows = INDICATORS.map((indicator) => {
+    const pts = [...(indexes[indicator.code]?.ordered.get(iso3) ?? [])].sort((a, b) => a[0] - b[0]);
+    const last = pts.at(-1) ?? null;
+    const prev = pts.length > 1 ? pts[pts.length - 2] : null;
+    let relevance = last ? 20 + Math.min(12, Math.max(0, last[0] - 2014)) : 0;
+    if (prefer.has(indicator.code)) relevance += 80;
+    if (category && indicator.category === category) relevance += 15;
+    return {
+      code: indicator.code,
+      short: indicator.short,
+      category: indicator.category,
+      relevance,
+      latestYear: last ? last[0] : null,
+      latestValue: last ? last[1] : null,
+      priorYear: prev ? prev[0] : null,
+      priorValue: prev ? prev[1] : null,
+    };
+  });
+  rows.sort((a, b) => b.relevance - a.relevance || a.short.localeCompare(b.short));
+  return rows;
+}
+
 export function searchCountries(query: string, limit = 6): Country[] {
   const needle = query.trim().toLowerCase();
   if (!needle) return [];

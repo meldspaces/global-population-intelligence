@@ -8,11 +8,12 @@ import {
   coverageFor,
   countryByCode,
   defaultYear,
+  formatWithUnit,
   indicatorByCode,
-  INDICATORS,
   isPreliminary,
   ranking,
   searchCountries,
+  sourcesForCountry,
   type ChartMode,
 } from "@/lib/gpi/model";
 import type { ReportDetail } from "@/lib/gpi/reports";
@@ -32,10 +33,13 @@ export function ReportView({
   embedded?: boolean;
 }) {
   const seriesList = report.seriesCodes;
-  const openingYear = report.focusYear ?? (seriesList[0] ? defaultYear(seriesList[0]) : 2024);
-  const [code, setCode] = useState(seriesList[0] ?? "");
+  const openingFocus = report.focusIso ?? "USA";
+  const openingSources = sourcesForCountry(openingFocus, seriesList, report.category);
+  const openingCode = seriesList[0] ?? openingSources.find((item) => item.latestYear)?.code ?? openingSources[0]?.code ?? "";
+  const openingYear = report.focusYear ?? (openingCode ? defaultYear(openingCode) : 2024);
+  const [code, setCode] = useState(openingCode);
   const [year, setYear] = useState(openingYear);
-  const [focus, setFocus] = useState(report.focusIso ?? ranking(seriesList[0] ?? "", openingYear)[0]?.iso3 ?? "USA");
+  const [focus, setFocus] = useState(report.focusIso ?? ranking(openingCode, openingYear)[0]?.iso3 ?? "USA");
   const [mode, setMode] = useState<ChartMode>("trend");
   const [compare, setCompare] = useState<string | null>(embedded ? null : (seriesList[1] ?? null));
   const [log, setLog] = useState(false);
@@ -56,78 +60,6 @@ export function ReportView({
     };
   }, []);
 
-  if (!code) {
-    const dayLinks = report.links.filter((link) => link.forDay || link.kind === "data");
-    const earlier = report.links.filter((link) => link.kind !== "data" && !link.forDay);
-    return (
-      <article className="report-page">
-        {!embedded && (
-          <>
-            <h1>{report.contextLabel ?? report.title}</h1>
-            <p className="lede">{report.dek}</p>
-          </>
-        )}
-        <p className="tone">
-          <strong>No annual table matches this topic.</strong> The day's subject chooses the search. A series already on file was not put in its place.
-        </p>
-        <section className="panel" aria-label="Map">
-          <div className="panel-head">
-            <h2>Map</h2>
-            <p>{countryByCode(focus)?.name ?? "Country in this story"}</p>
-          </div>
-          {MapView ? (
-            <MapView code="" year={year} focus={focus} onSelect={setFocus} />
-          ) : (
-            <div className="map-frame">
-              <p className="map-fallback">Preparing the map.</p>
-            </div>
-          )}
-        </section>
-        <section className="panel" aria-label="Chart">
-          <div className="panel-head">
-            <h2>Chart</h2>
-            <p>No annual table is linked yet</p>
-          </div>
-          <div className="chart-frame">
-            <p className="chart-empty">The warehouse has no table for this subject. Nothing else was put in its place.</p>
-          </div>
-        </section>
-        {report.contextValue && (
-          <p className="finding">
-            {report.contextLabel}: {report.contextValue}. {report.contextNote}
-          </p>
-        )}
-        <section className="panel">
-          <h2>Sources for {report.observedDay ?? "this page"}</h2>
-          <ul className="link-list">
-            {dayLinks.map((link) => (
-              <li key={link.url}>
-                <a href={link.url}>{link.title}</a>
-                <span>
-                  {link.author ?? "Unsigned"}
-                  {link.publishedOn ? ` · ${link.publishedOn}` : ""}. {link.relevanceReason}
-                </span>
-              </li>
-            ))}
-            {dayLinks.length === 0 && <li>No press or social source was stored for this day.</li>}
-          </ul>
-        </section>
-        {earlier.length > 0 && (
-          <section className="panel">
-            <h2>Earlier on this page</h2>
-            <ul className="link-list">
-              {earlier.map((link) => (
-                <li key={link.url}>
-                  <a href={link.url}>{link.title}</a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </article>
-    );
-  }
-
   const bounds = coverageFor(code);
   const clampedYear = Math.min(bounds.maxYear, Math.max(bounds.minYear, year));
   const focusCountry = countryByCode(focus);
@@ -138,14 +70,15 @@ export function ReportView({
   const dayLinks = report.links.filter((link) => link.kind !== "data" && link.forDay);
   const earlier = report.links.filter((link) => link.kind !== "data" && !link.forDay);
   const sources = report.links.filter((link) => link.kind === "data");
-  const showSeries = true;
-  const compareCodes = embedded ? seriesList : INDICATORS.map((item) => item.code);
+  const countrySources = sourcesForCountry(focus, seriesList, report.category);
+  const reading = countrySources.find((item) => item.code === code);
+  const onTopic = seriesList.includes(code);
 
   function selectSeries(next: string) {
     const nextBounds = coverageFor(next);
     setCode(next);
     setYear((current) => Math.min(nextBounds.maxYear, Math.max(nextBounds.minYear, current)));
-    if (compare === next) setCompare(seriesList.find((item) => item !== next) ?? null);
+    if (compare === next) setCompare(countrySources.find((item) => item.code !== next)?.code ?? null);
   }
 
   return (
@@ -166,39 +99,36 @@ export function ReportView({
         </>
       )}
       <p className="tone">
-        {showSeries && report.contextAligned ? (
+        {onTopic && report.contextAligned ? (
           <>
             <strong>Annual table for this topic.</strong> {indicator.short}. Historical years stay annual. The day's count was not written over them. {tone.label}. {tone.method}
           </>
-        ) : showSeries ? (
+        ) : onTopic ? (
           <>
-            <strong>Context on file.</strong> {indicator.short} is not this day's count. The map is on the country in the story. The headline was not written into the table.
+            <strong>Context on file.</strong> {indicator.short} is not this day's count. The other sources for {focusCountry?.name ?? focus} stay available. The headline was not written into a table.
           </>
         ) : (
           <>
-            <strong>No annual table matches this topic.</strong> The day's subject chooses the search. A series already on file was not put in its place.
+            <strong>Exploring {indicator.short}.</strong> It is not this topic's table. Sources for {focusCountry?.name ?? focus} are ranked by relevance. Choosing one does not write the day's event into it.
           </>
         )}
       </p>
 
-      {showSeries && (
-      <>
       <section className="toolbar" aria-label="Year and series">
-        {seriesList.length > 1 && (
-          <div className="chip-row" role="group" aria-label="Series">
-            {seriesList.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className="chip"
-                aria-pressed={item === code}
-                onClick={() => selectSeries(item)}
-              >
-                {indicatorByCode(item).short}
-              </button>
-            ))}
-          </div>
-        )}
+        <div className="chip-row" role="group" aria-label="Sources for this country">
+          {countrySources.map((item) => (
+            <button
+              key={item.code}
+              type="button"
+              className="chip"
+              aria-pressed={item.code === code}
+              onClick={() => selectSeries(item.code)}
+            >
+              {item.short}
+              {item.latestYear ? "" : " · no row"}
+            </button>
+          ))}
+        </div>
         <label className="year-control">
           <span>
             Year {clampedYear}
@@ -276,8 +206,16 @@ export function ReportView({
 
         <section className="panel" aria-label="Chart">
           <div className="panel-head">
-            <h2>Annual series</h2>
-            <p>Computed from the warehouse</p>
+            <h2>Chart</h2>
+            <p>
+              {reading?.latestYear
+                ? `${focusCountry?.name ?? focus}: ${formatWithUnit(reading.latestValue ?? 0, indicator)} in ${reading.latestYear}${
+                    reading.priorYear != null && reading.priorValue != null
+                      ? `. Prior ${reading.priorYear}: ${formatWithUnit(reading.priorValue, indicator)}`
+                      : ""
+                  }.`
+                : `${focusCountry?.name ?? focus} has no row in ${indicator.short}.`}
+            </p>
           </div>
           <div className="chart-tools">
             <div className="chip-row" role="group" aria-label="Chart type">
@@ -297,9 +235,10 @@ export function ReportView({
               Compare
               <select value={compare ?? ""} onChange={(event) => setCompare(event.target.value || null)}>
                 <option value="">None</option>
-                {INDICATORS.filter((item) => compareCodes.includes(item.code) && item.code !== code).map((item) => (
+                {countrySources.filter((item) => item.code !== code).map((item) => (
                   <option key={item.code} value={item.code}>
                     {item.short}
+                    {item.latestYear ? "" : " · no row"}
                   </option>
                 ))}
               </select>
@@ -332,11 +271,9 @@ export function ReportView({
           )}
         </section>
       </div>
-      </>
-      )}
 
       <section className="panel">
-        <h2>{showSeries && report.contextAligned ? "Annual source" : "On file, not this topic"}</h2>
+        <h2>{onTopic && report.contextAligned ? "Annual source" : "On file, not this topic"}</h2>
         <ul className="link-list">
           {sources.map((link) => (
             <li key={link.url}>
