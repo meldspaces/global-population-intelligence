@@ -1,14 +1,15 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { ReportView } from "@/components/gpi/report-view";
 import { TopicDay } from "@/components/gpi/topic-day";
-import { getReport, getTopicDay, notePage } from "@/lib/gpi/reports";
+import { notePage } from "@/lib/gpi/page-count";
+import { getReport, getTopicDay } from "@/lib/gpi/reports";
 import { SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 
 export const Route = createFileRoute("/days/$day/$slug")({
   loader: async ({ params }) => {
     const topic = await getTopicDay({ data: params });
     if (!topic) throw notFound();
-    await notePage(`/days/${params.day}/${params.slug}`);
+    await notePage({ data: `/days/${params.day}/${params.slug}` });
     const report = await getReport({ data: params.slug });
     if (!report) throw notFound();
     return { topic, report };

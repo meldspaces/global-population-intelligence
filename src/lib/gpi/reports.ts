@@ -341,23 +341,4 @@ export const getTopicDay = createServerFn({ method: "GET" })
     };
   });
 
-export async function notePage(path: string) {
-  try {
-    const { getRequestHeader } = await import("@tanstack/react-start/server");
-    const raw =
-      getRequestHeader("cf-ipcountry") || getRequestHeader("x-vercel-ip-country") || "";
-    const country = /^[A-Za-z]{2}$/.test(raw) ? raw.toUpperCase() : "";
-    const { getSql } = await import("@/lib/db");
-    const sql = await getSql();
-    const day = new Date().toISOString().slice(0, 10);
-    await sql`
-      insert into page_days (observed_on, path, country, hits)
-      values (cast(${day} as date), ${path}, ${country}, 1)
-      on conflict (observed_on, path, country)
-      do update set hits = page_days.hits + 1
-    `;
-  } catch (error) {
-    console.error("[page_days]", error);
-  }
-}
 
