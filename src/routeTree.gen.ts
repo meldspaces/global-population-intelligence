@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as CountriesIsoRouteImport } from './routes/countries/$iso'
 import { Route as ReportsSlugRouteImport } from './routes/reports/$slug'
+import { Route as CountriesIsoSeriesRouteImport } from './routes/countries/$iso_.$series'
 import { Route as DaysDaySlugRouteImport } from './routes/days/$day/$slug'
 import { Route as ApiTopicsDaySlugRouteImport } from './routes/api/topics/$day/$slug'
 import { Route as DaysDaySlugIsoRouteImport } from './routes/days/$day/$slug_.$iso'
@@ -39,9 +41,19 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CountriesIsoRoute = CountriesIsoRouteImport.update({
+  id: '/countries/$iso',
+  path: '/countries/$iso',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReportsSlugRoute = ReportsSlugRouteImport.update({
   id: '/reports/$slug',
   path: '/reports/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountriesIsoSeriesRoute = CountriesIsoSeriesRouteImport.update({
+  id: '/countries/$iso_/$series',
+  path: '/countries/$iso/$series',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DaysDaySlugRoute = DaysDaySlugRouteImport.update({
@@ -70,7 +82,9 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
+  '/countries/$iso': typeof CountriesIsoRoute
   '/reports/$slug': typeof ReportsSlugRoute
+  '/countries/$iso/$series': typeof CountriesIsoSeriesRoute
   '/days/$day/$slug': typeof DaysDaySlugRoute
   '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
   '/days/$day/$slug/$iso': typeof DaysDaySlugIsoRoute
@@ -81,7 +95,9 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
+  '/countries/$iso': typeof CountriesIsoRoute
   '/reports/$slug': typeof ReportsSlugRoute
+  '/countries/$iso/$series': typeof CountriesIsoSeriesRoute
   '/days/$day/$slug': typeof DaysDaySlugRoute
   '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
   '/days/$day/$slug/$iso': typeof DaysDaySlugIsoRoute
@@ -93,7 +109,9 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
+  '/countries/$iso': typeof CountriesIsoRoute
   '/reports/$slug': typeof ReportsSlugRoute
+  '/countries/$iso_/$series': typeof CountriesIsoSeriesRoute
   '/days/$day/$slug': typeof DaysDaySlugRoute
   '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
   '/days/$day/$slug_/$iso': typeof DaysDaySlugIsoRoute
@@ -106,7 +124,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/health'
+    | '/countries/$iso'
     | '/reports/$slug'
+    | '/countries/$iso/$series'
     | '/days/$day/$slug'
     | '/api/topics/$day/$slug'
     | '/days/$day/$slug/$iso'
@@ -117,7 +137,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/health'
+    | '/countries/$iso'
     | '/reports/$slug'
+    | '/countries/$iso/$series'
     | '/days/$day/$slug'
     | '/api/topics/$day/$slug'
     | '/days/$day/$slug/$iso'
@@ -128,7 +150,9 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/health'
+    | '/countries/$iso'
     | '/reports/$slug'
+    | '/countries/$iso_/$series'
     | '/days/$day/$slug'
     | '/api/topics/$day/$slug'
     | '/days/$day/$slug_/$iso'
@@ -140,7 +164,9 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  CountriesIsoRoute: typeof CountriesIsoRoute
   ReportsSlugRoute: typeof ReportsSlugRoute
+  CountriesIsoSeriesRoute: typeof CountriesIsoSeriesRoute
   DaysDaySlugRoute: typeof DaysDaySlugRoute
   ApiTopicsDaySlugRoute: typeof ApiTopicsDaySlugRoute
   DaysDaySlugIsoRoute: typeof DaysDaySlugIsoRoute
@@ -177,11 +203,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/countries/$iso': {
+      id: '/countries/$iso'
+      path: '/countries/$iso'
+      fullPath: '/countries/$iso'
+      preLoaderRoute: typeof CountriesIsoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reports/$slug': {
       id: '/reports/$slug'
       path: '/reports/$slug'
       fullPath: '/reports/$slug'
       preLoaderRoute: typeof ReportsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/countries/$iso_/$series': {
+      id: '/countries/$iso_/$series'
+      path: '/countries/$iso/$series'
+      fullPath: '/countries/$iso/$series'
+      preLoaderRoute: typeof CountriesIsoSeriesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/days/$day/$slug': {
@@ -220,7 +260,9 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiHealthRoute: ApiHealthRoute,
+  CountriesIsoRoute: CountriesIsoRoute,
   ReportsSlugRoute: ReportsSlugRoute,
+  CountriesIsoSeriesRoute: CountriesIsoSeriesRoute,
   DaysDaySlugRoute: DaysDaySlugRoute,
   ApiTopicsDaySlugRoute: ApiTopicsDaySlugRoute,
   DaysDaySlugIsoRoute: DaysDaySlugIsoRoute,

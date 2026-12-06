@@ -42,6 +42,16 @@ test("United States has a 2020 row for every indicator, including an explicit co
   assert.equal(conflict?.[1], 0);
 });
 
+test("population and life expectancy are published country-year tables from 1950", () => {
+  for (const code of ["population", "life_expectancy"] as const) {
+    const series = warehouse.series[code];
+    assert.ok(series, code);
+    assert.ok(Object.keys(series).length >= 150, code);
+    const usa = (series.USA ?? []).find((point) => point[0] === 2023);
+    assert.ok(usa && usa[1] > 0, `${code} USA 2023`);
+    assert.equal((series.USA ?? []).some((point) => point[0] < 1950), false);
+  }
+});
 test("calorie supply gains published years and does not invent Palestine", () => {
   const sudan = warehouse.series.calorie_supply.SDN ?? [];
   assert.ok(sudan.some((point) => point[0] === 2022));

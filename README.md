@@ -16,6 +16,10 @@ The same story, opened on one country:
 
 `/days/2026-12-03/ukraine-battle-deaths/UKR`
 
+Every published table for one country:
+
+`/countries/UKR`
+
 The address without a country code is the whole story. Adding a country code does not create a second story. It only sets the map and the chart on that country. Choosing a country on the page updates the address.
 
 ## What a visit does not store

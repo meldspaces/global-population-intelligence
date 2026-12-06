@@ -311,6 +311,35 @@ export function trendRows(code: string, isos: string[]): Array<Record<string, nu
   });
 }
 
+/** A second series for the chart, only when it shares a year with the first for this country. */
+export function overlayFor(iso3: string, primary: string, assigned: string[] = []): string | null {
+  if (!primary || !indexes[primary]) return null;
+  const years = new Set((indexes[primary].ordered.get(iso3) ?? []).map((point) => point[0]));
+  if (!iso3 || years.size === 0) {
+    return assigned.find((code) => code !== primary && indexes[code]) ?? null;
+  }
+  let category = "";
+  try {
+    category = indicatorByCode(primary).category;
+  } catch {
+    category = "";
+  }
+  const ordered = [
+    ...assigned.filter((code) => code !== primary),
+    ...INDICATORS.map((item) => item.code).filter(
+      (code) => code !== primary && indicatorByCode(code).category === category,
+    ),
+  ];
+  const seen = new Set<string>();
+  for (const code of ordered) {
+    if (seen.has(code) || !indexes[code]) continue;
+    seen.add(code);
+    const shares = (indexes[code].ordered.get(iso3) ?? []).some(([year]) => years.has(year));
+    if (shares) return code;
+  }
+  return null;
+}
+
 export function overlayRows(iso3: string, left: string, right: string) {
   const years = new Set<number>();
   for (const [year] of indexes[left]?.ordered.get(iso3) ?? []) years.add(year);

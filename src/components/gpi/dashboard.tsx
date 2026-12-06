@@ -99,10 +99,10 @@ export function Dashboard() {
   return (
     <div className="shell">
       <header className="masthead">
-        <p className="kicker">Country-year warehouse · 1930–2026</p>
-        <h1>Global Population Intelligence</h1>
+        <p className="kicker">Country-year warehouse</p>
+        <h2>Look up a table</h2>
         <p className="lede">
-          Homicide, diet, alcohol, battle deaths, income, and temperature on one map. Aggregate public series only. A correlation here is not a cause.
+          Population, life expectancy, homicide, diet, income, refugees, battle deaths, and temperature. A correlation here is not a cause.
         </p>
       </header>
 

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { COMPILED_AT, COUNTRIES } from "@/lib/gpi/model";
 import { SITE_URL } from "@/lib/gpi/site";
 
 export const Route = createFileRoute("/sitemap.xml")({
@@ -35,6 +36,16 @@ export const Route = createFileRoute("/sitemap.xml")({
             loc: `${SITE_URL}/days/${String(row.day).slice(0, 10)}/${row.slug}/${row.iso}`,
             lastmod: String(row.day).slice(0, 10),
           })),
+          ...COUNTRIES.map((country) => ({
+            loc: `${SITE_URL}/countries/${country.iso3}`,
+            lastmod: COMPILED_AT,
+          })),
+          ...["population", "life_expectancy"].flatMap((series) =>
+            COUNTRIES.map((country) => ({
+              loc: `${SITE_URL}/countries/${country.iso3}/${series}`,
+              lastmod: COMPILED_AT,
+            })),
+          ),
         ];
         const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

@@ -72,8 +72,11 @@ function Home() {
       <ActivityMap day={day} reports={reports} />
       <DayPosts day={day} posts={posts} />
       <LocalNews reports={reports} />
-      <SeriesIndex rows={index} />
-      <RunLog rows={runs} />
+      <details className="warehouse-more">
+        <summary>Series on file and daily runs</summary>
+        <SeriesIndex rows={index} />
+        <RunLog rows={runs} />
+      </details>
       <Dashboard />
     </>
   );

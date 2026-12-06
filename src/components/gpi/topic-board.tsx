@@ -31,6 +31,13 @@ export function TopicBoard({
 
   return (
     <section className="topic-board" aria-label="Topics">
+      <header className="home-mast">
+        <p className="kicker">The day's news</p>
+        <h1>Global Population Intelligence</h1>
+        <p className="lede">
+          The topics people are talking about, then the published statistics for the countries in those stories. A headline count is not copied into a table.
+        </p>
+      </header>
       {days.length > 0 && day && (
         <div className="day-controls">
           <div className="day-readout">
@@ -96,9 +103,12 @@ export function TopicBoard({
           ))}
         </ul>
       )}
-      {iso && (
+      {iso && country && (
         <p className="fine">
-          {country?.name ?? iso} across the recorded days. The slider still moves the date. Clear the field to see every country again.
+          <Link to="/countries/$iso" params={{ iso }}>
+            {country.name} ({iso}) statistics
+          </Link>
+          . The slider still moves the date. Clear the field to see every country again.
         </p>
       )}
       {tabs.length > 0 && day && (

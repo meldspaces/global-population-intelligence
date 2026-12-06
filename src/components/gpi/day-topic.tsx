@@ -36,6 +36,10 @@ export function DayTopic({
           <Link to="/days/$day/$slug" params={{ day: topic.day, slug: topic.slug }}>
             Whole story for {topic.day}
           </Link>
+          {" · "}
+          <Link to="/countries/$iso" params={{ iso: country.iso3 }}>
+            {country.name} statistics
+          </Link>
         </p>
       )}
       <TopicDay topic={topic} iso={country?.iso3 ?? null} onDay={openDay} />

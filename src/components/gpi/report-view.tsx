@@ -11,6 +11,7 @@ import {
   formatWithUnit,
   indicatorByCode,
   isPreliminary,
+  overlayFor,
   ranking,
   searchCountries,
   sourcesForCountry,
@@ -38,13 +39,13 @@ export function ReportView({
   const openingFocus = report.focusIso ?? "";
   const openingSources = sourcesForCountry(openingFocus || "USA", seriesList, report.category);
   const openingCode = seriesList[0] ?? openingSources.find((item) => item.latestYear)?.code ?? openingSources[0]?.code ?? "";
-  const assignedOverlay = seriesList.find((item) => item !== openingCode) ?? null;
+  const openingOverlay = overlayFor(openingFocus, openingCode, seriesList);
   const openingYear = report.focusYear ?? (openingCode ? defaultYear(openingCode) : 2024);
   const [code, setCode] = useState(openingCode);
   const [year, setYear] = useState(openingYear);
   const [focus, setFocus] = useState(openingFocus);
-  const [mode, setMode] = useState<ChartMode>(assignedOverlay ? "overlay" : "trend");
-  const [compare, setCompare] = useState<string | null>(assignedOverlay);
+  const [mode, setMode] = useState<ChartMode>(openingOverlay ? "overlay" : "trend");
+  const [compare, setCompare] = useState<string | null>(openingOverlay);
   const [log, setLog] = useState(false);
   const [query, setQuery] = useState("");
   const [MapView, setMapView] = useState<ComponentType<MapViewProps> | null>(null);
@@ -82,13 +83,22 @@ export function ReportView({
     setFocus(iso3);
     setQuery("");
     onCountry?.(iso3);
+    const next = overlayFor(iso3, code, seriesList);
+    setCompare(next);
+    setMode((current) => {
+      if (next && current === "trend") return "overlay";
+      if (!next && current === "overlay") return "trend";
+      return current;
+    });
   }
 
-  function selectSeries(next: string) {
-    const nextBounds = coverageFor(next);
-    setCode(next);
+  function selectSeries(nextCode: string) {
+    const nextBounds = coverageFor(nextCode);
+    setCode(nextCode);
     setYear((current) => Math.min(nextBounds.maxYear, Math.max(nextBounds.minYear, current)));
-    if (compare === next) setCompare(countrySources.find((item) => item.code !== next)?.code ?? null);
+    const next = overlayFor(focus, nextCode, seriesList);
+    setCompare(next);
+    setMode((current) => (!next && current === "overlay" ? "trend" : current));
   }
 
   return (
@@ -231,9 +241,10 @@ export function ReportView({
                   }.`
                 : `${focusCountry?.name ?? focus} has no row in ${indicator.short}.`}
             </p>
-            {mode === "overlay" && compare && seriesList.includes(compare) && (
+            {mode === "overlay" && compare && (
               <p className="fine">
-                Story context. {indicator.short} against {indicatorByCode(compare).short}. These are different measures on one chart. The correlation is not a cause. An incident count is not drawn on either line.
+                {indicator.short} against {indicatorByCode(compare).short}, because both have a shared year for{" "}
+                {focusCountry?.name ?? "this country"}. Different measures. The correlation is not a cause.
               </p>
             )}
           </div>

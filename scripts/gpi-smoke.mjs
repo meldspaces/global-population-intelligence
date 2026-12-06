@@ -49,4 +49,9 @@ if (focused.status !== 200 || focused.text.includes("Bad path")) {
 const early = await get("/?day=2026-11-23");
 if (early.status !== 200 || !early.text.includes("23 November 2026")) fail("23 November missing");
 
+const countryPage = await get("/countries/USA");
+if (countryPage.status !== 200 || !countryPage.text.includes("United States (USA)")) {
+  fail(`country data ${countryPage.status}`);
+}
+
 console.log(`smoke ok ${ny} ${topic[1]}/${topic[2]} ${country[3]}`);
