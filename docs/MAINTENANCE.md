@@ -1,10 +1,10 @@
 # Maintenance
 
-One daily pass. It keeps the page, grows the warehouse by the day's topics, and does not rebuild the product.
+One daily pass. It keeps the pages, grows the warehouse from that day's topics, and enriches the topic pages already on file. It does not rebuild the product.
 
-The Grok schedule is one durable task, once a day. It expires after seven days. Recreate it when fewer than two days remain. No second job and no full reload of a series.
+The only trigger is the Grok automation named **Population intelligence**. It runs once a day at 07:00 America/New_York. It is the account automation, so it stays until it is paused. Do not add a second one, and do not start a hidden schedule beside it. If that automation is missing or paused, recreate it with the same name, the same hour, and this document as the prompt. Blockchain News is a separate paused job. Leave it alone.
 
-That task is the research pass. It reads the press and public social posts, mines one source for each topic, writes the fact checks, refreshes the warehouse index, and ships. It does not run beside another pass. The days 25 November through 5 December 2026 are already recorded. Disaster deaths, earthquake deaths, and moderate-or-severe food insecurity are already in the warehouse. Do not import those files again, and do not repeat those days.
+The pass reads the press and public posts, mines sources, writes the fact checks, refreshes the warehouse, improves the pages those sources belong on, and ships. Days 23 November through 5 December 2026 are already recorded. Disaster deaths, earthquake deaths, food insecurity, and refugees by country of asylum are already in the warehouse. Do not import those files again, and do not repeat those days.
 
 ## Continuity
 
@@ -28,19 +28,26 @@ The topic picks which subject to look at. It does not pick the result.
 
 ## Ship
 
-The Grok task is the only daily trigger. It is one durable task in this account. If it is missing, create it. Do not add a second one.
-
-The pass is not finished until `main` is pushed. Railway deploys from that push, runs migrations at start, and serves the new day. There is no other host.
+The pass is not finished until `main` is pushed. Railway deploys from that push, runs migrations at start, and serves the new day. There is no other host. Run `node scripts/sync-tracker.mjs` before the push so the GitHub milestone for that date matches what shipped.
 
 The warehouse must grow on that push. Growth is a new country-year series, or new years appended to a series already stored. A rejected headline is not growth. If the lead topic has no table, record the rejection and take the next topic that has one. Do not import a file already stored.
 
 Then close one open gap. Read `series_gaps` and the cells a source skipped. Search for a published table that fills one of them. If it is the same measure, append or correct. If none is published, write the gap again as still empty. Do not estimate it. A gap can stay open for many days. It is not deleted.
 
-Write one `run_reports` row for the day. It names the sources added, the changes, the bug fixes, and the gaps still open. The home page shows that row. A day with nothing to fix still says so.
+## Enrich the topic pages
+
+Data discovery is not finished when the file is stored. The same pass uses it to improve the pages.
+
+- For each topic that day, write the analysis from the sources just stored. Say what the table measures, the latest year, and that an incident count was not imported. Do not invent a sentence to fill a thin page.
+- Add the day's article and, when a public post is the reason the topic was chosen, a social link. Score relevance. Bias stays Unrated unless a published rating exists. Do not invent a left or right score.
+- Refresh `topic_trends.fact_check` for that topic and for one older page on the same subject when the new source changes what that page can say. Keep the older day. Do not delete it.
+- Add a city, region, or site under its country when the source names one. A topic that already has a country and no city gets that place. A city stays a citation until a boundary file and a matching statistic exist.
+- Rank the chart for the focused country with the topic's own table first, then the same subject, then the rest. A series with no row stays selectable and says so.
+- Open the home page and one topic page at 428 pixels wide. If the rail, the country field, the chart, the map, or a place note overflows, fix that scale in the same commit. Do not change the theme.
+
+Write one `run_reports` row for the day. It names the sources added, the pages enriched, the bug fixes, and the gaps still open. The home page shows that row. End the Grok run with the same four lines so the notification is the report.
 
 A viewer can be placed by the country the network sends, or by a location they choose. Keep the country only. Do not store coordinates, an address, or a precise point. Feature topics for that country and keep the global rail. The analysis stays in English. Show the country name in the viewer's language as well. Do not invent a translation of a figure.
-
-Then open the home page and one topic page at 428 pixels wide. If the rail, the country field, the chart, the map, or a place note overflows, fix that scale in the same commit. Do not change the theme.
 
 ## What one pass does
 
@@ -71,7 +78,3 @@ The day's topics and their context choose the search. Do not start from a table 
 - The topic rail follows the selected day's findings. The featured strip may change its words. Its figures come from the warehouse.
 - Paper, ink, copper. No account. Nothing about a visitor is stored.
 - One canonical URL per page on the Railway host. `/sitemap.xml` lists the home page and every report. `/robots.txt` skips `/api/`.
-
-## Ship
-
-`node scripts/sync-tracker.mjs`, then push `main`. Railway applies migrations on start.
