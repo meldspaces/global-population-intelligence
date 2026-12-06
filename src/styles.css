@@ -212,6 +212,8 @@ table button {
 .finder {
   width: 100%;
   margin-bottom: 0.6rem;
+  display: grid;
+  gap: 0.25rem;
 }
 
 .finder span,
@@ -222,6 +224,8 @@ table button {
 
 .finder input,
 .compare select {
+  width: 100%;
+  min-width: 0;
   flex: 1;
   min-height: 2.75rem;
   border: 1px solid var(--color-line);
@@ -684,7 +688,7 @@ table button {
 .link-list { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.6rem; }
 .link-list a { color: var(--color-copper); font-weight: 600; }
 .link-list span,
-.bias { display: block; font-size: 0.9rem; }
+.bias { display: block; font-size: 0.9rem; overflow-wrap: anywhere; }
 .report-page { display: flex; flex-direction: column; gap: 0.8rem; padding-bottom: 2rem; }
 .report-page .kicker { display: flex; align-items: center; gap: 0.4rem; }
 

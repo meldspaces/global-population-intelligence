@@ -26,6 +26,16 @@ The topic picks which subject to look at. It does not pick the result.
 - If the source has no row, leave the cell empty and say so. Do not estimate a number to fill a gap.
 - The left/right scale on a report is about the author, the account, and the post. It is never applied to a figure. No published rating means Unrated. Do not invent one.
 
+## Ship
+
+The Grok task is the only daily trigger. It is one durable task in this account. If it is missing, create it. Do not add a second one.
+
+The pass is not finished until `main` is pushed. Railway deploys from that push, runs migrations at start, and serves the new day. There is no other host.
+
+The warehouse must grow on that push. Growth is a new country-year series, or new years appended to a series already stored. A rejected headline is not growth. If the lead topic has no table, record the rejection and take the next topic that has one. Do not import a file already stored.
+
+Then open the home page and one topic page at 428 pixels wide. If the rail, the country field, the chart, the map, or a place note overflows, fix that scale in the same commit. Do not change the theme.
+
 ## What one pass does
 
 Before a topic is published, name the country or countries in the story and set `topic_context.focus_iso`. The map opens on those countries. Link a warehouse series only when it is relevant context for that subject. If the day's count is not that measure, leave `aligned` false and do not write the count into the table. Update a warehouse cell only when it is missing or wrong. Do not delete a row to make the page look complete.
