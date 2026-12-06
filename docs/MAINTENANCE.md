@@ -4,7 +4,7 @@ One daily pass. It keeps the page, grows the warehouse by the day's topics, and 
 
 The Grok schedule is one durable task, once a day. It expires after seven days. Recreate it when fewer than two days remain. No second job and no full reload of a series.
 
-That task is the research pass. It reads the press and public social posts, mines one source for each topic, writes the fact checks, refreshes the warehouse index, and ships. It does not run beside another pass. The 29 November 2026 pass is already done, including the EM-DAT earthquake-deaths series. Do not import that file again.
+That task is the research pass. It reads the press and public social posts, mines one source for each topic, writes the fact checks, refreshes the warehouse index, and ships. It does not run beside another pass. The days 25 November through 5 December 2026 are already recorded. Disaster deaths from EM-DAT and earthquake deaths from EM-DAT are already in the warehouse. Do not import those two files again, and do not repeat those days.
 
 ## No data bias
 
