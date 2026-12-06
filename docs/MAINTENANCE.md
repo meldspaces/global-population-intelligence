@@ -34,6 +34,12 @@ The pass is not finished until `main` is pushed. Railway deploys from that push,
 
 The warehouse must grow on that push. Growth is a new country-year series, or new years appended to a series already stored. A rejected headline is not growth. If the lead topic has no table, record the rejection and take the next topic that has one. Do not import a file already stored.
 
+Then close one open gap. Read `series_gaps` and the cells a source skipped. Search for a published table that fills one of them. If it is the same measure, append or correct. If none is published, write the gap again as still empty. Do not estimate it. A gap can stay open for many days. It is not deleted.
+
+Write one `run_reports` row for the day. It names the sources added, the changes, the bug fixes, and the gaps still open. The home page shows that row. A day with nothing to fix still says so.
+
+A viewer can be placed by the country the network sends, or by a location they choose. Keep the country only. Do not store coordinates, an address, or a precise point. Feature topics for that country and keep the global rail. The analysis stays in English. Show the country name in the viewer's language as well. Do not invent a translation of a figure.
+
 Then open the home page and one topic page at 428 pixels wide. If the rail, the country field, the chart, the map, or a place note overflows, fix that scale in the same commit. Do not change the theme.
 
 ## What one pass does

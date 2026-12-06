@@ -19,3 +19,11 @@ export const notePage = createServerFn({ method: "POST" })
       do update set hits = page_days.hits + 1
     `;
   });
+
+export const viewerCountry = createServerFn({ method: "GET" }).handler(async (): Promise<string | null> => {
+  const { getRequestHeader } = await import("@tanstack/react-start/server");
+  const raw = getRequestHeader("cf-ipcountry") || getRequestHeader("x-vercel-ip-country") || "";
+  if (!/^[A-Za-z]{2}$/.test(raw)) return null;
+  const codes = (await import("@/lib/gpi/iso2.json")).default as Record<string, string>;
+  return codes[raw.toUpperCase()] ?? null;
+});

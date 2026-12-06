@@ -216,6 +216,31 @@ export const listSeriesIndex = createServerFn({ method: "GET" }).handler(async (
   }));
 });
 
+export type RunReport = {
+  day: string;
+  sources: string;
+  changes: string;
+  bugfixes: string;
+  gaps: string;
+};
+
+export const listRuns = createServerFn({ method: "GET" }).handler(async (): Promise<RunReport[]> => {
+  const { getSql } = await import("@/lib/db");
+  const sql = await getSql();
+  const rows = await sql<Record<string, unknown>>`
+    select observed_on::text as day, sources_added, changes, bugfixes, gaps
+    from run_reports
+    order by observed_on desc
+  `;
+  return rows.map((row) => ({
+    day: String(row.day).slice(0, 10),
+    sources: String(row.sources_added),
+    changes: String(row.changes),
+    bugfixes: String(row.bugfixes),
+    gaps: String(row.gaps),
+  }));
+});
+
 function nearDay(published: string | null, day: string | null): boolean {
   if (!published || !day) return false;
   const a = Date.parse(`${published}T00:00:00Z`);
