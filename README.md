@@ -26,8 +26,8 @@ The app does not keep an account, a name, or a precise location. If the network 
 
 The live site is [global-population-intelligence-production.up.railway.app](https://global-population-intelligence-production.up.railway.app).
 
-A push to `main` on [GitHub](https://github.com/meldspaces/global-population-intelligence) is the deploy. The database is the PostGIS instance already on Railway. Migrations run when the server starts.
+A push to `main` on [GitHub](https://github.com/meldspaces/global-population-intelligence) is the deploy. The database is the PostGIS instance already on Railway. When the server starts it applies new tables, fills a snapshot it already has, and checks that the map and the chart still match the story.
 
-One daily pass, at 7:00 AM Eastern, is the Grok automation Population intelligence. It adds a new topic, a new source, or a change to the pages. When the site starts, the server fills any missing snapshot for a series it already has. It does not go looking for news. The rules are in [docs/MAINTENANCE.md](docs/MAINTENANCE.md). The picture of the pass is in [docs/DAILY_PROCESS.md](docs/DAILY_PROCESS.md).
+One daily pass, at 7:00 AM Eastern, is the Grok automation Population intelligence. It chooses that morning's topics, adds a source when it finds one, improves the pages, and deploys. It does not ask first. It does not invent a number. The rules are in [docs/MAINTENANCE.md](docs/MAINTENANCE.md). The picture of the pass is in [docs/DAILY_PROCESS.md](docs/DAILY_PROCESS.md).
 
 James Durham. [LinkedIn](https://www.linkedin.com/in/thurin/).
