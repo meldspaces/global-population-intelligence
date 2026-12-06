@@ -1,20 +1,20 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
-import appCss from "../styles.css?url";
+import { LINKEDIN_URL, SITE_NAME, SOURCE_URL } from "@/lib/gpi/site";
 
-const APP_NAME = "Global Population Intelligence";
+import appCss from "../styles.css?url";
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: APP_NAME },
+      { title: SITE_NAME },
       {
         name: "description",
         content:
-          "Country-year evidence on homicide, diet, alcohol, conflict, income, and temperature, 1930–2026.",
+          "A public reading of the day's news, set against the country statistics that sit underneath it.",
       },
       { name: "theme-color", content: "#f3efe6" },
     ],
@@ -40,6 +40,11 @@ export const Route = createRootRoute({
         <PreviewHostBridge />
         <AuthProvider>
           <Outlet />
+          <footer className="site-foot">
+            <span>{SITE_NAME}</span>
+            <a href={LINKEDIN_URL}>LinkedIn</a>
+            <a href={SOURCE_URL}>Source on GitHub</a>
+          </footer>
         </AuthProvider>
         <Scripts />
       </body>

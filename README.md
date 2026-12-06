@@ -1,24 +1,33 @@
 # Global Population Intelligence
 
-A reading room for public statistics. The app watches what is in the public conversation, then reports the country-year trends that sit underneath those topics: homicide, diet, alcohol, battle deaths, income, and temperature. Headlines decide which report is in front. The warehouse decides the numbers. A correlation on the page is not a cause.
+A public page for the day's news, with the statistics that sit underneath it.
 
-The design stays paper, ink, and copper. Each day's pass may refine a layout or add a series, but it does not invent a second look, and it does not delete a report. Rankings move. Pages stay.
+Each morning the page takes the subjects people are actually talking about and keeps five to ten of them. A war, a storm, an election, a voyage. The story stays in its own words. The numbers come from published country tables, such as homicide, income, temperature, battle deaths, and people recorded as refugees. A headline count is not copied into those tables. If the sources disagree, both are kept and neither is invented.
 
-![The daily loop: public record, warehouse, reports, deploy](docs/illustrations/cycle.svg)
+The map opens on the country in the story. A darker country on the home page means more of that day's topics name it. That shade is not a rate. Older days stay where they were, and the date slider reads them back.
 
-## How it adapts
+## A page has two addresses
 
-1. **Public record.** A pass searches what people are discussing in conflict, crime, drugs, diet, climate, and income. The note is stored in `interest_findings`, dated, and kept.
-2. **Warehouse.** Figures are calculated from the country-year series when the page loads. Changing the year or the country changes every figure that depends on it. Preliminary years, including 2026 battle deaths, stay labeled as partial.
-3. **Reports.** The home page orders topics by that day's priority, then by how complete the evidence is. Each report has its own URL. It shows the map, a chart, the sources, related articles and posts with a published bias mark or "Unrated", and people only when a cited source names them.
-4. **Deploy.** A push to `main` rebuilds the Railway image from the Dockerfile. Migrations run when the server starts, against the existing PostGIS database.
+The story for a date, with no country attached:
 
-Nothing about a person who uses the app is stored.
+`/days/2026-12-03/ukraine-battle-deaths`
 
-## Run
+The same story, opened on one country:
 
-Live: [global-population-intelligence-production.up.railway.app](https://global-population-intelligence-production.up.railway.app)
+`/days/2026-12-03/ukraine-battle-deaths/UKR`
 
-`npm start` applies `migrations/*.sql`, then serves the Node app on `PORT`. Health check: `/api/health`.
+The address without a country code is the whole story. Adding a country code does not create a second story. It only sets the map and the chart on that country. Choosing a country on the page updates the address.
 
-The development plan and the rules for each automated pass are in [docs/GPI_PLAN.md](docs/GPI_PLAN.md). The issue tracker for those passes is grouped by execution date. See `docs/tracker.json`.
+## What a visit does not store
+
+The app does not keep an account, a name, or a precise location. If the network sends a country, that country can be used to feature local topics. The coordinate itself is not stored.
+
+## Where it runs
+
+The live site is [global-population-intelligence-production.up.railway.app](https://global-population-intelligence-production.up.railway.app).
+
+A push to `main` on [GitHub](https://github.com/meldspaces/global-population-intelligence) is the deploy. The database is the PostGIS instance already on Railway. Migrations run when the server starts.
+
+One daily pass, at 7:00 AM Eastern, reads that day's press and public posts, adds only the published figures that are missing, checks the site, and ships. The rules for that pass are in [docs/MAINTENANCE.md](docs/MAINTENANCE.md). The picture of the pass is in [docs/DAILY_PROCESS.md](docs/DAILY_PROCESS.md).
+
+James Durham. [LinkedIn](https://www.linkedin.com/in/thurin/).

@@ -85,7 +85,7 @@ The day's topics and their context choose the search. Do not start from a table 
 6. Refresh `series_index` for every series on file, not as a way to choose the topic. Insert today's coverage row. Do not delete an older check. Recompute `country_trends` for the day's focus countries from the warehouse: latest year, prior year, and the change. Append that day's snapshot. If a country has no row, leave it out. Do not store a zero to fill the gap. The topic chart lists every series for the focused country, ranked with the topic's own table first, then the same subject, then the rest. A series with no row stays selectable and says so.
 7. Set the tab label to the topic, not to a dataset name.
 8. Write `topic_trends` for each topic that day. A topic that stays on top keeps the same page. Do not delete the earlier day. Sources tied to that day lead the page. Older sources stay under "Earlier on this page." A series that does not match the topic is labeled on file, not as the annual table.
-9. Dated pages are `/days/YYYY-MM-DD/slug`, listed in the sitemap, with a JSON copy at `/api/topics/YYYY-MM-DD/slug`. Count requests in `page_days` by path and day. Store a country code only when the host sends one. Never store an address or a precise location.
+Dated pages are `/days/YYYY-MM-DD/slug`. That address is the whole story. `/days/YYYY-MM-DD/slug/ISO3` is the same story opened on one country. Do not invent a second page for the country. The footer links stay: LinkedIn and the GitHub source. Pages are listed in the sitemap, with a JSON copy at `/api/topics/YYYY-MM-DD/slug`. Count requests in `page_days` by path and day. Store a country code only when the host sends one. Never store an address or a precise location.
 
 ## Data that stays
 
@@ -99,4 +99,4 @@ The day's topics and their context choose the search. Do not start from a table 
 
 - The topic rail follows the selected day's findings. The featured strip may change its words. Its figures come from the warehouse.
 - Paper, ink, copper. No account. Nothing about a visitor is stored.
-- One canonical URL per page on the Railway host. `/sitemap.xml` lists the home page and every report. `/robots.txt` skips `/api/`.
+- One canonical URL per page on the Railway host. The story without a country code is the whole story. A country address is the same story opened on that country. `/sitemap.xml` lists both. `/robots.txt` skips `/api/`.

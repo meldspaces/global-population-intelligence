@@ -6,14 +6,18 @@ import { SITE_URL } from "@/lib/gpi/site";
 export function TopicDay({
   topic,
   onDay,
+  iso = null,
 }: {
   topic: TopicDayPage;
   onDay?: (day: string) => void;
+  iso?: string | null;
 }) {
   const total = topic.requests.reduce((sum, row) => sum + row.hits, 0);
   const days = topic.days.length ? topic.days : [topic.day];
   const index = Math.max(days.indexOf(topic.day), 0);
-  const pageUrl = `${SITE_URL}/days/${topic.day}/${topic.slug}`;
+  const pageUrl = iso
+    ? `${SITE_URL}/days/${topic.day}/${topic.slug}/${iso}`
+    : `${SITE_URL}/days/${topic.day}/${topic.slug}`;
   const embedUrl = `${SITE_URL}/embed/days/${topic.day}/${topic.slug}`;
   const [copied, setCopied] = useState("");
 

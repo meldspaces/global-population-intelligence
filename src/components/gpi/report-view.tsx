@@ -28,9 +28,11 @@ const MODES: { id: ChartMode; label: string }[] = [
 export function ReportView({
   report,
   embedded = false,
+  onCountry,
 }: {
   report: ReportDetail;
   embedded?: boolean;
+  onCountry?: (iso3: string) => void;
 }) {
   const seriesList = report.seriesCodes;
   const openingFocus = report.focusIso ?? "";
@@ -75,6 +77,12 @@ export function ReportView({
   const countrySources = sourcesForCountry(focus, seriesList, report.category);
   const reading = countrySources.find((item) => item.code === code);
   const onTopic = seriesList.includes(code);
+
+  function chooseCountry(iso3: string) {
+    setFocus(iso3);
+    setQuery("");
+    onCountry?.(iso3);
+  }
 
   function selectSeries(next: string) {
     const nextBounds = coverageFor(next);
@@ -186,10 +194,7 @@ export function ReportView({
                 <li key={country.iso3}>
                   <button
                     type="button"
-                    onClick={() => {
-                      setFocus(country.iso3);
-                      setQuery("");
-                    }}
+                    onClick={() => chooseCountry(country.iso3)}
                   >
                     {country.name}
                     <span>{country.iso3}</span>
@@ -203,10 +208,7 @@ export function ReportView({
               code={code}
               year={clampedYear}
               focus={focus}
-              onSelect={(iso3) => {
-                setFocus(iso3);
-                setQuery("");
-              }}
+              onSelect={(iso3) => chooseCountry(iso3)}
             />
           ) : (
             <div className="map-frame">

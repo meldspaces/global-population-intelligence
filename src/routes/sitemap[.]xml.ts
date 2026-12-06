@@ -15,6 +15,12 @@ export const Route = createFileRoute("/sitemap.xml")({
           from topic_trends
           order by observed_on, report_slug
         `;
+        const places = await sql<{ day: string; slug: string; iso: string }>`
+          select observed_on::text as day, report_slug as slug, focus_iso as iso
+          from topic_context
+          where focus_iso is not null
+          order by observed_on, report_slug
+        `;
         const urls = [
           { loc: `${SITE_URL}/`, lastmod: rows[0]?.as_of ?? "2026-11-29" },
           ...rows.map((row) => ({
@@ -23,6 +29,10 @@ export const Route = createFileRoute("/sitemap.xml")({
           })),
           ...days.map((row) => ({
             loc: `${SITE_URL}/days/${String(row.day).slice(0, 10)}/${row.slug}`,
+            lastmod: String(row.day).slice(0, 10),
+          })),
+          ...places.map((row) => ({
+            loc: `${SITE_URL}/days/${String(row.day).slice(0, 10)}/${row.slug}/${row.iso}`,
             lastmod: String(row.day).slice(0, 10),
           })),
         ];

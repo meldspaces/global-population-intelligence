@@ -16,6 +16,7 @@ import { Route as ApiHealthRouteImport } from './routes/api/health'
 import { Route as ReportsSlugRouteImport } from './routes/reports/$slug'
 import { Route as DaysDaySlugRouteImport } from './routes/days/$day/$slug'
 import { Route as ApiTopicsDaySlugRouteImport } from './routes/api/topics/$day/$slug'
+import { Route as DaysDaySlugIsoRouteImport } from './routes/days/$day/$slug/$iso'
 import { Route as EmbedDaysDaySlugRouteImport } from './routes/embed/days/$day/$slug'
 
 const IndexRoute = IndexRouteImport.update({
@@ -53,6 +54,11 @@ const ApiTopicsDaySlugRoute = ApiTopicsDaySlugRouteImport.update({
   path: '/api/topics/$day/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DaysDaySlugIsoRoute = DaysDaySlugIsoRouteImport.update({
+  id: '/$iso',
+  path: '/$iso',
+  getParentRoute: () => DaysDaySlugRoute,
+} as any)
 const EmbedDaysDaySlugRoute = EmbedDaysDaySlugRouteImport.update({
   id: '/embed/days/$day/$slug',
   path: '/embed/days/$day/$slug',
@@ -65,8 +71,9 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
   '/reports/$slug': typeof ReportsSlugRoute
-  '/days/$day/$slug': typeof DaysDaySlugRoute
+  '/days/$day/$slug': typeof DaysDaySlugRouteWithChildren
   '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
+  '/days/$day/$slug/$iso': typeof DaysDaySlugIsoRoute
   '/embed/days/$day/$slug': typeof EmbedDaysDaySlugRoute
 }
 export interface FileRoutesByTo {
@@ -75,8 +82,9 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
   '/reports/$slug': typeof ReportsSlugRoute
-  '/days/$day/$slug': typeof DaysDaySlugRoute
+  '/days/$day/$slug': typeof DaysDaySlugRouteWithChildren
   '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
+  '/days/$day/$slug/$iso': typeof DaysDaySlugIsoRoute
   '/embed/days/$day/$slug': typeof EmbedDaysDaySlugRoute
 }
 export interface FileRoutesById {
@@ -86,8 +94,9 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
   '/reports/$slug': typeof ReportsSlugRoute
-  '/days/$day/$slug': typeof DaysDaySlugRoute
+  '/days/$day/$slug': typeof DaysDaySlugRouteWithChildren
   '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
+  '/days/$day/$slug/$iso': typeof DaysDaySlugIsoRoute
   '/embed/days/$day/$slug': typeof EmbedDaysDaySlugRoute
 }
 export interface FileRouteTypes {
@@ -100,6 +109,7 @@ export interface FileRouteTypes {
     | '/reports/$slug'
     | '/days/$day/$slug'
     | '/api/topics/$day/$slug'
+    | '/days/$day/$slug/$iso'
     | '/embed/days/$day/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -110,6 +120,7 @@ export interface FileRouteTypes {
     | '/reports/$slug'
     | '/days/$day/$slug'
     | '/api/topics/$day/$slug'
+    | '/days/$day/$slug/$iso'
     | '/embed/days/$day/$slug'
   id:
     | '__root__'
@@ -120,6 +131,7 @@ export interface FileRouteTypes {
     | '/reports/$slug'
     | '/days/$day/$slug'
     | '/api/topics/$day/$slug'
+    | '/days/$day/$slug/$iso'
     | '/embed/days/$day/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -129,7 +141,7 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ReportsSlugRoute: typeof ReportsSlugRoute
-  DaysDaySlugRoute: typeof DaysDaySlugRoute
+  DaysDaySlugRoute: typeof DaysDaySlugRouteWithChildren
   ApiTopicsDaySlugRoute: typeof ApiTopicsDaySlugRoute
   EmbedDaysDaySlugRoute: typeof EmbedDaysDaySlugRoute
 }
@@ -185,6 +197,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiTopicsDaySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/days/$day/$slug/$iso': {
+      id: '/days/$day/$slug/$iso'
+      path: '/$iso'
+      fullPath: '/days/$day/$slug/$iso'
+      preLoaderRoute: typeof DaysDaySlugIsoRouteImport
+      parentRoute: typeof DaysDaySlugRoute
+    }
     '/embed/days/$day/$slug': {
       id: '/embed/days/$day/$slug'
       path: '/embed/days/$day/$slug'
@@ -195,13 +214,25 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface DaysDaySlugRouteChildren {
+  DaysDaySlugIsoRoute: typeof DaysDaySlugIsoRoute
+}
+
+const DaysDaySlugRouteChildren: DaysDaySlugRouteChildren = {
+  DaysDaySlugIsoRoute: DaysDaySlugIsoRoute,
+}
+
+const DaysDaySlugRouteWithChildren = DaysDaySlugRoute._addFileChildren(
+  DaysDaySlugRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiHealthRoute: ApiHealthRoute,
   ReportsSlugRoute: ReportsSlugRoute,
-  DaysDaySlugRoute: DaysDaySlugRoute,
+  DaysDaySlugRoute: DaysDaySlugRouteWithChildren,
   ApiTopicsDaySlugRoute: ApiTopicsDaySlugRoute,
   EmbedDaysDaySlugRoute: EmbedDaysDaySlugRoute,
 }
