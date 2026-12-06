@@ -59,6 +59,14 @@ Do not stop at one file. For each topic, in public-interest order, search the pu
 
 Then backfill. Compare the publisher's country-years with the rows already stored. Insert only the pairs that are missing. If the file has a later year than the warehouse, append that year for every country in the file. If a country is missing and the file has it, append that country. Leave a skipped cell empty. Do not replace a cell that already matches. Correct a cell only when it is wrong, and name that correction in the run report. Refresh `country_trends` for every series that gained a row. Do not reload `earthquake_deaths`, `disaster_deaths`, `food_insecurity`, or `refugee_asylum` unless the publisher has released a year or a country that is not stored yet.
 
+The public host stays the Railway URL until a domain is provided. Do not invent one. When a domain is set, change `SITE_URL` in the same commit as the smoke target and deploy once.
+
+## Bug check
+
+Before the push, run `npm run typecheck` and `node --experimental-strip-types --test src/lib/gpi/warehouse.test.ts`. Read the diff. A broken route, an empty day, a count written into the wrong series, or a deleted row is a bug. Fix it in this pass. Do not deploy a failing check.
+
+Push `main`. Wait until `GET /api/health` returns ok, then run `npm run gpi:smoke`. That checks health, the home page, the sitemap, one topic page, and 23 November. If it fails, fix the cause and push once more. Do not loop. Record the result under bug fixes in `run_reports`. A clean smoke with nothing to fix still says so.
+
 ## What one pass does
 
 Before a topic is published, name the country or countries in the story and set `topic_context.focus_iso`. The map opens on those countries. Link a warehouse series only when it is relevant context for that subject. If the day's count is not that measure, leave `aligned` false and do not write the count into the table. Update a warehouse cell only when it is missing or wrong. Do not delete a row to make the page look complete.
