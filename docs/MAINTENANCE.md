@@ -4,6 +4,8 @@ One daily pass. It keeps the pages, grows the warehouse from that day's topics, 
 
 The only trigger for new work is the Grok automation named **Population intelligence**. It runs once a day at 07:00 America/New_York. "The workflow" means that automation plus the server import below. Do not add a second automation, and do not start a hidden schedule beside it. If Population intelligence is missing or paused, recreate it with the same name, the same hour, and this document as the prompt. Blockchain News is a separate paused job. Leave it alone.
 
+No approval is required. The pass edits the warehouse and deploys the page change on its own. That includes a new source, a corrected cell, a gap it can fill from a published file, and a change that makes the analysis, the chart, or the map clearer. It does not wait, and it does not ask. It still does not invent a number, delete a row, or store a precise location.
+
 Population intelligence covers what is not yet predictable: a new topic, a new source, and a change to the pages. The server covers what is predictable. On every start, after migrations, `scripts/server-maintain.mjs` copies the latest stored snapshot onto a topic day that is missing one. It does not search the news, add a series, or change the layout. Do not do that copy by hand.
 
 The pass is drawn in [docs/DAILY_PROCESS.md](DAILY_PROCESS.md).

@@ -1,6 +1,6 @@
 # Daily process
 
-Two parts, one day. **Population intelligence** is the Grok automation. It runs at 07:00 America/New_York and is the only job that adds a topic, a new source, or a change to the pages. The server does the rest.
+Two parts, one day. **Population intelligence** is the Grok automation. It runs at 07:00 America/New_York and is the only job that adds a topic, a new source, or a change to the pages. The server does the rest. It does not ask for approval before it edits the warehouse or deploys.
 
 When the site starts, after migrations, `scripts/server-maintain.mjs` fills any missing country snapshot for a day and a series already on file. It does not search the news and it does not change the layout. A push to `main` starts that step on Railway.
 
