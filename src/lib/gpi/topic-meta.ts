@@ -13,7 +13,13 @@ type TopicMeta = {
 export function topicHead(topic: TopicMeta | null | undefined, day: string, slug: string, iso: string | null) {
   const named = iso ? countryByCode(iso) : null;
   const country = named?.name ?? (topic?.iso3 ? countryByCode(topic.iso3)?.name : null);
-  const place = named ? ` · ${named.name}` : country && topic && !topic.label.includes(country) ? ` · ${country}` : "";
+  const place = named
+    ? topic && topic.label.includes(named.name)
+      ? ""
+      : ` · ${named.name}`
+    : country && topic && !topic.label.includes(country)
+      ? ` · ${country}`
+      : "";
   const title = topic ? `${topic.label} · ${topic.day}${place} · ${SITE_NAME}` : "Topic";
   const description = `${day}: ${(topic?.factCheck || topic?.summary || "No finding stored for this date.").slice(0, 180)}`;
   const url = `${SITE_URL}${topicPath(day, slug, named?.iso3)}`;
