@@ -36,12 +36,13 @@ export function ReportView({
   const openingFocus = report.focusIso ?? "USA";
   const openingSources = sourcesForCountry(openingFocus, seriesList, report.category);
   const openingCode = seriesList[0] ?? openingSources.find((item) => item.latestYear)?.code ?? openingSources[0]?.code ?? "";
+  const assignedOverlay = seriesList.find((item) => item !== openingCode) ?? null;
   const openingYear = report.focusYear ?? (openingCode ? defaultYear(openingCode) : 2024);
   const [code, setCode] = useState(openingCode);
   const [year, setYear] = useState(openingYear);
   const [focus, setFocus] = useState(report.focusIso ?? ranking(openingCode, openingYear)[0]?.iso3 ?? "USA");
-  const [mode, setMode] = useState<ChartMode>("trend");
-  const [compare, setCompare] = useState<string | null>(embedded ? null : (seriesList[1] ?? null));
+  const [mode, setMode] = useState<ChartMode>(assignedOverlay ? "overlay" : "trend");
+  const [compare, setCompare] = useState<string | null>(assignedOverlay);
   const [log, setLog] = useState(false);
   const [query, setQuery] = useState("");
   const [MapView, setMapView] = useState<ComponentType<MapViewProps> | null>(null);
@@ -216,6 +217,11 @@ export function ReportView({
                   }.`
                 : `${focusCountry?.name ?? focus} has no row in ${indicator.short}.`}
             </p>
+            {mode === "overlay" && compare && seriesList.includes(compare) && (
+              <p className="fine">
+                Story context. {indicator.short} against {indicatorByCode(compare).short}. These are different measures on one chart. The correlation is not a cause. An incident count is not drawn on either line.
+              </p>
+            )}
           </div>
           <div className="chart-tools">
             <div className="chip-row" role="group" aria-label="Chart type">

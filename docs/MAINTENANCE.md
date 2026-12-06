@@ -49,6 +49,16 @@ Write one `run_reports` row for the day. It names the sources added, the pages e
 
 A viewer can be placed by the country the network sends, or by a location they choose. Keep the country only. Do not store coordinates, an address, or a precise point. Feature topics for that country and keep the global rail. The analysis stays in English. Show the country name in the viewer's language as well. Do not invent a translation of a figure.
 
+## Assign and backfill
+
+Do not stop at one file. For each topic, in public-interest order, search the published record for every country-year table that could belong to that story. Score each one. Record the decision in `source_intake`.
+
+- Same definition as the story's measure: assign it first in `reports.series_codes` and set `topic_context.aligned` true. It is the annual table.
+- A different measure that is still about the same country and the same story: assign it next, at most two. `aligned` stays false. The page opens on the overlay of the annual table and the first of these. The caption says they are different measures and that the correlation is not a cause.
+- No shared subject: reject it. Do not put it on the chart to fill space.
+
+Then backfill. Compare the publisher's country-years with the rows already stored. Insert only the pairs that are missing. If the file has a later year than the warehouse, append that year for every country in the file. If a country is missing and the file has it, append that country. Leave a skipped cell empty. Do not replace a cell that already matches. Correct a cell only when it is wrong, and name that correction in the run report. Refresh `country_trends` for every series that gained a row. Do not reload `earthquake_deaths`, `disaster_deaths`, `food_insecurity`, or `refugee_asylum` unless the publisher has released a year or a country that is not stored yet.
+
 ## What one pass does
 
 Before a topic is published, name the country or countries in the story and set `topic_context.focus_iso`. The map opens on those countries. Link a warehouse series only when it is relevant context for that subject. If the day's count is not that measure, leave `aligned` false and do not write the count into the table. Update a warehouse cell only when it is missing or wrong. Do not delete a row to make the page look complete.
