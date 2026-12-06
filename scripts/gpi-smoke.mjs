@@ -23,7 +23,30 @@ if (sitemap.status !== 200 || !topic) fail("sitemap has no topic");
 const page = await get(`/days/${topic[1]}/${topic[2]}`);
 if (page.status !== 200 || !page.text.includes("Chart")) fail(`topic ${topic[1]}/${topic[2]} ${page.status}`);
 
+const ny = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/New_York",
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+}).format(new Date());
+const [year, month, date] = ny.split("-").map(Number);
+const morning = new Date(Date.UTC(year, month - 1, date)).toLocaleDateString("en-GB", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+if (!home.text.includes(morning) && !home.text.includes(ny)) fail(`home is not on ${ny}`);
+if (!home.text.includes("linkedin.com/in/thurin")) fail("footer missing");
+
+const country = sitemap.text.match(/\/days\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]+)\/([A-Z]{3})/);
+if (!country) fail("sitemap has no country address");
+const focused = await get(`/days/${country[1]}/${country[2]}/${country[3]}`);
+if (focused.status !== 200 || focused.text.includes("Bad path")) {
+  fail(`country ${country[1]}/${country[2]}/${country[3]} ${focused.status}`);
+}
+
 const early = await get("/?day=2026-11-23");
 if (early.status !== 200 || !early.text.includes("23 November 2026")) fail("23 November missing");
 
-console.log(`smoke ok ${topic[1]}/${topic[2]}`);
+console.log(`smoke ok ${ny} ${topic[1]}/${topic[2]} ${country[3]}`);

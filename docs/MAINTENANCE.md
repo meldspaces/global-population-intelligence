@@ -2,9 +2,9 @@
 
 One daily pass. It keeps the pages, grows the warehouse from that day's topics, and enriches the topic pages already on file. It does not rebuild the product.
 
-The only trigger is the Grok automation named **Population intelligence**. It runs once a day at 07:00 America/New_York. It is the account automation, so it stays until it is paused. Do not add a second one, and do not start a hidden schedule beside it. If that automation is missing or paused, recreate it with the same name, the same hour, and this document as the prompt. Blockchain News is a separate paused job. Leave it alone.
+The only trigger for new work is the Grok automation named **Population intelligence**. It runs once a day at 07:00 America/New_York. "The workflow" means that automation plus the server import below. Do not add a second automation, and do not start a hidden schedule beside it. If Population intelligence is missing or paused, recreate it with the same name, the same hour, and this document as the prompt. Blockchain News is a separate paused job. Leave it alone.
 
-The pass reads the press and public posts, mines sources, writes the fact checks, refreshes the warehouse, improves the pages those sources belong on, and ships. Days 23 November through 5 December 2026 are already recorded. Disaster deaths, earthquake deaths, food insecurity, refugees by country of asylum, and refugees by country of origin are already in the warehouse. Do not import those files again, and do not repeat those days.
+Population intelligence covers what is not yet predictable: a new topic, a new source, and a change to the pages. The server covers what is predictable. On every start, after migrations, `scripts/server-maintain.mjs` copies the latest stored snapshot onto a topic day that is missing one. It does not search the news, add a series, or change the layout. Do not do that copy by hand.
 
 The pass is drawn in [docs/DAILY_PROCESS.md](DAILY_PROCESS.md).
 
@@ -69,7 +69,7 @@ The public host stays the Railway URL until a domain is provided. Do not invent 
 
 Before the push, run `npm run typecheck` and `node --experimental-strip-types --test src/lib/gpi/warehouse.test.ts`. Read the diff. A broken route, an empty day, a count written into the wrong series, or a deleted row is a bug. Fix it in this pass. Do not deploy a failing check.
 
-Push `main`. Wait until `GET /api/health` returns ok, then run `npm run gpi:smoke`. That checks health, the home page, the sitemap, one topic page, and 23 November. If it fails, fix the cause and push once more. Do not loop. Record the result under bug fixes in `run_reports`. A clean smoke with nothing to fix still says so.
+Push `main`. That push is the deploy. Wait until `GET /api/health` returns ok, then run `npm run gpi:smoke`. The smoke check is part of the pass, not a follow-up. It checks health, that the home page is that morning's date in America/New_York, the footer, the sitemap, one story, one country address, and 23 November. If it fails, fix the cause and push once more. Do not loop. The morning is not done until the live home page shows that day's topics and the smoke check passes. Record the result under bug fixes in `run_reports`. A clean smoke with nothing to fix still says so.
 
 ## What one pass does
 

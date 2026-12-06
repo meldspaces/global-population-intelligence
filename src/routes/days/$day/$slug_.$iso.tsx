@@ -6,7 +6,7 @@ import { getReport, getTopicDay } from "@/lib/gpi/reports";
 import { topicPath } from "@/lib/gpi/site";
 import { topicHead } from "@/lib/gpi/topic-meta";
 
-export const Route = createFileRoute("/days/$day/$slug/$iso")({
+export const Route = createFileRoute("/days/$day/$slug_/$iso")({
   loader: async ({ params }) => {
     const iso = params.iso.toUpperCase();
     if (!/^[A-Z]{3}$/.test(iso) || !countryByCode(iso)) throw notFound();

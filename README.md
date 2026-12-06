@@ -28,6 +28,6 @@ The live site is [global-population-intelligence-production.up.railway.app](http
 
 A push to `main` on [GitHub](https://github.com/meldspaces/global-population-intelligence) is the deploy. The database is the PostGIS instance already on Railway. Migrations run when the server starts.
 
-One daily pass, at 7:00 AM Eastern, reads that day's press and public posts, adds only the published figures that are missing, checks the site, and ships. The rules for that pass are in [docs/MAINTENANCE.md](docs/MAINTENANCE.md). The picture of the pass is in [docs/DAILY_PROCESS.md](docs/DAILY_PROCESS.md).
+One daily pass, at 7:00 AM Eastern, is the Grok automation Population intelligence. It adds a new topic, a new source, or a change to the pages. When the site starts, the server fills any missing snapshot for a series it already has. It does not go looking for news. The rules are in [docs/MAINTENANCE.md](docs/MAINTENANCE.md). The picture of the pass is in [docs/DAILY_PROCESS.md](docs/DAILY_PROCESS.md).
 
 James Durham. [LinkedIn](https://www.linkedin.com/in/thurin/).
