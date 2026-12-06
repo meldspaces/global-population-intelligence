@@ -18,9 +18,8 @@ export const Route = createFileRoute("/days/$day/$slug")({
   head: ({ loaderData, params }) => {
     const topic = loaderData?.topic;
     const country = topic?.iso3 ? countryByCode(topic.iso3)?.name : null;
-    const title = topic
-      ? `${topic.label} · ${topic.day}${country ? ` · ${country}` : ""} · ${SITE_NAME}`
-      : "Topic";
+    const place = country && topic && !topic.label.includes(country) ? ` · ${country}` : "";
+    const title = topic ? `${topic.label} · ${topic.day}${place} · ${SITE_NAME}` : "Topic";
     const description = `${topic?.day ?? params.day}: ${(topic?.factCheck || topic?.summary || "No finding stored for this date.").slice(0, 180)}`;
     const url = `${SITE_URL}/days/${params.day}/${params.slug}`;
     const jsonLd = topic
