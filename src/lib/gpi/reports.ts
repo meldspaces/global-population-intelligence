@@ -17,6 +17,7 @@ export type ReportCard = {
   contextNote: string | null;
   findingSummary: string | null;
   pageDay?: string | null;
+  focusIso?: string | null;
 };
 
 export type TopicDay = {
@@ -91,6 +92,7 @@ function card(row: Record<string, unknown>): ReportCard {
     contextAligned: row.context_aligned == null ? null : Boolean(row.context_aligned),
     contextNote: row.context_note ? String(row.context_note) : null,
     findingSummary: row.finding_summary ? String(row.finding_summary) : null,
+    focusIso: row.context_focus ? String(row.context_focus) : row.focus_iso ? String(row.focus_iso) : null,
   };
 }
 
@@ -135,6 +137,7 @@ export const listTopicDay = createServerFn({ method: "GET" })
              f.observed_on::text as as_of, r.span, r.series_codes,
              c.label as context_label, c.value_text as context_value,
              c.aligned as context_aligned, c.note as context_note,
+             c.focus_iso as context_focus,
              f.summary as finding_summary
       from reports r
       join (
@@ -158,6 +161,7 @@ export const listMaintained = createServerFn({ method: "GET" }).handler(async ()
            coalesce(f.observed_on, r.as_of)::text as as_of, r.span, r.series_codes,
            c.label as context_label, c.value_text as context_value,
            c.aligned as context_aligned, c.note as context_note,
+           c.focus_iso as context_focus,
            f.summary as finding_summary,
            f.observed_on::text as page_day
     from reports r
@@ -345,6 +349,15 @@ export type TopicPost = {
   publishedOn: string | null;
 };
 
+export type TopicPlace = {
+  day: string;
+  iso3: string;
+  name: string;
+  level: string;
+  url: string | null;
+  note: string;
+};
+
 export type TopicDayPage = {
   day: string;
   slug: string;
@@ -356,6 +369,7 @@ export type TopicDayPage = {
   trendNote: string;
   factCheck: string;
   posts: TopicPost[];
+  places: TopicPlace[];
   days: string[];
   requests: { country: string; hits: number }[];
 };
@@ -416,6 +430,12 @@ export const getTopicDay = createServerFn({ method: "GET" })
             order by l.relevance desc
             limit 5
           `;
+    const places = await sql<Record<string, unknown>>`
+      select observed_on::text as day, iso3, place_name, place_level, source_url, note
+      from place_sources
+      where report_slug = ${data.slug}
+      order by iso3, observed_on, place_name
+    `;
     const path = `/days/${data.day}/${data.slug}`;
     const requests = await sql<{ country: string; hits: number }>`
       select country, hits from page_days
@@ -439,6 +459,14 @@ export const getTopicDay = createServerFn({ method: "GET" })
         account: post.account ? String(post.account) : null,
         excerpt: post.excerpt ? String(post.excerpt) : null,
         publishedOn: post.published_on ? String(post.published_on).slice(0, 10) : null,
+      })),
+      places: places.map((place) => ({
+        day: String(place.day).slice(0, 10),
+        iso3: String(place.iso3),
+        name: String(place.place_name),
+        level: String(place.place_level),
+        url: place.source_url ? String(place.source_url) : null,
+        note: String(place.note),
       })),
       requests: requests.map((item) => ({
         country: item.country || "not sent",

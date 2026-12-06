@@ -4,7 +4,17 @@ One daily pass. It keeps the page, grows the warehouse by the day's topics, and 
 
 The Grok schedule is one durable task, once a day. It expires after seven days. Recreate it when fewer than two days remain. No second job and no full reload of a series.
 
-That task is the research pass. It reads the press and public social posts, mines one source for each topic, writes the fact checks, refreshes the warehouse index, and ships. It does not run beside another pass. The days 25 November through 5 December 2026 are already recorded. Disaster deaths from EM-DAT and earthquake deaths from EM-DAT are already in the warehouse. Do not import those two files again, and do not repeat those days.
+That task is the research pass. It reads the press and public social posts, mines one source for each topic, writes the fact checks, refreshes the warehouse index, and ships. It does not run beside another pass. The days 25 November through 5 December 2026 are already recorded. Disaster deaths, earthquake deaths, and moderate-or-severe food insecurity are already in the warehouse. Do not import those files again, and do not repeat those days.
+
+## Continuity
+
+The pass is daily, and it is global. If a day was missed, record that day before touching the new one. Do not skip ahead.
+
+After the topics are chosen, vet one country-year source for the lead topic and update any series already on file that is the same measure, but only where a cell is missing or wrong. A new series is added for every country and year the publisher released, including zeros. `country_trends` is refreshed for every country in that series, not only the country in the headline. A country the file skips stays empty.
+
+The home page filters by country and by recorded day. The country field is the geo filter. The slider is the timelapse. Both read stored rows. Neither invents a topic for a country that has none.
+
+Each pass stores the places a source names. A country row is written first. A city, region, or site is added under that country only when the source names it. Older place rows stay, so a topic gathers cities over time. A city without a statistical table stays a citation. Do not invent a city rate, and do not draw a city boundary that is not in a boundary file. One older topic that already has a country but no city gets a new stored source when that day's record names a city. That is how quality improves for topics that are no longer on the rail.
 
 ## No data bias
 

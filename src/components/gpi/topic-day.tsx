@@ -1,5 +1,6 @@
 import { useState } from "react";
-import type { TopicDayPage } from "@/lib/gpi/reports";
+import type { TopicDayPage, TopicPlace } from "@/lib/gpi/reports";
+import { countryByCode } from "@/lib/gpi/model";
 import { SITE_URL } from "@/lib/gpi/site";
 
 export function TopicDay({
@@ -77,6 +78,10 @@ export function TopicDay({
         <p>{topic.factCheck}</p>
         <p className="fine">{topic.trendNote}</p>
       </section>
+      <section aria-label="Places">
+        <h2>Places</h2>
+        <PlaceList places={topic.places} />
+      </section>
       <section aria-label="Top posts">
         <h2>Top posts</h2>
         {topic.posts.length === 0 ? (
@@ -113,6 +118,47 @@ export function TopicDay({
         country code is kept only when the host sends one.
       </p>
     </article>
+  );
+}
+
+function PlaceList({ places }: { places: TopicPlace[] }) {
+  const countries = new Map<string, TopicPlace[]>();
+  for (const place of places) {
+    const list = countries.get(place.iso3) ?? [];
+    list.push(place);
+    countries.set(place.iso3, list);
+  }
+  if (countries.size === 0) {
+    return <p className="fine">No country has been stored for this topic yet.</p>;
+  }
+  return (
+    <ul className="link-list">
+      {[...countries].map(([iso, rows]) => {
+        const named = rows.filter((place) => place.level !== "country");
+        return (
+          <li key={iso}>
+            <span>{countryByCode(iso)?.name ?? iso}</span>
+            {named.length === 0 ? (
+              <span>No city named yet. A later source can add one. No city rate is estimated.</span>
+            ) : (
+              named.map((place) => (
+                <span key={`${place.day}-${place.name}`}>
+                  {place.name} · {place.level} · {place.day}
+                  {place.url ? (
+                    <>
+                      {" · "}
+                      <a href={place.url}>Source</a>
+                    </>
+                  ) : null}
+                  {" · "}
+                  {place.note}
+                </span>
+              ))
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

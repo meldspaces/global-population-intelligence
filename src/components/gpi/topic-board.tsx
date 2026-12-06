@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import type { ReportCard } from "@/lib/gpi/reports";
 import { TopicIcon } from "@/components/gpi/topic-icon";
+import { countryByCode, searchCountries } from "@/lib/gpi/model";
 
 export function TopicBoard({
   day,
@@ -15,12 +17,17 @@ export function TopicBoard({
   catalog: ReportCard[];
   onDay: (day: string) => void;
 }) {
-  const tabs = reports.slice(0, 10);
+  const [place, setPlace] = useState("");
+  const [iso, setIso] = useState<string | null>(null);
+  const matches = searchCountries(place);
+  const country = iso ? countryByCode(iso) : undefined;
+  const inPlace = (report: ReportCard) => !iso || report.focusIso === iso;
+  const tabs = reports.slice(0, 10).filter(inPlace);
   const index = day ? days.indexOf(day) : -1;
   const first = days[0];
   const last = days[days.length - 1];
-  const today = new Set(tabs.map((report) => report.slug));
-  const rollup = catalog.length ? catalog : tabs;
+  const today = new Set(reports.slice(0, 10).map((report) => report.slug));
+  const rollup = (catalog.length ? catalog : reports).filter(inPlace);
 
   return (
     <section className="topic-board" aria-label="Topics">
@@ -57,6 +64,43 @@ export function TopicBoard({
           </label>
         </div>
       )}
+      <label className="finder">
+        <span>Country</span>
+        <input
+          value={place}
+          onChange={(event) => {
+            setPlace(event.target.value);
+            if (!event.target.value) setIso(null);
+          }}
+          placeholder={country?.name ?? "Filter the timeline by country"}
+          role="combobox"
+          aria-expanded={matches.length > 0}
+          aria-controls="timeline-countries"
+        />
+      </label>
+      {matches.length > 0 && (
+        <ul id="timeline-countries" className="matches">
+          {matches.map((item) => (
+            <li key={item.iso3}>
+              <button
+                type="button"
+                onClick={() => {
+                  setIso(item.iso3);
+                  setPlace(item.name);
+                }}
+              >
+                {item.name}
+                <span>{item.iso3}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {iso && (
+        <p className="fine">
+          {country?.name ?? iso} across the recorded days. The slider still moves the date. Clear the field to see every country again.
+        </p>
+      )}
       {tabs.length > 0 && day && (
         <nav className="topic-rail" aria-label="Topics on this day">
           {tabs.map((report) => (
@@ -73,6 +117,9 @@ export function TopicBoard({
         </nav>
       )}
       <h2>All topics</h2>
+      {rollup.length === 0 && (
+        <p className="fine">No recorded topic is focused on {country?.name ?? "that country"}.</p>
+      )}
       <div className="mosaic">
         {rollup.map((report) => {
           const pageDay = report.pageDay ?? (today.has(report.slug) ? day : null);
@@ -112,7 +159,7 @@ export function TopicBoard({
         })}
       </div>
       <p className="fine topic-note">
-        The tabs are this day's topics and open the topic. The grid is every topic the warehouse still keeps.
+        The tabs are this day's topics and open the topic. The grid is every topic the warehouse still keeps. The country field filters both. The slider is the timelapse.
       </p>
     </section>
   );
