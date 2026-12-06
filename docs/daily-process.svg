@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" role="img" aria-labelledby="title desc">
+  <title id="title">Population intelligence daily process</title>
+  <desc id="desc">From the 7:00 AM search, through source assignment and backfill, to a smoke test and the Railway deploy.</desc>
+  <rect width="920" height="560" fill="#f3efe6"/>
+  <text x="36" y="42" fill="#1c1915" font-family="Georgia, serif" font-size="22">One pass, each morning</text>
+  <text x="36" y="64" fill="#6b645c" font-family="Georgia, serif" font-size="13">07:00 America/New_York · Population intelligence</text>
+  <g font-family="Georgia, serif" font-size="14" fill="#1c1915">
+    <rect x="36" y="92" width="250" height="72" rx="8" fill="#fffdf8" stroke="#1c1915"/>
+    <text x="52" y="122">1 · Search the day</text>
+    <text x="52" y="144" fill="#6b645c" font-size="12">5 to 10 topics, press and posts</text>
+    <rect x="334" y="92" width="250" height="72" rx="8" fill="#fffdf8" stroke="#1c1915"/>
+    <text x="350" y="122">2 · Score sources</text>
+    <text x="350" y="144" fill="#6b645c" font-size="12">Same measure, or related context</text>
+    <rect x="632" y="92" width="250" height="72" rx="8" fill="#fffdf8" stroke="#b4532a" stroke-width="1.5"/>
+    <text x="648" y="122">3 · Assign</text>
+    <text x="648" y="144" fill="#6b645c" font-size="12">Annual table, then two overlays</text>
+    <rect x="36" y="220" width="250" height="72" rx="8" fill="#fffdf8" stroke="#1c1915"/>
+    <text x="52" y="250">4 · Backfill</text>
+    <text x="52" y="272" fill="#6b645c" font-size="12">Missing years and countries only</text>
+    <rect x="334" y="220" width="250" height="72" rx="8" fill="#fffdf8" stroke="#1c1915"/>
+    <text x="350" y="250">5 · Enrich the page</text>
+    <text x="350" y="272" fill="#6b645c" font-size="12">Fact check, city, older page</text>
+    <rect x="632" y="220" width="250" height="72" rx="8" fill="#fffdf8" stroke="#1c1915"/>
+    <text x="648" y="250">6 · Check</text>
+    <text x="648" y="272" fill="#6b645c" font-size="12">Typecheck, warehouse test</text>
+    <rect x="186" y="360" width="250" height="72" rx="8" fill="#1c1915"/>
+    <text x="202" y="390" fill="#f3efe6">7 · Deploy</text>
+    <text x="202" y="412" fill="#e7d3c4" font-size="12">Push main. Railway ships it.</text>
+    <rect x="484" y="360" width="250" height="72" rx="8" fill="#fffdf8" stroke="#b4532a" stroke-width="1.5"/>
+    <text x="500" y="390">8 · Smoke</text>
+    <text x="500" y="412" fill="#6b645c" font-size="12">One fix if it fails, then stop</text>
+  </g>
+  <g stroke="#b4532a" stroke-width="1.4" fill="none">
+    <path d="M286 128 H334"/>
+    <path d="M584 128 H632"/>
+    <path d="M757 164 V196 H161 V220"/>
+    <path d="M286 256 H334"/>
+    <path d="M584 256 H632"/>
+    <path d="M757 292 V330 H311 V360"/>
+    <path d="M436 396 H484"/>
+  </g>
+  <text x="36" y="500" fill="#6b645c" font-family="Georgia, serif" font-size="13">A skipped cell stays empty. A headline is not written into a table unless it is the same measure.</text>
+  <text x="36" y="522" fill="#6b645c" font-family="Georgia, serif" font-size="13">The Daily runs row names the sources, the assignments, the backfill, the pages, the smoke, and the gaps.</text>
+</svg>

@@ -4,7 +4,9 @@ One daily pass. It keeps the pages, grows the warehouse from that day's topics, 
 
 The only trigger is the Grok automation named **Population intelligence**. It runs once a day at 07:00 America/New_York. It is the account automation, so it stays until it is paused. Do not add a second one, and do not start a hidden schedule beside it. If that automation is missing or paused, recreate it with the same name, the same hour, and this document as the prompt. Blockchain News is a separate paused job. Leave it alone.
 
-The pass reads the press and public posts, mines sources, writes the fact checks, refreshes the warehouse, improves the pages those sources belong on, and ships. Days 23 November through 5 December 2026 are already recorded. Disaster deaths, earthquake deaths, food insecurity, and refugees by country of asylum are already in the warehouse. Do not import those files again, and do not repeat those days.
+The pass reads the press and public posts, mines sources, writes the fact checks, refreshes the warehouse, improves the pages those sources belong on, and ships. Days 23 November through 5 December 2026 are already recorded. Disaster deaths, earthquake deaths, food insecurity, refugees by country of asylum, and refugees by country of origin are already in the warehouse. Do not import those files again, and do not repeat those days.
+
+The pass is drawn in [docs/DAILY_PROCESS.md](DAILY_PROCESS.md).
 
 ## Continuity
 
