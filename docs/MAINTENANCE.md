@@ -67,7 +67,7 @@ The public host stays the Railway URL until a domain is provided. Do not invent 
 
 ## Bug check
 
-Before the push, run `npm run typecheck` and `node --experimental-strip-types --test src/lib/gpi/warehouse.test.ts`. Read the diff. A broken route, an empty day, a count written into the wrong series, or a deleted row is a bug. Fix it in this pass. Do not deploy a failing check.
+Before the push, run `node scripts/warehouse-integrity.mjs`, `npm run typecheck`, and `node --experimental-strip-types --test src/lib/gpi/warehouse.test.ts`. The integrity check is part of the pass. It reads the production warehouse when `DATABASE_URL` is set, and it runs again when the server starts. It copies a missing story country onto the map, puts a named series on that story's chart, and fills a country snapshot only when the published file already has the cell. An empty cell is logged and left empty. A line that starts with `CONFLICT` disagrees with the analysis, the chart, or the map. Fix that line in this pass. Do not invent a number to clear it. Do not deploy a failing typecheck.
 
 Push `main`. That push is the deploy. Wait until `GET /api/health` returns ok, then run `npm run gpi:smoke`. The smoke check is part of the pass, not a follow-up. It checks health, that the home page is that morning's date in America/New_York, the footer, the sitemap, one story, one country address, and 23 November. If it fails, fix the cause and push once more. Do not loop. The morning is not done until the live home page shows that day's topics and the smoke check passes. Record the result under bug fixes in `run_reports`. A clean smoke with nothing to fix still says so.
 
