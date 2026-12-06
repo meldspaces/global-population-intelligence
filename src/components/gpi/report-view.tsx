@@ -153,7 +153,13 @@ export function ReportView({
         </label>
       </section>
 
-      {!embedded && <Analysis blocks={report.analysis} year={clampedYear} iso={focus} />}
+      <Analysis
+        blocks={report.analysis}
+        year={clampedYear}
+        iso={focus || undefined}
+        asOf={report.observedDay}
+        finding={report.finding}
+      />
 
       <div className="stage">
         <section className="panel" aria-label="Map">

@@ -393,11 +393,68 @@ export type TopicDayPage = {
   labelStreak: number;
   trendNote: string;
   factCheck: string;
+  iso3: string | null;
   posts: TopicPost[];
   places: TopicPlace[];
   days: string[];
   requests: { country: string; hits: number }[];
 };
+
+export type DayPost = {
+  slug: string;
+  label: string;
+  title: string;
+  url: string;
+  account: string | null;
+  excerpt: string | null;
+  publishedOn: string | null;
+  kind: string;
+};
+
+export const listDayPosts = createServerFn({ method: "GET" })
+  .validator((day: string | null) => {
+    if (day !== null && !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Bad day");
+    return day;
+  })
+  .handler(async ({ data: requested }): Promise<DayPost[]> => {
+    const { getSql } = await import("@/lib/db");
+    const sql = await getSql();
+    const dayRows = await sql<{ day: string }>`
+      select observed_on::text as day from interest_findings group by observed_on order by observed_on
+    `;
+    const days = dayRows.map((row) => String(row.day).slice(0, 10));
+    if (!days.length) return [];
+    const day = snapDay(days, requested);
+    const rows = await sql<Record<string, unknown>>`
+      select distinct on (l.url) r.slug, coalesce(c.label, r.tab_label) as label,
+             l.title, l.url, l.account, l.excerpt, l.published_on::text as published_on, l.kind, l.relevance
+      from interest_findings f
+      join reports r on r.slug = f.report_slug
+      join report_links l on l.report_id = r.id
+      left join topic_context c on c.report_slug = r.slug and c.observed_on = f.observed_on
+      where f.observed_on = cast(${day} as date)
+        and l.kind in ('social', 'article')
+        and (
+          l.published_on between cast(${day} as date) - 1 and cast(${day} as date) + 1
+          or l.url = f.source_url
+        )
+      order by l.url, case when l.kind = 'social' then 0 else 1 end, l.relevance desc
+    `;
+    return rows
+      .map((row) => ({
+        slug: String(row.slug),
+        label: String(row.label),
+        title: String(row.title),
+        url: String(row.url),
+        account: row.account ? String(row.account) : null,
+        excerpt: row.excerpt ? String(row.excerpt) : null,
+        publishedOn: row.published_on ? String(row.published_on).slice(0, 10) : null,
+        kind: String(row.kind),
+        relevance: Number(row.relevance),
+      }))
+      .sort((a, b) => Number(a.kind !== "social") - Number(b.kind !== "social") || b.relevance - a.relevance)
+      .map(({ relevance: _relevance, ...post }) => post);
+  });
 
 export const getTopicDay = createServerFn({ method: "GET" })
   .validator((input: { day: string; slug: string }) => {
@@ -410,9 +467,10 @@ export const getTopicDay = createServerFn({ method: "GET" })
     const sql = await getSql();
     const rows = await sql<Record<string, unknown>>`
       select t.observed_on::text as day, t.report_slug, t.label, t.days_on_record, t.streak,
-             t.label_streak, t.trend_note, t.fact_check, f.summary
+             t.label_streak, t.trend_note, t.fact_check, f.summary, c.focus_iso
       from topic_trends t
       join interest_findings f on f.report_slug = t.report_slug and f.observed_on = t.observed_on
+      left join topic_context c on c.report_slug = t.report_slug and c.observed_on = t.observed_on
       where t.observed_on = cast(${data.day} as date)
         and t.report_slug = ${data.slug}
       order by f.priority desc
@@ -430,31 +488,19 @@ export const getTopicDay = createServerFn({ method: "GET" })
       select l.title, l.url, l.account, l.excerpt, l.published_on::text as published_on
       from report_links l
       join reports r on r.id = l.report_id
-      join interest_findings f on f.report_slug = r.slug and f.source_url = l.url
       where r.slug = ${data.slug}
-        and f.observed_on = cast(${data.day} as date)
-        and f.channel = 'social'
-      order by l.relevance desc
+        and l.kind in ('social', 'article')
+        and (
+          l.published_on between cast(${data.day} as date) - 1 and cast(${data.day} as date) + 1
+          or l.url in (
+            select source_url from interest_findings
+            where report_slug = ${data.slug} and observed_on = cast(${data.day} as date)
+          )
+        )
+      order by case when l.kind = 'social' then 0 else 1 end, l.relevance desc
+      limit 6
     `;
-    const lead =
-      posts.length > 0
-        ? posts
-        : await sql<Record<string, unknown>>`
-            select l.title, l.url, l.account, l.excerpt, l.published_on::text as published_on
-            from report_links l
-            join reports r on r.id = l.report_id
-            where r.slug = ${data.slug}
-              and l.kind <> 'data'
-              and (
-                l.published_on between cast(${data.day} as date) - 1 and cast(${data.day} as date)
-                or l.url in (
-                  select source_url from interest_findings
-                  where report_slug = ${data.slug} and observed_on = cast(${data.day} as date)
-                )
-              )
-            order by l.relevance desc
-            limit 5
-          `;
+    const lead = posts;
     const places = await sql<Record<string, unknown>>`
       select observed_on::text as day, iso3, place_name, place_level, source_url, note
       from place_sources
@@ -477,6 +523,7 @@ export const getTopicDay = createServerFn({ method: "GET" })
       labelStreak: Number(row.label_streak),
       trendNote: String(row.trend_note),
       factCheck: String(row.fact_check),
+      iso3: row.focus_iso ? String(row.focus_iso) : null,
       days: days.map((item) => String(item.day).slice(0, 10)),
       posts: lead.map((post) => ({
         title: String(post.title),

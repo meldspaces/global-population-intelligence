@@ -83,13 +83,23 @@ export function Analysis({
   blocks,
   year,
   iso,
+  asOf,
+  finding,
 }: {
   blocks: AnalysisBlock[];
   year?: number;
   iso?: string;
+  asOf?: string | null;
+  finding?: string | null;
 }) {
   return (
     <div className="analysis">
+      {asOf && (
+        <p className="fine">
+          As of {asOf}. {finding ? finding : "No separate finding was stored for this date."}{" "}
+          {year ? `The figures under this follow ${year} in the annual table, not the news-cycle date.` : ""}
+        </p>
+      )}
       {blocks.map((block, index) => {
         if (block.type === "heading") return <h3 key={index}>{block.text}</h3>;
         if (block.type === "paragraph") return <p key={index}>{block.text}</p>;

@@ -75,7 +75,7 @@ export function TopicDay({
       <p className="lede">{topic.summary}</p>
       <section aria-label="Analysis">
         <h2>Analysis</h2>
-        <p>{topic.factCheck}</p>
+        <p>As of {topic.day}. {topic.factCheck}</p>
         <p className="fine">{topic.trendNote}</p>
       </section>
       <section aria-label="Places">

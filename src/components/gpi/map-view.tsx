@@ -20,6 +20,7 @@ export type MapViewProps = {
   focus: string;
   onSelect: (iso3: string) => void;
   activity?: { iso3: string; count: number }[];
+  asOf?: string | null;
 };
 
 type FeatureProps = {
@@ -59,30 +60,49 @@ function escapeHtml(value: string): string {
 
 const HIGHLIGHT = "#b4532a";
 
-function boundsFor(iso3: string): [[number, number], [number, number]] | null {
+function pointsFor(iso3: string): Array<[number, number]> {
   const feature = WORLD.features.find((item) => item.properties.iso3 === iso3);
-  if (!feature) return null;
-  const box = { minX: 180, minY: 90, maxX: -180, maxY: -90, n: 0 };
+  if (!feature) return [];
+  const points: Array<[number, number]> = [];
   const walk = (node: unknown) => {
     if (!Array.isArray(node) || node.length === 0) return;
     if (typeof node[0] === "number" && typeof node[1] === "number") {
-      const x = node[0] as number;
-      const y = node[1] as number;
-      box.minX = Math.min(box.minX, x);
-      box.maxX = Math.max(box.maxX, x);
-      box.minY = Math.min(box.minY, y);
-      box.maxY = Math.max(box.maxY, y);
-      box.n += 1;
+      points.push([node[0] as number, node[1] as number]);
       return;
     }
     for (const child of node) walk(child);
   };
   walk(feature.geometry.coordinates);
-  if (!box.n || box.maxX - box.minX > 120) return null;
-  return [
-    [box.minX, box.minY],
-    [box.maxX, box.maxY],
-  ];
+  return points;
+}
+
+function boxOf(points: Array<[number, number]>) {
+  const box = { minX: 180, minY: 90, maxX: -180, maxY: -90 };
+  for (const [x, y] of points) {
+    box.minX = Math.min(box.minX, x);
+    box.maxX = Math.max(box.maxX, x);
+    box.minY = Math.min(box.minY, y);
+    box.maxY = Math.max(box.maxY, y);
+  }
+  return box;
+}
+
+/** A tight frame. Countries that cross the date line use the unwrapped side, not a box that spans the world. */
+function frameFor(iso3: string): { bounds?: [[number, number], [number, number]]; center?: [number, number] } | null {
+  const points = pointsFor(iso3);
+  if (!points.length) return null;
+  const raw = boxOf(points);
+  if (raw.maxX - raw.minX <= 120) {
+    return { bounds: [[raw.minX, raw.minY], [raw.maxX, raw.maxY]] };
+  }
+  const shifted = points.map(([x, y]) => [x < 0 ? x + 360 : x, y] as [number, number]);
+  const alt = boxOf(shifted);
+  const lon = ((alt.minX + alt.maxX) / 2 + 540) % 360 - 180;
+  const lat = (alt.minY + alt.maxY) / 2;
+  if (alt.maxX - alt.minX <= 120) {
+    return { center: [lon, lat] };
+  }
+  return { center: [lon, lat] };
 }
 
 function paintWorld(code: string, year: number, focus: string) {
@@ -123,7 +143,7 @@ function paintWorld(code: string, year: number, focus: string) {
           iso3: feature.properties.iso3,
           name: feature.properties.name,
           color: paintColor(value, stats, indicator),
-          valueLabel: value === null ? "" : formatWithUnit(value, indicator),
+          valueLabel: value === null ? `No row in ${year}` : `${year}: ${formatWithUnit(value, indicator)}`,
         };
         return { ...feature, properties };
       }),
@@ -131,14 +151,15 @@ function paintWorld(code: string, year: number, focus: string) {
   };
 }
 
-function activityColor(count: number): string {
-  if (count >= 3) return "#b4532a";
-  if (count === 2) return "#d4896a";
-  return "#e7c2ae";
+function activityColor(count: number, max: number): string {
+  const t = max <= 1 ? 1 : 0.35 + (0.65 * count) / max;
+  const mix = (from: number, to: number) => Math.round(from + (to - from) * t);
+  return `rgb(${mix(243, 180)}, ${mix(230, 83)}, ${mix(220, 42)})`;
 }
 
-function paintActivity(rows: { iso3: string; count: number }[], focus: string) {
+function paintActivity(rows: { iso3: string; count: number }[], asOf: string | null) {
   const counts = new Map(rows.filter((row) => row.count > 0).map((row) => [row.iso3, row.count]));
+  const max = Math.max(1, ...counts.values());
   return {
     indicator: null,
     stats: null,
@@ -149,8 +170,12 @@ function paintActivity(rows: { iso3: string; count: number }[], focus: string) {
         const properties: FeatureProps = {
           iso3: feature.properties.iso3,
           name: feature.properties.name,
-          color: count ? activityColor(count) : NO_DATA,
-          valueLabel: count ? `${count} topic${count === 1 ? "" : "s"} this day` : "",
+          color: count ? activityColor(count, max) : NO_DATA,
+          valueLabel: count
+            ? `${asOf ?? "This day"} · ${count} topic${count === 1 ? "" : "s"}`
+            : asOf
+              ? `${asOf} · no topic`
+              : "",
         };
         return { ...feature, properties };
       }),
@@ -158,7 +183,7 @@ function paintActivity(rows: { iso3: string; count: number }[], focus: string) {
   };
 }
 
-export function MapView({ code, year, focus, onSelect, activity }: MapViewProps) {
+export function MapView({ code, year, focus, onSelect, activity, asOf = null }: MapViewProps) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const popupRef = useRef<MlPopup | null>(null);
@@ -168,8 +193,8 @@ export function MapView({ code, year, focus, onSelect, activity }: MapViewProps)
   const [ready, setReady] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
   const painted = useMemo(
-    () => (activity ? paintActivity(activity, focus) : paintWorld(code, year, focus)),
-    [activity, code, year, focus],
+    () => (activity ? paintActivity(activity, asOf) : paintWorld(code, year, focus)),
+    [activity, asOf, code, year, focus],
   );
   const focusCountry = countryByCode(focus);
 
@@ -293,9 +318,16 @@ export function MapView({ code, year, focus, onSelect, activity }: MapViewProps)
     if (map.getLayer("focus-line")) {
       map.setFilter("focus-line", ["==", ["get", "iso3"], focus]);
     }
-    const bounds = boundsFor(focus);
-    if (bounds) map.fitBounds(bounds, { padding: 36, duration: 0, maxZoom: 5 });
   }, [painted, focus, ready]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || !focus) return;
+    const frame = frameFor(focus);
+    if (!frame) return;
+    if (frame.bounds) map.fitBounds(frame.bounds, { padding: 36, duration: 0, maxZoom: 5 });
+    else if (frame.center) map.jumpTo({ center: frame.center, zoom: 3.2 });
+  }, [focus, ready]);
 
   useEffect(() => {
     const node = container.current;
@@ -319,7 +351,7 @@ export function MapView({ code, year, focus, onSelect, activity }: MapViewProps)
           <div className={indicator.scale === "diverging" ? "legend legend-div" : "legend legend-seq"} />
           <div className="legend-labels">
             <span>{painted.stats ? formatWithUnit(painted.stats.low, indicator) : "Low"}</span>
-            <span>{indicator.scale === "diverging" ? "baseline" : "darker is higher"}</span>
+            <span>{indicator.scale === "diverging" ? "baseline" : `darker is higher · ${year}`}</span>
             <span>
               {painted.stats ? formatWithUnit(painted.stats.high, indicator) : "High"}
               {painted.stats && painted.stats.max > painted.stats.high ? " · top 5% capped" : ""}
@@ -327,7 +359,9 @@ export function MapView({ code, year, focus, onSelect, activity }: MapViewProps)
           </div>
         </div>
       ) : activity ? (
-        <p className="fine">Darker means more topics recorded that day. A blank country has none. This is not a rate, and older days keep their own counts.</p>
+        <p className="fine">
+          {asOf ? `Topics recorded on ${asOf}.` : "Topics recorded on the selected day."} Darker means more. A blank country has none. This is not a rate, and another day keeps its own shade.
+        </p>
       ) : (
         <p className="fine">The highlighted country is the one this story is about. No annual table is linked, so the other countries stay unmarked.</p>
       )}

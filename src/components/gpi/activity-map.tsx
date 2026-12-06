@@ -29,7 +29,7 @@ export function ActivityMap({ day, reports }: { day: string | null; reports: Rep
         {day ? `Countries named on ${day}.` : "No day is recorded."} The shade is how many topics that day name the country. It moves with the date. It is not a statistic, and a past day is not rewritten.
       </p>
       {MapView ? (
-        <MapView code="" year={2024} focus="" activity={activity} onSelect={() => undefined} />
+        <MapView code="" year={2024} focus="" activity={activity} asOf={day} onSelect={() => undefined} />
       ) : (
         <p className="fine">Drawing the map…</p>
       )}

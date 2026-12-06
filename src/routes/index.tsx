@@ -1,11 +1,12 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { ActivityMap } from "@/components/gpi/activity-map";
+import { DayPosts } from "@/components/gpi/day-posts";
 import { Dashboard } from "@/components/gpi/dashboard";
 import { LocalNews } from "@/components/gpi/local-news";
 import { RunLog } from "@/components/gpi/run-log";
 import { TopicBoard } from "@/components/gpi/topic-board";
 import { SeriesIndex } from "@/components/gpi/series-index";
-import { listMaintained, listRuns, listSeriesIndex, listTopicDay } from "@/lib/gpi/reports";
+import { listDayPosts, listMaintained, listRuns, listSeriesIndex, listTopicDay } from "@/lib/gpi/reports";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 
 export const Route = createFileRoute("/")({
@@ -19,13 +20,14 @@ export const Route = createFileRoute("/")({
   loader: async ({ deps }) => {
     try {
       const topics = await listTopicDay({ data: deps.day ?? null });
+      const posts = await listDayPosts({ data: deps.day ?? null }).catch(() => []);
       const catalog = await listMaintained().catch(() => []);
       const index = await listSeriesIndex().catch(() => []);
       const runs = await listRuns().catch(() => []);
-      return { ...topics, catalog, index, runs };
+      return { ...topics, catalog, index, runs, posts };
     } catch (error) {
       console.error("[reports] unavailable", error);
-      return { day: null, days: [] as string[], reports: [], catalog: [], index: [], runs: [] };
+      return { day: null, days: [] as string[], reports: [], catalog: [], index: [], runs: [], posts: [] };
     }
   },
   head: ({ loaderData }) => {
@@ -50,7 +52,7 @@ export const Route = createFileRoute("/")({
 });
 
 function Home() {
-  const { day, days, reports, catalog, index, runs } = Route.useLoaderData();
+  const { day, days, reports, catalog, index, runs, posts } = Route.useLoaderData();
   const navigate = useNavigate({ from: Route.fullPath });
   return (
     <>
@@ -68,7 +70,8 @@ function Home() {
         }}
       />
       <ActivityMap day={day} reports={reports} />
-      <LocalNews reports={catalog.length ? catalog : reports} />
+      <DayPosts day={day} posts={posts} />
+      <LocalNews reports={reports} />
       <SeriesIndex rows={index} />
       <RunLog rows={runs} />
       <Dashboard />
