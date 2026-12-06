@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { ActivityMap } from "@/components/gpi/activity-map";
 import { Dashboard } from "@/components/gpi/dashboard";
 import { LocalNews } from "@/components/gpi/local-news";
 import { RunLog } from "@/components/gpi/run-log";
@@ -66,6 +67,7 @@ function Home() {
           });
         }}
       />
+      <ActivityMap day={day} reports={reports} />
       <LocalNews reports={catalog.length ? catalog : reports} />
       <SeriesIndex rows={index} />
       <RunLog rows={runs} />

@@ -18,6 +18,8 @@ The home page filters by country and by recorded day. The country field is the g
 
 Each pass stores the places a source names. A country row is written first. A city, region, or site is added under that country only when the source names it. Older place rows stay, so a topic gathers cities over time. A city without a statistical table stays a citation. Do not invent a city rate, and do not draw a city boundary that is not in a boundary file. One older topic that already has a country but no city gets a new stored source when that day's record names a city. That is how quality improves for topics that are no longer on the rail.
 
+A series is assigned only to the country the story is about, and only when that country has a row. A global table is not opened on the United States. A post from X or a local account is stored on the topic with the day the post was published. The home map counts topics by country for the selected day. `country_trends.observed_on` is the day that snapshot was taken. A later pass appends a new date. It does not move an old one.
+
 ## No data bias
 
 The topic picks which subject to look at. It does not pick the result.

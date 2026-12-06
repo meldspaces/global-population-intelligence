@@ -19,6 +19,7 @@ export type MapViewProps = {
   year: number;
   focus: string;
   onSelect: (iso3: string) => void;
+  activity?: { iso3: string; count: number }[];
 };
 
 type FeatureProps = {
@@ -130,7 +131,34 @@ function paintWorld(code: string, year: number, focus: string) {
   };
 }
 
-export function MapView({ code, year, focus, onSelect }: MapViewProps) {
+function activityColor(count: number): string {
+  if (count >= 3) return "#b4532a";
+  if (count === 2) return "#d4896a";
+  return "#e7c2ae";
+}
+
+function paintActivity(rows: { iso3: string; count: number }[], focus: string) {
+  const counts = new Map(rows.filter((row) => row.count > 0).map((row) => [row.iso3, row.count]));
+  return {
+    indicator: null,
+    stats: null,
+    data: {
+      type: "FeatureCollection" as const,
+      features: WORLD.features.map((feature) => {
+        const count = counts.get(feature.properties.iso3) ?? 0;
+        const properties: FeatureProps = {
+          iso3: feature.properties.iso3,
+          name: feature.properties.name,
+          color: count ? activityColor(count) : NO_DATA,
+          valueLabel: count ? `${count} topic${count === 1 ? "" : "s"} this day` : "",
+        };
+        return { ...feature, properties };
+      }),
+    },
+  };
+}
+
+export function MapView({ code, year, focus, onSelect, activity }: MapViewProps) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const popupRef = useRef<MlPopup | null>(null);
@@ -139,7 +167,10 @@ export function MapView({ code, year, focus, onSelect }: MapViewProps) {
   const dataRef = useRef<ReturnType<typeof paintWorld>["data"] | null>(null);
   const [ready, setReady] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
-  const painted = useMemo(() => paintWorld(code, year, focus), [code, year, focus]);
+  const painted = useMemo(
+    () => (activity ? paintActivity(activity, focus) : paintWorld(code, year, focus)),
+    [activity, code, year, focus],
+  );
   const focusCountry = countryByCode(focus);
 
   selectRef.current = onSelect;
@@ -295,6 +326,8 @@ export function MapView({ code, year, focus, onSelect }: MapViewProps) {
             </span>
           </div>
         </div>
+      ) : activity ? (
+        <p className="fine">Darker means more topics recorded that day. A blank country has none. This is not a rate, and older days keep their own counts.</p>
       ) : (
         <p className="fine">The highlighted country is the one this story is about. No annual table is linked, so the other countries stay unmarked.</p>
       )}

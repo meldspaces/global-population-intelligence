@@ -33,14 +33,14 @@ export function ReportView({
   embedded?: boolean;
 }) {
   const seriesList = report.seriesCodes;
-  const openingFocus = report.focusIso ?? "USA";
-  const openingSources = sourcesForCountry(openingFocus, seriesList, report.category);
+  const openingFocus = report.focusIso ?? "";
+  const openingSources = sourcesForCountry(openingFocus || "USA", seriesList, report.category);
   const openingCode = seriesList[0] ?? openingSources.find((item) => item.latestYear)?.code ?? openingSources[0]?.code ?? "";
   const assignedOverlay = seriesList.find((item) => item !== openingCode) ?? null;
   const openingYear = report.focusYear ?? (openingCode ? defaultYear(openingCode) : 2024);
   const [code, setCode] = useState(openingCode);
   const [year, setYear] = useState(openingYear);
-  const [focus, setFocus] = useState(report.focusIso ?? ranking(openingCode, openingYear)[0]?.iso3 ?? "USA");
+  const [focus, setFocus] = useState(openingFocus);
   const [mode, setMode] = useState<ChartMode>(assignedOverlay ? "overlay" : "trend");
   const [compare, setCompare] = useState<string | null>(assignedOverlay);
   const [log, setLog] = useState(false);
@@ -68,8 +68,9 @@ export function ReportView({
   const indicator = indicatorByCode(code);
   const tone = sentimentFor(code, clampedYear);
   const logAllowed = mode === "trend" || mode === "bars";
-  const dayLinks = report.links.filter((link) => link.kind !== "data" && link.forDay);
-  const earlier = report.links.filter((link) => link.kind !== "data" && !link.forDay);
+  const posts = report.links.filter((link) => link.kind === "social");
+  const dayLinks = report.links.filter((link) => link.kind !== "data" && link.kind !== "social" && link.forDay);
+  const earlier = report.links.filter((link) => link.kind !== "data" && link.kind !== "social" && !link.forDay);
   const sources = report.links.filter((link) => link.kind === "data");
   const countrySources = sourcesForCountry(focus, seriesList, report.category);
   const reading = countrySources.find((item) => item.code === code);
@@ -100,6 +101,11 @@ export function ReportView({
         </>
       )}
       <p className="tone">
+        {!focus && (
+          <>
+            <strong>No single country is the subject.</strong> Choose one. The table was not assigned to the United States by default.{" "}
+          </>
+        )}
         {onTopic && report.contextAligned ? (
           <>
             <strong>Annual table for this topic.</strong> {indicator.short}. Historical years stay annual. The day's count was not written over them. {tone.label}. {tone.method}
@@ -292,6 +298,25 @@ export function ReportView({
             </li>
           ))}
           {sources.length === 0 && <li>No data source cleared the relevance check.</li>}
+        </ul>
+      </section>
+      <section className="panel">
+        <h2>Posts</h2>
+        <p className="fine">From X and local accounts. A post can explain the day. It is not a country-year table, and its numbers are not imported.</p>
+        <ul className="link-list">
+          {posts.map((link) => (
+            <li key={link.url}>
+              <a href={link.url} target="_blank" rel="noreferrer">
+                {link.title}
+              </a>
+              <span>
+                {link.account ? `@${link.account}` : link.author ?? "Unsigned"}
+                {link.publishedOn ? ` · ${link.publishedOn}` : ""}. Relevance {link.relevance}. Bias {link.biasAuthor}, {link.biasAccount}, {link.biasPost}.
+              </span>
+              {link.excerpt && <span>{link.excerpt}</span>}
+            </li>
+          ))}
+          {posts.length === 0 && <li>No X or local post is stored for this topic yet.</li>}
         </ul>
       </section>
       <section className="panel">

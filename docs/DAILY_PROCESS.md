@@ -7,7 +7,8 @@ One automation, **Population intelligence**, runs at 07:00 America/New_York. It 
 ## Steps
 
 - If a day after 5 December 2026 was missed, record that day before the new one. Days already recorded are not repeated.
-- Search that day's press and public posts. Record 5 to 10 topics, ordered by public interest. Store the country, and a city only when the source names it.
+- Search that day's press, national and local outlets, and public posts on X. Record 5 to 10 topics. Store the country, and a city only when the source names it. A post is stored with the day it was published. It does not become a country-year figure.
+- The home map shades countries by how many topics that day name them. The shade follows the date slider. A past day's counts stay on that date.
 - For each topic, search published country-year tables that share the story. Score them.
 - Assign the same measure as the annual table. Assign at most two related but different measures as the overlay. Reject a table that does not share the subject.
 - Backfill only missing country-years, including a newer year or a country the file has. Leave a skipped cell empty. Do not replace a cell that already matches. Correct a wrong cell and name it.
