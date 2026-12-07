@@ -54,6 +54,10 @@ This folder is what the daily routine writes. Commit it on the `data` branch, no
 
 Sentences that are internal notes or loaded judgments are rejected.
 
+## data/news/YYYY-MM-DD.json
+
+Published articles for that day. `slug` must already exist unless `create` is true, which is only for a sourced current-events citation that does not match a slug. `url` is `https`. The title and summary are the publisher headline or the archive sentence that cites it. The cron stores these as article links, and the link check fills the image and the source mark.
+
 ## data/cycle/YYYY-MM-DD.json
 
 ```json

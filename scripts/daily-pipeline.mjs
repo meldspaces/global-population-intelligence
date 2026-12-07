@@ -18,6 +18,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { parseInterestFile } from "./interest-file.mjs";
+import { parseNewsFile } from "./news-file.mjs";
 import { pullDataBranch } from "./fetch-data-branch.mjs";
 import { matchTopic } from "./topic-match.mjs";
 import {
@@ -122,6 +123,13 @@ if (database && migrate.code === 0) {
     });
     let remotePosts = 0;
     const ingestedDays = new Set();
+    let newsArticles = 0;
+    for (const file of remote.news ?? []) {
+      const parsed = parseNewsFile(file.text, file.name.replace(/\.json$/, ""));
+      const saved = await storeParsedNews(client, parsed);
+      newsArticles += saved.articles;
+      if (saved.articles) ingestedDays.add(parsed.date);
+    }
     for (const file of remote.interest) {
       const parsed = parseInterestFile(file.text, file.name.replace(/\.json$/, ""));
       const saved = await storeParsedInterest(client, parsed);
@@ -161,7 +169,7 @@ if (database && migrate.code === 0) {
       );
     }
     const interest = await loadInterest(client, day);
-    reportInterest = { ...interest, remoteFiles: remote.interest.length, remotePosts, days: [...ingestedDays].sort() };
+    reportInterest = { ...interest, remoteFiles: remote.interest.length, remotePosts, newsArticles, days: [...ingestedDays].sort() };
     ingestedDays.add(day);
     const briefDays = [];
     for (const date of [...ingestedDays].sort()) {
@@ -400,6 +408,43 @@ async function loadInterest(client, day) {
   const parsed = parseInterestFile(await readFile(path, "utf8"), day);
   const saved = await storeParsedInterest(client, parsed);
   return { ...saved, file: path };
+}
+
+async function storeParsedNews(client, parsed) {
+  const catalog = await client.query(`select slug from reports`);
+  const known = new Set(catalog.rows.map((row) => row.slug));
+  let articles = 0;
+  for (const article of parsed.articles) {
+    if (!known.has(article.slug)) {
+      if (!article.create) continue;
+      await client.query(
+        `insert into reports
+           (slug, title, dek, tab_label, category, icon_key, priority, evidence, as_of, series_codes, analysis, span)
+         values ($1, $2, $3, $4, 'other', 'globe', 70, 60, $5::date, '{}', '[]'::jsonb, 'regular')
+         on conflict (slug) do nothing`,
+        [article.slug, article.title, article.summary, article.title.slice(0, 80), parsed.date],
+      );
+      await client.query(
+        `insert into interest_findings
+           (observed_on, topic, category, summary, search_query, priority, source_url, report_slug, pipeline_status, channel)
+         values ($1::date, $2, 'other', $3, $4, 70, $5, $4, 'shipped', 'press')
+         on conflict (observed_on, topic) do nothing`,
+        [parsed.date, article.title, article.summary, article.slug, article.url],
+      );
+      known.add(article.slug);
+    }
+    const inserted = await client.query(
+      `insert into report_links
+         (report_id, kind, title, url, published_on, excerpt, summary, relevance, relevance_reason)
+       select r.id, $2, $3, $4, $5::date, $6, $6, 80, 'Published source already cited for this topic.'
+       from reports r
+       where r.slug = $1
+       on conflict (report_id, url) do nothing`,
+      [article.slug, article.kind, article.title, article.url, article.publishedOn, article.summary],
+    );
+    articles += inserted.rowCount ?? 0;
+  }
+  return { articles };
 }
 
 async function storeParsedInterest(client, parsed) {

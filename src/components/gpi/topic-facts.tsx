@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import type { DayStory, ReportDetail } from "@/lib/gpi/reports";
 import { EmptyData } from "@/components/gpi/empty-data";
-import { publicSentence } from "@/lib/gpi/public-copy";
+import { humanDate, publicSentence } from "@/lib/gpi/public-copy";
 import { pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
 function postId(url: string, explicit: string | null): string | null {
@@ -22,7 +22,7 @@ export function DayStories({ day, stories, search }: { day: string; stories: Day
             {story.image && <img src={story.image} alt="" />}
             <span className="news-source">
               {story.icon && <img src={story.icon} alt="" />}
-              {story.publishedOn ?? day}
+              {humanDate(story.publishedOn ?? day)}
             </span>
             <a href={story.url}><strong>{story.title}</strong></a>
             {story.summary && <span>{story.summary}</span>}

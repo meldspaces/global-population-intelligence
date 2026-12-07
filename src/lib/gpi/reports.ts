@@ -176,7 +176,7 @@ export const listTopicDay = createServerFn({ method: "GET" })
     try {
       const [count] = await sql<{ sources: number; news: number; posts: number; engagement: number }>`
         select
-          count(*) filter (where l.kind = 'data')::int as sources,
+          count(*) filter (where l.kind in ('data', 'article'))::int as sources,
           count(*) filter (where l.kind not in ('data', 'social'))::int as news,
           count(*) filter (where l.kind = 'social')::int as posts,
           coalesce(sum(l.engagements) filter (where l.kind = 'social'), 0)::int as engagement
@@ -296,7 +296,7 @@ export const listDayStories = createServerFn({ method: "GET" })
       const { getSql } = await import("@/lib/db");
       const sql = await getSql();
       const rows = await sql<Record<string, unknown>>`
-        select r.slug, r.tab_label, l.title, l.url, l.summary, l.og_image, l.favicon_url, l.published_on::text as published_on
+        select r.slug, coalesce(f.topic, r.title) as tab_label, l.title, l.url, l.summary, l.og_image, l.favicon_url, l.published_on::text as published_on
         from report_links l
         join reports r on r.id = l.report_id
         join dim_topic t on t.slug = r.slug
