@@ -1,6 +1,7 @@
 import warehouseJson from "./warehouse.json" with { type: "json" };
 import drugsJson from "./drugs.json" with { type: "json" };
 import urbanJson from "./urban.json" with { type: "json" };
+import demographicsJson from "./demographics.json" with { type: "json" };
 
 export type Scale = "sequential" | "diverging";
 export type Transform = "linear" | "sqrt";
@@ -34,7 +35,13 @@ type Warehouse = {
 const warehouse = warehouseJson as unknown as Warehouse;
 const drugs = drugsJson as unknown as Pick<Warehouse, "indicators" | "series">;
 const urban = urbanJson as unknown as Pick<Warehouse, "indicators" | "series">;
-const seriesByCode: Record<string, Record<string, Point[]>> = { ...warehouse.series, ...drugs.series, ...urban.series };
+const demographics = demographicsJson as unknown as Pick<Warehouse, "indicators" | "series">;
+const seriesByCode: Record<string, Record<string, Point[]>> = {
+  ...warehouse.series,
+  ...drugs.series,
+  ...urban.series,
+  ...demographics.series,
+};
 
 /** UCDP's current-year file is a partial, preliminary count. */
 const PRELIMINARY: Record<string, number[]> = {
@@ -43,7 +50,12 @@ const PRELIMINARY: Record<string, number[]> = {
 
 export const COMPILED_AT = warehouse.compiledAt;
 export const SCOPE = warehouse.scope;
-export const INDICATORS: Indicator[] = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators];
+export const INDICATORS: Indicator[] = [
+  ...warehouse.indicators,
+  ...drugs.indicators,
+  ...urban.indicators,
+  ...demographics.indicators,
+];
 export const COUNTRIES: Country[] = warehouse.countries;
 
 const countryByIso = new Map(COUNTRIES.map((country) => [country.iso3, country]));

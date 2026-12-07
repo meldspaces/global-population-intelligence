@@ -3,7 +3,8 @@ import { ReportView } from "@/components/gpi/report-view";
 import { TopicDay } from "@/components/gpi/topic-day";
 import { countryByCode, type ChartMode } from "@/lib/gpi/model";
 import type { ReportDetail, TopicDayPage } from "@/lib/gpi/reports";
-import { pageHref, type PageSearch } from "@/lib/gpi/url-state";
+import { markScroll } from "@/lib/gpi/keep-scroll";
+import { pageHref, parsePageSearch, type PageSearch } from "@/lib/gpi/url-state";
 
 export function DayTopic({
   topic,
@@ -43,7 +44,12 @@ export function DayTopic({
   const focused = country ? { ...report, focusIso: country.iso3 } : report;
 
   function openSearch(next: PageSearch) {
-    void navigate({ href: pageHref({ ...search, ...next, topic: topic.slug }) });
+    markScroll();
+    void navigate({
+      to: "/",
+      search: parsePageSearch({ ...search, ...next, topic: topic.slug }),
+      resetScroll: false,
+    });
   }
 
   function openDay(next: string) {
@@ -55,9 +61,9 @@ export function DayTopic({
       {country && (
         <p className="fine country-crumb">
           {country.name} ({country.iso3}).{" "}
-          <Link to={pageHref({ ...search, date: topic.day, topic: topic.slug, country: undefined })}>Whole story for {topic.day}</Link>
+          <Link to={pageHref({ ...search, date: topic.day, topic: topic.slug, country: undefined })} resetScroll={false}>Whole story for {topic.day}</Link>
           {" · "}
-          <Link to={pageHref({ ...search, date: topic.day, topic: topic.slug, country: country.iso3 })}>
+          <Link to={pageHref({ ...search, date: topic.day, topic: topic.slug, country: country.iso3 })} resetScroll={false}>
             {country.name} ({country.iso3})
           </Link>
         </p>

@@ -83,6 +83,10 @@ const SERIES_ALIAS = {
   cocaine: "cocaine_prevalence",
   amphetamines: "amphetamine_prevalence",
   urban: "urban_population_share",
+  fertility: "fertility_rate",
+  dependency: "old_age_dependency",
+  "median-age": "median_age",
+  migration: "net_migration",
 };
 const SERIES_SHORT = Object.fromEntries(Object.entries(SERIES_ALIAS).map(([short, code]) => [code, short]));
 const SERIES_CODES = new Set(Object.values(SERIES_ALIAS));

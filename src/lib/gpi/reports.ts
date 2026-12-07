@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { shortTitle, wordCount } from "../../../scripts/short-title.mjs";
 export type ReportCard = {
   slug: string;
   title: string;
@@ -92,11 +93,16 @@ function asArray(value: unknown): string[] {
 }
 
 function card(row: Record<string, unknown>): ReportCard {
+  const rawTitle = String(row.title ?? "");
+  const rawTab = String(row.tab_label ?? rawTitle);
+  const long = wordCount(rawTab) > wordCount(rawTitle) ? rawTab : rawTitle;
+  const title = shortTitle(long, String(row.dek ?? row.finding_summary ?? ""));
+  const dek = wordCount(long) > 5 ? long : String(row.dek ?? "");
   return {
     slug: String(row.slug),
-    title: String(row.title),
-    dek: String(row.dek),
-    tabLabel: String(row.tab_label),
+    title,
+    dek,
+    tabLabel: title,
     category: String(row.category),
     iconKey: String(row.icon_key),
     priority: Number(row.priority),
@@ -312,7 +318,7 @@ export const listDayStories = createServerFn({ method: "GET" })
       `;
       return rows.map((row) => ({
         slug: String(row.slug),
-        label: String(row.tab_label),
+        label: shortTitle(String(row.tab_label), String(row.title)),
         title: String(row.title),
         url: String(row.url),
         summary: row.summary ? String(row.summary) : null,
@@ -746,7 +752,7 @@ export const getTopicDay = createServerFn({ method: "GET" })
     return {
       day: String(row.day).slice(0, 10),
       slug: String(row.report_slug),
-      label: String(row.label),
+      label: shortTitle(String(row.label), String(row.summary)),
       summary: String(row.summary),
       daysOnRecord: Number(row.days_on_record),
       streak: Number(row.streak),

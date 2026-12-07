@@ -23,7 +23,11 @@ export const SERIES_RULES = {
   cocaine_prevalence: { modernStart: 1990, unit: [0, 80], daily: false, publisher: "UNODC World Drug Report 2026, table 1.2" },
   amphetamine_prevalence: { modernStart: 1990, unit: [0, 80], daily: false, publisher: "UNODC World Drug Report 2026, table 1.2" },
   opioid_prevalence: { modernStart: 1990, unit: [0, 80], daily: false, publisher: "UNODC World Drug Report 2026, table 1.2" },
-  urban_population_share: { modernStart: 2018, unit: [0, 100], daily: false, publisher: "World Bank WDI SP.URB.TOTL.IN.ZS, United Nations World Urbanization Prospects" },
+  urban_population_share: { modernStart: 1950, unit: [0, 100], daily: false, publisher: "UN World Urbanization Prospects via Our World in Data" },
+  fertility_rate: { modernStart: 1950, historicalFrom: 1930, unit: [0, 10], daily: false, publisher: "UN WPP via Our World in Data" },
+  old_age_dependency: { modernStart: 1950, unit: [0, 80], daily: false, publisher: "UN WPP via Our World in Data" },
+  median_age: { modernStart: 1950, unit: [10, 70], daily: false, publisher: "UN WPP via Our World in Data" },
+  net_migration: { modernStart: 1960, unit: [-20_000_000, 20_000_000], daily: false, publisher: "World Bank WDI SM.POP.NETM" },
 };
 
 export function daySpan(start, end) {

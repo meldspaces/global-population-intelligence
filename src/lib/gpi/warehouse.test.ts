@@ -49,9 +49,14 @@ test("drug prevalence and urban share cite the published file and do not invent 
   assert.equal(seriesReadings("cannabis_prevalence", 2022, false).find((row) => row.iso3 === "KEN")?.value, 2.1);
   assert.equal(seriesReadings("cannabis_prevalence", 2021, false).find((row) => row.iso3 === "KEN"), undefined);
   const urban = indicatorByCode("urban_population_share");
-  assert.match(urban.source, /World Bank/);
+  assert.match(urban.source, /World Urbanization Prospects/);
   const usa = seriesReadings("urban_population_share", 2024, false).find((row) => row.iso3 === "USA");
-  assert.equal(usa?.value, 80.12);
+  assert.ok(usa && Math.abs(usa.value - 80.12) < 0.02);
+  const fertility = seriesReadings("fertility_rate", 2023, false).find((row) => row.iso3 === "USA");
+  assert.equal(fertility?.value, 1.624);
+  assert.equal(seriesReadings("fertility_rate", 2025, false).find((row) => row.iso3 === "USA"), undefined);
+  assert.match(indicatorByCode("median_age").citation, /World Population Prospects/);
+  assert.match(indicatorByCode("net_migration").source, /SM\.POP\.NETM/);
 });
 
 test("population and life expectancy keep the published 2023 row and the 1930 file years", () => {

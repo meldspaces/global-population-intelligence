@@ -1,0 +1,29 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { shortTitle, wordCount } from "./short-title.mjs";
+import { relevantSeries } from "./topic-series.mjs";
+
+test("a topic title is two to five words", () => {
+  const samples = [
+    ["Fertility treatment limits", ""],
+    ["At least four workers were killed in Ujjain after a food plant accident", ""],
+    ["An Israeli airstrike in Rafah killed 20 people, the health ministry said.", ""],
+    ["Sudan conflict", ""],
+    ["Bangladesh garment workers protest the wage board in Mirpur and Savar", "garment wage"],
+  ];
+  for (const [title, summary] of samples) {
+    const short = shortTitle(title, summary);
+    const count = wordCount(short);
+    assert.ok(count >= 2 && count <= 5, `${JSON.stringify(short)} has ${count} words`);
+  }
+  assert.equal(shortTitle("Fertility treatment limits"), "Fertility treatment limits");
+  assert.equal(shortTitle("Sudan conflict"), "Sudan conflict");
+  assert.equal(shortTitle("Garment workers have been killed in protests over the wage", "Bangladesh garment"), "Bangladesh garment unrest");
+});
+
+test("a topic picks the published series that match its subject", () => {
+  assert.equal(relevantSeries("fertility-treatment-limits Fertility treatment limits")[0], "fertility_rate");
+  assert.equal(relevantSeries("sudan-battle-deaths Sudan conflict")[0], "conflict_deaths");
+  assert.equal(relevantSeries("alaska-earthquake Earthquake deaths")[0], "earthquake_deaths");
+  assert.ok(relevantSeries("greece-irregular-migrants Greece migrant arrivals").includes("net_migration"));
+});

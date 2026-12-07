@@ -342,6 +342,13 @@ export function MapView({
             className: "gpi-popup",
           });
           popupRef.current = popup;
+          const canvas = current.getCanvas();
+          const keepPageScroll = () => {
+            const top = window.scrollY;
+            requestAnimationFrame(() => window.scrollTo({ top, left: 0, behavior: "instant" }));
+          };
+          canvas.addEventListener("mousedown", (event) => event.preventDefault());
+          canvas.addEventListener("focus", keepPageScroll);
           current.fitBounds(WORLD_BOUNDS, { padding: 12, duration: 0 });
           current.setMinZoom(current.getZoom());
           current.on("click", () => current.cooperativeGestures.disable());

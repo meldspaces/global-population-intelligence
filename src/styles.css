@@ -32,6 +32,11 @@
   body {
     background: var(--color-paper);
     color: var(--color-ink);
+    overflow-anchor: none;
+    overscroll-behavior-y: none;
+    scroll-behavior: auto;
+    scroll-padding-top: 8rem;
+    scroll-padding-bottom: calc(var(--ticker-h, 3.7rem) + var(--footer-h, 3.25rem));
   }
 }
 
@@ -269,9 +274,16 @@ table button {
 .chart-frame {
   position: relative;
   height: 22rem;
+  min-height: 22rem;
   border-radius: 0.7rem;
   overflow: hidden;
   background: #e7e1d4;
+  overflow-anchor: none;
+}
+
+.map-frame {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
 }
 
 .chart-frame {
@@ -685,6 +697,9 @@ table button {
 .matches {
   scrollbar-width: none;
   -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+  overflow-anchor: none;
+  touch-action: pan-x pan-y;
 }
 
 .scroll-quiet::-webkit-scrollbar,
@@ -707,6 +722,7 @@ table button {
   position: sticky;
   top: 0;
   z-index: 30;
+  overflow-anchor: none;
   margin: 0 -1rem 0.4rem;
   padding: 0.35rem 1rem 0.45rem;
   background: color-mix(in srgb, var(--color-paper) 88%, transparent);
@@ -841,7 +857,8 @@ table button {
 .map-preview { position: absolute; top: 0.6rem; left: 0.6rem; z-index: 2; width: min(18rem, calc(100% - 1.2rem)); max-height: calc(100% - 1.2rem); overflow: auto; background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-line); border-radius: 0.8rem; padding: 0.7rem; }
 .map-preview header { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
 .map-preview ul { margin: 0.4rem 0; padding-left: 1rem; }
-.param-chips { display: flex; flex-wrap: nowrap; gap: 0.35rem; list-style: none; margin: 0.12rem 0; padding: 0 0.65rem; overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 0.65rem, #000 calc(100% - 0.65rem), transparent); }
+.param-chips { display: flex; flex-wrap: nowrap; gap: 0.35rem; list-style: none; margin: 0.12rem 0; padding: 0 0.65rem; min-height: 2.1rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 0.65rem, #000 calc(100% - 0.65rem), transparent); }
+.param-chips.is-empty { visibility: hidden; }
 .param-chips li { display: flex; align-items: center; gap: 0.25rem; border: 1px solid var(--color-line); border-radius: 999px; padding: 0.15rem 0.45rem 0.15rem 0.7rem; background: var(--color-surface); }
 .param-chips button { min-width: 2rem; min-height: 2rem; }
 .flag-ribbon { display: flex; gap: 0.25rem; overflow-x: auto; margin: 0.3rem 0 0.6rem; }
@@ -1106,6 +1123,7 @@ a.stat-card {
   max-width: none;
   margin: 0.4rem 0 0.2rem;
   padding: 0;
+  min-height: 8.5rem;
 }
 
 .topic-tab span {
@@ -1118,12 +1136,18 @@ a.stat-card {
 .topic-rail {
   display: flex;
   gap: 0.4rem;
+  min-height: 2.4rem;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
+  overflow-y: hidden;
   margin-top: 0.25rem;
   padding: 0.05rem 0.7rem 0;
   scrollbar-width: none;
   mask-image: linear-gradient(90deg, transparent, #000 0.7rem, #000 calc(100% - 0.7rem), transparent);
+}
+
+.rail-reserve {
+  min-height: 0;
+  margin: 0;
 }
 
 .topic-tab {
@@ -1313,6 +1337,7 @@ body {
   display: flex;
   gap: 0.4rem;
   overflow-x: auto;
+  overflow-y: hidden;
   height: var(--ticker-h);
   padding: 0.3rem 0.85rem;
   background: var(--glass);

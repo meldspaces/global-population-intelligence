@@ -36,6 +36,7 @@ import { markInterest, storeAssistantBriefs, writeDayCopy } from "./write-briefs
 import { parseBriefFile } from "./brief-file.mjs";
 import { assignRanks, rankScore } from "./rank-formula.mjs";
 import { applyTopicCleanup } from "./apply-topic-cleanup.mjs";
+import { shortTitle, wordCount } from "./short-title.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -137,6 +138,12 @@ if (database && migrate.code === 0) {
       console.log(`[topics] redirects ${applied.redirects} demoted ${applied.demoted} removed ${applied.removed}`);
     } catch (error) {
       console.log(`[topics] cleanup skipped: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    try {
+      const titled = await shortenStoredTitles(client);
+      console.log(`[topics] short titles ${titled}`);
+    } catch (error) {
+      console.log(`[topics] titles skipped: ${error instanceof Error ? error.message : String(error)}`);
     }
     for (const file of remote.interest) {
       const parsed = parseInterestFile(file.text, file.name.replace(/\.json$/, ""));
@@ -415,6 +422,19 @@ async function loadInterest(client, day) {
   const parsed = parseInterestFile(await readFile(path, "utf8"), day);
   const saved = await storeParsedInterest(client, parsed);
   return { ...saved, file: path };
+}
+
+async function shortenStoredTitles(client) {
+  const rows = await client.query(`select slug, title, dek from reports where coalesce(span, 'regular') <> 'redirect'`);
+  let updated = 0;
+  for (const row of rows.rows) {
+    const next = shortTitle(row.title, row.dek ?? "");
+    if (!next || next === row.title) continue;
+    const dek = wordCount(row.title) > 5 ? row.title : row.dek;
+    await client.query(`update reports set title = $2, tab_label = $2, dek = $3 where slug = $1`, [row.slug, next, dek]);
+    updated += 1;
+  }
+  return updated;
 }
 
 async function storeParsedNews(client, parsed) {

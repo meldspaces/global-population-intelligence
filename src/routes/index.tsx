@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { DayRollup } from "@/components/gpi/day-rollup";
 import { DayTopic } from "@/components/gpi/day-topic";
@@ -23,8 +23,10 @@ import {
   type ReportDetail,
   type TopicDayPage,
 } from "@/lib/gpi/reports";
+import { markScroll, restoreScroll } from "@/lib/gpi/keep-scroll";
 import { dayBrief, humanDate, humanizeCopy, publicSentence } from "@/lib/gpi/public-copy";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
+import { relevantSeries } from "../../scripts/topic-series.mjs";
 import {
   dateYear,
   countryList,
@@ -192,11 +194,7 @@ function Home() {
     const named = card?.countries.map((place) => place.iso3) ?? [];
     return named.length ? named : report.focusIso ? [report.focusIso] : [];
   }
-  const topicPills = railReports.filter((report) => {
-    if (seriesCode && !report.seriesCodes.includes(seriesCode)) return false;
-    if (countries.length && !mentions(report).some((iso) => countries.includes(iso))) return false;
-    return true;
-  });
+  const topicPills = railReports;
   const filteredReports = topicPills.filter((report) => !search.topic || report.slug === search.topic);
   const states = search.region === "US" || search.region?.startsWith("US-");
   const stateFeatures = (statesJson as { features: { type: "Feature"; properties: { code: string; name: string }; geometry: { type: string; coordinates: unknown } }[] }).features.map((feature) => ({
@@ -210,21 +208,8 @@ function Home() {
     },
   }));
 
-  const holdScroll = useRef({ until: 0, y: 0 });
-  function keepScroll() {
-    const y = window.scrollY;
-    const until = performance.now() + 2500;
-    holdScroll.current = { until, y };
-    const timer = window.setInterval(() => {
-      if (performance.now() > until) {
-        window.clearInterval(timer);
-        return;
-      }
-      if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
-    }, 40);
-  }
   function go(next: PageSearch, replace: boolean) {
-    keepScroll();
+    markScroll();
     void navigate({
       search: parsePageSearch({ ...searchRef.current, ...next }),
       replace,
@@ -233,21 +218,16 @@ function Home() {
   }
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    const onClick = (event: MouseEvent) => {
+    const onPointerDown = (event: PointerEvent) => {
       const target = event.target as HTMLElement | null;
-      if (target?.closest("a, button")) keepScroll();
+      if (target?.closest("a, button, input, select, textarea, .map-frame, .map-canvas")) markScroll();
     };
-    const onScroll = () => {
-      const hold = holdScroll.current;
-      if (performance.now() < hold.until && Math.abs(window.scrollY - hold.y) > 1) window.scrollTo(0, hold.y);
-    };
-    document.addEventListener("pointerdown", onClick, true);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      document.removeEventListener("pointerdown", onClick, true);
-      window.removeEventListener("scroll", onScroll);
-    };
+    document.addEventListener("pointerdown", onPointerDown, true);
+    return () => document.removeEventListener("pointerdown", onPointerDown, true);
   }, []);
+  useLayoutEffect(() => {
+    restoreScroll();
+  });
 
   function scrubDate(next: string) {
     setLiveDate(next);
@@ -264,9 +244,31 @@ function Home() {
   }
 
   useEffect(() => {
-    if (!isDailyDate(activeDate) || !search.topic) return;
+    if (!isDailyDate(activeDate) || !search.topic || data.reports.length === 0) return;
     if (!data.reports.some((report) => report.slug === search.topic)) go({ topic: undefined }, true);
   }, [activeDate, search.topic, data.reports]);
+
+  function openTopic(slug: string) {
+    const report = data.reports.find((item) => item.slug === slug) ?? data.deck.find((item) => item.slug === slug);
+    const card = data.deck.find((item) => item.slug === slug);
+    const named = card && "countries" in card ? card.countries.map((place) => place.iso3) : [];
+    const focus = report && "focusIso" in report ? report.focusIso : null;
+    const picked = (named.length ? named : focus ? [focus] : []).slice(0, 5);
+    const text = [slug, report && "title" in report ? report.title : "", report && "dek" in report ? report.dek : "", report && "findingSummary" in report ? report.findingSummary : ""]
+      .filter(Boolean)
+      .join(" ");
+    const series = relevantSeries(text);
+    go(
+      {
+        topic: slug,
+        country: picked.join(",") || undefined,
+        series: series[0],
+        compare: series[1],
+        region: undefined,
+      },
+      false,
+    );
+  }
 
   function toggleCountry(iso3: string) {
     if (iso3.startsWith("US-")) {
@@ -293,6 +295,7 @@ function Home() {
         countries={countries}
         reports={isDailyDate(liveDate) && liveDate === activeDate ? topicPills : []}
         hrefSearch={{ ...search, date: liveDate }}
+        onOpenTopic={openTopic}
         onScrub={scrubDate}
         onCommit={commitDate}
         onCountries={(isos) => go({ country: isos.join(",") || undefined, region: undefined }, false)}

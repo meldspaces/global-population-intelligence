@@ -26,6 +26,7 @@ export function getRouter() {
     routeTree,
     rewrite: previewPathRewrite(),
     defaultErrorComponent: AppErrorComponent,
+    scrollRestoration: false,
     parseSearch,
     stringifySearch,
   });

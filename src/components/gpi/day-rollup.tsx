@@ -55,7 +55,7 @@ export function DayRollup({
       </div>
       {lead && day ? (
         <p className="finding">
-          Top interest: <Link to={pageHref({ date: day, topic: lead.slug })}>{publicSentence(lead.title) ?? lead.title}</Link>
+          Top interest: <Link to={pageHref({ date: day, topic: lead.slug })} resetScroll={false}>{publicSentence(lead.title) ?? lead.title}</Link>
         </p>
       ) : (
         <p className="fine">No available data</p>

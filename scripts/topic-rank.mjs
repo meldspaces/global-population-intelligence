@@ -21,6 +21,8 @@ const FAMILIES = [
 
 const STOP = new Set("least people killed more injured another including several after when others person were have been from with into over near during between their they this that year reported says said while which about there these those onto amid among".split(" "));
 
+import { shortTitle } from "./short-title.mjs";
+
 export function eventFor(summary) {
   const text = String(summary ?? "");
   if (/template|href=|mediawiki/i.test(text)) return { slug: "", title: "", drop: true };
@@ -95,7 +97,7 @@ export function rankDay(articles, taken, known = new Set()) {
     }
     const canonical = family?.slug || (known.has(article.slug) ? article.slug : cleanSlug(article.summary || article.title, taken));
     const titled = family?.title || (known.has(canonical) ? article.title : canonical.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" "));
-    const title = titled.length >= 12 ? titled : `${titled} report`;
+    const title = shortTitle(titled.length >= 12 ? titled : `${titled} report`, article.summary || "");
     if (article.slug !== canonical) redirects.push({ from: article.slug, to: canonical });
     taken.add(canonical);
     const current = grouped.get(canonical) ?? { slug: canonical, title, summary: article.summary, url: article.url, publishedOn: article.publishedOn, score: -1, create: !known.has(canonical) && !family };

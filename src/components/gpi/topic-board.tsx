@@ -15,6 +15,7 @@ export function TopicBoard({
   onScrub,
   onCommit,
   onCountries,
+  onOpenTopic,
   hrefSearch,
   brief,
   chips,
@@ -27,6 +28,7 @@ export function TopicBoard({
   onScrub: (date: string) => void;
   onCommit: (date: string) => void;
   onCountries: (isos: string[]) => void;
+  onOpenTopic?: (slug: string) => void;
   hrefSearch: PageSearch;
   brief?: string | null;
   chips?: { key: string; label: string; onRemove: () => void }[];
@@ -60,9 +62,8 @@ export function TopicBoard({
             Global Population Intelligence
           </h1>
           {brief && <p className="lede">{humanizeCopy(brief)}</p>}
-          {!!chips?.length && (
-            <ul className="param-chips scroll-quiet">
-              {chips.map((chip) => (
+          <ul className={`param-chips scroll-quiet${chips?.length ? "" : " is-empty"}`} aria-hidden={chips?.length ? undefined : true}>
+              {(chips ?? []).map((chip) => (
                 <li key={chip.key}>
                   <span>{chip.label}</span>
                   <button
@@ -76,7 +77,6 @@ export function TopicBoard({
                 </li>
               ))}
             </ul>
-          )}
         </header>
         <div className="header-tools">
           {marks.length > 0 && date && <DateSlider marks={marks} date={date} onScrub={onScrub} onCommit={onCommit} />}
@@ -86,8 +86,11 @@ export function TopicBoard({
               value={place}
               onChange={(event) => setPlace(event.target.value)}
               onMouseDown={(event) => {
-                event.preventDefault();
                 event.currentTarget.focus({ preventScroll: true });
+              }}
+              onFocus={() => {
+                const y = window.scrollY;
+                requestAnimationFrame(() => window.scrollTo({ top: y, left: 0, behavior: "instant" }));
               }}
               placeholder="Add a country"
               role="combobox"
@@ -97,7 +100,7 @@ export function TopicBoard({
             />
           </label>
         </div>
-        {daily && tabs.length > 0 && date && (
+        {daily && date && (
           <nav className="topic-rail scroll-quiet" aria-label="Topics on this day">
             {tabs.map((report) => (
               <Link
@@ -106,6 +109,11 @@ export function TopicBoard({
                 className={hrefSearch.topic === report.slug ? "topic-tab is-on" : "topic-tab"}
                 aria-current={hrefSearch.topic === report.slug ? "page" : undefined}
                 resetScroll={false}
+                onClick={(event) => {
+                  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+                  event.preventDefault();
+                  onOpenTopic?.(report.slug);
+                }}
               >
                 <TopicIcon name={report.iconKey} />
                 <span>{topicName(report)}</span>
@@ -114,7 +122,7 @@ export function TopicBoard({
           </nav>
         )}
       </div>
-      {daily && tabs.length === 0 && <p className="empty-data">No available data</p>}
+      {daily && tabs.length === 0 && <p className="empty-data rail-reserve">No available data</p>}
       {matches.length > 0 && (
         <ul id="timeline-countries" className="matches">
           {matches.map((item) => (

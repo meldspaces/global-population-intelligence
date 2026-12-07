@@ -6,7 +6,9 @@ import {
   formatValue,
   indicatorByCode,
 } from "@/lib/gpi/model";
+import { markScroll } from "@/lib/gpi/keep-scroll";
 import { countryList, dateYear, isDailyDate, parsePageSearch } from "@/lib/gpi/url-state";
+import { relevantSeries } from "../../../scripts/topic-series.mjs";
 
 function compactCount(value: number): string {
   const abs = Math.abs(value);
@@ -29,21 +31,18 @@ export function SeriesTicker() {
   const placeLabel = countries.length > 1 ? `${countries.length} countries` : country ? country.name : "World";
 
   function choose(code: string) {
-    const y = window.scrollY;
-    const until = performance.now() + 2000;
-    const timer = window.setInterval(() => {
-      if (performance.now() > until) {
-        window.clearInterval(timer);
-        return;
-      }
-      if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
-    }, 40);
+    markScroll();
     void navigate({ to: "/", search: { ...search, series: code }, resetScroll: false });
   }
+  const preferred = search.topic ? relevantSeries(search.topic) : [];
+  const rows = coverage();
+  const ordered = preferred.length
+    ? [...rows.filter((row) => preferred.includes(row.code)), ...rows.filter((row) => !preferred.includes(row.code))]
+    : rows;
 
   return (
     <div className="series-ticker scroll-quiet" aria-label="Series">
-      {coverage().map((row) => {
+      {ordered.map((row) => {
         const indicator = indicatorByCode(row.code);
         const carryForward = daily || year > row.maxYear;
         const reading = contextAggregate(row.code, countries, year, carryForward);
@@ -65,7 +64,6 @@ export function SeriesTicker() {
             aria-label={spoken}
             title={spoken}
             onMouseDown={(event) => {
-              event.preventDefault();
               event.currentTarget.focus({ preventScroll: true });
             }}
             onClick={() => choose(row.code)}
