@@ -1,0 +1,216 @@
+{
+  "date": "2026-12-05",
+  "signals": [
+    {
+      "slug": "fort-hood-execution",
+      "name": "The US Army executed Nidal Hasan.",
+      "posts": 25,
+      "engagements": 1416,
+      "score": 100,
+      "terms": [
+        "Hasan",
+        "Fort",
+        "Hood",
+        "Nidal",
+        "Military",
+        "EXECUTION",
+        "Firing",
+        "Squad"
+      ],
+      "sampleUrls": [
+        "https://x.com/5Pillarsuk/status/2129299787581198730",
+        "https://x.com/TraderGirlQ/status/2129336770823377183",
+        "https://x.com/JewishWarrior13/status/2129359564868903222",
+        "https://x.com/RedWavePress/status/2129323262488555949",
+        "https://x.com/onestpress/status/2129302157862081005",
+        "https://x.com/JayTC53/status/2129319635761734140",
+        "https://x.com/MDBayNews/status/2129302403136770293",
+        "https://x.com/JohnBasham/status/2129050861980598401"
+      ]
+    },
+    {
+      "slug": "abu-dhabi-grand-prix",
+      "name": "Isack Hadjar took pole in Abu Dhabi.",
+      "posts": 25,
+      "engagements": 338,
+      "score": 84,
+      "terms": [
+        "Hadjar",
+        "Pole",
+        "Isack",
+        "Abu",
+        "Dhabi",
+        "Position",
+        "Grand",
+        "Prix"
+      ],
+      "sampleUrls": [
+        "https://x.com/MinaMyouiBase/status/2129237696707174703",
+        "https://x.com/kpopyalla/status/2129278673710911887",
+        "https://x.com/formula1god/status/2129232694810718438",
+        "https://x.com/AFP/status/2129254494261203455",
+        "https://x.com/LucianoYoma/status/2129231243766296873",
+        "https://x.com/extremecarsf1/status/2129231555965186154",
+        "https://x.com/TheF1Hook/status/2129240463399899380",
+        "https://x.com/theuaetimes/status/2129286882945339494"
+      ]
+    },
+    {
+      "slug": "reko-diq-attack",
+      "name": "Gunmen attacked the Reko Diq mine in Balochistan.",
+      "posts": 25,
+      "engagements": 239,
+      "score": 80,
+      "terms": [
+        "Balochistan",
+        "Reko",
+        "Diq",
+        "Pakistan",
+        "Mine",
+        "Hostages",
+        "Attack",
+        "Hostage"
+      ],
+      "sampleUrls": [
+        "https://x.com/IvanjBebek/status/2129108011776180473",
+        "https://x.com/MomentumMinds7/status/2129217899533578457",
+        "https://x.com/ZahidGishkori/status/2129100476578922791",
+        "https://x.com/huaziduang/status/2129081645940846708",
+        "https://x.com/grok/status/2129059005171413428",
+        "https://x.com/globaldailyy/status/2129116378083017105",
+        "https://x.com/Trending_Sid/status/2129254121463238826",
+        "https://x.com/MomentumMinds7/status/2129220428371734558"
+      ]
+    },
+    {
+      "slug": "gambia-election",
+      "name": "Gambians voted for president.",
+      "posts": 25,
+      "engagements": 150,
+      "score": 75,
+      "terms": [
+        "Gambia",
+        "Election",
+        "Presidential",
+        "President",
+        "Polls",
+        "Barrow",
+        "Term"
+      ],
+      "sampleUrls": [
+        "https://x.com/OmarChampion_/status/2129008474604315021",
+        "https://x.com/ResourceHub_HQ/status/2129330560078360619",
+        "https://x.com/ResourceHub_HQ/status/2129251439029448870",
+        "https://x.com/commonwealthsec/status/2129179941161857452",
+        "https://x.com/ehorn_/status/2129113540665524254",
+        "https://x.com/MimiMefoInfo/status/2129169175373402371",
+        "https://x.com/africaelect/status/2129260780067364953",
+        "https://x.com/africaelect/status/2129124377824251936"
+      ]
+    },
+    {
+      "slug": "nauru-fiji-hiv",
+      "name": "Nauru required HIV screening for travelers from Fiji.",
+      "posts": 12,
+      "engagements": 35,
+      "score": 55,
+      "terms": [
+        "hiv",
+        "Nauru",
+        "Fiji",
+        "travellers",
+        "testing",
+        "mandatory",
+        "makes",
+        "travelling"
+      ],
+      "sampleUrls": [
+        "https://x.com/MobilePunch/status/2129105080783634472",
+        "https://x.com/Almeria2021/status/2129340469452894379",
+        "https://x.com/paintsandsings/status/2129078273435115802"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "fort-hood-execution",
+      "url": "https://x.com/5Pillarsuk/status/2129299787581198730",
+      "postId": "2129299787581198730",
+      "handle": "5Pillarsuk",
+      "engagements": 741,
+      "postedAt": "2026-12-05T19:40:04Z"
+    },
+    {
+      "slug": "abu-dhabi-grand-prix",
+      "url": "https://x.com/MinaMyouiBase/status/2129237696707174703",
+      "postId": "2129237696707174703",
+      "handle": "MinaMyouiBase",
+      "engagements": 216,
+      "postedAt": "2026-12-05T15:33:20Z"
+    },
+    {
+      "slug": "reko-diq-attack",
+      "url": "https://x.com/IvanjBebek/status/2129108011776180473",
+      "postId": "2129108011776180473",
+      "handle": "IvanjBebek",
+      "engagements": 193,
+      "postedAt": "2026-12-05T06:58:01Z"
+    },
+    {
+      "slug": "fort-hood-execution",
+      "url": "https://x.com/TraderGirlQ/status/2129336770823377183",
+      "postId": "2129336770823377183",
+      "handle": "TraderGirlQ",
+      "engagements": 135,
+      "postedAt": "2026-12-05T22:07:01Z"
+    },
+    {
+      "slug": "fort-hood-execution",
+      "url": "https://x.com/JewishWarrior13/status/2129359564868903222",
+      "postId": "2129359564868903222",
+      "handle": "JewishWarrior13",
+      "engagements": 122,
+      "postedAt": "2026-12-05T23:37:36Z"
+    },
+    {
+      "slug": "abu-dhabi-grand-prix",
+      "url": "https://x.com/kpopyalla/status/2129278673710911887",
+      "postId": "2129278673710911887",
+      "handle": "kpopyalla",
+      "engagements": 43,
+      "postedAt": "2026-12-05T18:16:10Z"
+    },
+    {
+      "slug": "gambia-election",
+      "url": "https://x.com/OmarChampion_/status/2129008474604315021",
+      "postId": "2129008474604315021",
+      "handle": "OmarChampion_",
+      "engagements": 38,
+      "postedAt": "2026-12-05T00:22:30Z"
+    },
+    {
+      "slug": "abu-dhabi-grand-prix",
+      "url": "https://x.com/formula1god/status/2129232694810718438",
+      "postId": "2129232694810718438",
+      "handle": "formula1god",
+      "engagements": 22,
+      "postedAt": "2026-12-05T15:13:28Z"
+    },
+    {
+      "slug": "gambia-election",
+      "url": "https://x.com/ResourceHub_HQ/status/2129251439029448870",
+      "postId": "2129251439029448870",
+      "handle": "ResourceHub_HQ",
+      "engagements": 20,
+      "postedAt": "2026-12-05T16:27:57Z"
+    },
+    {
+      "slug": "gambia-election",
+      "url": "https://x.com/ResourceHub_HQ/status/2129330560078360619",
+      "postId": "2129330560078360619",
+      "handle": "ResourceHub_HQ",
+      "engagements": 20,
+      "postedAt": "2026-12-05T21:42:21Z"
+    }
+  ]
+}
