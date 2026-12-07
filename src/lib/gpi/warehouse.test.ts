@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { contextReading } from "./model.ts";
 
 type Point = [number, number];
 type Warehouse = {
@@ -57,4 +58,21 @@ test("calorie supply gains published years and does not invent Palestine", () =>
   assert.ok(sudan.some((point) => point[0] === 2022));
   assert.ok(sudan.some((point) => point[0] === 2024));
   assert.equal(warehouse.series.calorie_supply.PSE, undefined);
+});
+
+test("a news year uses the latest row at or before that year", () => {
+  const population = contextReading("population", "USA", 2026, true);
+  assert.equal(population?.year, 2023);
+  assert.ok(population && population.value > 300_000_000);
+  const calories = contextReading("calorie_supply", "AFG", 2026, true);
+  assert.equal(calories?.year, 2024);
+  assert.ok(calories && calories.value > 2000);
+  const conflict = contextReading("conflict_deaths", "AFG", 2026, true);
+  assert.equal(conflict?.year, 2026);
+  assert.equal(conflict?.value, 743);
+  assert.equal(contextReading("population", "USA", 2020, false)?.year, 2020);
+  assert.equal(contextReading("population", "USA", 2026, false), null);
+  const world = contextReading("population", null, 2026, true);
+  assert.equal(world?.year, 2023);
+  assert.ok(world && world.value > 8_000_000_000);
 });

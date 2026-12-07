@@ -1,4 +1,4 @@
-import warehouseJson from "./warehouse.json";
+import warehouseJson from "./warehouse.json" with { type: "json" };
 
 export type Scale = "sequential" | "diverging";
 export type Transform = "linear" | "sqrt";
@@ -141,6 +141,53 @@ export function countrySpan(code: string, iso3: string): { minYear: number; maxY
 export function valueAt(code: string, iso3: string, year: number): number | null {
   const value = indexes[code]?.byIso.get(iso3)?.get(year);
   return value === undefined ? null : value;
+}
+
+const SUMMED = new Set([
+  "conflict_deaths",
+  "earthquake_deaths",
+  "disaster_deaths",
+  "refugee_asylum",
+  "refugee_origin",
+  "population",
+]);
+
+export type ContextReading = { value: number; year: number };
+
+/** Latest country-year at or before `year`, or the exact year when carryForward is false. */
+export function contextReading(
+  code: string,
+  iso3: string | null,
+  year: number,
+  carryForward: boolean,
+): ContextReading | null {
+  const index = indexes[code];
+  if (!index) return null;
+  if (iso3) {
+    const points = index.ordered.get(iso3) ?? [];
+    if (!carryForward) {
+      const value = index.byIso.get(iso3)?.get(year);
+      return value === undefined ? null : { value, year };
+    }
+    let found: ContextReading | null = null;
+    for (const [pointYear, value] of points) {
+      if (pointYear <= year && (found === null || pointYear > found.year)) found = { value, year: pointYear };
+    }
+    return found;
+  }
+  const years = [...index.yearCounts.keys()].filter((item) => (carryForward ? item <= year : item === year));
+  const chosen = years.length ? Math.max(...years) : null;
+  if (chosen === null) return null;
+  let total = 0;
+  let count = 0;
+  for (const values of index.byIso.values()) {
+    const value = values.get(chosen);
+    if (value === undefined) continue;
+    total += value;
+    count += 1;
+  }
+  if (!count) return null;
+  return { value: SUMMED.has(code) ? total : total / count, year: chosen };
 }
 
 export function priorPoint(

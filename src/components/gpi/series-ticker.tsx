@@ -1,19 +1,28 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import {
+  contextReading,
   countryByCode,
-  countrySpan,
   coverage,
-  formatWithUnit,
+  formatValue,
   indicatorByCode,
-  valueAt,
 } from "@/lib/gpi/model";
-import { countryList, dateYear, parsePageSearch } from "@/lib/gpi/url-state";
+import { countryList, dateYear, isDailyDate, parsePageSearch } from "@/lib/gpi/url-state";
+
+function compactCount(value: number): string {
+  const abs = Math.abs(value);
+  const sign = value < 0 ? "−" : "";
+  if (abs >= 1_000_000_000) return `${sign}${(abs / 1_000_000_000).toFixed(1)}B`;
+  if (abs >= 1_000_000) return `${sign}${(abs / 1_000_000).toFixed(1)}M`;
+  if (abs >= 10_000) return `${sign}${(abs / 1_000).toFixed(1)}k`;
+  return `${sign}${Math.round(abs).toLocaleString("en-US")}`;
+}
 
 export function SeriesTicker() {
   const href = useRouterState({ select: (state) => state.location.href });
   const navigate = useNavigate();
   const search = parsePageSearch(Object.fromEntries(new URLSearchParams(href.split("?")[1] ?? "")));
   const year = dateYear(search.date) ?? new Date().getUTCFullYear();
+  const daily = !search.date || isDailyDate(search.date);
   const focus = countryList(search.country)[0] ?? "";
   const country = focus ? countryByCode(focus) : undefined;
 
@@ -25,9 +34,12 @@ export function SeriesTicker() {
     <div className="series-ticker" aria-label="Series">
       {coverage().map((row) => {
         const indicator = indicatorByCode(row.code);
-        const reading = focus ? valueAt(row.code, focus, year) : null;
-        const span = focus ? countrySpan(row.code, focus) : null;
+        const carryForward = daily || year > row.maxYear;
+        const reading = contextReading(row.code, focus || null, year, carryForward);
         const pressed = search.series === row.code;
+        const valueText = reading
+          ? `${indicator.code === "population" || indicator.unit === "people" || indicator.unit === "deaths" ? compactCount(reading.value) : formatValue(reading.value, indicator)}, ${reading.year}`
+          : "No available data";
         return (
           <button
             key={row.code}
@@ -37,11 +49,8 @@ export function SeriesTicker() {
             onClick={() => choose(row.code)}
           >
             <span className="ticker-name">{indicator.short}</span>
-            <span className="ticker-value">{reading === null ? "No available data" : formatWithUnit(reading, indicator)}</span>
-            <span className="ticker-meta">
-              {country ? country.name : "All countries"}
-              {span ? ` · ${span.minYear}–${span.maxYear}` : ""}
-            </span>
+            <span className="ticker-value">{valueText}</span>
+            <span className="ticker-meta">{country ? country.name : "World"}</span>
           </button>
         );
       })}
