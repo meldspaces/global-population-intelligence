@@ -1,0 +1,221 @@
+{
+  "date": "2026-12-04",
+  "signals": [
+    {
+      "slug": "yoon-sentence",
+      "name": "A court cut Yoon Suk Yeol's sentence to 23 years.",
+      "posts": 25,
+      "engagements": 1292,
+      "score": 100,
+      "terms": [
+        "Court",
+        "Years",
+        "Yoon",
+        "Former",
+        "North",
+        "Korea",
+        "Sentence",
+        "Prison"
+      ],
+      "sampleUrls": [
+        "https://x.com/JuanOSavin107/status/2128743888752136625",
+        "https://x.com/YetAgainKR/status/2128844130386346298",
+        "https://x.com/XHNews/status/2128763677390307338",
+        "https://x.com/CGTNOfficial/status/2128753871652876695",
+        "https://x.com/China_Fact/status/2128783464803819540",
+        "https://x.com/TruthInKorea/status/2128873948792471870",
+        "https://x.com/ChinaDaily/status/2128769266719822219",
+        "https://x.com/KFP_Factory/status/2128811265384661063"
+      ]
+    },
+    {
+      "slug": "papua-unrest",
+      "name": "Clashes in Papua killed at least 17 people.",
+      "posts": 25,
+      "engagements": 421,
+      "score": 87,
+      "terms": [
+        "Papua",
+        "Indonesia",
+        "Killed",
+        "Police",
+        "Riots",
+        "Unrest",
+        "Independence",
+        "Region"
+      ],
+      "sampleUrls": [
+        "https://x.com/VeronicaKoman/status/2128746412666212494",
+        "https://x.com/JasADRxquisites/status/2128875462050857030",
+        "https://x.com/PlasticGirl1776/status/2128883697466184110",
+        "https://x.com/ivyasaa/status/2128841646737604990",
+        "https://x.com/grok/status/2128700343412310463",
+        "https://x.com/TippInsightsHQ/status/2128848043906945092",
+        "https://x.com/grok/status/2128823823109595299",
+        "https://x.com/DesiEventWatch/status/2128641250978852894"
+      ]
+    },
+    {
+      "slug": "austria-conscription",
+      "name": "Austria lengthened compulsory military service to nine months.",
+      "posts": 19,
+      "engagements": 330,
+      "score": 83,
+      "terms": [
+        "months",
+        "Austria",
+        "military",
+        "service",
+        "compulsory",
+        "nine",
+        "extend",
+        "conscription"
+      ],
+      "sampleUrls": [
+        "https://x.com/Reuters/status/2128923596814782632",
+        "https://x.com/Reuters/status/2128985235463299299",
+        "https://x.com/defense_news/status/2128898578793771073",
+        "https://x.com/DubLoony/status/2128925949874090345",
+        "https://x.com/A_Sovereignty/status/2128928773605069200",
+        "https://x.com/ReutersWorld/status/2128907261275758857",
+        "https://x.com/straits_times/status/2128847302332748028",
+        "https://x.com/Moshe743/status/2128990193080320305"
+      ]
+    },
+    {
+      "slug": "myanmar-icj-protests",
+      "name": "Nationalists in Myanmar protested an ICJ genocide ruling.",
+      "posts": 24,
+      "engagements": 303,
+      "score": 83,
+      "terms": [
+        "ICJ",
+        "Myanmar",
+        "Genocide",
+        "Rohingya",
+        "Ruling",
+        "Hamas",
+        "intent"
+      ],
+      "sampleUrls": [
+        "https://x.com/nslwin/status/2128847800674783522",
+        "https://x.com/Myanmar_Now_Eng/status/2128754701017710823",
+        "https://x.com/ArakanBaynews/status/2128880399334162758",
+        "https://x.com/MoeSatKhinn/status/2128823807167373636",
+        "https://x.com/prachatai_en/status/2128780971382304827",
+        "https://x.com/MoeSatKhinn/status/2128706931175084154",
+        "https://x.com/ViewsofMM22/status/2128789215072883188",
+        "https://x.com/NCIRGPASB/status/2128838518592176185"
+      ]
+    },
+    {
+      "slug": "sarov-accident",
+      "name": "Five people were killed at a Russian nuclear research center.",
+      "posts": 25,
+      "engagements": 129,
+      "score": 74,
+      "terms": [
+        "Nuclear",
+        "Research",
+        "Five",
+        "Sarov",
+        "KILLED",
+        "EXPLOSION",
+        "RUSSIA'S",
+        "CENTER"
+      ],
+      "sampleUrls": [
+        "https://x.com/dmoritz08151/status/2128860449403793600",
+        "https://x.com/IGR_Media/status/2128793629225550283",
+        "https://x.com/BrianMcDonaldIE/status/2128812302551929088",
+        "https://x.com/CollinxMario/status/2128875656662438343",
+        "https://x.com/WasiuddinSiddi1/status/2128774636045471764",
+        "https://x.com/BBucky2u/status/2128989124187287566",
+        "https://x.com/Oct7NeverForget/status/2128997374764728727",
+        "https://x.com/JohnTheMainGuy1/status/2128828872028303729"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "yoon-sentence",
+      "url": "https://x.com/JuanOSavin107/status/2128743888752136625",
+      "postId": "2128743888752136625",
+      "handle": "JuanOSavin107",
+      "engagements": 1027,
+      "postedAt": "2026-12-04T06:51:07Z"
+    },
+    {
+      "slug": "papua-unrest",
+      "url": "https://x.com/VeronicaKoman/status/2128746412666212494",
+      "postId": "2128746412666212494",
+      "handle": "VeronicaKoman",
+      "engagements": 374,
+      "postedAt": "2026-12-04T07:01:09Z"
+    },
+    {
+      "slug": "myanmar-icj-protests",
+      "url": "https://x.com/nslwin/status/2128847800674783522",
+      "postId": "2128847800674783522",
+      "handle": "nslwin",
+      "engagements": 196,
+      "postedAt": "2026-12-04T13:44:02Z"
+    },
+    {
+      "slug": "austria-conscription",
+      "url": "https://x.com/Reuters/status/2128923596814782632",
+      "postId": "2128923596814782632",
+      "handle": "Reuters",
+      "engagements": 161,
+      "postedAt": "2026-12-04T18:45:13Z"
+    },
+    {
+      "slug": "yoon-sentence",
+      "url": "https://x.com/YetAgainKR/status/2128844130386346298",
+      "postId": "2128844130386346298",
+      "handle": "YetAgainKR",
+      "engagements": 88,
+      "postedAt": "2026-12-04T13:29:27Z"
+    },
+    {
+      "slug": "yoon-sentence",
+      "url": "https://x.com/XHNews/status/2128763677390307338",
+      "postId": "2128763677390307338",
+      "handle": "XHNews",
+      "engagements": 68,
+      "postedAt": "2026-12-04T08:09:45Z"
+    },
+    {
+      "slug": "austria-conscription",
+      "url": "https://x.com/Reuters/status/2128985235463299299",
+      "postId": "2128985235463299299",
+      "handle": "Reuters",
+      "engagements": 62,
+      "postedAt": "2026-12-04T22:50:09Z"
+    },
+    {
+      "slug": "sarov-accident",
+      "url": "https://x.com/dmoritz08151/status/2128860449403793600",
+      "postId": "2128860449403793600",
+      "handle": "dmoritz08151",
+      "engagements": 50,
+      "postedAt": "2026-12-04T14:34:18Z"
+    },
+    {
+      "slug": "myanmar-icj-protests",
+      "url": "https://x.com/Myanmar_Now_Eng/status/2128754701017710823",
+      "postId": "2128754701017710823",
+      "handle": "Myanmar_Now_Eng",
+      "engagements": 40,
+      "postedAt": "2026-12-04T07:34:05Z"
+    },
+    {
+      "slug": "papua-unrest",
+      "url": "https://x.com/JasADRxquisites/status/2128875462050857030",
+      "postId": "2128875462050857030",
+      "handle": "JasADRxquisites",
+      "engagements": 39,
+      "postedAt": "2026-12-04T15:33:57Z"
+    }
+  ]
+}
