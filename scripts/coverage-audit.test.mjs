@@ -37,4 +37,11 @@ test("the shipped warehouse has no invalid cells", async () => {
   const calories = report.series.find((row) => row.code === "calorie_supply");
   assert.ok(calories.historicalBeforeModern > 0);
   assert.equal(calories.latestYear, 2024);
+  const population = report.series.find((row) => row.code === "population");
+  assert.equal(population.yearsCovered, 97);
+  assert.equal(population.projectionYears, 3);
+  assert.equal(population.latestYear, 2026);
+  const life = report.series.find((row) => row.code === "life_expectancy");
+  assert.equal(life.yearsCovered, 94);
+  assert.equal(life.latestYear, 2023);
 });

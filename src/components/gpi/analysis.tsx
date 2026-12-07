@@ -3,6 +3,7 @@ import {
   formatWithUnit,
   indicatorByCode,
   isPreliminary,
+  isProjection,
   priorPoint,
   valueAt,
   yearSummary,
@@ -48,6 +49,7 @@ function Stat({ block }: { block: AnalysisBlock }) {
     return (
       <p className="stat-line">
         {block.year}
+        {isProjection(block.series, block.year) ? " (projection)" : ""}
         {isPreliminary(block.series, block.year) ? " (preliminary)" : ""}:{warm}
       </p>
     );
@@ -72,6 +74,7 @@ function Stat({ block }: { block: AnalysisBlock }) {
     return (
       <p className="stat-line">
         {name}, {block.year}
+        {isProjection(block.series, block.year) ? " (projection)" : ""}
         {isPreliminary(block.series, block.year) ? " (preliminary)" : ""}: {formatWithUnit(value, indicator)}
         {prior ? `. Prior observation ${formatWithUnit(prior.value, indicator)} in ${prior.year}.` : "."}
       </p>

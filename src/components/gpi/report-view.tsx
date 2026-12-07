@@ -12,6 +12,7 @@ import {
   formatWithUnit,
   indicatorByCode,
   isPreliminary,
+  isProjection,
   overlayFor,
   ranking,
   sourcesForCountry,
@@ -120,6 +121,7 @@ export function ReportView({
         <label className="year-control">
           <span>
             Year {viewYear}
+            {viewYear === clampedYear && isProjection(code, viewYear) ? " · projection" : ""}
             {viewYear === clampedYear && isPreliminary(code, viewYear) ? " · preliminary" : ""}
             {viewYear !== clampedYear ? " · No available data" : ""}
             {" · "}

@@ -115,13 +115,13 @@ try {
     for (const [iso3, points] of Object.entries(byCountry)) {
       const locationId = locationIds.get(iso3);
       if (!locationId) continue;
-      for (const [year, value] of points) {
+      for (const [year, value, flag] of points) {
         if (typeof value !== "number" || Number.isNaN(value)) continue;
         years.push(year);
         locationKeys.push(locationId);
         indicatorKeys.push(indicator.id);
         values.push(value);
-        estimates.push(code === "conflict_deaths" && year >= 2026);
+        estimates.push(flag === 1 || (code === "conflict_deaths" && year >= 2026));
         sources.push(indicator.sourceId);
       }
     }

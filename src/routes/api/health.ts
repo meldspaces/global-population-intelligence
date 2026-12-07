@@ -11,6 +11,7 @@ const coverage = auditWarehouse(warehouse).series.map((row) => ({
   latestYear: row.latestYear,
   invalid: row.invalid,
   historicalBeforeModern: row.historicalBeforeModern,
+  projectionYears: row.projectionYears,
   daily: row.daily,
 }));
 

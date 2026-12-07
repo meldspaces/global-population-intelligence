@@ -17,8 +17,8 @@ export const SERIES_RULES = {
   food_insecurity: { modernStart: 2015, unit: [0, 100], daily: false, publisher: "FAO via Our World in Data" },
   refugee_asylum: { modernStart: 1951, unit: [0, 50_000_000], daily: false, publisher: "UNHCR via Our World in Data" },
   refugee_origin: { modernStart: 1960, unit: [0, 50_000_000], daily: false, publisher: "UNHCR via Our World in Data" },
-  population: { modernStart: 1950, unit: [1, 2_000_000_000], daily: false, publisher: "UN WPP via Our World in Data" },
-  life_expectancy: { modernStart: 1950, unit: [10, 100], daily: false, publisher: "UN WPP via Our World in Data" },
+  population: { modernStart: 1950, historicalFrom: 1930, unit: [1, 2_000_000_000], daily: false, publisher: "UN WPP via Our World in Data" },
+  life_expectancy: { modernStart: 1950, historicalFrom: 1930, unit: [10, 100], daily: false, publisher: "UN WPP via Our World in Data" },
 };
 
 export function daySpan(start, end) {
@@ -39,6 +39,7 @@ export function auditSeries(code, byCountry, rules) {
   let invalid = 0;
   let duplicates = 0;
   let historical = 0;
+  const projectionYears = new Set();
   const historicalExamples = [];
   const countries = {};
   for (const [iso, rows] of Object.entries(byCountry ?? {})) {
@@ -62,6 +63,7 @@ export function auditSeries(code, byCountry, rules) {
       }
       have.add(year);
       yearsPresent.add(year);
+      if (point?.[2] === 1) projectionYears.add(year);
       if (year < rule.modernStart && year >= (rule.historicalFrom ?? rule.modernStart)) {
         historical += 1;
         if (historicalExamples.length < 6) historicalExamples.push([iso, year]);
@@ -97,6 +99,7 @@ export function auditSeries(code, byCountry, rules) {
     historicalBeforeModern: historical,
     historicalExamples,
     latestYear: yearsPresent.size ? Math.max(...yearsPresent) : null,
+    projectionYears: projectionYears.size,
     countriesWithInternalGaps: Object.values(countries).filter((row) => row.missingInside > 0).length,
   };
 }

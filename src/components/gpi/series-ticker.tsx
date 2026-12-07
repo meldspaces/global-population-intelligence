@@ -37,8 +37,9 @@ export function SeriesTicker() {
         const carryForward = daily || year > row.maxYear;
         const reading = contextReading(row.code, focus || null, year, carryForward);
         const pressed = search.series === row.code;
+        const kind = reading?.kind === "projection" ? " projection" : reading?.kind === "preliminary" ? " preliminary" : "";
         const valueText = reading
-          ? `${indicator.code === "population" || indicator.unit === "people" || indicator.unit === "deaths" ? compactCount(reading.value) : formatValue(reading.value, indicator)}, ${reading.year}`
+          ? `${indicator.code === "population" || indicator.unit === "people" || indicator.unit === "deaths" ? compactCount(reading.value) : formatValue(reading.value, indicator)}, ${reading.year}${kind}`
           : "No available data";
         return (
           <button

@@ -26,6 +26,7 @@ import {
   parseIntegrity,
   parseMaintain,
   parseCoverage,
+  parseBackfill,
   selectTopics,
   suggestImprovements,
 } from "./daily-plan.mjs";
@@ -86,9 +87,11 @@ if (migrate.code === 0) {
   if (!backfill) await step("links", "scripts/enrich-links.mjs");
 }
 const coverageRun = await step("coverage", "scripts/coverage-audit.mjs");
+const backfillRun = await step("backfill", "scripts/backfill-published.mjs");
 
 const fileCheck = parseIntegrity(`${integrity.stdout}\n${integrity.stderr}`);
 const coverage = parseCoverage(`${coverageRun.stdout}\n${coverageRun.stderr}`);
+const backfill = parseBackfill(`${backfillRun.stdout}\n${backfillRun.stderr}`);
 const maintainAdded = parseMaintain(`${maintain.stdout}\n${maintain.stderr}`);
 const validationFailures = [...fileCheck.conflicts];
 if (fileCheck.corrupt > 0 && validationFailures.length === 0) {
@@ -241,6 +244,12 @@ if (coverage?.interest?.decemberMissing?.length) {
     `December interest files still missing: ${coverage.interest.decemberMissing.join(", ")}. Do not invent a day's topics.`,
   );
 }
+if (backfill?.ahead?.length) {
+  const cells = backfill.ahead.reduce((sum, row) => sum + row.cells, 0);
+  suggestions.unshift(
+    `Published files have ${cells} country-years that are not in the snapshot. The database insert count is ${backfill.inserted}. Do not interpolate the rest.`,
+  );
+}
 if (coverage?.annual?.series) {
   const open = coverage.annual.series
     .filter((row) => row.latestYear && row.latestYear < 2026)
@@ -302,6 +311,9 @@ if (database && migrate.code === 0 && !validationFailures.some((line) => line.st
 report.interest = reportInterest;
 report.briefs = briefs;
 report.duplicates = duplicates;
+report.backfill = backfill
+  ? { inserted: backfill.inserted, ahead: backfill.ahead, unfilled: backfill.unfilled, errors: backfill.errors }
+  : null;
 report.coverage = coverage
   ? {
       invalid: coverage.invalid,

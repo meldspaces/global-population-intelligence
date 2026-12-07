@@ -19,7 +19,7 @@ export type Indicator = {
 };
 
 export type Country = { iso3: string; name: string; mapped: boolean };
-export type Point = [number, number];
+export type Point = [number, number, ...number[]];
 
 type Warehouse = {
   compiledAt: string;
@@ -47,6 +47,7 @@ type SeriesIndex = {
   byIso: Map<string, Map<number, number>>;
   ordered: Map<string, Point[]>;
   yearCounts: Map<number, number>;
+  projectionYears: Set<number>;
   points: number;
   countries: number;
   minYear: number;
@@ -57,14 +58,16 @@ function indexSeries(raw: Record<string, Point[]> | undefined): SeriesIndex {
   const byIso = new Map<string, Map<number, number>>();
   const ordered = new Map<string, Point[]>();
   const yearCounts = new Map<number, number>();
+  const projectionYears = new Set<number>();
   let points = 0;
   let minYear = Infinity;
   let maxYear = -Infinity;
   for (const [iso, pts] of Object.entries(raw ?? {})) {
     const map = new Map<number, number>();
-    for (const [year, value] of pts) {
+    for (const [year, value, flag] of pts) {
       map.set(year, value);
       yearCounts.set(year, (yearCounts.get(year) ?? 0) + 1);
+      if (flag === 1) projectionYears.add(year);
       points += 1;
       if (year < minYear) minYear = year;
       if (year > maxYear) maxYear = year;
@@ -76,6 +79,7 @@ function indexSeries(raw: Record<string, Point[]> | undefined): SeriesIndex {
     byIso,
     ordered,
     yearCounts,
+    projectionYears,
     points,
     countries: byIso.size,
     minYear: Number.isFinite(minYear) ? minYear : 0,
@@ -107,6 +111,11 @@ export function countryByCode(iso3: string): Country | undefined {
 
 export function isPreliminary(code: string, year: number): boolean {
   return (PRELIMINARY[code] ?? []).includes(year);
+}
+
+/** UN WPP years stored from the projection column, not from a measured total. */
+export function isProjection(code: string, year: number): boolean {
+  return indexes[code]?.projectionYears.has(year) ?? false;
 }
 
 export function coverage(): Coverage[] {
@@ -152,7 +161,13 @@ const SUMMED = new Set([
   "population",
 ]);
 
-export type ContextReading = { value: number; year: number };
+export type ContextReading = { value: number; year: number; kind?: "projection" | "preliminary" };
+
+function readingKind(code: string, year: number): ContextReading["kind"] {
+  if (isProjection(code, year)) return "projection";
+  if (isPreliminary(code, year)) return "preliminary";
+  return undefined;
+}
 
 /** Latest country-year at or before `year`, or the exact year when carryForward is false. */
 export function contextReading(
@@ -167,11 +182,13 @@ export function contextReading(
     const points = index.ordered.get(iso3) ?? [];
     if (!carryForward) {
       const value = index.byIso.get(iso3)?.get(year);
-      return value === undefined ? null : { value, year };
+      return value === undefined ? null : { value, year, kind: readingKind(code, year) };
     }
     let found: ContextReading | null = null;
     for (const [pointYear, value] of points) {
-      if (pointYear <= year && (found === null || pointYear > found.year)) found = { value, year: pointYear };
+      if (pointYear <= year && (found === null || pointYear > found.year)) {
+        found = { value, year: pointYear, kind: readingKind(code, pointYear) };
+      }
     }
     return found;
   }
@@ -187,7 +204,7 @@ export function contextReading(
     count += 1;
   }
   if (!count) return null;
-  return { value: SUMMED.has(code) ? total : total / count, year: chosen };
+  return { value: SUMMED.has(code) ? total : total / count, year: chosen, kind: readingKind(code, chosen) };
 }
 
 export function priorPoint(

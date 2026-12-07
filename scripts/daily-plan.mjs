@@ -133,6 +133,16 @@ export function buildRunReport({
   };
 }
 
+export function parseBackfill(text) {
+  const match = String(text).match(/--- backfill ---\n([\s\S]*?)\n--- end backfill ---/);
+  if (!match) return null;
+  try {
+    return JSON.parse(match[1]);
+  } catch {
+    return null;
+  }
+}
+
 export function parseCoverage(text) {
   const source = String(text);
   const match = source.match(/--- coverage ---\n([\s\S]*?)\n--- end coverage ---/);

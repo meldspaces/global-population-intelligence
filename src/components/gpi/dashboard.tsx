@@ -10,6 +10,7 @@ import {
   indicatorByCode,
   INDICATORS,
   isPreliminary,
+  isProjection,
   peakCountries,
   ranking,
   type ChartMode,
@@ -140,6 +141,7 @@ export function Dashboard({
         <label className="year-control">
           <span>
             Year {viewYear}
+            {viewYear === clampedYear && isProjection(code, viewYear) ? " · projection" : ""}
             {viewYear === clampedYear && isPreliminary(code, viewYear) ? " · preliminary" : ""}
             {viewYear !== clampedYear ? " · No available data" : ""}
           </span>

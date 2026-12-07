@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { contextReading } from "./model.ts";
 
-type Point = [number, number];
+type Point = [number, number, ...number[]];
 type Warehouse = {
   indicators: { code: string }[];
   series: Record<string, Record<string, Point[]>>;
@@ -43,15 +43,19 @@ test("United States has a 2020 row for every indicator, including an explicit co
   assert.equal(conflict?.[1], 0);
 });
 
-test("population and life expectancy are published country-year tables from 1950", () => {
+test("population and life expectancy keep the published 2023 row and the 1930 file years", () => {
   for (const code of ["population", "life_expectancy"] as const) {
     const series = warehouse.series[code];
     assert.ok(series, code);
     assert.ok(Object.keys(series).length >= 150, code);
     const usa = (series.USA ?? []).find((point) => point[0] === 2023);
     assert.ok(usa && usa[1] > 0, `${code} USA 2023`);
-    assert.equal((series.USA ?? []).some((point) => point[0] < 1950), false);
+    assert.equal((series.USA ?? []).some((point) => point[0] === 1930), true);
   }
+  const projected = (warehouse.series.population.USA ?? []).find((point) => point[0] === 2026);
+  assert.equal(projected?.[1], 349035484);
+  assert.equal(projected?.[2], 1);
+  assert.equal((warehouse.series.life_expectancy.USA ?? []).some((point) => point[0] === 2026), false);
 });
 test("calorie supply gains published years and does not invent Palestine", () => {
   const sudan = warehouse.series.calorie_supply.SDN ?? [];
@@ -62,8 +66,9 @@ test("calorie supply gains published years and does not invent Palestine", () =>
 
 test("a news year uses the latest row at or before that year", () => {
   const population = contextReading("population", "USA", 2026, true);
-  assert.equal(population?.year, 2023);
-  assert.ok(population && population.value > 300_000_000);
+  assert.equal(population?.year, 2026);
+  assert.equal(population?.kind, "projection");
+  assert.equal(population?.value, 349035484);
   const calories = contextReading("calorie_supply", "AFG", 2026, true);
   assert.equal(calories?.year, 2024);
   assert.ok(calories && calories.value > 2000);
@@ -71,8 +76,13 @@ test("a news year uses the latest row at or before that year", () => {
   assert.equal(conflict?.year, 2026);
   assert.equal(conflict?.value, 743);
   assert.equal(contextReading("population", "USA", 2020, false)?.year, 2020);
-  assert.equal(contextReading("population", "USA", 2026, false), null);
+  assert.equal(contextReading("population", "USA", 2026, false)?.kind, "projection");
   const world = contextReading("population", null, 2026, true);
-  assert.equal(world?.year, 2023);
+  assert.equal(world?.year, 2026);
+  assert.equal(world?.kind, "projection");
   assert.ok(world && world.value > 8_000_000_000);
+  const history = contextReading("population", "USA", 2023, false);
+  assert.equal(history?.year, 2023);
+  assert.equal(history?.kind, undefined);
+  assert.equal(history?.value, 343477330);
 });
