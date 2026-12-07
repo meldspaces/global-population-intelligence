@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-28",
+  "articles": [
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://www.theguardian.com/world/2026/nov/28/medecins-sans-frontieres-staff-killed-gaza-israeli-strike",
+      "title": "Palestine battle deaths",
+      "summary": "Palestine battle deaths",
+      "publishedOn": "2026-11-28",
+      "create": false
+    },
+    {
+      "slug": "cop31-and-temperature",
+      "url": "https://www.reuters.com/world/asia-pacific/explosion-reported-school-afghanistan-official-says-2026-11-28/",
+      "title": "Cop31 and temperature",
+      "summary": "Cop31 and temperature",
+      "publishedOn": "2026-11-28",
+      "create": false
+    },
+    {
+      "slug": "dozens-masked-israeli-settlers-attack",
+      "url": "https://www.aa.com.tr/en/middle-east/israeli-occupiers-shoot-3-palestinians-seize-homes-in-west-bank-attacks/4141726",
+      "title": "Dozens of masked Israeli settlers attack and wound six Palestinians, assault several others, seize three homes, and destroy a building in Al-Mughayyir and Deir Jarir near Ramallah ",
+      "summary": "Dozens of masked Israeli settlers attack and wound six Palestinians, assault several others, seize three homes, and destroy a building in Al-Mughayyir and Deir Jarir near Ramallah in the West Bank. In a separate incident, five Palestinians are hospitalized after being beaten by Israeli settlers in Al-Malha and near Heb",
+      "publishedOn": "2026-11-28",
+      "create": true
+    },
+    {
+      "slug": "myanmar-military-carries-four-airstrikes",
+      "url": "https://www.afp.com/en/four-myanmar-airstrikes-3-days-leave-scores-dead",
+      "title": "Myanmar's military carries out four airstrikes over three days, killing more than 60 people in Mobye in Shan State, Rakhine State, and Magway Region, according to witnesses and the",
+      "summary": "Myanmar's military carries out four airstrikes over three days, killing more than 60 people in Mobye in Shan State, Rakhine State, and Magway Region, according to witnesses and the opposition National Unity Government.",
+      "publishedOn": "2026-11-28",
+      "create": true
+    },
+    {
+      "slug": "awami-league-clashes-police-bangladesh",
+      "url": "https://www.dhakatribune.com/bangladesh/nation/426033/vehicles-vandalised-in-blockade-attempt-on",
+      "title": "The Awami League clashes with police, the Bangladesh Nationalist Party (BNP), and Bangladesh Jamaat-e-Islami along the Dhaka–Chattogram Highway in Chauddagram Upazila, Comilla Dist",
+      "summary": "The Awami League clashes with police, the Bangladesh Nationalist Party (BNP), and Bangladesh Jamaat-e-Islami along the Dhaka–Chattogram Highway in Chauddagram Upazila, Comilla District, Bangladesh, vandalizing several vehicles and setting tires on fire, with police firing tear gas to disperse them.",
+      "publishedOn": "2026-11-28",
+      "create": true
+    },
+    {
+      "slug": "several-people-injured-clashes-between",
+      "url": "https://thefinancialexpress.com.bd/politics/al-men-clash-with-bnp-activists-in-bagerhat",
+      "title": "Several people are injured in clashes between the two groups in Mollahat Upazila, Bagerhat District, with police firing stun grenades to disperse them.",
+      "summary": "Several people are injured in clashes between the two groups in Mollahat Upazila, Bagerhat District, with police firing stun grenades to disperse them.",
+      "publishedOn": "2026-11-28",
+      "create": true
+    },
+    {
+      "slug": "unidentified-attackers-throw-petrol-bomb",
+      "url": "https://www.newagebd.net/post/law-order/324473/petrol-bomb-hurled-at-residence-of-ma-malek-mp-in-sylhet",
+      "title": "Unidentified attackers throw a petrol bomb onto the roof of BNP parliament member Mohammad Abdul Malek's residence in Dakshin Surma, Sylhet District.",
+      "summary": "Unidentified attackers throw a petrol bomb onto the roof of BNP parliament member Mohammad Abdul Malek's residence in Dakshin Surma, Sylhet District.",
+      "publishedOn": "2026-11-28",
+      "create": true
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://www.arabnews.com/middle-east/somali-pirates-hijack-uae-ship-off-yemen-coast-security-officials-3014353",
+      "title": "Six gunmen from Somalia hiding among refugees in Yemen hijack the Panama-flagged and United Arab Emirates-operated merchant vessel Marsa Virgo off Balhaf.",
+      "summary": "Six gunmen from Somalia hiding among refugees in Yemen hijack the Panama-flagged and United Arab Emirates-operated merchant vessel Marsa Virgo off Balhaf.",
+      "publishedOn": "2026-11-28",
+      "create": false
+    },
+    {
+      "slug": "explosives-belonging-mining-companies-explode",
+      "url": "https://apnews.com/article/afghanistan-school-explosion-843fe51fe82d739eab076b2fbd4d8eb0",
+      "title": "Explosives belonging to mining companies explode at a depot in Asadabad, Kunar Province, Afghanistan, killing ten students and wounding 110 more people at a nearby school.",
+      "summary": "Explosives belonging to mining companies explode at a depot in Asadabad, Kunar Province, Afghanistan, killing ten students and wounding 110 more people at a nearby school.",
+      "publishedOn": "2026-11-28",
+      "create": true
+    },
+    {
+      "slug": "nine-people-killed-more-injured",
+      "url": "https://www.reuters.com/world/americas/honduras-bus-crash-kills-least-9-injures-28-more-2026-11-29/",
+      "title": "Nine people are killed and 28 more injured after a bus crashes with another vehicle and falls into an abyss near Siguatepeque, Comayagua Department, Honduras.",
+      "summary": "Nine people are killed and 28 more injured after a bus crashes with another vehicle and falls into an abyss near Siguatepeque, Comayagua Department, Honduras.",
+      "publishedOn": "2026-11-28",
+      "create": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-01",
+  "articles": [
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://apnews.com/article/russia-ukraine-zelenskyy-kyiv-missile-drones-moscow-d5fbe5175ca3b5deb4baa7a6e61319d5",
+      "title": "An overnight Russian missile and drone attack on Kyiv, Ukraine, kills at least six people and wounds around 27. A Russian airstrike also destroys a bridge in Cherkasy.",
+      "summary": "An overnight Russian missile and drone attack on Kyiv, Ukraine, kills at least six people and wounds around 27. A Russian airstrike also destroys a bridge in Cherkasy.",
+      "publishedOn": "2026-12-01",
+      "create": false
+    },
+    {
+      "slug": "estonia-russia-border",
+      "url": "https://apnews.com/article/russia-ukraine-zelenskyy-kyiv-missile-drones-moscow-d5fbe5175ca3b5deb4baa7a6e61319d5",
+      "title": "An overnight Russian missile and drone attack on Kyiv, Ukraine, kills at least six people and wounds around 27. A Russian airstrike also destroys a bridge in Cherkasy.",
+      "summary": "An overnight Russian missile and drone attack on Kyiv, Ukraine, kills at least six people and wounds around 27. A Russian airstrike also destroys a bridge in Cherkasy.",
+      "publishedOn": "2026-12-01",
+      "create": false
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://www.justsecurity.org/166351/early-edition-december-1-2026/",
+      "title": "Palestine battle deaths",
+      "summary": "Palestine battle deaths",
+      "publishedOn": "2026-12-01",
+      "create": false
+    }
+  ]
+}

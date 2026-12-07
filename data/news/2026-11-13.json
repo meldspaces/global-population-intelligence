@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-13",
+  "articles": [
+    {
+      "slug": "iran-says-destroyed-early-warning",
+      "url": "https://www.turkiyetoday.com/region/irgc-claims-strike-on-us-early-warning-radar-in-bahrain-after-sirik-attack-3232293?s=1",
+      "title": "Iran says it has destroyed an early-warning radar in Bahrain as a retaliation for a United States strike on telecommunication infrastructure on Bandar Sirik in Hormozgan province.",
+      "summary": "Iran says it has destroyed an early-warning radar in Bahrain as a retaliation for a United States strike on telecommunication infrastructure on Bandar Sirik in Hormozgan province.",
+      "publishedOn": "2026-11-13",
+      "create": true
+    },
+    {
+      "slug": "twenty-people-killed-eleven-more",
+      "url": "https://www.aljazeera.com/news/2026/11/13/truck-and-bus-crash-in-indias-assam-state-kills-at-least-24-people",
+      "title": "Twenty-six people are killed and eleven more are injured in a vehicle collision in Golaghat, Assam, India.",
+      "summary": "Twenty-six people are killed and eleven more are injured in a vehicle collision in Golaghat, Assam, India.",
+      "publishedOn": "2026-11-13",
+      "create": true
+    },
+    {
+      "slug": "people-killed-five-more-injured",
+      "url": "https://english.news.cn/africa/20261113/75a689cf03b845409fd909fec59f84ba/c.html",
+      "title": "Six people are killed and five more injured after an under-construction building partially collapses in Nairobi, Kenya.",
+      "summary": "Six people are killed and five more injured after an under-construction building partially collapses in Nairobi, Kenya.",
+      "publishedOn": "2026-11-13",
+      "create": true
+    }
+  ]
+}

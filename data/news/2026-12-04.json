@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-04",
+  "articles": [
+    {
+      "slug": "papua-unrest",
+      "url": "https://www.aljazeera.com/news/2026/12/4/indonesian-police-report-at-least-62-people-killed-in-papua-unrest",
+      "title": "The casualty toll from the riots in Jayapura and Paniai Regency in Indonesia's Papua region increases to 62 people killed and 69 others injured.",
+      "summary": "The casualty toll from the riots in Jayapura and Paniai Regency in Indonesia's Papua region increases to 62 people killed and 69 others injured.",
+      "publishedOn": "2026-12-04",
+      "create": false
+    },
+    {
+      "slug": "yoon-sentence",
+      "url": "https://www.france24.com/en/live-news/20261204-south-korea-cuts-ex-president-s-jail-term-for-drone-flights-to-north-1",
+      "title": "Yoon sentence",
+      "summary": "Yoon sentence",
+      "publishedOn": "2026-12-04",
+      "create": false
+    },
+    {
+      "slug": "austria-conscription",
+      "url": "https://www.reuters.com/world/austria-extend-compulsory-military-service-nine-months-2026-12-04/",
+      "title": "Austria conscription",
+      "summary": "Austria conscription",
+      "publishedOn": "2026-12-04",
+      "create": false
+    },
+    {
+      "slug": "myanmar-icj-protests",
+      "url": "https://www.aljazeera.com/news/2026/12/4/nationalist-protesters-in-myanmar-rally-against-un-courts-genocide-ruling",
+      "title": "Myanmar icj protests",
+      "summary": "Myanmar icj protests",
+      "publishedOn": "2026-12-04",
+      "create": false
+    },
+    {
+      "slug": "sarov-accident",
+      "url": "https://www.nbcnews.com/world/russia/russian-nuclear-research-center-sarov-nizhny-novgorod-emergency-fire-rcna612771",
+      "title": "Five people are killed in an accident at the All-Russian Scientific Research Institute of Experimental Physics nuclear facility in Sarov, Nizhny Novgorod Oblast, Russia.",
+      "summary": "Five people are killed in an accident at the All-Russian Scientific Research Institute of Experimental Physics nuclear facility in Sarov, Nizhny Novgorod Oblast, Russia.",
+      "publishedOn": "2026-12-04",
+      "create": false
+    }
+  ]
+}

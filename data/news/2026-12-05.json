@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-05",
+  "articles": [
+    {
+      "slug": "reko-diq-attack",
+      "url": "https://www.bbc.com/news/articles/cm782xw1dw56o",
+      "title": "Balochistan Liberation Front gunmen open fire and take hostages at the Rikodiq Mine in Balochistan, Pakistan, killing eight people, including three foreigners, and wounding 14 more",
+      "summary": "Balochistan Liberation Front gunmen open fire and take hostages at the Rikodiq Mine in Balochistan, Pakistan, killing eight people, including three foreigners, and wounding 14 more. All the seven attackers and a soldier are also killed in the ensuing shootout.",
+      "publishedOn": "2026-12-05",
+      "create": false
+    },
+    {
+      "slug": "fort-hood-execution",
+      "url": "https://www.bbc.com/news/articles/cv8e0507432jo/",
+      "title": "Nidal Hasan is executed by a United States Army firing squad for his perpetration of a mass shooting at Fort Hood near Killeen, Texas, U.S., which killed 13 people and injured 32 o",
+      "summary": "Nidal Hasan is executed by a United States Army firing squad for his perpetration of a mass shooting at Fort Hood near Killeen, Texas, U.S., which killed 13 people and injured 32 others.",
+      "publishedOn": "2026-12-05",
+      "create": false
+    },
+    {
+      "slug": "nauru-fiji-hiv",
+      "url": "https://www.afp.com/en/nauru-imposes-mandatory-hiv-testing-travellers-fiji",
+      "title": "Nauru fiji hiv",
+      "summary": "Nauru fiji hiv",
+      "publishedOn": "2026-12-05",
+      "create": false
+    },
+    {
+      "slug": "gambia-election",
+      "url": "https://apnews.com/article/gambia-president-election-marbles-83fafad617e61a00124e8229472a4306",
+      "title": "Gambia election",
+      "summary": "Gambia election",
+      "publishedOn": "2026-12-05",
+      "create": false
+    },
+    {
+      "slug": "abu-dhabi-grand-prix",
+      "url": "https://www.roadandtrack.com/news/a74619906/isack-hadjar-first-f1-pole-abu-dhabi/",
+      "title": "Abu dhabi grand prix",
+      "summary": "Abu dhabi grand prix",
+      "publishedOn": "2026-12-05",
+      "create": false
+    }
+  ]
+}

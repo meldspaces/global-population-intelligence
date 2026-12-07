@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-30",
+  "articles": [
+    {
+      "slug": "spain-election",
+      "url": "https://www.aa.com.tr/en/world/morning-briefing-nov-30-2026/4142481",
+      "title": "Spain election",
+      "summary": "Spain election",
+      "publishedOn": "2026-11-30",
+      "create": false
+    },
+    {
+      "slug": "alaska-earthquake",
+      "url": "https://www.aa.com.tr/en/world/morning-briefing-nov-30-2026/4142481",
+      "title": "Alaska earthquake",
+      "summary": "Alaska earthquake",
+      "publishedOn": "2026-11-30",
+      "create": false
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://www.france24.com/en/live-news/20261130-gaza-authorities-say-israeli-strikes-kill-three-including-girl",
+      "title": "Gaza's civil defence agency reports that Israeli shelling killed a woman and her three-year-old daughter in Khan Yunis, Palestine, while a separate Israeli drone strike killed a 14",
+      "summary": "Gaza's civil defence agency reports that Israeli shelling killed a woman and her three-year-old daughter in Khan Yunis, Palestine, while a separate Israeli drone strike killed a 14-year-old in Az-Zawayda, Deir al-Balah Governorate.",
+      "publishedOn": "2026-11-30",
+      "create": false
+    },
+    {
+      "slug": "houthi-asir-attack",
+      "url": "https://www.france24.com/en/live-news/20261201-houthi-strike-kills-60-yemeni-soldiers-across-saudi-border-yemeni-military-sources-to-afp",
+      "title": "A Houthi missile attack on a Yemeni military unit in Asir, Saudi Arabia, kills 60 soldiers and injures more than 150 others.",
+      "summary": "A Houthi missile attack on a Yemeni military unit in Asir, Saudi Arabia, kills 60 soldiers and injures more than 150 others.",
+      "publishedOn": "2026-11-30",
+      "create": false
+    },
+    {
+      "slug": "people-killed-american-airstrike-against",
+      "url": "https://apnews.com/article/trump-cartels-boat-strikes-caribbean-5cf921063b8ed2273810e115c97bbae1",
+      "title": "Six people are killed in an American airstrike against an alleged drug boat in the Caribbean Sea, bringing the total number of people killed since the strikes began to 246.",
+      "summary": "Six people are killed in an American airstrike against an alleged drug boat in the Caribbean Sea, bringing the total number of people killed since the strikes began to 246.",
+      "publishedOn": "2026-11-30",
+      "create": true
+    },
+    {
+      "slug": "between-houses-government-shelter-project",
+      "url": "https://en.prothomalo.com/bangladesh/crime-and-law/t9atfkbjfv",
+      "title": "Between 20 and 25 houses in a government shelter project and multiple shops are vandalised, looted, and set on fire in Rangabali Upazila, Patuakhali District, Bangladesh, following",
+      "summary": "Between 20 and 25 houses in a government shelter project and multiple shops are vandalised, looted, and set on fire in Rangabali Upazila, Patuakhali District, Bangladesh, following clashes between the Bangladesh Nationalist Party and the Awami League, during which a union parishad hall room is also burned.",
+      "publishedOn": "2026-11-30",
+      "create": true
+    },
+    {
+      "slug": "members-awami-league-hurl-petrol",
+      "url": "https://www.tbsnews.net/bangladesh/awami-league-activists-hurl-petrol-bombs-police-block-dhaka-ctg-highway-munshiganj",
+      "title": "Members of the Awami League hurl petrol bombs and crude bombs at police and block the Dhaka–Chattogram highway by felling trees in Gazaria Upazila, Munshiganj District, with police",
+      "summary": "Members of the Awami League hurl petrol bombs and crude bombs at police and block the Dhaka–Chattogram highway by felling trees in Gazaria Upazila, Munshiganj District, with police firing shotgun rounds to disperse them.",
+      "publishedOn": "2026-11-30",
+      "create": true
+    },
+    {
+      "slug": "twenty-people-killed-others-injured",
+      "url": "https://english.news.cn/20261130/4d19a88ef79b423cac86c23111931ebb/c.html",
+      "title": "Twenty-six people are killed and 12 others are injured in a head-on collision between a bus and a dumpster truck in Satna district, Madhya Pradesh, India.",
+      "summary": "Twenty-six people are killed and 12 others are injured in a head-on collision between a bus and a dumpster truck in Satna district, Madhya Pradesh, India.",
+      "publishedOn": "2026-11-30",
+      "create": true
+    },
+    {
+      "slug": "duterte-icc-trial",
+      "url": "https://www.abs-cbn.com/news/nation/2026/11/30/duterte-pleads-not-guilty-at-start-of-icc-trial-1719",
+      "title": "The International Criminal Court begins the trial of Rodrigo Duterte, the first former leader of an Asian nation to stand trial before the court, on three counts of crimes against ",
+      "summary": "The International Criminal Court begins the trial of Rodrigo Duterte, the first former leader of an Asian nation to stand trial before the court, on three counts of crimes against humanity stemming from his war on drugs as Davao City mayor and later as president of the Philippines.",
+      "publishedOn": "2026-11-30",
+      "create": false
+    },
+    {
+      "slug": "bolivia-orders-preventive-deployment-armed",
+      "url": "https://www.reuters.com/world/americas/bolivia-orders-military-deployment-nationwide-strikes-kick-off-2026-11-30/",
+      "title": "Bolivia orders a preventive deployment of its armed forces ahead of a nationwide indefinite general strike by several trade unions to protest a recent increase in diesel prices.",
+      "summary": "Bolivia orders a preventive deployment of its armed forces ahead of a nationwide indefinite general strike by several trade unions to protest a recent increase in diesel prices.",
+      "publishedOn": "2026-11-30",
+      "create": true
+    }
+  ]
+}

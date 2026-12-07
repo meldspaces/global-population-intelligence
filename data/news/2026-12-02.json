@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-02",
+  "articles": [
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://kyivindependent.com/russian-missile-strike-on-kharkiv-bus-station-kills-6-injures-13/",
+      "title": "A Russian cruise missile strikes a bus station during morning rush hour in Kharkiv, Ukraine, killing six people and wounding 13 others.",
+      "summary": "A Russian cruise missile strikes a bus station during morning rush hour in Kharkiv, Ukraine, killing six people and wounding 13 others.",
+      "publishedOn": "2026-12-02",
+      "create": false
+    },
+    {
+      "slug": "uae-sudan-talks",
+      "url": "https://www.reuters.com/world/middle-east/uae-withdraws-quad-grouping-set-up-end-war-sudan-2026-12-02/",
+      "title": "The United Arab Emirates withdraws from a four-nation peace effort to end the civil war in Sudan.",
+      "summary": "The United Arab Emirates withdraws from a four-nation peace effort to end the civil war in Sudan.",
+      "publishedOn": "2026-12-02",
+      "create": false
+    },
+    {
+      "slug": "papua-unrest",
+      "url": "https://apnews.com/article/indonesia-papua-military-separatist-insurgent-clashes-8db42b956da9c91183cb512b4b4fabbe",
+      "title": "At least 17 people, including six children and a police officer, are killed and dozens are injured in arson attacks and clashes across Jayapura and Paniai Regency in Indonesia's Pa",
+      "summary": "At least 17 people, including six children and a police officer, are killed and dozens are injured in arson attacks and clashes across Jayapura and Paniai Regency in Indonesia's Papua region.",
+      "publishedOn": "2026-12-02",
+      "create": false
+    },
+    {
+      "slug": "senegal-migrant-boat",
+      "url": "https://www.afp.com/en/more-100-feared-dead-migrant-boat-mauritania",
+      "title": "The International Organization for Migration reports that more than 100 migrants are presumed dead during a boat journey from Senegal to Mauritania, with survivors describing sever",
+      "summary": "The International Organization for Migration reports that more than 100 migrants are presumed dead during a boat journey from Senegal to Mauritania, with survivors describing severe food and water shortages.",
+      "publishedOn": "2026-12-02",
+      "create": false
+    }
+  ]
+}

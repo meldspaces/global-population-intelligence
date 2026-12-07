@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-01",
+  "articles": [
+    {
+      "slug": "five-civil-police-officers-killed",
+      "url": "https://www.aljazeera.com/news/2026/11/1/at-least-eight-palestinians-killed-in-israeli-attacks-across-gaza",
+      "title": "Five civil police officers are killed in an Israeli airstrike in al-Mawasi, Rafah, Gaza Strip. Separately, three more Palestinians, including a four-year-old child, are killed in a",
+      "summary": "Five civil police officers are killed in an Israeli airstrike in al-Mawasi, Rafah, Gaza Strip. Separately, three more Palestinians, including a four-year-old child, are killed in an airstrike on a building in Gaza City.",
+      "publishedOn": "2026-11-01",
+      "create": true
+    },
+    {
+      "slug": "nine-people-killed-learjet-business",
+      "url": "https://www.reuters.com/business/aerospace-defense/nine-people-dead-learjet-crash-south-florida-officials-say-2026-11-01/",
+      "title": "Nine people are killed after a Learjet 60 business jet bound for The Bahamas crashes in Greenacres, Florida, United States.",
+      "summary": "Nine people are killed after a Learjet 60 business jet bound for The Bahamas crashes in Greenacres, Florida, United States.",
+      "publishedOn": "2026-11-01",
+      "create": true
+    },
+    {
+      "slug": "four-workers-killed-entering-food",
+      "url": "https://indianexpress.com/article/india/ujjain-hote-deaths-suffocation-cleaning-waste-chamber-10945636/?ref=archive_pg",
+      "title": "Four workers are killed after entering a food waste tank at a hotel in Ujjain, Madhya Pradesh, India.",
+      "summary": "Four workers are killed after entering a food waste tank at a hotel in Ujjain, Madhya Pradesh, India.",
+      "publishedOn": "2026-11-01",
+      "create": true
+    },
+    {
+      "slug": "least-people-including-police-personnel",
+      "url": "https://www.aljazeera.com/amp/video/newsfeed/2026/11/1/bangladesh-workers-clash-with-police-in-protests-over-low-pay",
+      "title": "At least 20 people, including 4 police personnel, are injured in clashes between police and ready-made garment workers in Mirpur, Dhaka over low pay and the rising cost of living. ",
+      "summary": "At least 20 people, including 4 police personnel, are injured in clashes between police and ready-made garment workers in Mirpur, Dhaka over low pay and the rising cost of living. In response, the government forms a wage board.",
+      "publishedOn": "2026-11-01",
+      "create": true
+    }
+  ]
+}

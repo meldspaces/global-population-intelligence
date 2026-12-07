@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-07",
+  "articles": [
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://www.magzter.com/stories/news/Time/THE-SILVER-LININGS-OF-AN-AGING-WORLD",
+      "title": "Aging world dependency",
+      "summary": "Aging world dependency",
+      "publishedOn": "2026-12-07",
+      "create": false
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://www.brookings.edu/articles/macroeconomic-implications-of-immigration-flows-2025-2028-december-2026-update/",
+      "title": "Us population shrink update",
+      "summary": "Us population shrink update",
+      "publishedOn": "2026-12-07",
+      "create": false
+    },
+    {
+      "slug": "moldova-population-shrink",
+      "url": "https://www.birthrate.io/population",
+      "title": "Moldova population shrink",
+      "summary": "Moldova population shrink",
+      "publishedOn": "2026-12-07",
+      "create": false
+    },
+    {
+      "slug": "china-old-age-dependency",
+      "url": "https://www.magzter.com/stories/news/Time/THE-SILVER-LININGS-OF-AN-AGING-WORLD",
+      "title": "China old age dependency",
+      "summary": "China old age dependency",
+      "publishedOn": "2026-12-07",
+      "create": false
+    },
+    {
+      "slug": "fertility-treatment-limits",
+      "url": "https://www.earth.com/science/why-better-fertility-treatment-will-not-be-enough-to-reverse-the-worlds-falling-birth-rates/",
+      "title": "Fertility treatment limits",
+      "summary": "Fertility treatment limits",
+      "publishedOn": "2026-12-07",
+      "create": false
+    }
+  ]
+}
