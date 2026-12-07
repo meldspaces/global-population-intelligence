@@ -63,6 +63,7 @@ function asText(value) {
 
 export const SORTS = ["interest", "recency", "coverage"];
 export const CHARTS = ["trend", "overlay", "scatter", "bars", "area"];
+export const MAPS = ["preview", "states"];
 export const COUNTRY_LIMIT = 10;
 
 export function countryList(raw) {
@@ -93,6 +94,7 @@ export function parsePageSearch(search) {
   const chart = CHARTS.includes(search?.chart) ? search.chart : null;
   const q = asText(search?.q)?.trim().slice(0, 80) || null;
   const series = normalizeTopic(asText(search?.series));
+  const map = MAPS.includes(search?.map) ? search.map : null;
   return {
     ...(countries.length ? { country: countries.join(",") } : {}),
     ...(date ? { date } : {}),
@@ -102,6 +104,7 @@ export function parsePageSearch(search) {
     ...(chart ? { chart } : {}),
     ...(series ? { series } : {}),
     ...(q ? { q } : {}),
+    ...(map ? { map } : {}),
   };
 }
 
@@ -116,6 +119,7 @@ export function pageHref(search) {
   if (search?.chart) params.set("chart", search.chart);
   if (search?.q) params.set("q", search.q);
   if (search?.series) params.set("series", search.series);
+  if (search?.map) params.set("map", search.map);
   const query = params.toString();
   return query ? `/?${query}` : "/";
 }

@@ -7,6 +7,7 @@ import {
   valueAt,
   yearSummary,
 } from "@/lib/gpi/model";
+import { publicSentence } from "@/lib/gpi/public-copy";
 import type { AnalysisBlock } from "@/lib/gpi/reports";
 
 export function sentimentFor(series: string, year: number): { label: string; method: string } {
@@ -96,8 +97,9 @@ export function Analysis({
     <div className="analysis">
       {asOf && (
         <p className="fine">
-          As of {asOf}. {finding ? finding : "No separate finding was stored for this date."}{" "}
-          {year ? `The figures under this follow ${year} in the annual table, not the news-cycle date.` : ""}
+          {asOf}
+          {publicSentence(finding) ? `. ${publicSentence(finding)}` : ""}
+          {year ? `. Figures for ${year}.` : ""}
         </p>
       )}
       {blocks.map((block, index) => {

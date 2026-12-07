@@ -5,7 +5,6 @@ import { DayTopic } from "@/components/gpi/day-topic";
 import { ReportView } from "@/components/gpi/report-view";
 import { Dashboard } from "@/components/gpi/dashboard";
 import { MapView } from "@/components/gpi/map-view";
-import { RunLog } from "@/components/gpi/run-log";
 import { SeriesIndex } from "@/components/gpi/series-index";
 import { TopicBoard } from "@/components/gpi/topic-board";
 import { TopicDeck } from "@/components/gpi/topic-deck";
@@ -15,7 +14,7 @@ import statesJson from "../../public/geo/us-states.json";
 import {
   getReport,
   getTopicDay,
-  listDayPosts,
+  listDayCopy,
   listRuns,
   listSeriesIndex,
   listTopicDay,
@@ -24,6 +23,7 @@ import {
   type ReportDetail,
   type TopicDayPage,
 } from "@/lib/gpi/reports";
+import { dayBrief, publicSentence } from "@/lib/gpi/public-copy";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 import {
   dateYear,
@@ -42,8 +42,9 @@ const emptyHome = {
   catalog: [],
   index: [],
   runs: [],
-  posts: [],
   warning: null as string | null,
+  copy: { day: null as string | null, topics: [] as { slug: string; summary: string }[] },
+  brief: null as string | null,
   detail: null as { topic: TopicDayPage | null; report: ReportDetail } | null,
   deck: [] as TopicDeckCard[],
 };
@@ -71,11 +72,11 @@ export const Route = createFileRoute("/")({
     try {
       const topics = await listTopicDay({ data: isDailyDate(deps.date) ? deps.date : null });
       const activeDay = deps.date ?? topics.day;
-      const [posts, index, runs, deck] = await Promise.all([
-        listDayPosts({ data: daily ? activeDay : null }).catch(() => []),
+      const [index, runs, deck, copy] = await Promise.all([
         listSeriesIndex().catch(() => []),
         listRuns().catch(() => []),
         listTopicDeck().catch(() => []),
+        isDailyDate(activeDay) ? listDayCopy({ data: activeDay }).catch(() => ({ day: null, topics: [] })) : Promise.resolve({ day: null, topics: [] }),
       ]);
       let detail: { topic: TopicDayPage | null; report: ReportDetail } | null = null;
       if (deps.topic && !INDICATORS.some((item) => item.code === deps.topic)) {
@@ -90,7 +91,8 @@ export const Route = createFileRoute("/")({
       const warning = topics.days.length
         ? null
         : "No recorded day is in the warehouse yet. The map and the tables stay empty until a day is stored.";
-      const value = { ...topics, index, runs, posts, warning, detail, today, deck };
+      const topicSummary = deps.topic ? copy.topics.find((item) => item.slug === deps.topic)?.summary ?? null : null;
+      const value = { ...topics, index, runs, warning, detail, today, deck, copy, brief: topicSummary || copy.day };
       if (pageCache.size > 48) {
         const oldest = [...pageCache.entries()].sort((a, b) => a[1].at - b[1].at)[0];
         if (oldest) pageCache.delete(oldest[0]);
@@ -112,7 +114,7 @@ export const Route = createFileRoute("/")({
     const search = match.search as PageSearch;
     const day = search.date ?? loaderData?.day;
     const label = loaderData?.detail?.report?.title || loaderData?.detail?.topic?.label;
-    const blurb = loaderData?.detail?.report?.dek || loaderData?.detail?.topic?.summary || loaderData?.detail?.topic?.factCheck;
+    const blurb = loaderData?.brief || loaderData?.detail?.report?.title || loaderData?.detail?.topic?.label;
     const url = `${SITE_URL}${pageHref(search)}`;
     const title = label && day
       ? `${label} · ${day} · ${SITE_NAME}`
@@ -242,6 +244,40 @@ function Home() {
         onScrub={scrubDate}
         onCommit={commitDate}
         onCountry={(iso) => go({ country: iso ?? undefined }, false)}
+        brief={
+          liveDate === activeDate
+            ? (search.topic
+                ? data.copy.topics.find((item) => item.slug === search.topic)?.summary || publicSentence(data.detail?.report.title)
+                : data.copy.day) || dayBrief(liveDate, railReports.map((report) => report.title))
+            : null
+        }
+        chips={[
+          ...countries.map((iso) => ({
+            key: iso,
+            label: countryByCode(iso)?.name ?? iso,
+            onRemove: () => go({ country: countries.filter((item) => item !== iso).join(",") || undefined }, false),
+          })),
+          ...(search.region ? [{ key: "region", label: search.region, onRemove: () => go({ region: undefined }, false) }] : []),
+          ...(search.topic ? [{ key: "topic", label: search.topic, onRemove: () => go({ topic: undefined }, false) }] : []),
+          ...(search.series ? [{ key: "series", label: search.series, onRemove: () => go({ series: undefined }, false) }] : []),
+          ...(search.chart ? [{ key: "chart", label: search.chart, onRemove: () => go({ chart: undefined }, false) }] : []),
+          ...(search.sort ? [{ key: "sort", label: search.sort, onRemove: () => go({ sort: undefined }, false) }] : []),
+          ...(search.q ? [{ key: "q", label: search.q, onRemove: () => go({ q: undefined }, false) }] : []),
+          ...(search.date ? [{ key: "date", label: search.date, onRemove: () => go({ date: undefined }, false) }] : []),
+          ...(search.map ? [{ key: "map", label: search.map === "states" ? "States" : "Preview", onRemove: () => go({ map: undefined }, false) }] : []),
+        ]}
+        flags={(countries.length
+          ? countries
+          : [
+              ...new Set(
+                (search.topic ? railReports.filter((report) => report.slug === search.topic) : railReports).flatMap((report) => {
+                  const card = data.deck.find((item) => item.slug === report.slug);
+                  const named = card?.countries.map((item) => item.iso3) ?? [];
+                  return named.length ? named : report.focusIso ? [report.focusIso] : [];
+                }),
+              ),
+            ]
+        ).map((iso) => ({ iso3: iso, name: countryByCode(iso)?.name ?? iso }))}
         afterRail={
           <>
             {daily && liveDate === activeDate && (
@@ -249,7 +285,6 @@ function Home() {
                 day={liveDate}
                 reports={railReports.filter((report) => countries.length === 0 || countries.includes(report.focusIso ?? ""))}
                 seriesCount={data.index.length}
-                run={data.runs[0]}
                 country={primary}
               />
             )}
@@ -273,14 +308,56 @@ function Home() {
       />
       <MapView
         wide
-        code={search.topic ? "" : seriesCode ?? ""}
+        code={!search.topic && seriesCode && !states ? seriesCode : ""}
         year={dateYear(liveDate) ?? 2024}
         focus={primary ?? ""}
-        selected={countries}
-        fitTo={search.topic ? countries : []}
-        activity={search.topic || seriesCode || states || liveDate !== activeDate ? undefined : railReports.map((report) => ({ iso3: report.focusIso ?? "", count: 1 })).filter((row) => row.iso3)}
+        selected={states && search.region?.startsWith("US-") ? [search.region] : countries}
+        fitTo={search.topic || countries.length ? (countries.length ? countries : railReports.flatMap((report) => (report.focusIso ? [report.focusIso] : []))) : []}
+        activity={
+          search.topic || seriesCode || states || liveDate !== activeDate
+            ? search.topic
+              ? data.deck
+                  .filter((card) => card.slug === search.topic)
+                  .flatMap((card) =>
+                    (card.countries.length ? card.countries : []).map((place) => ({
+                      iso3: place.iso3,
+                      count: place.mentions,
+                      score: card.rankScore,
+                    })),
+                  )
+              : undefined
+            : railReports.flatMap((report) => {
+                const card = data.deck.find((item) => item.slug === report.slug);
+                const places = card?.countries.length
+                  ? card.countries
+                  : report.focusIso
+                    ? [{ iso3: report.focusIso, mentions: 1 }]
+                    : [];
+                return places.map((place) => ({ iso3: place.iso3, count: place.mentions, score: card?.rankScore ?? report.priority }));
+              })
+        }
         asOf={daily ? liveDate : null}
         features={states ? stateFeatures : undefined}
+        clickMode={search.map === "states" ? "states" : "preview"}
+        onMode={(mode) => go({ map: mode }, false)}
+        places={railReports.reduce<Record<string, { name: string; summary: string; topics: { slug: string; title: string; href: string }[] }>>((bucket, report) => {
+          const card = data.deck.find((item) => item.slug === report.slug);
+          const named = card?.countries.map((item) => item.iso3) ?? [];
+          const isos = named.length ? named : report.focusIso ? [report.focusIso] : [];
+          for (const iso of isos) {
+            const current = bucket[iso] ?? { name: countryByCode(iso)?.name ?? iso, summary: "", topics: [] };
+            if (!current.topics.some((topic) => topic.slug === report.slug)) {
+              current.topics.push({
+                slug: report.slug,
+                title: publicSentence(report.tabLabel) ?? publicSentence(report.title) ?? report.slug,
+                href: pageHref({ ...search, date: liveDate, topic: report.slug, country: iso }),
+              });
+            }
+            current.summary = current.topics.map((topic) => topic.title).slice(0, 2).join(" ");
+            bucket[iso] = current;
+          }
+          return bucket;
+        }, {})}
         onSelect={toggleCountry}
       />
       {states && (
@@ -305,15 +382,9 @@ function Home() {
         onSearch={(next) => go(next, true)}
       />
       {data.detail && liveDate === activeDate && <TopicFacts report={data.detail.report} search={{ ...search, date: liveDate }} />}
-      {country && !daily && (
-        <p className="series-index fine">
-          {country.name} ({country.iso3}) in {liveDate}. The table below is the published series for that year.
-        </p>
-      )}
       <details className="warehouse-more" open={!daily}>
-        <summary>Series on file and daily runs</summary>
+        <summary>Series on file</summary>
         <SeriesIndex rows={data.index} />
-        <RunLog rows={data.runs} />
       </details>
       <Dashboard
         pinnedYear={dateYear(liveDate)}

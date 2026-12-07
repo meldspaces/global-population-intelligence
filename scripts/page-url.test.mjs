@@ -48,6 +48,9 @@ test("search params and old paths share one address", () => {
     "/?country=USA%2CITA&date=2026-12-07&topic=aging-world-dependency",
   );
   assert.equal(parsePageSearch({ region: "us-fl" }).region, "US-FL");
+  assert.equal(parsePageSearch({ map: "states" }).map, "states");
+  assert.equal(parsePageSearch({ map: "nope" }).map, undefined);
+  assert.equal(pageHref({ map: "preview", topic: "aging-world-dependency" }), "/?topic=aging-world-dependency&map=preview");
   assert.deepEqual(legacyPathToSearch("/days/2026-12-07/aging-world-dependency/ITA"), {
     country: "ITA",
     date: "2026-12-07",

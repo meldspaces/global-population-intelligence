@@ -246,6 +246,29 @@ export const listTopicDeck = createServerFn({ method: "GET" }).handler(async ():
   }));
 });
 
+export const listDayCopy = createServerFn({ method: "GET" })
+  .validator((day: string | null) => {
+    if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Bad day");
+    return day;
+  })
+  .handler(async ({ data: day }): Promise<{ day: string | null; topics: { slug: string; summary: string }[] }> => {
+    if (!day) return { day: null, topics: [] };
+    try {
+      const { getSql } = await import("@/lib/db");
+      const sql = await getSql();
+      const days = await sql<{ summary: string }>`select summary from day_briefs where observed_on = cast(${day} as date)`;
+      const topics = await sql<{ slug: string; summary: string }>`
+        select report_slug as slug, summary from topic_briefs where observed_on = cast(${day} as date)
+      `;
+      return {
+        day: days[0]?.summary ?? null,
+        topics: topics.map((row) => ({ slug: row.slug, summary: row.summary })),
+      };
+    } catch {
+      return { day: null, topics: [] };
+    }
+  });
+
 export const listSubdivisions = createServerFn({ method: "GET" }).handler(async () => {
   const { getSql } = await import("@/lib/db");
   const sql = await getSql();

@@ -2,8 +2,17 @@ import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import type { ReportCard } from "@/lib/gpi/reports";
 import { TopicIcon } from "@/components/gpi/topic-icon";
+import iso2 from "@/lib/gpi/iso2.json";
 import { countryByCode, searchCountries } from "@/lib/gpi/model";
 import { DateSlider } from "@/components/gpi/date-slider";
+
+const ISO3 = new Map(Object.entries(iso2 as Record<string, string>).map(([alpha2, alpha3]) => [alpha3, alpha2]));
+
+function flagEmoji(iso3: string): string {
+  const alpha2 = ISO3.get(iso3);
+  if (!alpha2) return iso3;
+  return [...alpha2.toUpperCase()].map((char) => String.fromCodePoint(127397 + char.charCodeAt(0))).join("");
+}
 import { isDailyDate, pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
 export function TopicBoard({
@@ -15,6 +24,9 @@ export function TopicBoard({
   onCommit,
   onCountry,
   hrefSearch,
+  brief,
+  chips,
+  flags,
   afterRail,
 }: {
   date: string | null;
@@ -25,6 +37,9 @@ export function TopicBoard({
   onCommit: (date: string) => void;
   onCountry: (iso: string | null) => void;
   hrefSearch: PageSearch;
+  brief?: string | null;
+  chips?: { key: string; label: string; onRemove: () => void }[];
+  flags?: { iso3: string; name: string }[];
   afterRail?: ReactNode;
 }) {
   const country = countryCode ? countryByCode(countryCode) : undefined;
@@ -46,9 +61,29 @@ export function TopicBoard({
           <img src="/brand/meld-logo-metallic.png" alt="" />
           Global Population Intelligence
         </h1>
-        <p className="lede">
-          The topics people are talking about, then the published statistics for the countries in those stories. A headline count is not copied into a table.
-        </p>
+        {brief && <p className="lede">{brief}</p>}
+        {!!chips?.length && (
+          <ul className="param-chips">
+            {chips.map((chip) => (
+              <li key={chip.key}>
+                <span>{chip.label}</span>
+                <button type="button" aria-label={`Remove ${chip.label}`} onClick={chip.onRemove}>
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        {!!flags?.length && (
+          <div className="flag-ribbon" aria-label="Countries">
+            {flags.map((flag) => (
+              <button key={flag.iso3} type="button" onClick={() => onCountry(flag.iso3)} title={flag.name}>
+                <span aria-hidden="true">{flagEmoji(flag.iso3)}</span>
+                <span className="sr-only">{flag.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </header>
       {marks.length > 0 && date && <DateSlider marks={marks} date={date} onScrub={onScrub} onCommit={onCommit} />}
       <label className="finder">
@@ -83,16 +118,6 @@ export function TopicBoard({
           ))}
         </ul>
       )}
-      {countryCode && country && (
-        <p className="fine">
-          {country.name} ({countryCode}). The address keeps this country. Clear the field to see every country again.
-        </p>
-      )}
-      {date && !daily && (
-        <p className="fine">
-          {date} is a statistical year, from 1930 through 2026. News topics are daily from November 2026.
-        </p>
-      )}
       {daily && tabs.length === 0 && (
         <p className="fine">No topic is recorded for this day{country ? ` in ${country.name}` : ""}.</p>
       )}
@@ -107,9 +132,6 @@ export function TopicBoard({
         </nav>
       )}
       {afterRail}
-      <p className="fine topic-note">
-        Each address carries the country, the date, and the topic. A year from 1930 to 2026 is annual. A day from November 2026 is that day's news. The same topic keeps its slug.
-      </p>
     </section>
   );
 }

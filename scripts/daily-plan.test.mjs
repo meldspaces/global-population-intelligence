@@ -82,6 +82,11 @@ test("run report repeats cleanly and records failures", () => {
   assert.deepEqual(again, report);
   assert.match(report.pipelineNote, /Validation failures: none/);
   assert.match(report.pipelineNote, /Suggested next improvement:/);
+  assert.ok(Array.isArray(report.cycle.dbChanges));
+  assert.ok(Array.isArray(report.cycle.bugfixes));
+  assert.deepEqual(report.cycle.uiAdjustments, []);
+  assert.ok(Array.isArray(report.cycle.sources));
+  assert.ok(Array.isArray(report.cycle.refreshed));
   assert.match(report.changes, /Aging/);
   assert.equal(report.topics.length, 1);
 });

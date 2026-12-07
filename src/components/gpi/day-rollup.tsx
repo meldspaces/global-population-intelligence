@@ -1,18 +1,17 @@
 import { Link } from "@tanstack/react-router";
-import type { ReportCard, RunReport } from "@/lib/gpi/reports";
+import type { ReportCard } from "@/lib/gpi/reports";
+import { publicSentence } from "@/lib/gpi/public-copy";
 import { pageHref } from "@/lib/gpi/url-state";
 
 export function DayRollup({
   day,
   reports,
   seriesCount,
-  run,
   country,
 }: {
   day: string | null;
   reports: ReportCard[];
   seriesCount: number;
-  run: RunReport | undefined;
   country?: string;
 }) {
   const countries = new Set(reports.map((report) => report.focusIso).filter(Boolean));
@@ -58,15 +57,10 @@ export function DayRollup({
       {lead && day ? (
         <p className="finding">
           <Link to={pageHref({ date: day, topic: lead.slug, ...(country ? { country } : {}) })}>{lead.title}</Link>{" "}
-          {lead.findingSummary ?? lead.dek}
+          {publicSentence(lead.findingSummary) ?? publicSentence(lead.dek)}
         </p>
       ) : (
         <p className="fine">No topic is stored for this day.</p>
-      )}
-      {run && (
-        <p className="fine">
-          Latest run {run.day}. {run.pipelineNote ?? run.gaps}
-        </p>
       )}
     </section>
   );

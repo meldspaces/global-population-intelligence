@@ -27,6 +27,7 @@ export type PageSearch = {
   chart?: string;
   series?: string;
   q?: string;
+  map?: string;
 };
 
 export function countryList(raw: string | null | undefined): string[] {

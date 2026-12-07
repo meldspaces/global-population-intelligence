@@ -71,4 +71,33 @@ The daily assistant writes the file. The app does not call X.
 
 `slug` or `name` is required. `score` is 0–100. When it is omitted, the pipeline derives one from posts and engagements. `sampleUrls` must be `https` URLs. Pass the file with `npm run gpi:daily -- --interest data/interest/2026-12-07.json`, or set `GPI_INTEREST_FILE`, or leave `data/interest/YYYY-MM-DD.json` in the working tree.
 
-A signal is stored only when it matches an existing topic slug. An unmatched name is reported and is not inserted as a new topic.
+A signal is stored only when it matches an existing topic slug. An unmatched name is reported and is not inserted as a new topic. A day with no file is marked `pending_x` in `day_flags`. A later file sets it to `ready`. The flag is not cleared back to pending once it is ready.
+
+## Snapshot before 0031
+
+Volume backup of the PostGIS service, taken before `0031_public_copy.sql`:
+
+- Name: `pre-0031-public-copy`
+- Id: `6bcf6faa-9f12-4ccd-946d-1d700c0263f6`
+- Taken: 2026-12-07T17:33:05Z
+- Size: 990 MB
+
+## 0031 public copy
+
+`migrations/0031_public_copy.sql` adds `day_briefs`, `topic_briefs`, `day_flags`, and `run_reports.cycle_report`. Existing rows stay. Rollback: `migrations/rollback/0031_public_copy.sql`.
+
+Assistant descriptions use this file. A sentence that is an internal note or a loaded judgment is rejected.
+
+```json
+{
+  "date": "2026-12-07",
+  "day": "Three topics name a country. Source: reuters.com.",
+  "topics": [
+    { "slug": "aging-world-dependency", "summary": "Fertility remains below replacement. Source: reuters.com." }
+  ]
+}
+```
+
+`npm run gpi:daily -- --date 2026-12-07 --briefs data/briefs/2026-12-07.json`
+
+The cycle report on `run_reports.cycle_report` has `dbChanges`, `bugfixes`, `uiAdjustments`, `sources`, and `refreshed`. The assistant records its half with `node scripts/record-cycle.mjs --date YYYY-MM-DD --ui "..." --sources "..."`.

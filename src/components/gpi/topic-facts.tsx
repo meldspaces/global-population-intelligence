@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import type { ReportDetail } from "@/lib/gpi/reports";
+import { publicSentence } from "@/lib/gpi/public-copy";
 import { pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
 function postId(url: string, explicit: string | null): string | null {
@@ -80,7 +81,7 @@ export function TopicFacts({ report, search }: { report: ReportDetail; search: P
         {sources.map((source) => (
           <li key={source.url}>
             <a href={source.url}>{source.title}</a>
-            <span className="fine">{source.relevanceReason}</span>
+            {publicSentence(source.relevanceReason) && <span className="fine">{publicSentence(source.relevanceReason)}</span>}
           </li>
         ))}
         {sources.length === 0 && <li className="fine">The statistical source is named on the chart.</li>}

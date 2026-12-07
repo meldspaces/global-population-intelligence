@@ -1,0 +1,74 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { dayBrief, heatScore, isInternalCopy, publicSentence, topicBrief } from "./public-copy.mjs";
+import { parseBriefFile } from "./brief-file.mjs";
+
+test("internal notes never become public sentences", () => {
+  assert.equal(publicSentence("The toll was not imported."), null);
+  assert.equal(publicSentence("BBC reports 10 students killed. The count was not imported."), "BBC reports 10 students killed.");
+  assert.equal(isInternalCopy("Suggested next improvement: add a table"), true);
+  assert.equal(isInternalCopy("We believe the government is clearly evil."), true);
+});
+
+test("briefs stay factual and name a source when one is stored", () => {
+  assert.equal(
+    topicBrief({ title: "Aging accelerates as fertility stays below replacement.", source: "reuters.com", day: "2026-12-07" }),
+    "Aging accelerates as fertility stays below replacement. Source: reuters.com.",
+  );
+  assert.equal(topicBrief({ title: "The toll was not imported.", day: "2026-12-07" }), null);
+  assert.match(dayBrief("2026-12-07", ["Aging accelerates.", "The count was not imported."]), /^2026-12-07\. Aging accelerates\.$/);
+});
+
+test("country heat uses the same 0-100 scale as topic rank", () => {
+  assert.equal(heatScore(80, 2, 2), 90);
+  assert.equal(heatScore(0, 0, 4), 0);
+  assert.equal(heatScore(100, 4, 4), 100);
+});
+
+test("a brief file rejects loaded or internal sentences", () => {
+  assert.throws(() =>
+    parseBriefFile({ date: "2026-12-07", day: "The toll was not imported.", topics: [] }, "2026-12-07"),
+  );
+  const parsed = parseBriefFile(
+    { date: "2026-12-07", day: "Three topics name a country.", topics: [{ slug: "aging-world-dependency", summary: "Fertility remains below replacement." }] },
+    "2026-12-07",
+  );
+  assert.equal(parsed.topics[0].slug, "aging-world-dependency");
+});
+
+test("the interface does not render internal note fields", async () => {
+  const banned = [
+    "not imported",
+    "headline count",
+    "suggested next",
+    "pipelineNote",
+    "pipeline_note",
+    "mechanical pass",
+    "Nothing was invented",
+    "Validation failures",
+    "not a country-year",
+    "not a battle-death",
+  ];
+  const files = [...(await walk("src/components")), ...(await walk("src/routes"))];
+  const hits = [];
+  for (const file of files) {
+    if (!file.endsWith(".tsx")) continue;
+    const text = await readFile(file, "utf8");
+    for (const phrase of banned) {
+      if (text.includes(phrase)) hits.push(`${file} contains ${phrase}`);
+    }
+  }
+  assert.deepEqual(hits, []);
+});
+
+async function walk(dir) {
+  const found = [];
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) found.push(...(await walk(path)));
+    else found.push(path);
+  }
+  return found;
+}

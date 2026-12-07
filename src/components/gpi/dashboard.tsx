@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useState, type ComponentType } from "react";
-import type { MapViewProps } from "@/components/gpi/map-view";
 import { StatusBar } from "@/components/gpi/status-bar";
 import type { TrendChartProps } from "@/components/gpi/trend-chart";
-import { FEATURED, spotText, type Spot } from "@/lib/gpi/featured";
 import {
   coverageFor,
   countryByCode,
@@ -15,7 +13,6 @@ import {
   isPreliminary,
   peakCountries,
   ranking,
-  searchCountries,
   type ChartMode,
 } from "@/lib/gpi/model";
 
@@ -51,14 +48,11 @@ export function Dashboard({
   const [compare, setCompare] = useState<string | null>("alcohol_per_capita");
   const [mode, setMode] = useState<ChartMode>(pinnedMode || "trend");
   const [log, setLog] = useState(false);
-  const [query, setQuery] = useState("");
-  const [MapView, setMapView] = useState<ComponentType<MapViewProps> | null>(null);
   const [Chart, setChart] = useState<ComponentType<TrendChartProps> | null>(null);
   const [viewError, setViewError] = useState<string | null>(null);
 
   const indicator = indicatorByCode(code);
   const yearBounds = coverageFor(code);
-  const matches = searchCountries(query);
   const focusCountry = countryByCode(focus);
   const rows = useMemo(() => ranking(code, year), [code, year]);
   const focusRank = rows.findIndex((row) => row.iso3 === focus);
@@ -92,13 +86,6 @@ export function Dashboard({
 
   useEffect(() => {
     let live = true;
-    void import("@/components/gpi/map-view")
-      .then((mod) => {
-        if (live) setMapView(() => mod.MapView);
-      })
-      .catch(() => {
-        if (live) setViewError("The map did not load. The ranking table still answers for this series.");
-      });
     void import("@/components/gpi/trend-chart")
       .then((mod) => {
         if (live) setChart(() => mod.TrendChart);
@@ -123,15 +110,6 @@ export function Dashboard({
 
   function selectCountry(iso3: string) {
     setFocus(iso3);
-    setQuery("");
-  }
-
-  function jump(spot: Spot) {
-    const bounds = coverageFor(spot.code);
-    setCode(spot.code);
-    setYear(Math.min(bounds.maxYear, Math.max(bounds.minYear, spot.year)));
-    if (spot.focus) setFocus(spot.focus);
-    setMode("bars");
   }
 
   function pinFocus() {
@@ -143,31 +121,8 @@ export function Dashboard({
       <header className="masthead">
         <p className="kicker">Country-year warehouse</p>
         <h2>Look up a table</h2>
-        <p className="lede">
-          Every series is on the status bar: homicide, calories, conflict deaths, GDP per person, alcohol, temperature, and the tables added since. Overlay and scatter are cross-sections. A correlation is not a cause.
-        </p>
+        <p className="lede">Homicide, calories, conflict deaths, GDP per person, alcohol, and temperature.</p>
       </header>
-
-      <section className="featured" aria-label="Public interest">
-        <p className="kicker">
-          {FEATURED.kicker} · {FEATURED.asOf}
-        </p>
-        <h2>{FEATURED.headline}</h2>
-        <p>{FEATURED.news}</p>
-        <div className="spot-grid">
-          {FEATURED.spots.map((spot) => (
-            <button
-              key={`${spot.code}-${spot.year}-${spot.focus ?? "all"}`}
-              type="button"
-              className="spot"
-              onClick={() => jump(spot)}
-            >
-              <span className="spot-label">{spot.label}</span>
-              <span>{spotText(spot)}</span>
-            </button>
-          ))}
-        </div>
-      </section>
 
       <section className="toolbar" aria-label="Series and year">
         <div className="chip-row" role="group" aria-label="Indicator">
@@ -207,51 +162,6 @@ export function Dashboard({
       </section>
 
       <div className="stage">
-        <section className="panel" aria-label="Map">
-          <div className="panel-head">
-            <h2>Map</h2>
-            <p>
-              {indicator.name}, {viewYear}
-            </p>
-          </div>
-          <label className="finder">
-            <span>Country</span>
-            <input
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder={focusCountry?.name ?? "Find a country"}
-              role="combobox"
-              aria-expanded={matches.length > 0}
-              aria-controls="country-matches"
-            />
-          </label>
-          {matches.length > 0 && (
-            <ul id="country-matches" className="matches">
-              {matches.map((country) => (
-                <li key={country.iso3}>
-                  <button type="button" onClick={() => selectCountry(country.iso3)}>
-                    {country.name}
-                    <span>{country.iso3}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-          {viewError && !MapView ? (
-            <div className="map-frame">
-              <p className="map-fallback">{viewError}</p>
-            </div>
-          ) : MapView ? (
-            <MapView code={code} year={viewYear} focus={focus} onSelect={selectCountry} />
-          ) : (
-            <div className="map-frame">
-              <p className="map-fallback">
-                Preparing the map for {indicator.short}, {viewYear}.
-              </p>
-            </div>
-          )}
-        </section>
-
         <section className="panel" aria-label="Chart">
           <div className="panel-head">
             <h2>Chart</h2>

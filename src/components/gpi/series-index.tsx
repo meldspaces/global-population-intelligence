@@ -1,13 +1,12 @@
 import { indicatorByCode } from "@/lib/gpi/model";
+import { publicSentence } from "@/lib/gpi/public-copy";
 import type { SeriesIndexRow } from "@/lib/gpi/reports";
 
 export function SeriesIndex({ rows }: { rows: SeriesIndexRow[] }) {
   return (
     <section className="series-index" aria-label="Data index">
       <h2>Data index</h2>
-      <p className="fine">
-        Tables already on file. A day's topic can add another. Historical rows are annual. From the day a topic is recorded, checks are daily. A later pass appends or corrects. It does not delete.
-      </p>
+      <p className="fine">Published country-year tables.</p>
       {rows.length === 0 && <p className="fine">No series index is stored yet.</p>}
       <ul>
         {rows.map((row) => {
@@ -18,7 +17,7 @@ export function SeriesIndex({ rows }: { rows: SeriesIndexRow[] }) {
               <span>
                 {row.minYear}–{row.maxYear} · {row.countries} countries · {row.points.toLocaleString("en-US")} points
               </span>
-              <span className="fine">{row.note}</span>
+              {publicSentence(row.note) && <span className="fine">{publicSentence(row.note)}</span>}
             </li>
           );
         })}

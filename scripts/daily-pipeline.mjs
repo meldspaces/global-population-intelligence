@@ -27,6 +27,7 @@ import {
   selectTopics,
   suggestImprovements,
 } from "./daily-plan.mjs";
+import { markInterest, writeDayCopy } from "./write-briefs.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -52,7 +53,14 @@ function runNode(script) {
   });
 }
 
-const day = newYorkDay();
+function requestedDay() {
+  const flag = process.argv.indexOf("--date");
+  const value = flag >= 0 ? process.argv[flag + 1] : process.env.GPI_DAY;
+  return /^\d{4}-\d{2}-\d{2}$/.test(value ?? "") ? value : newYorkDay();
+}
+
+const day = requestedDay();
+const backfill = process.argv.includes("--backfill");
 const steps = [];
 let failed = false;
 
@@ -69,9 +77,9 @@ let integrity = { code: 0, stdout: "", stderr: "" };
 if (migrate.code === 0) {
   maintain = await step("maintain", "scripts/server-maintain.mjs");
   integrity = await step("integrity", "scripts/warehouse-integrity.mjs");
-  await step("observations", "scripts/load-observations.mjs");
+  if (!backfill) await step("observations", "scripts/load-observations.mjs");
   await step("derive", "scripts/derive-context.mjs");
-  await step("links", "scripts/enrich-links.mjs");
+  if (!backfill) await step("links", "scripts/enrich-links.mjs");
 }
 
 const fileCheck = parseIntegrity(`${integrity.stdout}\n${integrity.stderr}`);
@@ -89,6 +97,7 @@ let missingFocus = 0;
 let unaligned = 0;
 let gaps = [];
 let reportInterest = { stored: 0, unmatched: [] };
+let briefs = null;
 const database = Boolean(process.env.DATABASE_URL);
 
 if (database && migrate.code === 0) {
@@ -97,6 +106,8 @@ if (database && migrate.code === 0) {
     await client.connect();
     const interest = await loadInterest(client, day);
     reportInterest = interest;
+    briefs = await writeDayCopy(client, day, root);
+    await markInterest(client, day, interest.stored > 0);
     const findings = await client.query(
       `select f.report_slug as slug,
               coalesce(i.score, f.priority) as priority,
@@ -174,11 +185,16 @@ if (database && migrate.code === 0 && !validationFailures.some((line) => line.st
   try {
     await client.connect();
     await client.query(
-      `insert into run_reports (observed_on, sources_added, changes, bugfixes, gaps, pipeline_note)
-       values ($1::date, $2, $3, $4, $5, $6)
+      `insert into run_reports (observed_on, sources_added, changes, bugfixes, gaps, pipeline_note, cycle_report)
+       values ($1::date, $2, $3, $4, $5, $6, $7::jsonb)
        on conflict (observed_on) do update set
-         pipeline_note = excluded.pipeline_note`,
-      [day, report.sources, report.changes, report.bugfixes, report.gaps, report.pipelineNote],
+         pipeline_note = excluded.pipeline_note,
+         sources_added = excluded.sources_added,
+         changes = excluded.changes,
+         bugfixes = excluded.bugfixes,
+         gaps = excluded.gaps,
+         cycle_report = excluded.cycle_report`,
+      [day, report.sources, report.changes, report.bugfixes, report.gaps, report.pipelineNote, JSON.stringify(report.cycle)],
     );
     report.stored = true;
   } catch (error) {
@@ -197,6 +213,7 @@ if (database && migrate.code === 0 && !validationFailures.some((line) => line.st
 }
 
 report.interest = reportInterest;
+report.briefs = briefs;
 report.steps = steps;
 report.ok = !failed && fileCheck.corrupt === 0;
 

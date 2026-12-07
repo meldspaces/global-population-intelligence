@@ -5,7 +5,14 @@ node_modules
 screenshots
 artifacts
 *.log
+npm-debug.log*
 .env
 .env.*
 .DS_Store
 dist
+tmp/
+*.tmp
+*.tsbuildinfo
+.pglite/
+coverage/
+.pgdata/

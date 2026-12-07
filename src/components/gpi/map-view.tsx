@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import type { GeoJSONSource, Map as MlMap, Popup as MlPopup } from "maplibre-gl";
 import worldJson from "@/lib/gpi/world-110m.json";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
@@ -13,17 +14,29 @@ import {
   ranking,
   type Indicator,
 } from "@/lib/gpi/model";
+import { heatColor, heatRows } from "@/lib/gpi/public-copy";
+
+export const STATE_LAYERS: Record<string, string> = { USA: "US" };
+
+export type MapPlace = {
+  name: string;
+  summary: string;
+  topics: { slug: string; title: string; href: string }[];
+};
 
 export type MapViewProps = {
   code: string;
   year: number;
   focus: string;
   onSelect: (iso3: string) => void;
-  activity?: { iso3: string; count: number }[];
+  activity?: { iso3: string; count: number; score?: number }[];
   asOf?: string | null;
   selected?: string[];
   fitTo?: string[];
   wide?: boolean;
+  clickMode?: "preview" | "states";
+  onMode?: (mode: "preview" | "states") => void;
+  places?: Record<string, MapPlace>;
   features?: Array<{
     type: "Feature";
     properties: { iso3: string; name: string; color?: string; valueLabel?: string };
@@ -159,31 +172,22 @@ function paintWorld(code: string, year: number, focus: string) {
   };
 }
 
-function activityColor(count: number, max: number): string {
-  const t = max <= 1 ? 1 : 0.35 + (0.65 * count) / max;
-  const mix = (from: number, to: number) => Math.round(from + (to - from) * t);
-  return `rgb(${mix(243, 180)}, ${mix(230, 83)}, ${mix(220, 42)})`;
-}
-
-function paintActivity(rows: { iso3: string; count: number }[], asOf: string | null) {
-  const counts = new Map(rows.filter((row) => row.count > 0).map((row) => [row.iso3, row.count]));
-  const max = Math.max(1, ...counts.values());
+function paintActivity(rows: { iso3: string; count: number; score?: number }[], asOf: string | null) {
+  const heats = new Map(heatRows(rows).map((row) => [row.iso3, row]));
   return {
     indicator: null,
     stats: null,
     data: {
       type: "FeatureCollection" as const,
       features: WORLD.features.map((feature) => {
-        const count = counts.get(feature.properties.iso3) ?? 0;
+        const heat = heats.get(feature.properties.iso3);
         const properties: FeatureProps = {
           iso3: feature.properties.iso3,
           name: feature.properties.name,
-          color: count ? activityColor(count, max) : NO_DATA,
-          valueLabel: count
-            ? `${asOf ?? "This day"} · ${count} topic${count === 1 ? "" : "s"}`
-            : asOf
-              ? `${asOf} · no topic`
-              : "",
+          color: heat ? heatColor(heat.heat) : NO_DATA,
+          valueLabel: heat
+            ? `${asOf ?? "This day"} · ${heat.count} topic${heat.count === 1 ? "" : "s"} · ${heat.heat}`
+            : "",
         };
         return { ...feature, properties };
       }),
@@ -191,7 +195,21 @@ function paintActivity(rows: { iso3: string; count: number }[], asOf: string | n
   };
 }
 
-export function MapView({ code, year, focus, onSelect, activity, asOf = null, selected = [], fitTo = [], wide = false, features }: MapViewProps) {
+export function MapView({
+  code,
+  year,
+  focus,
+  onSelect,
+  activity,
+  asOf = null,
+  selected = [],
+  fitTo = [],
+  wide = false,
+  features,
+  clickMode = "preview",
+  onMode,
+  places = {},
+}: MapViewProps) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const popupRef = useRef<MlPopup | null>(null);
@@ -200,6 +218,9 @@ export function MapView({ code, year, focus, onSelect, activity, asOf = null, se
   const dataRef = useRef<ReturnType<typeof paintWorld>["data"] | null>(null);
   const [ready, setReady] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
+  const [preview, setPreview] = useState<string | null>(null);
+  const modeRef = useRef(clickMode);
+  modeRef.current = clickMode;
   const painted = useMemo(
     () => (activity ? paintActivity(activity, asOf) : paintWorld(code, year, focus)),
     [activity, asOf, code, year, focus],
@@ -249,7 +270,14 @@ export function MapView({ code, year, focus, onSelect, activity, asOf = null, se
             source: "countries",
             paint: {
               "fill-color": ["coalesce", ["get", "color"], NO_DATA],
-              "fill-opacity": 0.94,
+              "fill-opacity": [
+                "case",
+                ["boolean", ["feature-state", "hover"], false],
+                1,
+                ["boolean", ["feature-state", "selected"], false],
+                1,
+                0.9,
+              ],
             },
           });
           current.addLayer({
@@ -298,7 +326,9 @@ export function MapView({ code, year, focus, onSelect, activity, asOf = null, se
           });
           current.on("click", "fill", (event) => {
             const iso3 = event.features?.[0]?.properties?.iso3;
-            if (typeof iso3 === "string" && iso3) selectRef.current(iso3);
+            if (typeof iso3 !== "string" || !iso3) return;
+            if (modeRef.current === "states" || iso3.startsWith("US-")) selectRef.current(iso3);
+            else setPreview(iso3);
           });
           mapRef.current = current;
           current.resize();
@@ -323,9 +353,15 @@ export function MapView({ code, year, focus, onSelect, activity, asOf = null, se
     if (!ready || !map) return;
     const source = map.getSource("countries") as GeoJSONSource | undefined;
     source?.setData((features ? { type: "FeatureCollection", features } : painted.data) as never);
+    const chosen = new Set(selected.length ? selected : focus ? [focus] : []);
+    const collection = (features ? { type: "FeatureCollection", features } : painted.data) as {
+      features: { properties: { iso3: string } }[];
+    };
+    for (const feature of collection.features) {
+      map.setFeatureState({ source: "countries", id: feature.properties.iso3 }, { selected: chosen.has(feature.properties.iso3) });
+    }
     if (map.getLayer("focus-line")) {
-      const chosen = selected.length ? selected : focus ? [focus] : [];
-      map.setFilter("focus-line", chosen.length ? ["in", ["get", "iso3"], ["literal", chosen]] : ["==", ["get", "iso3"], ""]);
+      map.setFilter("focus-line", chosen.size ? ["in", ["get", "iso3"], ["literal", [...chosen]]] : ["==", ["get", "iso3"], ""]);
     }
   }, [painted, focus, ready, selected, features]);
 
@@ -368,36 +404,69 @@ export function MapView({ code, year, focus, onSelect, activity, asOf = null, se
 
   const indicator: Indicator | null = painted.indicator;
 
+  const place = preview ? places[preview] : undefined;
+  const previewName = place?.name ?? (preview ? countryByCode(preview)?.name ?? preview : "");
+
   return (
     <div className={wide ? "map-card map-wide" : "map-card"}>
+      <div className="map-actions" role="group" aria-label="Map click">
+        <button type="button" className="text-button" aria-pressed={clickMode === "preview"} onClick={() => onMode?.("preview")}>
+          Preview topics
+        </button>
+        <button type="button" className="text-button" aria-pressed={clickMode === "states"} onClick={() => onMode?.("states")}>
+          Show states
+        </button>
+      </div>
       <div className="map-frame">
         <div ref={container} className="map-canvas" />
         {!ready && !mapError && <p className="map-fallback">Drawing countries…</p>}
-        {mapError && <p className="map-fallback">Map failed to start. {mapError}</p>}
+        {mapError && <p className="map-fallback">The map did not start.</p>}
+        {preview && (
+          <aside className="map-preview" role="dialog" aria-label={previewName}>
+            <header>
+              <strong>{previewName}</strong>
+              <button type="button" className="text-button" onClick={() => setPreview(null)}>
+                Close
+              </button>
+            </header>
+            <p>{place?.summary || "No topic names this country on the selected day."}</p>
+            <ul>
+              {(place?.topics ?? []).map((topic) => (
+                <li key={topic.slug}>
+                  <Link to={topic.href} onClick={() => setPreview(null)}>
+                    {topic.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <button
+              type="button"
+              className="text-button"
+              onClick={() => {
+                onSelect(preview);
+                setPreview(null);
+              }}
+            >
+              Show {previewName}
+            </button>
+          </aside>
+        )}
       </div>
       {indicator ? (
         <div className="legend-row">
           <div className={indicator.scale === "diverging" ? "legend legend-div" : "legend legend-seq"} />
           <div className="legend-labels">
             <span>{painted.stats ? formatWithUnit(painted.stats.low, indicator) : "Low"}</span>
-            <span>{indicator.scale === "diverging" ? "baseline" : `darker is higher · ${year}`}</span>
-            <span>
-              {painted.stats ? formatWithUnit(painted.stats.high, indicator) : "High"}
-              {painted.stats && painted.stats.max > painted.stats.high ? " · top 5% capped" : ""}
-            </span>
+            <span>{indicator.short}, {year}</span>
+            <span>{painted.stats ? formatWithUnit(painted.stats.high, indicator) : "High"}</span>
           </div>
         </div>
-      ) : activity ? (
-        <p className="fine">
-          {asOf ? `Topics recorded on ${asOf}.` : "Topics recorded on the selected day."} Darker means more. A blank country has none. This is not a rate, and another day keeps its own shade.
-        </p>
       ) : (
-        <p className="fine">The highlighted country is the one this story is about. No annual table is linked, so the other countries stay unmarked.</p>
+        <p className="fine">
+          {asOf ? asOf : year}. Darker marks more of the day’s topics, weighted by public interest. Boundaries: Natural Earth.
+          {focusCountry && !focusCountry.mapped ? ` ${focusCountry.name} has no polygon on this map.` : ""}
+        </p>
       )}
-      <p className="fine">
-        Click a country to read it. Scroll to zoom. Gray has no row this year — a light tint can still be a real zero.
-        {focusCountry && !focusCountry.mapped ? ` ${focusCountry.name} has no polygon on this map.` : ""} Boundaries: Natural Earth, public domain.
-      </p>
     </div>
   );
 }

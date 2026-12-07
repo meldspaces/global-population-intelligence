@@ -43,15 +43,7 @@ export function DayTopic({
         </p>
       )}
       <TopicDay topic={topic} iso={country?.iso3 ?? null} onDay={openDay} />
-      <ReportView
-        report={focused}
-        embedded
-        pinnedYear={pinnedYear}
-        onCountry={(next) => {
-          if (!countryByCode(next)) return;
-          openSearch({ date: topic.day, country: next });
-        }}
-      />
+      <ReportView report={focused} embedded pinnedYear={pinnedYear} />
     </>
   );
 }

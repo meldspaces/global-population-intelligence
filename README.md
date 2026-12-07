@@ -52,7 +52,7 @@ Interest is the X signal score. Coverage is the log of cited links. Recency fade
 
 Each morning the page takes the subjects people are actually talking about and keeps five to ten of them. A war, a storm, an election, a voyage. The story stays in its own words. The numbers come from published country tables, such as homicide, income, temperature, battle deaths, and people recorded as refugees. A headline count is not copied into those tables. If the sources disagree, both are kept and neither is invented.
 
-The map opens on the country in the story. A darker country on the home page means more of that day's topics name it. That shade is not a rate. The date slider at the top scrubs the whole page: the map, the charts, the topic list, the news, the posts, the people, and the status bar. Years from 1930 through 2026 are annual. From November 2026 each mark is one news day. Play runs the same scrub. The address updates as the mark settles, and the topic stays put.
+One map follows the address. On the home page a darker country means more of that day's topics, weighted by the same public-interest score as the topic rank. Preview topics lists the stories for a country. Show states opens United States states. The sentence under the title is stored for that day and that topic. The date slider scrubs the map, the charts, the topic list, and that sentence. Years from 1930 through 2026 are annual. From November 2026 each mark is one news day.
 
 ## A page has two addresses
 

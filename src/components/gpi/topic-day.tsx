@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type { TopicDayPage, TopicPlace } from "@/lib/gpi/reports";
 import { countryByCode } from "@/lib/gpi/model";
+import { publicSentence } from "@/lib/gpi/public-copy";
 import { SITE_URL } from "@/lib/gpi/site";
 
 export function TopicDay({
@@ -12,7 +13,6 @@ export function TopicDay({
   onDay?: (day: string) => void;
   iso?: string | null;
 }) {
-  const total = topic.requests.reduce((sum, row) => sum + row.hits, 0);
   const days = topic.days.length ? topic.days : [topic.day];
   const index = Math.max(days.indexOf(topic.day), 0);
   const pageUrl = iso
@@ -76,11 +76,13 @@ export function TopicDay({
           </label>
         </div>
       )}
-      <p className="lede">{topic.summary}</p>
+      {publicSentence(topic.summary) && <p className="lede">{publicSentence(topic.summary)}</p>}
       <section aria-label="Analysis">
         <h2>Analysis</h2>
-        <p>As of {topic.day}. {topic.factCheck}</p>
-        <p className="fine">{topic.trendNote}</p>
+        <p>
+          {topic.day}
+          {publicSentence(topic.factCheck) ? `. ${publicSentence(topic.factCheck)}` : ""}
+        </p>
       </section>
       <section aria-label="Places">
         <h2>Places</h2>
@@ -113,13 +115,6 @@ export function TopicDay({
           Copy embed
         </button>
         {copied && <span className="fine">{copied}</span>}
-      </p>
-      <p className="fine">
-        On the timeline {topic.daysOnRecord} recorded {topic.daysOnRecord === 1 ? "day" : "days"}.
-        Consecutive recorded days: {topic.streak}. This label: {topic.labelStreak}.
-        Requests for this page today: {total}
-        {topic.requests.length ? ` (${topic.requests.map((row) => `${row.country} ${row.hits}`).join(", ")}).` : "."} A
-        country code is kept only when the host sends one.
       </p>
     </article>
   );

@@ -113,6 +113,16 @@ export function buildRunReport({
         : "Validation failures: none.",
       `Suggested next improvement: ${suggestions[0] ?? "none"}`,
     ].join("\n"),
+    cycle: {
+      dbChanges: [loaded],
+      bugfixes: validationFailures.length ? validationFailures : ["No conflicting cells."],
+      uiAdjustments: [],
+      sources: topics.map((topic) => topic.topic || topic.slug),
+      refreshed: [
+        `Snapshots copied: ${maintainAdded}.`,
+        `Country snapshots inserted: ${snapshots}.`,
+      ],
+    },
     topics: topics.map((topic) => ({
       slug: topic.slug,
       priority: topic.priority,
