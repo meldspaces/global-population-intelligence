@@ -210,7 +210,16 @@ function Home() {
 
   const holdScroll = useRef({ until: 0, y: 0 });
   function keepScroll() {
-    holdScroll.current = { until: performance.now() + 700, y: window.scrollY };
+    const y = window.scrollY;
+    const until = performance.now() + 2500;
+    holdScroll.current = { until, y };
+    const timer = window.setInterval(() => {
+      if (performance.now() > until) {
+        window.clearInterval(timer);
+        return;
+      }
+      if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+    }, 40);
   }
   function go(next: PageSearch, replace: boolean) {
     keepScroll();
