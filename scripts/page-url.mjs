@@ -90,7 +90,7 @@ export function canonicalSeries(raw) {
   return null;
 }
 
-function seriesParam(code) {
+export function publicSeries(code) {
   return SERIES_SHORT[code] || code;
 }
 export const COUNTRY_LIMIT = 10;
@@ -147,7 +147,7 @@ export function pageHref(search) {
   if (search?.sort) params.set("sort", search.sort);
   if (search?.chart) params.set("chart", search.chart);
   if (search?.q) params.set("q", search.q);
-  if (search?.series) params.set("series", seriesParam(search.series));
+  if (search?.series) params.set("series", publicSeries(search.series));
   if (search?.map) params.set("map", search.map);
   const query = params.toString();
   return query ? `/?${query}` : "/";
