@@ -480,18 +480,22 @@ table button {
 }
 
 .topic-deck { max-width: 76rem; margin: 0 auto; padding: 0 1rem 1rem; }
+.topic-deck h2 { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 560; margin: 0 0 0.55rem; }
 .deck-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
 .deck-tools input, .deck-tools select { min-height: 2.75rem; border-radius: 999px; border: 1px solid var(--color-line); padding: 0 0.8rem; background: var(--color-surface); color: inherit; }
+.deck-tools input { flex: 1 1 12rem; }
 .deck-scroll { height: 26rem; overflow: auto; border: 1px solid var(--color-line); border-radius: 1rem; background: var(--color-surface); }
-.deck-card { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.6rem; margin: 0.4rem; padding: 0.7rem; border-bottom: 1px solid var(--color-line); }
-.deck-rank { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; line-height: 1; }
-.bias-bar { display: flex; height: 0.45rem; border-radius: 999px; overflow: hidden; background: var(--color-line); margin: 0.35rem 0; }
+.deck-card { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.55rem; margin: 0; padding: 0.55rem 0.7rem; border-bottom: 1px solid var(--color-line); overflow: hidden; box-sizing: border-box; }
+.deck-body { min-width: 0; }
+.deck-title { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.25; }
+.deck-rank { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 700; line-height: 1; }
+.bias-bar { display: flex; height: 0.45rem; border-radius: 999px; overflow: hidden; background: #efe8dc; margin: 0.3rem 0; }
 .bias-left { background: #2f5f9e; }
 .bias-center { background: #c5c1b8; }
 .bias-right { background: #9a3b3b; }
-.bias-unrated { background: transparent; }
-.flag-row { display: flex; gap: 0.25rem; flex-wrap: wrap; }
-.flag-row button { min-width: 2rem; min-height: 2rem; }
+.bias-unrated { background: #d5cfc4; }
+.flag-row { display: flex; gap: 0.15rem; flex-wrap: nowrap; overflow: hidden; }
+.flag-row button { min-width: 2rem; min-height: 2rem; padding: 0; }
 .people-row, .news-grid, .post-row { display: grid; gap: 0.7rem; }
 .person-card, .news-card { border: 1px solid var(--color-line); border-radius: 0.9rem; padding: 0.7rem; background: var(--color-surface); color: inherit; text-decoration: none; }
 .person-card img, .news-card img { width: 100%; max-height: 8rem; object-fit: cover; border-radius: 0.5rem; }

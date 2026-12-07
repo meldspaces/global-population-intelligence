@@ -49,7 +49,7 @@ export function TopicDeck({
     return rows;
   }, [cards, query, search.sort, search.country]);
 
-  const cardHeight = 176;
+  const cardHeight = 148;
   const view = 420;
   const start = Math.max(0, Math.floor(scroll / cardHeight) - 1);
   const end = Math.min(filtered.length, start + Math.ceil(view / cardHeight) + 3);
@@ -64,6 +64,7 @@ export function TopicDeck({
 
   return (
     <section className="topic-deck" aria-label="All topics">
+      <h2>All topics</h2>
       <div className="deck-tools">
         <label>
           <span className="sr-only">Search topics</span>
@@ -106,26 +107,31 @@ export function TopicDeck({
       >
         <div style={{ height: filtered.length * cardHeight, position: "relative" }}>
           <div style={{ position: "absolute", top: start * cardHeight, left: 0, right: 0 }}>
-            {windowed.map((card) => (
+            {windowed.map((card, offset) => {
+              const emotions = card.sentiment.filter((item) => item.emotion !== "unrated" && item.score > 0);
+              const rank = start + offset + 1;
+              return (
               <article key={card.slug} className="deck-card" style={{ height: cardHeight - 8 }}>
-                <div className="deck-rank" style={{ color: intensity(card.rankScore) }}>
-                  {card.rankIndex || "–"}
+                <div className="deck-rank" style={{ color: intensity(card.rankScore) }} title={`Interest score ${Math.round(card.rankScore)}`}>
+                  {rank}
                 </div>
-                <div>
+                <div className="deck-body">
                   <Link to={pageHref({ ...search, topic: card.slug })}>
-                    <strong>{card.title}</strong>
+                    <strong className="deck-title">{card.title}</strong>
                   </Link>
-                  <p>{card.dek}</p>
-                  <div className="bias-bar" aria-label="Published bias mix">
+                  <div
+                    className="bias-bar"
+                    aria-label={`Bias from published raters. Left ${card.bias.left}%, center ${card.bias.center}%, right ${card.bias.right}%, unrated ${card.bias.unrated}%.`}
+                  >
                     <span style={{ width: `${card.bias.left}%` }} className="bias-left" title="Left" />
                     <span style={{ width: `${card.bias.center}%` }} className="bias-center" title="Center" />
                     <span style={{ width: `${card.bias.right}%` }} className="bias-right" title="Right" />
                     <span style={{ width: `${card.bias.unrated}%` }} className="bias-unrated" title="Unrated" />
                   </div>
                   <p className="fine">
-                    {card.sentiment.length
-                      ? card.sentiment.map((item) => `${item.emotion} ${item.score}`).join(" · ")
-                      : "No sentiment stored"}
+                    {emotions.length
+                      ? emotions.map((item) => `${item.emotion} ${item.score}`).join(" · ")
+                      : "Sentiment unrated"}
                   </p>
                   <div className="flag-row">
                     {card.countries.slice(0, 8).map((country) => (
@@ -137,7 +143,8 @@ export function TopicDeck({
                   </div>
                 </div>
               </article>
-            ))}
+              );
+            })}
             {filtered.length === 0 && <p className="fine">No topic matches that search.</p>}
           </div>
         </div>
