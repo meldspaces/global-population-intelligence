@@ -13,6 +13,17 @@ function fail(message) {
 const health = await get("/api/health");
 if (health.status !== 200 || !health.text.includes('"ok"')) fail(`health ${health.status}`);
 
+const rollup = await get("/api/rollup");
+if (rollup.status !== 200) fail(`rollup ${rollup.status} ${rollup.text.slice(0, 180)}`);
+const roll = JSON.parse(rollup.text);
+if (!roll.day || !Array.isArray(roll.topics) || roll.topics.length < 1) fail("rollup has no topics");
+if (typeof roll.seriesOnFile !== "number" || roll.seriesOnFile < 1) fail("rollup has no series");
+if (!homeReady(roll)) fail("rollup topics missing a title");
+
+function homeReady(body) {
+  return body.topics.every((topic) => topic && topic.slug && topic.title);
+}
+
 const home = await get("/");
 if (home.status !== 200 || !home.text.includes("Daily runs")) fail(`home ${home.status}`);
 

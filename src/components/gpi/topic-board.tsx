@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import type { ReportCard } from "@/lib/gpi/reports";
 import { TopicIcon } from "@/components/gpi/topic-icon";
@@ -10,12 +10,14 @@ export function TopicBoard({
   reports,
   catalog,
   onDay,
+  afterRail,
 }: {
   day: string | null;
   days: string[];
   reports: ReportCard[];
   catalog: ReportCard[];
   onDay: (day: string) => void;
+  afterRail?: ReactNode;
 }) {
   const [place, setPlace] = useState("");
   const [iso, setIso] = useState<string | null>(null);
@@ -38,6 +40,7 @@ export function TopicBoard({
           The topics people are talking about, then the published statistics for the countries in those stories. A headline count is not copied into a table.
         </p>
       </header>
+      {days.length === 0 && <p className="fine">No recorded day is available to open.</p>}
       {days.length > 0 && day && (
         <div className="day-controls">
           <div className="day-readout">
@@ -111,6 +114,9 @@ export function TopicBoard({
           . The slider still moves the date. Clear the field to see every country again.
         </p>
       )}
+      {day && tabs.length === 0 && (
+        <p className="fine">No topic is recorded for this day{country ? ` in ${country.name}` : ""}.</p>
+      )}
       {tabs.length > 0 && day && (
         <nav className="topic-rail" aria-label="Topics on this day">
           {tabs.map((report) => (
@@ -126,6 +132,7 @@ export function TopicBoard({
           ))}
         </nav>
       )}
+      {afterRail}
       <h2>All topics</h2>
       {rollup.length === 0 && (
         <p className="fine">No recorded topic is focused on {country?.name ?? "that country"}.</p>

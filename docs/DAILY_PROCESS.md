@@ -1,6 +1,6 @@
 # Daily process
 
-Two parts, one day. **Population intelligence** is the Grok automation. It runs at 07:00 America/New_York and is the only job that adds a topic, a new source, or a change to the pages. The server does the rest. It does not ask for approval before it edits the warehouse or deploys.
+Two parts, one day. The assistant routine in [DAILY_ROUTINE.md](DAILY_ROUTINE.md) runs at 07:15 America/New_York. It is the only job that adds a topic, a new source, or a change to the pages. The mechanical command is `npm run gpi:daily`. Railway cron service `gpi-daily` runs it at 12:00 UTC. The server start still applies migrations, fills a snapshot already on file, and checks the story against the chart and the map. Neither half asks for approval before it edits the warehouse or deploys. The mechanical command does not search the news.
 
 When the site starts, after migrations, `scripts/server-maintain.mjs` fills any missing country snapshot for a day and a series already on file. It does not search the news and it does not change the layout. A push to `main` starts that step on Railway.
 

@@ -96,3 +96,4 @@ GitHub Projects are not available to the automation token. Grouping is a milesto
 - 2026-11-25 reports: year, country, map click, and chart mode recompute the figures.
 - 2026-11-25 map: the canvas was clipped because the MapLibre stylesheet collapsed the frame. The frame now keeps its height.
 - 2026-11-29 tabs: a day shows 5 to 10 topics. Ten is the cap. Five is the floor, filled from that day's public record, not from a series already on file.
+- 2026-12-07 deploy: `0027_dec7_smoke.sql` used a backslash-apostrophe. Postgres rejected it, the container exited, and the public site returned 502. The file now uses dollar quotes. `npm run gpi:daily` is the mechanical pass. The assistant prompt is `docs/DAILY_ROUTINE.md`.

@@ -11,3 +11,5 @@
 | Historical | Academic / League of Nations reconstructions | Pre-1950 war deaths, crime | 1930–1950 | Country | Static | Estimates clearly flagged |
 
 **Estimates:** Explicitly marked. Methods (interpolation, regional averages, model-based) documented per series.
+
+The daily command does not fetch these publishers. It validates rows already stored and records which gap is still empty. A new file is added by the assistant routine, one series at a time, for every country-year the publisher released.

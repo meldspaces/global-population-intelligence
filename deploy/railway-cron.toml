@@ -1,0 +1,18 @@
+# Mechanical daily pipeline. This file is the config for a SECOND Railway
+# service. Do not point the public web service at it: a cron schedule replaces
+# the always-on server.
+#
+# Service name: gpi-daily
+# Schedule: 12:00 UTC, which is 07:00 America/New_York in winter and 08:00
+# during daylight saving. The assistant routine still runs at 07:15
+# America/New_York and triggers this job when today's report is missing.
+# Variable: DATABASE_URL=${{PostGIS.DATABASE_URL}}
+
+[build]
+builder = "DOCKERFILE"
+dockerfilePath = "Dockerfile"
+
+[deploy]
+startCommand = "node scripts/daily-pipeline.mjs"
+cronSchedule = "0 12 * * *"
+restartPolicyType = "NEVER"

@@ -30,8 +30,32 @@ The app does not keep an account, a name, or a precise location. If the network 
 
 The live site is [global-population-intelligence-production.up.railway.app](https://global-population-intelligence-production.up.railway.app).
 
-A push to `main` on [GitHub](https://github.com/meldspaces/global-population-intelligence) is the deploy. The database is the PostGIS instance already on Railway. When the server starts it applies new tables, fills a snapshot it already has, and checks that the map and the chart still match the story.
+A push to `main` on [GitHub](https://github.com/meldspaces/global-population-intelligence) is the deploy. Railway builds the Dockerfile and starts `npm start`. The database is the PostGIS instance already on Railway. When the server starts it applies new tables, fills a snapshot it already has, and checks that the map and the chart still match the story. `DATABASE_URL` is the only required runtime variable. It is set on the Railway web service from the PostGIS plugin.
 
-One daily pass, at 7:00 AM Eastern, is the Grok automation Population intelligence. It chooses that morning's topics, adds a source when it finds one, improves the pages, and deploys. It does not ask first. It does not invent a number. The rules are in [docs/MAINTENANCE.md](docs/MAINTENANCE.md). The picture of the pass is in [docs/DAILY_PROCESS.md](docs/DAILY_PROCESS.md).
+The home page is one rollup for the selected day: the topics, the countries they name, which of those topics sit on a published table, and the tables on file. Older days stay on the slider.
+
+## Daily pass
+
+`npm run gpi:daily` is the mechanical pass (`scripts/daily-pipeline.mjs`). It selects the topics already stored for the America/New_York date, copies missing snapshots, validates the warehouse, refreshes the rollups, and writes `run_reports.pipeline_note`. It does not search the news and it does not invent a number. A second run the same day writes the same note and inserts nothing that is already stored.
+
+Railway cron service `gpi-daily` runs that command at 12:00 UTC. The config for that service is [deploy/railway-cron.toml](deploy/railway-cron.toml). The public web service stays always on. A cron schedule on the web service would take the site down.
+
+The research half is an assistant routine at 07:15 America/New_York. The prompt is in [docs/DAILY_ROUTINE.md](docs/DAILY_ROUTINE.md). The rules for sources and pages are in [docs/MAINTENANCE.md](docs/MAINTENANCE.md). The picture of the pass is in [docs/DAILY_PROCESS.md](docs/DAILY_PROCESS.md).
+
+## Run it locally
+
+```text
+npm install
+npm run dev
+```
+
+`npm test` runs the unit checks. `npm run typecheck` and `npm run build` are the ship gate. `npm run gpi:smoke` checks the live site after a deploy. Without `DATABASE_URL`, the app uses an embedded database and applies the same SQL files. The daily command then checks the shipped file and writes nothing.
+
+## Known issues
+
+- Railway cron is UTC, so 12:00 UTC is 07:00 Eastern in winter and 08:00 Eastern during daylight saving. The assistant routine stays at 07:15 America/New_York and starts the pipeline when today's note is missing.
+- Stimulant and benzodiazepine prevalence, and city drilldown, stay empty until a published country-year or city table exists.
+- 2026 battle deaths stay preliminary. 2026 temperature stays empty until the source publishes it.
+- A custom domain is not set. The public host is the Railway URL above.
 
 James Durham. [LinkedIn](https://www.linkedin.com/in/thurin/).

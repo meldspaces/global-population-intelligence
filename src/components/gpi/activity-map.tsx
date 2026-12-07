@@ -5,6 +5,7 @@ import type { ReportCard } from "@/lib/gpi/reports";
 
 export function ActivityMap({ day, reports }: { day: string | null; reports: ReportCard[] }) {
   const [MapView, setMapView] = useState<ComponentType<MapViewProps> | null>(null);
+  const [mapError, setMapError] = useState(false);
   const counts = new Map<string, number>();
   for (const report of reports) {
     if (!report.focusIso) continue;
@@ -14,9 +15,13 @@ export function ActivityMap({ day, reports }: { day: string | null; reports: Rep
 
   useEffect(() => {
     let live = true;
-    void import("@/components/gpi/map-view").then((mod) => {
-      if (live) setMapView(() => mod.MapView);
-    });
+    void import("@/components/gpi/map-view")
+      .then((mod) => {
+        if (live) setMapView(() => mod.MapView);
+      })
+      .catch(() => {
+        if (live) setMapError(true);
+      });
     return () => {
       live = false;
     };
@@ -28,10 +33,16 @@ export function ActivityMap({ day, reports }: { day: string | null; reports: Rep
       <p className="fine">
         {day ? `Countries named on ${day}.` : "No day is recorded."} The shade is how many topics that day name the country. It moves with the date. It is not a statistic, and a past day is not rewritten.
       </p>
-      {MapView ? (
+      {mapError ? (
+        <div className="map-frame">
+          <p className="map-fallback">The story map did not load. The country list below is still the day's count.</p>
+        </div>
+      ) : MapView ? (
         <MapView code="" year={2024} focus="" activity={activity} asOf={day} onSelect={() => undefined} />
       ) : (
-        <p className="fine">Drawing the map…</p>
+        <div className="map-frame" aria-busy="true">
+          <p className="map-fallback">Drawing the map…</p>
+        </div>
       )}
       <ul>
         {activity.length === 0 && <li>No country was named.</li>}

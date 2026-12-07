@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, mkdirSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -303,7 +303,17 @@ test("cli: a non-game with a compliant card passes", () => {
 
 // --- the prompts are the only enforcement here, so pin them to the code ---
 
-const readDoc = (rel) => readFileSync(join(TEMPLATE_ROOT, rel), "utf8");
+function resolveDoc(rel) {
+  const live = join(TEMPLATE_ROOT, rel);
+  if (existsSync(live)) return live;
+  // The builder skills were archived when this repo became the population app.
+  if (rel.startsWith(".grok/skills/")) {
+    return join(TEMPLATE_ROOT, rel.replace(".grok/skills/", "archive/builder-scaffold/skills/"));
+  }
+  return live;
+}
+
+const readDoc = (rel) => readFileSync(resolveDoc(rel), "utf8");
 
 test("SKILL.md and AGENTS.md name the marker path and bound this script uses", () => {
   // Prose wraps, so the minute count may straddle a line break.

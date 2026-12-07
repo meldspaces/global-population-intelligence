@@ -39,6 +39,7 @@ export function Dashboard() {
   const [query, setQuery] = useState("");
   const [MapView, setMapView] = useState<ComponentType<MapViewProps> | null>(null);
   const [Chart, setChart] = useState<ComponentType<TrendChartProps> | null>(null);
+  const [viewError, setViewError] = useState<string | null>(null);
 
   const indicator = indicatorByCode(code);
   const yearBounds = coverageFor(code);
@@ -59,12 +60,20 @@ export function Dashboard() {
 
   useEffect(() => {
     let live = true;
-    void import("@/components/gpi/map-view").then((mod) => {
-      if (live) setMapView(() => mod.MapView);
-    });
-    void import("@/components/gpi/trend-chart").then((mod) => {
-      if (live) setChart(() => mod.TrendChart);
-    });
+    void import("@/components/gpi/map-view")
+      .then((mod) => {
+        if (live) setMapView(() => mod.MapView);
+      })
+      .catch(() => {
+        if (live) setViewError("The map did not load. The ranking table still answers for this series.");
+      });
+    void import("@/components/gpi/trend-chart")
+      .then((mod) => {
+        if (live) setChart(() => mod.TrendChart);
+      })
+      .catch(() => {
+        if (live) setViewError("The chart did not load. The ranking table still answers for this series.");
+      });
     return () => {
       live = false;
     };
@@ -192,7 +201,11 @@ export function Dashboard() {
               ))}
             </ul>
           )}
-          {MapView ? (
+          {viewError && !MapView ? (
+            <div className="map-frame">
+              <p className="map-fallback">{viewError}</p>
+            </div>
+          ) : MapView ? (
             <MapView code={code} year={clampedYear} focus={focus} onSelect={selectCountry} />
           ) : (
             <div className="map-frame">
@@ -257,7 +270,11 @@ export function Dashboard() {
               ))}
             </ul>
           )}
-          {Chart ? (
+          {viewError && !Chart ? (
+            <div className="chart-frame">
+              <p className="chart-empty">{viewError}</p>
+            </div>
+          ) : Chart ? (
             <Chart
               mode={mode}
               code={code}

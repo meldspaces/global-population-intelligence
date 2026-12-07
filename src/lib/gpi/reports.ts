@@ -222,13 +222,14 @@ export type RunReport = {
   changes: string;
   bugfixes: string;
   gaps: string;
+  pipelineNote: string | null;
 };
 
 export const listRuns = createServerFn({ method: "GET" }).handler(async (): Promise<RunReport[]> => {
   const { getSql } = await import("@/lib/db");
   const sql = await getSql();
   const rows = await sql<Record<string, unknown>>`
-    select observed_on::text as day, sources_added, changes, bugfixes, gaps
+    select observed_on::text as day, sources_added, changes, bugfixes, gaps, pipeline_note
     from run_reports
     order by observed_on desc
   `;
@@ -238,6 +239,7 @@ export const listRuns = createServerFn({ method: "GET" }).handler(async (): Prom
     changes: String(row.changes),
     bugfixes: String(row.bugfixes),
     gaps: String(row.gaps),
+    pipelineNote: row.pipeline_note ? String(row.pipeline_note) : null,
   }));
 });
 

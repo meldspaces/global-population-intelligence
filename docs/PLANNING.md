@@ -1,5 +1,5 @@
 # Global Population Intelligence – Project Planning Document
-**Version:** 1.1 | **Date:** 2026-11-25 | **Status:** Web App Skeleton Live on Railway  
+**Version:** 1.1 | **Date:** 2026-11-25 | **Status:** Historical skeleton. The living description is the README, `docs/MAINTENANCE.md`, `docs/DAILY_PROCESS.md`, and `docs/DAILY_ROUTINE.md`. The app on Railway is the daily news rollup, not this November skeleton.  
 **Repo:** `meldspaces/global-population-intelligence`  
 **Live:** https://global-population-intelligence-production.up.railway.app  
 **Host:** Railway (PostGIS + Node + React)

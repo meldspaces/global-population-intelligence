@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiRollupRouteImport } from './routes/api/rollup'
 import { Route as CountriesIsoRouteImport } from './routes/countries/$iso'
 import { Route as ReportsSlugRouteImport } from './routes/reports/$slug'
 import { Route as CountriesIsoSeriesRouteImport } from './routes/countries/$iso_.$series'
@@ -39,6 +40,11 @@ const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
 const ApiHealthRoute = ApiHealthRouteImport.update({
   id: '/api/health',
   path: '/api/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRollupRoute = ApiRollupRouteImport.update({
+  id: '/api/rollup',
+  path: '/api/rollup',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CountriesIsoRoute = CountriesIsoRouteImport.update({
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/rollup': typeof ApiRollupRoute
   '/countries/$iso': typeof CountriesIsoRoute
   '/reports/$slug': typeof ReportsSlugRoute
   '/countries/$iso/$series': typeof CountriesIsoSeriesRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/rollup': typeof ApiRollupRoute
   '/countries/$iso': typeof CountriesIsoRoute
   '/reports/$slug': typeof ReportsSlugRoute
   '/countries/$iso/$series': typeof CountriesIsoSeriesRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/rollup': typeof ApiRollupRoute
   '/countries/$iso': typeof CountriesIsoRoute
   '/reports/$slug': typeof ReportsSlugRoute
   '/countries/$iso_/$series': typeof CountriesIsoSeriesRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/health'
+    | '/api/rollup'
     | '/countries/$iso'
     | '/reports/$slug'
     | '/countries/$iso/$series'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/health'
+    | '/api/rollup'
     | '/countries/$iso'
     | '/reports/$slug'
     | '/countries/$iso/$series'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/health'
+    | '/api/rollup'
     | '/countries/$iso'
     | '/reports/$slug'
     | '/countries/$iso_/$series'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  ApiRollupRoute: typeof ApiRollupRoute
   CountriesIsoRoute: typeof CountriesIsoRoute
   ReportsSlugRoute: typeof ReportsSlugRoute
   CountriesIsoSeriesRoute: typeof CountriesIsoSeriesRoute
@@ -201,6 +214,13 @@ declare module '@tanstack/react-router' {
       path: '/api/health'
       fullPath: '/api/health'
       preLoaderRoute: typeof ApiHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/rollup': {
+      id: '/api/rollup'
+      path: '/api/rollup'
+      fullPath: '/api/rollup'
+      preLoaderRoute: typeof ApiRollupRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/countries/$iso': {
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiHealthRoute: ApiHealthRoute,
+  ApiRollupRoute: ApiRollupRoute,
   CountriesIsoRoute: CountriesIsoRoute,
   ReportsSlugRoute: ReportsSlugRoute,
   CountriesIsoSeriesRoute: CountriesIsoSeriesRoute,
