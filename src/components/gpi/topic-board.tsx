@@ -73,7 +73,7 @@ export function TopicBoard({
         <div className="header-tools">
           {marks.length > 0 && date && <DateSlider marks={marks} date={date} onScrub={onScrub} onCommit={onCommit} />}
           <label className="finder">
-            <span>Filter timeline</span>
+            <span className="sr-only">Filter timeline</span>
             <input
               value={place}
               onChange={(event) => setPlace(event.target.value)}

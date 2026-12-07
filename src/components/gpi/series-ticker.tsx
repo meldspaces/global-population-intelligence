@@ -48,16 +48,22 @@ export function SeriesTicker() {
         const carryForward = daily || year > row.maxYear;
         const reading = contextAggregate(row.code, countries, year, carryForward);
         const pressed = search.series === row.code;
-        const kind = reading?.kind === "projection" ? " projection" : reading?.kind === "preliminary" ? " preliminary" : "";
-        const valueText = reading
-          ? `${indicator.code === "population" || indicator.unit === "people" || indicator.unit === "deaths" ? compactCount(reading.value) : formatValue(reading.value, indicator)}, ${reading.year}${kind}`
-          : "No available data";
+        const kind = reading?.kind === "projection" ? "projection" : reading?.kind === "preliminary" ? "preliminary" : "";
+        const figure = reading
+          ? indicator.code === "population" || indicator.unit === "people" || indicator.unit === "deaths"
+            ? compactCount(reading.value)
+            : formatValue(reading.value, indicator)
+          : "";
+        const valueText = reading ? `${figure}, ${reading.year}${kind ? (kind === "preliminary" ? " prelim." : " proj.") : ""}` : "No available data";
+        const spoken = [indicator.short, reading ? `${figure}, ${reading.year}` : "No available data", kind, placeLabel].filter(Boolean).join(", ");
         return (
           <button
             key={row.code}
             type="button"
             className={pressed ? "ticker-card is-on" : "ticker-card"}
             aria-pressed={pressed}
+            aria-label={spoken}
+            title={spoken}
             onMouseDown={(event) => {
               event.preventDefault();
               event.currentTarget.focus({ preventScroll: true });

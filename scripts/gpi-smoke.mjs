@@ -151,4 +151,145 @@ if (process.env.GPI_BROWSER === "1") {
   console.log("slider scrub ok 1975 -> 1976 -> 1981, topic and region kept");
 }
 
+await browserUx(base);
+
 console.log(`smoke ok ${ny} ${country[2]} ${country[3]} ${country[1]}`);
+
+async function browserUx(base) {
+  let puppeteer;
+  try {
+    puppeteer = await import("puppeteer-core");
+  } catch {
+    console.log("ux browser skipped: puppeteer-core is not installed");
+    return;
+  }
+  const executablePath = process.env.GPI_CHROME || "/usr/bin/google-chrome";
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      executablePath,
+      headless: true,
+      args: ["--no-sandbox", "--disable-dev-shm-usage"],
+    });
+  } catch (error) {
+    console.log(`ux browser skipped: ${error instanceof Error ? error.message : error}`);
+    return;
+  }
+  try {
+    const desktop = await browser.newPage();
+    await desktop.setViewport({ width: 1440, height: 900 });
+    const target = `${base}/?country=UKR,ROU&date=2026-12-07&series=temperature&chart=bars&sort=interest`;
+    await desktop.goto(target, { waitUntil: "networkidle0", timeout: 60000 });
+    await desktop.waitForSelector(".series-ticker .ticker-name", { timeout: 20000 });
+    const desktopReport = await desktop.evaluate(measure);
+    assertUx(desktopReport, "desktop");
+    await desktop.evaluate(() => window.scrollTo(0, 640));
+    const before = await desktop.evaluate(() => window.scrollY);
+    await desktop.$eval(".ticker-card:not(.is-on)", (el) => {
+      el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+      el.click();
+    });
+    await desktop.waitForFunction(() => location.search.includes("series=homicide"), { timeout: 8000 });
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    const after = await desktop.evaluate(() => window.scrollY);
+    if (Math.abs(after - before) > 2) fail(`ribbon click moved the page ${before} -> ${after}`);
+    const focusBefore = after;
+    await desktop.$eval(".finder input", (el) => {
+      el.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+      el.focus();
+    });
+    await new Promise((resolve) => setTimeout(resolve, 200));
+    const focusAfter = await desktop.evaluate(() => window.scrollY);
+    if (Math.abs(focusAfter - focusBefore) > 2) fail(`country search moved the page ${focusBefore} -> ${focusAfter}`);
+
+    const mobile = await browser.newPage();
+    await mobile.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+    await mobile.goto(target, { waitUntil: "networkidle0", timeout: 60000 });
+    await mobile.waitForSelector(".series-ticker .ticker-name", { timeout: 20000 });
+    const mobileReport = await mobile.evaluate(measure);
+    assertUx(mobileReport, "mobile");
+    console.log(`ux browser ok header ${desktopReport.headerH}/${mobileReport.headerH}px`);
+  } finally {
+    await browser.close();
+  }
+}
+
+function assertUx(report, label) {
+  const chips = report.chips.join("|");
+  for (const labelText of ["Ukraine", "Romania", "Temperature", "Rank", "Interest", "2026-12-07"]) {
+    if (!report.chips.includes(labelText)) fail(`${label} pill missing ${labelText}: ${chips}`);
+  }
+  if (report.slugVisible) fail(`${label} shows a raw series slug`);
+  if (report.picker) fail(`${label} repeats countries under the filter`);
+  if (report.zoom) fail(`${label} still shows map zoom buttons`);
+  if (report.sticky !== "sticky") fail(`${label} header is not sticky`);
+  if (report.emptyInHeader) fail(`${label} empty note is inside the sticky header`);
+  const headerLimit = label === "desktop" ? 160 : 240;
+  if (report.headerH > headerLimit) fail(`${label} header is ${report.headerH}px`);
+  if (label === "desktop") {
+    const tops = [report.areas.readout, report.areas.timeline, report.areas.calendar, report.areas.filter].map((box) => box?.top ?? -1);
+    if (tops.some((top) => top < 0) || Math.max(...tops) - Math.min(...tops) > 12) {
+      fail(`${label} date controls are not on one row ${JSON.stringify(report.areas)}`);
+    }
+  }
+  for (const name of ["Earthquake deaths", "Refugees by asylum"]) {
+    const row = report.names.find((item) => item.text === name);
+    if (!row) fail(`${label} ribbon missing ${name}`);
+    if (row.nowrap !== "nowrap" || row.clipped) fail(`${label} ribbon clips ${name}`);
+  }
+  const clippedValue = report.values.find((item) => item.clipped);
+  if (clippedValue) fail(`${label} ribbon value clips ${clippedValue.text}`);
+  for (const scroller of report.scrollers) {
+    if (scroller.scrollbarWidth !== "none") fail(`${label} scrollbar on ${scroller.cls}`);
+  }
+  if (report.calendar?.radius !== "999px" || report.finder?.radius !== "999px") {
+    fail(`${label} calendar or country field is not a glass pill`);
+  }
+}
+
+function measure() {
+  const header = document.querySelector(".site-header");
+  const names = [...document.querySelectorAll(".ticker-name")].map((el) => ({
+    text: el.textContent,
+    nowrap: getComputedStyle(el).whiteSpace,
+    clipped: el.scrollWidth > el.clientWidth + 1,
+  }));
+  const values = [...document.querySelectorAll(".ticker-value")].map((el) => ({
+    text: el.textContent,
+    clipped: el.scrollWidth > el.clientWidth + 1,
+  }));
+  const scrollers = [...document.querySelectorAll(".series-ticker, .topic-rail, .param-chips, .chip-row, .table-wrap, .deck-scroll, .picker-panel, .flag-ribbon, .map-preview")].map((el) => ({
+    cls: String(el.className).slice(0, 80),
+    scrollbarWidth: getComputedStyle(el).scrollbarWidth,
+  }));
+  function box(sel) {
+    const el = document.querySelector(sel);
+    if (!el) return null;
+    const r = el.getBoundingClientRect();
+    return { top: Math.round(r.top), h: Math.round(r.height) };
+  }
+  function look(el) {
+    if (!el) return null;
+    return { radius: getComputedStyle(el).borderRadius };
+  }
+  return {
+    headerH: Math.round(header?.getBoundingClientRect().height ?? 0),
+    sticky: header ? getComputedStyle(header).position : "",
+    chips: [...document.querySelectorAll(".param-chips li span")].map((el) => el.textContent),
+    picker: !!document.querySelector(".picker-chips"),
+    zoom: document.querySelectorAll(".maplibregl-ctrl-zoom, .maplibregl-ctrl-zoom-in").length,
+    names,
+    values,
+    scrollers,
+    calendar: look(document.querySelector(".day-calendar")),
+    finder: look(document.querySelector(".finder input")),
+    areas: {
+      readout: box(".day-readout"),
+      timeline: box(".timeline"),
+      calendar: box(".day-calendar"),
+      filter: box(".finder"),
+    },
+    emptyInHeader: !!header?.querySelector(".empty-data"),
+    slugVisible: document.body.innerText.includes("temperature_anomaly"),
+  };
+}
