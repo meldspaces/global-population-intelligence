@@ -12,5 +12,7 @@ Also retired, and not imported:
 - `archive/components/day-posts.tsx` and `local-news.tsx` were unused lists. Posts and articles render from the topic evidence section.
 - `archive/components/run-log.tsx` showed pipeline notes. Those notes stay in `run_reports` and are not rendered.
 - `archive/components/featured.ts` was a hardcoded headline. The header sentence now comes from `day_briefs` and `topic_briefs`.
+- `archive/components/status-bar.tsx` was the old series strip. The live strip is the ticker above the footer.
+- `archive/components/topic-deck.tsx` was the extra topic list with its own country picker. The day's topics are the pills under the title. The deck's data query still runs so a topic can name more than one country.
 - `archive/builder-scaffold/` is the unused app-builder skill dump.
 - `archive/setup/` is the old host config.

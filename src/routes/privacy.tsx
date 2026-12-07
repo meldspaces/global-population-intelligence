@@ -26,7 +26,7 @@ function Privacy() {
         The server may see the country a network attaches to a request and use it to feature topics. That country code is counted by page and day. A coordinate, an address, and a precise point are not stored.
       </p>
       <p>
-        Pages you open are counted by path and day. The count is not tied to a name. External links, including posts and reference articles, are governed by those sites.
+        Pages you open are counted by path and day. The count is not tied to a name. Choosing a country, a date, or a topic only changes the address of this page. It does not create an account. External links, including posts and reference articles, are governed by those sites.
       </p>
       <p>
         <Link to="/">Back to the timeline</Link>

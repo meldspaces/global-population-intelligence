@@ -4,9 +4,15 @@ A public page for the day's news, with the statistics that sit underneath it.
 
 ![Atlas](docs/images/atlas.png)
 
-The page is one address. Filters, the map, the topic list, and the chart write `country`, `region`, `date`, `topic`, `series`, `chart`, `sort`, and `q` into that address. A series uses a short name, such as `series=homicide` or `series=calories`. A year such as `1975` is annual. A day from 1 November 2026 is a news day. Country codes are ISO 3166-1 alpha-3, up to ten, comma-separated. A US state is `region=US-FL`. `region=US` opens the state layer.
+The page is one address. Filters, the map, the topic pills, and the chart write `country`, `region`, `date`, `topic`, `series`, `chart`, `sort`, and `q` into that address. A series uses a short name, such as `series=homicide` or `series=calories`. A year such as `1975` is annual. A day from 1 November 2026 is a news day. Country codes are ISO 3166-1 alpha-3, up to five, comma-separated, chosen in Filter timeline. A US state is `region=US-FL`. Clicking the United States on the map opens the states.
+
+![Countries](docs/images/countries.png)
 
 ![Topic](docs/images/topic.png)
+
+![Florida](docs/images/florida.png)
+
+![Phone](docs/images/mobile.png)
 
 ## How a visit is assembled
 
@@ -54,7 +60,9 @@ Interest is the X signal score. Coverage is the log of cited links. Recency fade
 
 Each morning the page takes the subjects people are actually talking about and keeps five to ten of them. A war, a storm, an election, a voyage. The story stays in its own words. The numbers come from published country tables, such as homicide, income, temperature, battle deaths, and people recorded as refugees. A headline count is not copied into those tables. If the sources disagree, both are kept and neither is invented.
 
-One map follows the address. On the home page a darker country means more of that day's topics, weighted by the same public-interest score as the topic rank. Preview topics lists the stories for a country. Show states opens United States states. The sentence under the title is stored for that day and that topic. The date slider scrubs the map, the charts, the topic list, and that sentence. Years from 1930 through 2026 are annual. From November 2026 each mark is one news day.
+![Map](docs/images/map.png)
+
+One map follows the address and spans the page. On the rollup a darker country means more of that day's topics, weighted by the same public-interest score as the topic rank. Hover or tap a country to see those topics. Clicking a country filters the page. Clicking the United States opens the states. The sentence under the title is stored for that day and that topic. The date slider scrubs the map, the charts, the topic pills, and that sentence. Years from 1930 through 2026 are annual. From November 2026 each mark is one news day. The page stays where you scrolled when a pill or a link changes the address.
 
 ## A page has two addresses
 
@@ -68,7 +76,7 @@ A statistical year, from 1930 through 2026:
 
 `/?country=UKR&date=1975&topic=ukraine-battle-deaths`
 
-News days are daily from 1 November 2026. A full date before that collapses to its year. Older paths such as `/days/2026-12-03/ukraine-battle-deaths/UKR` redirect to the query address. The same topic keeps its slug. Country, region, date, topic, series, chart, sort, and search combine. A state uses `region=US-FL`. Back and forward restore the address.
+News days are daily from 1 November 2026. A full date before that collapses to its year. Older paths such as `/days/2026-12-03/ukraine-battle-deaths/UKR` redirect to the query address. The same topic keeps its slug. Country, region, date, topic, series, chart, sort, and search combine, and each one is a removable pill under the summary. At most five countries. A state uses `region=US-FL` and also selects the United States. A topic that is not on that day is dropped. Back and forward restore the address.
 
 The address without a country code is the whole story. Adding a country code does not create a second story. It only sets the map and the chart on that country. Choosing a country on the page updates the address.
 

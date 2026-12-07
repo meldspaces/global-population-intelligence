@@ -9,7 +9,7 @@ Two clocks, one pass.
 
 James has given standing approval for this routine to edit the code, open a pull request, fast-forward `main`, and apply additive database changes without asking. The limits still hold: back up the PostGIS volume before a migration, keep migrations additive with a rollback file, never drop or truncate a table that holds data, run `npm test` and `npm run typecheck` green, fast-forward only, note the rollback SHA, and smoke the live site.
 
-The cron is the mechanical half. It migrates, copies missing snapshots, checks integrity, derives rank, bias, and sentiment, writes a public description for the day and for each topic, and writes `run_reports`. It does not search the news and it does not invent a figure. Running it twice is safe. A day with no X file is flagged `pending_x` in `day_flags` and is not filled with guessed posts.
+The cron is the mechanical half. It migrates, copies missing snapshots, checks integrity, derives rank, bias, and sentiment, runs the coverage audit and the published-source backfill, generates conformed keys, writes a public description for the day and for each topic, and writes `run_reports`. It does not search the news and it does not invent a figure. Running it twice is safe. A day with no X file is flagged `pending_x` in `day_flags` and is not filled with guessed posts.
 
 The assistant is the judgment half. It reads X, chooses whether a stored story needs a clearer public sentence, and reviews the page. Descriptions it writes go in `data/briefs/YYYY-MM-DD.json`. Interest and post URLs go in `data/interest/YYYY-MM-DD.json`. The pipeline stores both. The assistant does not put an X API key in the app.
 
