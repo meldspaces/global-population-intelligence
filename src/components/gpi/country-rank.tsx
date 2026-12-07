@@ -60,6 +60,9 @@ export function CountryRank({
           {pinned.length ? ` · ${pinned.length} pinned` : ""}
         </p>
       </div>
+      <p className="fine">
+        <a href={indicator.sourceUrl}>{indicator.source}</a>. {indicator.citation}
+      </p>
       <p className="fine">Pin a row to compare that country everywhere on the page. Five at most.</p>
       <div className="table-wrap">
         <table>
