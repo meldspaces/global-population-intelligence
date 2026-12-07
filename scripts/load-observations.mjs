@@ -33,12 +33,12 @@ try {
 
   const body = schema.replace(/CREATE EXTENSION IF NOT EXISTS postgis;\s*/i, "");
   await client.query(body);
-  await client.query(
-    `create unique index if not exists locations_iso3_key on locations (iso3) where iso3 is not null`,
-  );
-  await client.query(
-    `create unique index if not exists observations_cell_key on observations (year, location_id, indicator_id, source_id)`,
-  );
+  await client.query(`
+    create unique index if not exists observations_cell_key
+    on observations (year, location_id, indicator_id, source_id)
+  `).catch((error) => {
+    console.log(`[observations] cell index left as it is: ${error.message}`);
+  });
 
   const before = await client.query("select count(*)::int as n from observations");
   console.log(`[observations] before ${before.rows[0].n}`);
@@ -80,7 +80,9 @@ try {
     [warehouse.countries.map((country) => country.iso3), warehouse.countries.map((country) => country.name)],
   );
 
-  const locations = await client.query(`select id, iso3 from locations where iso3 is not null`);
+  const locations = await client.query(
+    `select distinct on (iso3) id, iso3 from locations where iso3 is not null order by iso3, id`,
+  );
   const locationIds = new Map(locations.rows.map((row) => [row.iso3, row.id]));
 
   let polygons = 0;

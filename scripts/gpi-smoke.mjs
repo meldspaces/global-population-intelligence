@@ -68,11 +68,11 @@ const morning = new Date(Date.UTC(year, month - 1, date)).toLocaleDateString("en
 if (!home.text.includes(morning) && !home.text.includes(ny)) fail(`home is not on ${ny}`);
 if (!home.text.includes("linkedin.com/in/thurin")) fail("footer missing");
 
-const country = sitemap.text.match(/\/days\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]+)\/([A-Z]{3})/);
+const country = sitemap.text.match(/country=([A-Z]{3})&amp;date=(\d{4}-\d{2}-\d{2})&amp;topic=([a-z0-9-]+)/);
 if (!country) fail("sitemap has no country address");
-const focused = await get(`/days/${country[1]}/${country[2]}/${country[3]}`);
+const focused = await get(`/?country=${country[1]}&date=${country[2]}&topic=${country[3]}`);
 if (focused.status !== 200 || focused.text.includes("Bad path")) {
-  fail(`country ${country[1]}/${country[2]}/${country[3]} ${focused.status}`);
+  fail(`country ${country[1]} ${country[2]} ${country[3]} ${focused.status}`);
 }
 
 const early = await get("/?date=2026-11-23");
@@ -87,4 +87,4 @@ if (roll.duplicates && (roll.duplicates.topicDays !== 0 || roll.duplicates.slugs
   fail(`duplicate topics ${JSON.stringify(roll.duplicates)}`);
 }
 
-console.log(`smoke ok ${ny} ${topic[1]}/${topic[2]} ${country[3]}`);
+console.log(`smoke ok ${ny} ${country[2]} ${country[3]} ${country[1]}`);
