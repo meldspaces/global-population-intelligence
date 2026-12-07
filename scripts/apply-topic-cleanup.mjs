@@ -73,8 +73,15 @@ export async function applyTopicCleanup(client, cleanup) {
   }
   for (const slug of cleanup.remove ?? []) {
     await client.query(`delete from report_links where report_id = (select id from reports where slug = $1)`, [slug]);
-    await client.query(`delete from interest_findings where report_slug = $1`, [slug]);
+    await client.query(`delete from report_people where report_id = (select id from reports where slug = $1)`, [slug]);
+    for (const table of ["interest_findings", "topic_interest", "topic_briefs", "topic_bias_mix", "topic_sentiment", "topic_trends", "topic_context", "story_snapshots", "place_sources"]) {
+      await client.query(`delete from ${table} where report_slug = $1`, [slug]);
+    }
     await client.query(`delete from topic_redirects where old_slug = $1 or new_slug = $1`, [slug]);
+    await client.query(
+      `update dim_topic set report_id = null where report_id = (select id from reports where slug = $1)`,
+      [slug],
+    );
     const result = await client.query(`delete from reports where slug = $1`, [slug]);
     removed += result.rowCount ?? 0;
   }
