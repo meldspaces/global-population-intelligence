@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-07",
+  "dbChanges": [
+    "No schema change.",
+    "Stored 7 interest files from the data branch, 1-7 December, and 70 X posts.",
+    "Ranked each of those days from the stored scores. duplicates.topicDays 0, duplicates.slugs 0."
+  ],
+  "bugfixes": [
+    "The rollup now accepts date as well as day.",
+    "Warehouse check: 13 series, 108758 cells, no conflicting cells."
+  ],
+  "uiAdjustments": [
+    "No page layout change. The rollup address is the fix."
+  ],
+  "sources": [
+    "No new country-year table.",
+    "X interest and posts for 1-7 December, committed on the data branch at c87e346b. 7 December coverage stops near 18:00 UTC."
+  ],
+  "refreshed": [
+    "Public-interest ranks, day sentences, and topic sentences for 1-7 December.",
+    "pending_x cleared for those days.",
+    "Low-confidence matches left as submitted: fertility-treatment-limits, myanmar-tps-fears, china-old-age-dependency, moldova-population-shrink."
+  ]
+}
