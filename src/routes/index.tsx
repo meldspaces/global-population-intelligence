@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { DayRollup } from "@/components/gpi/day-rollup";
 import { DayTopic } from "@/components/gpi/day-topic";
@@ -208,30 +208,34 @@ function Home() {
     },
   }));
 
-  const scrollY = useRef<number | null>(null);
+  const holdScroll = useRef({ until: 0, y: 0 });
+  function keepScroll() {
+    holdScroll.current = { until: performance.now() + 700, y: window.scrollY };
+  }
   function go(next: PageSearch, replace: boolean) {
-    scrollY.current = window.scrollY;
+    keepScroll();
     void navigate({
       search: parsePageSearch({ ...searchRef.current, ...next }),
       replace,
       resetScroll: false,
     });
   }
-  useLayoutEffect(() => {
-    if (scrollY.current == null) return;
-    const y = scrollY.current;
-    scrollY.current = null;
-    window.scrollTo(0, y);
-  });
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     const onClick = (event: MouseEvent) => {
-      const link = (event.target as HTMLElement | null)?.closest("a");
-      if (!link) return;
-      scrollY.current = window.scrollY;
+      const target = event.target as HTMLElement | null;
+      if (target?.closest("a, button")) keepScroll();
     };
-    document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    const onScroll = () => {
+      const hold = holdScroll.current;
+      if (performance.now() < hold.until && Math.abs(window.scrollY - hold.y) > 1) window.scrollTo(0, hold.y);
+    };
+    document.addEventListener("click", onClick, true);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      document.removeEventListener("click", onClick, true);
+      window.removeEventListener("scroll", onScroll);
+    };
   }, []);
 
   function scrubDate(next: string) {
