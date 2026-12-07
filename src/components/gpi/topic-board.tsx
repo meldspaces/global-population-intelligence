@@ -105,8 +105,8 @@ export function TopicBoard({
             ))}
           </nav>
         )}
-        {daily && tabs.length === 0 && <p className="empty-data">No available data</p>}
       </div>
+      {daily && tabs.length === 0 && <p className="empty-data">No available data</p>}
       {matches.length > 0 && (
         <ul id="timeline-countries" className="matches">
           {matches.map((item) => (
