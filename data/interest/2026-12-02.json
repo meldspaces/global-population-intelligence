@@ -1,0 +1,218 @@
+{
+  "date": "2026-12-02",
+  "signals": [
+    {
+      "slug": "papua-unrest",
+      "name": "Clashes in Papua killed at least 17 people.",
+      "posts": 25,
+      "engagements": 1097,
+      "score": 100,
+      "terms": [
+        "Papua",
+        "Indonesia",
+        "Killed",
+        "Jayapura",
+        "POLICE",
+        "Six",
+        "CLASHES"
+      ],
+      "sampleUrls": [
+        "https://x.com/VeronicaKoman/status/2127942694542692452",
+        "https://x.com/SCMPNews/status/2128053891401122256",
+        "https://x.com/zerobarkthirty/status/2128162104700190963",
+        "https://x.com/grok/status/2128109484467699883",
+        "https://x.com/sightmagazine/status/2128257054746059135",
+        "https://x.com/TextPingAI/status/2128201330254639545",
+        "https://x.com/RealBRICSnews/status/2128230740777472362",
+        "https://x.com/Dis3eL/status/2128173741687607736"
+      ]
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "name": "Ukraine still holds the highest battle-death toll in the latest complete year.",
+      "posts": 25,
+      "engagements": 1067,
+      "score": 100,
+      "terms": [
+        "UKRAINE",
+        "Russian",
+        "killed",
+        "missile",
+        "Russia",
+        "STRIKE",
+        "drone"
+      ],
+      "sampleUrls": [
+        "https://x.com/YourAnonCentral/status/2128210789182165017",
+        "https://x.com/Microinteracti1/status/2128206249560801565",
+        "https://x.com/LetsArmUKR/status/2128067229589598605",
+        "https://x.com/WW3finalboss/status/2128073714763796507",
+        "https://x.com/Nordexium/status/2128061260943987093",
+        "https://x.com/JimOstrowski/status/2128102810256351294",
+        "https://x.com/warintelfeed/status/2128170497435160606",
+        "https://x.com/UnknownNewsMan/status/2128249993236508782"
+      ]
+    },
+    {
+      "slug": "kenya-turkana-oil",
+      "name": "Kenya started commercial oil production in Turkana.",
+      "posts": 25,
+      "engagements": 501,
+      "score": 91,
+      "terms": [
+        "Oil",
+        "Production",
+        "Kenya",
+        "Turkana",
+        "Commercial",
+        "barrels",
+        "Crude"
+      ],
+      "sampleUrls": [
+        "https://x.com/beyondB_DAG/status/2128226359944311248",
+        "https://x.com/NigeriaStories/status/2128124278302245321",
+        "https://x.com/AfricaViewFacts/status/2128161237099782388",
+        "https://x.com/sputnik_africa/status/2128095082200944959",
+        "https://x.com/channelstv/status/2128107390486683957",
+        "https://x.com/ntvkenya/status/2128062529431912624",
+        "https://x.com/MwendiaJnr/status/2128146540409634855",
+        "https://x.com/SDP_KE/status/2128105744893420021"
+      ]
+    },
+    {
+      "slug": "uae-sudan-talks",
+      "name": "The UAE left a four-nation effort on Sudan.",
+      "posts": 25,
+      "engagements": 142,
+      "score": 76,
+      "terms": [
+        "Sudan",
+        "UAE",
+        "Quad",
+        "United",
+        "Arab",
+        "Emirates",
+        "Withdrawal",
+        "GROUP"
+      ],
+      "sampleUrls": [
+        "https://x.com/addisstandard/status/2128049023126843459",
+        "https://x.com/Habtishgreat/status/2128089395685212186",
+        "https://x.com/SudaneseEcho/status/2128198438030327854",
+        "https://x.com/Realxvox/status/2128148571883282474",
+        "https://x.com/Dali_NEWSDN/status/2128139313770594349",
+        "https://x.com/MwanzoTv/status/2128051861848486261",
+        "https://x.com/sudanaxis/status/2128189375276036398",
+        "https://x.com/TheHTAfrica/status/2128154014915100819"
+      ]
+    },
+    {
+      "slug": "senegal-migrant-boat",
+      "name": "More than 100 people are missing from a boat off West Africa.",
+      "posts": 25,
+      "engagements": 131,
+      "score": 75,
+      "terms": [
+        "Senegal",
+        "Mauritania",
+        "Migrants",
+        "Boat",
+        "carrying",
+        "Spain",
+        "capsized"
+      ],
+      "sampleUrls": [
+        "https://x.com/RadicallyRight_/status/2127944676996972968",
+        "https://x.com/earholes/status/2128154814731444383",
+        "https://x.com/IGR_Media/status/2127992898507661738",
+        "https://x.com/IndiaToday/status/2127960060504736232",
+        "https://x.com/cgtnafrica/status/2128169998707519981",
+        "https://x.com/adaderana/status/2127958312432066888",
+        "https://x.com/FreedomNews419/status/2128148936636453222",
+        "https://x.com/frontisHQ/status/2128052574406193186"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "papua-unrest",
+      "url": "https://x.com/VeronicaKoman/status/2127942694542692452",
+      "postId": "2127942694542692452",
+      "handle": "VeronicaKoman",
+      "engagements": 1018,
+      "postedAt": "2026-12-02T01:47:28Z"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/YourAnonCentral/status/2128210789182165017",
+      "postId": "2128210789182165017",
+      "handle": "YourAnonCentral",
+      "engagements": 906,
+      "postedAt": "2026-12-02T19:32:47Z"
+    },
+    {
+      "slug": "kenya-turkana-oil",
+      "url": "https://x.com/beyondB_DAG/status/2128226359944311248",
+      "postId": "2128226359944311248",
+      "handle": "beyondB_DAG",
+      "engagements": 119,
+      "postedAt": "2026-12-02T20:34:39Z"
+    },
+    {
+      "slug": "kenya-turkana-oil",
+      "url": "https://x.com/NigeriaStories/status/2128124278302245321",
+      "postId": "2128124278302245321",
+      "handle": "NigeriaStories",
+      "engagements": 110,
+      "postedAt": "2026-12-02T13:49:01Z"
+    },
+    {
+      "slug": "senegal-migrant-boat",
+      "url": "https://x.com/RadicallyRight_/status/2127944676996972968",
+      "postId": "2127944676996972968",
+      "handle": "RadicallyRight_",
+      "engagements": 95,
+      "postedAt": "2026-12-02T01:55:20Z"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/Microinteracti1/status/2128206249560801565",
+      "postId": "2128206249560801565",
+      "handle": "Microinteracti1",
+      "engagements": 80,
+      "postedAt": "2026-12-02T19:14:44Z"
+    },
+    {
+      "slug": "kenya-turkana-oil",
+      "url": "https://x.com/AfricaViewFacts/status/2128161237099782388",
+      "postId": "2128161237099782388",
+      "handle": "AfricaViewFacts",
+      "engagements": 78,
+      "postedAt": "2026-12-02T16:15:52Z"
+    },
+    {
+      "slug": "papua-unrest",
+      "url": "https://x.com/SCMPNews/status/2128053891401122256",
+      "postId": "2128053891401122256",
+      "handle": "SCMPNews",
+      "engagements": 66,
+      "postedAt": "2026-12-02T09:09:19Z"
+    },
+    {
+      "slug": "uae-sudan-talks",
+      "url": "https://x.com/addisstandard/status/2128049023126843459",
+      "postId": "2128049023126843459",
+      "handle": "addisstandard",
+      "engagements": 43,
+      "postedAt": "2026-12-02T08:49:59Z"
+    },
+    {
+      "slug": "uae-sudan-talks",
+      "url": "https://x.com/Habtishgreat/status/2128089395685212186",
+      "postId": "2128089395685212186",
+      "handle": "Habtishgreat",
+      "engagements": 41,
+      "postedAt": "2026-12-02T11:30:24Z"
+    }
+  ]
+}
