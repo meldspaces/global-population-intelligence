@@ -8,13 +8,14 @@ import { MapView } from "@/components/gpi/map-view";
 import { SeriesIndex } from "@/components/gpi/series-index";
 import { TopicBoard } from "@/components/gpi/topic-board";
 import { TopicDeck } from "@/components/gpi/topic-deck";
-import { TopicFacts } from "@/components/gpi/topic-facts";
+import { DayStories, TopicFacts } from "@/components/gpi/topic-facts";
 import { INDICATORS, countryByCode, type ChartMode } from "@/lib/gpi/model";
 import statesJson from "../../public/geo/us-states.json";
 import {
   getReport,
   getTopicDay,
   listDayCopy,
+  listDayStories,
   listRuns,
   listSeriesIndex,
   listTopicDay,
@@ -45,6 +46,7 @@ const emptyHome = {
   warning: null as string | null,
   copy: { day: null as string | null, topics: [] as { slug: string; summary: string }[] },
   brief: null as string | null,
+  stories: [] as { slug: string; label: string; title: string; url: string; summary: string | null; image: string | null; icon: string | null; publishedOn: string | null }[],
   detail: null as { topic: TopicDayPage | null; report: ReportDetail } | null,
   deck: [] as TopicDeckCard[],
 };
@@ -72,11 +74,12 @@ export const Route = createFileRoute("/")({
     try {
       const topics = await listTopicDay({ data: isDailyDate(deps.date) ? deps.date : null });
       const activeDay = deps.date ?? topics.day;
-      const [index, runs, deck, copy] = await Promise.all([
+      const [index, runs, deck, copy, stories] = await Promise.all([
         listSeriesIndex().catch(() => []),
         listRuns().catch(() => []),
         listTopicDeck().catch(() => []),
         isDailyDate(activeDay) ? listDayCopy({ data: activeDay }).catch(() => ({ day: null, topics: [] })) : Promise.resolve({ day: null, topics: [] }),
+        isDailyDate(activeDay) ? listDayStories({ data: activeDay }).catch(() => []) : Promise.resolve([]),
       ]);
       let detail: { topic: TopicDayPage | null; report: ReportDetail } | null = null;
       if (deps.topic && !INDICATORS.some((item) => item.code === deps.topic)) {
@@ -92,7 +95,7 @@ export const Route = createFileRoute("/")({
         ? null
         : "No recorded day is in the warehouse yet. The map and the tables stay empty until a day is stored.";
       const topicSummary = deps.topic ? copy.topics.find((item) => item.slug === deps.topic)?.summary ?? null : null;
-      const value = { ...topics, index, runs, warning, detail, today, deck, copy, brief: topicSummary || copy.day };
+      const value = { ...topics, index, runs, warning, detail, today, deck, copy, stories, brief: topicSummary || copy.day };
       if (pageCache.size > 48) {
         const oldest = [...pageCache.entries()].sort((a, b) => a[1].at - b[1].at)[0];
         if (oldest) pageCache.delete(oldest[0]);
@@ -381,6 +384,9 @@ function Home() {
         countries={data.deck.flatMap((card) => card.countries).filter((country, index, list) => list.findIndex((item) => item.iso3 === country.iso3) === index).map((country) => ({ iso3: country.iso3, name: countryByCode(country.iso3)?.name ?? country.iso3 }))}
         onSearch={(next) => go(next, true)}
       />
+      {!search.topic && daily && liveDate === activeDate && (
+        <DayStories day={liveDate} stories={data.stories} search={{ ...search, date: liveDate }} />
+      )}
       {data.detail && liveDate === activeDate && <TopicFacts report={data.detail.report} search={{ ...search, date: liveDate }} />}
       <details className="warehouse-more" open={!daily}>
         <summary>Series on file</summary>

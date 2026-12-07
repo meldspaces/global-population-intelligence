@@ -59,11 +59,8 @@ export async function writeDayCopy(client, day, root) {
   return { topics, day: Boolean(summary), assisted };
 }
 
-async function applyBriefFile(client, day, root) {
-  const path = briefPath(root, day);
-  if (!path) return 0;
-  const parsed = parseBriefFile(await readFile(path, "utf8"), day);
-  if (parsed.date !== day) return 0;
+export async function storeAssistantBriefs(client, parsed) {
+  const day = parsed.date;
   let stored = 0;
   if (parsed.day) {
     await client.query(
@@ -92,6 +89,14 @@ async function applyBriefFile(client, day, root) {
     stored += 1;
   }
   return stored;
+}
+
+async function applyBriefFile(client, day, root) {
+  const path = briefPath(root, day);
+  if (!path) return 0;
+  const parsed = parseBriefFile(await readFile(path, "utf8"), day);
+  if (parsed.date !== day) return 0;
+  return storeAssistantBriefs(client, parsed);
 }
 
 export async function markInterest(client, day, ready) {

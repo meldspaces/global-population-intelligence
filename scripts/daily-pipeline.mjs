@@ -18,6 +18,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { parseInterestFile } from "./interest-file.mjs";
+import { pullDataBranch } from "./fetch-data-branch.mjs";
 import { matchTopic } from "./topic-match.mjs";
 import {
   buildRunReport,
@@ -27,7 +28,8 @@ import {
   selectTopics,
   suggestImprovements,
 } from "./daily-plan.mjs";
-import { markInterest, writeDayCopy } from "./write-briefs.mjs";
+import { markInterest, storeAssistantBriefs, writeDayCopy } from "./write-briefs.mjs";
+import { parseBriefFile } from "./brief-file.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -104,8 +106,23 @@ if (database && migrate.code === 0) {
   const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
   try {
     await client.connect();
+    const remote = await pullDataBranch().catch((error) => {
+      validationFailures.push(`Data branch was not read: ${error instanceof Error ? error.message : String(error)}`);
+      return { interest: [], briefs: [] };
+    });
+    let remotePosts = 0;
+    for (const file of remote.interest) {
+      const parsed = parseInterestFile(file.text, file.name.replace(/\.json$/, ""));
+      const saved = await storeParsedInterest(client, parsed);
+      remotePosts += saved.posts;
+      if (saved.stored || saved.posts) await markInterest(client, parsed.date, true);
+    }
+    for (const file of remote.briefs) {
+      const parsed = parseBriefFile(file.text, file.name.replace(/\.json$/, ""));
+      await storeAssistantBriefs(client, parsed);
+    }
     const interest = await loadInterest(client, day);
-    reportInterest = interest;
+    reportInterest = { ...interest, remoteFiles: remote.interest.length, remotePosts };
     briefs = await writeDayCopy(client, day, root);
     await markInterest(client, day, interest.stored > 0);
     const findings = await client.query(
@@ -239,8 +256,13 @@ function interestFile(day) {
 
 async function loadInterest(client, day) {
   const path = interestFile(day);
-  if (!path) return { stored: 0, unmatched: [], file: null };
+  if (!path) return { stored: 0, unmatched: [], posts: 0, file: null };
   const parsed = parseInterestFile(await readFile(path, "utf8"), day);
+  const saved = await storeParsedInterest(client, parsed);
+  return { ...saved, file: path };
+}
+
+async function storeParsedInterest(client, parsed) {
   const catalog = await client.query(`select slug, normalized_key as "normalizedKey" from reports`);
   const unmatched = [];
   let stored = 0;
@@ -272,5 +294,39 @@ async function loadInterest(client, day) {
     );
     stored += 1;
   }
-  return { stored, unmatched, file: path };
+  let posts = 0;
+  for (const post of parsed.posts ?? []) {
+    const match = matchTopic({ slug: post.slug, name: post.name }, catalog.rows);
+    if (!match.matched || !match.slug) {
+      unmatched.push(post.name || post.slug || post.url);
+      continue;
+    }
+    const published = post.postedAt ? String(post.postedAt).slice(0, 10) : parsed.date;
+    await client.query(
+      `insert into report_links
+         (report_id, kind, title, url, account, published_on, excerpt, relevance, relevance_reason, post_id, engagements, posted_at)
+       select r.id, 'social', $2, $3, $4, $5::date, $6, 80, 'Stored from the interest file.', $7, $8, $9::timestamptz
+       from reports r
+       where r.slug = $1
+       on conflict (report_id, url) do update set
+         account = excluded.account,
+         post_id = excluded.post_id,
+         engagements = excluded.engagements,
+         posted_at = excluded.posted_at,
+         title = excluded.title`,
+      [
+        match.slug,
+        post.title,
+        post.url,
+        post.handle || null,
+        published,
+        post.handle ? `@${post.handle}` : null,
+        post.postId,
+        post.engagements,
+        post.postedAt,
+      ],
+    );
+    posts += 1;
+  }
+  return { stored, unmatched, posts };
 }

@@ -21,6 +21,7 @@ import type { ReportDetail } from "@/lib/gpi/reports";
 
 const MODES: { id: ChartMode; label: string }[] = [
   { id: "trend", label: "Trend" },
+  { id: "area", label: "Area" },
   { id: "overlay", label: "Overlay" },
   { id: "scatter", label: "Scatter" },
   { id: "bars", label: "Rank" },

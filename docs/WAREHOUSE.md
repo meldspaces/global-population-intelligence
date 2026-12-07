@@ -69,7 +69,7 @@ The daily assistant writes the file. The app does not call X.
 }
 ```
 
-`slug` or `name` is required. `score` is 0–100. When it is omitted, the pipeline derives one from posts and engagements. `sampleUrls` must be `https` URLs. Pass the file with `npm run gpi:daily -- --interest data/interest/2026-12-07.json`, or set `GPI_INTEREST_FILE`, or leave `data/interest/YYYY-MM-DD.json` in the working tree.
+`slug` or `name` is required. `score` is 0–100. When it is omitted, the pipeline derives one from posts and engagements. `sampleUrls` must be `https` URLs. The same file may include `posts`: `slug`, `url`, `postId`, `handle`, `engagements`, `postedAt`. The 12:00 UTC cron reads every JSON file on the `data` branch and upserts it, so a file for 2026-12-01 is stored on the next run after it is committed. A local file still works with `--interest`.
 
 A signal is stored only when it matches an existing topic slug. An unmatched name is reported and is not inserted as a new topic. A day with no file is marked `pending_x` in `day_flags`. A later file sets it to `ready`. The flag is not cleared back to pending once it is ready.
 

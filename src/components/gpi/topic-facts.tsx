@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import type { ReportDetail } from "@/lib/gpi/reports";
+import { Link } from "@tanstack/react-router";
+import type { DayStory, ReportDetail } from "@/lib/gpi/reports";
 import { publicSentence } from "@/lib/gpi/public-copy";
 import { pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
@@ -7,6 +8,31 @@ function postId(url: string, explicit: string | null): string | null {
   if (explicit) return explicit;
   const match = url.match(/status\/(\d+)/);
   return match?.[1] ?? null;
+}
+
+export function DayStories({ day, stories, search }: { day: string; stories: DayStory[]; search: PageSearch }) {
+  if (!stories.length) return null;
+  return (
+    <section className="topic-facts" aria-label="Stories">
+      <h2>Stories</h2>
+      <div className="news-grid">
+        {stories.map((story) => (
+          <article key={story.url} className="news-card">
+            {story.image && <img src={story.image} alt="" />}
+            <span className="news-source">
+              {story.icon && <img src={story.icon} alt="" />}
+              {story.publishedOn ?? day}
+            </span>
+            <a href={story.url}><strong>{story.title}</strong></a>
+            {story.summary && <span>{story.summary}</span>}
+            <Link to={pageHref({ ...search, topic: story.slug, date: day })} className="topic-chip">
+              {story.label}
+            </Link>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 }
 
 export function TopicFacts({ report, search }: { report: ReportDetail; search: PageSearch }) {

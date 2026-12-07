@@ -246,6 +246,53 @@ export const listTopicDeck = createServerFn({ method: "GET" }).handler(async ():
   }));
 });
 
+export type DayStory = {
+  slug: string;
+  label: string;
+  title: string;
+  url: string;
+  summary: string | null;
+  image: string | null;
+  icon: string | null;
+  publishedOn: string | null;
+};
+
+export const listDayStories = createServerFn({ method: "GET" })
+  .validator((day: string | null) => {
+    if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Bad day");
+    return day;
+  })
+  .handler(async ({ data: day }): Promise<DayStory[]> => {
+    if (!day) return [];
+    try {
+      const { getSql } = await import("@/lib/db");
+      const sql = await getSql();
+      const rows = await sql<Record<string, unknown>>`
+        select r.slug, r.tab_label, l.title, l.url, l.summary, l.og_image, l.favicon_url, l.published_on::text as published_on
+        from report_links l
+        join reports r on r.id = l.report_id
+        join interest_findings f on f.report_slug = r.slug and f.observed_on = cast(${day} as date)
+        where l.kind <> 'social' and l.kind <> 'data'
+          and l.relevance >= 60
+          and coalesce(l.link_status, 'live') <> 'dead'
+        order by l.published_on desc nulls last, l.relevance desc, l.title
+        limit 10
+      `;
+      return rows.map((row) => ({
+        slug: String(row.slug),
+        label: String(row.tab_label),
+        title: String(row.title),
+        url: String(row.url),
+        summary: row.summary ? String(row.summary) : null,
+        image: row.og_image ? String(row.og_image) : null,
+        icon: row.favicon_url ? String(row.favicon_url) : null,
+        publishedOn: row.published_on ? String(row.published_on).slice(0, 10) : null,
+      }));
+    } catch {
+      return [];
+    }
+  });
+
 export const listDayCopy = createServerFn({ method: "GET" })
   .validator((day: string | null) => {
     if (day && !/^\d{4}-\d{2}-\d{2}$/.test(day)) throw new Error("Bad day");

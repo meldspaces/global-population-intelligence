@@ -9,8 +9,10 @@ export function parseInterestFile(raw, fileDay) {
   }
   const date = typeof data.date === "string" ? data.date : fileDay;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? "")) throw new Error("Interest file needs date YYYY-MM-DD");
-  if (!Array.isArray(data.signals)) throw new Error("Interest file needs a signals array");
-  const signals = data.signals.map((row, index) => {
+  if (!Array.isArray(data.signals) && !Array.isArray(data.posts)) {
+    throw new Error("Interest file needs a signals or posts array");
+  }
+  const signals = (Array.isArray(data.signals) ? data.signals : []).map((row, index) => {
     if (!row || typeof row !== "object") throw new Error(`Signal ${index} is not an object`);
     const slug = typeof row.slug === "string" ? row.slug.trim().toLowerCase() : "";
     const name = typeof row.name === "string" ? row.name.trim() : "";
@@ -22,7 +24,25 @@ export function parseInterestFile(raw, fileDay) {
     const sampleUrls = stringList(row.sampleUrls ?? row.sample_urls).filter((url) => URL_OK.test(url));
     return { slug, name, posts, engagements, score, terms, sampleUrls };
   });
-  return { date, signals };
+  const posts = (Array.isArray(data.posts) ? data.posts : []).map((row, index) => parsePost(row, index));
+  return { date, signals, posts };
+}
+
+function parsePost(row, index) {
+  if (!row || typeof row !== "object") throw new Error(`Post ${index} is not an object`);
+  const slug = typeof row.slug === "string" ? row.slug.trim().toLowerCase() : "";
+  const name = typeof row.name === "string" ? row.name.trim() : "";
+  const url = String(row.url ?? "").trim();
+  if (!URL_OK.test(url)) throw new Error(`Post ${index} needs an https url`);
+  if (!slug && !name) throw new Error(`Post ${index} needs slug or name`);
+  const fromUrl = url.match(/status\/(\d+)/)?.[1] ?? null;
+  const postId = String(row.postId ?? row.post_id ?? fromUrl ?? "").trim() || null;
+  const handle = String(row.handle ?? row.account ?? "").replace(/^@/, "").trim();
+  const engagements = numberOrNull(row.engagements);
+  const rawTime = String(row.postedAt ?? row.posted_at ?? "");
+  const postedAt = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(rawTime) ? rawTime : null;
+  const title = String(row.title ?? (handle ? `Post by @${handle}` : "Post")).trim().slice(0, 180);
+  return { slug, name, url, postId, handle, engagements, postedAt, title };
 }
 
 function numberOrNull(value) {
