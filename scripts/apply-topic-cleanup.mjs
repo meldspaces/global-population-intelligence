@@ -16,6 +16,15 @@ export async function applyTopicCleanup(client, cleanup) {
   let removed = 0;
   for (const row of cleanup.redirects ?? []) {
     if (!row?.from || !row?.to || row.from === row.to) continue;
+    const titled = row.to.split("-").map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(" ");
+    const title = titled.length >= 12 ? titled : `${titled} report`;
+    await client.query(
+      `insert into reports
+         (slug, title, dek, tab_label, category, icon_key, priority, evidence, as_of, series_codes, analysis, span)
+       values ($1, $2, $3, $4, 'other', 'globe', 80, 60, current_date, '{}', '[]'::jsonb, 'regular')
+       on conflict (slug) do nothing`,
+      [row.to, title, "Published reports of this event.", title.slice(0, 48)],
+    );
     await client.query(
       `insert into topic_redirects (old_slug, new_slug)
        values ($1, $2)
