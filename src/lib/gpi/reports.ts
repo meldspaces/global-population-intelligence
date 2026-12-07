@@ -728,7 +728,35 @@ export const getTopicDay = createServerFn({ method: "GET" })
       limit 1
     `;
     const row = rows[0];
-    if (!row) return null;
+    if (!row) {
+      const reports = await sql<{ title: string; dek: string }>`select title, dek from reports where slug = ${slug} limit 1`;
+      const report = reports[0];
+      if (!report) return null;
+      const covered = await sql<{ day: string }>`
+        select observed_on::text as day from interest_findings where report_slug = ${slug} order by 1
+      `;
+      const history = await sql<{ history_start: number | null }>`
+        select history_start from dim_topic where slug = ${slug} limit 1
+      `.catch(() => [] as { history_start: number | null }[]);
+      if (!covered.length && history[0]?.history_start == null) return null;
+      return {
+        day: data.day,
+        slug,
+        label: shortTitle(report.title, report.dek),
+        summary: report.dek,
+        daysOnRecord: covered.length,
+        streak: 0,
+        labelStreak: 0,
+        trendNote: "",
+        factCheck: "",
+        iso3: null,
+        posts: [],
+        places: [],
+        days: covered.map((item) => String(item.day).slice(0, 10)),
+        historyStart: history[0]?.history_start == null ? null : Number(history[0].history_start),
+        requests: [],
+      };
+    }
     const days = await sql<{ day: string }>`
       select observed_on::text as day from interest_findings where report_slug = ${slug}
       union
