@@ -1,7 +1,6 @@
 -- Public descriptions and the daily cycle report.
--- Existing rows stay. Rollback: migrations/rollback/0031_public_copy.sql
-
-select migration_audit_count('0031_public_copy', 'before');
+-- Existing rows stay. Does not call helper functions from earlier migrations.
+-- Rollback: migrations/rollback/0031_public_copy.sql
 
 create table if not exists day_briefs (
   observed_on date primary key,
@@ -28,5 +27,3 @@ create table if not exists day_flags (
 
 alter table run_reports add column if not exists ui_adjustments text;
 alter table run_reports add column if not exists cycle_report jsonb;
-
-select migration_audit_count('0031_public_copy', 'after');
