@@ -1,0 +1,220 @@
+{
+  "date": "2026-12-03",
+  "signals": [
+    {
+      "slug": "denmark-france-nuclear",
+      "name": "Denmark agreed to join France's nuclear deterrent.",
+      "posts": 25,
+      "engagements": 2181,
+      "score": 100,
+      "terms": [
+        "NUCLEAR",
+        "DENMARK",
+        "DETERRENCE",
+        "FRANCE",
+        "sign",
+        "DECLARATION",
+        "cooperation",
+        "France's"
+      ],
+      "sampleUrls": [
+        "https://x.com/CoffeReport/status/2128397992574992448",
+        "https://x.com/visegrad24/status/2128511813796929774",
+        "https://x.com/SMO_VZ/status/2128597302352728388",
+        "https://x.com/RPMaverick75/status/2128606476927226090",
+        "https://x.com/benny0692698414/status/2128376658658767195",
+        "https://x.com/Gianl1974/status/2128610231370346787",
+        "https://x.com/PolicyEastOrg/status/2128529647965188592"
+      ]
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "name": "Ukraine still holds the highest battle-death toll in the latest complete year.",
+      "posts": 25,
+      "engagements": 1651,
+      "score": 97,
+      "terms": [
+        "Kyiv",
+        "Russian",
+        "Ukraine",
+        "Russia",
+        "Strikes",
+        "KILLED",
+        "Ukrainian",
+        "Strike"
+      ],
+      "sampleUrls": [
+        "https://x.com/CBSNews/status/2128455525880799287",
+        "https://x.com/BedouinReport/status/2128497486444798440",
+        "https://x.com/Johnkennedyjr10/status/2128522302165807308",
+        "https://x.com/VijayKu69883117/status/2128329160368234644",
+        "https://x.com/OSINTArgus/status/2128342688424472759",
+        "https://x.com/MKvarkm/status/2128394396735307831",
+        "https://x.com/touaqui_touali/status/2128550529395810575",
+        "https://x.com/TridentGroupUkr/status/2128491212612993522"
+      ]
+    },
+    {
+      "slug": "hormuz-mines",
+      "name": "Iran says three tankers hit mines in the Strait of Hormuz.",
+      "posts": 25,
+      "engagements": 143,
+      "score": 71,
+      "terms": [
+        "Hormuz",
+        "Strait",
+        "Mines",
+        "Tankers",
+        "Tanker",
+        "Hit",
+        "Oil",
+        "Iran"
+      ],
+      "sampleUrls": [
+        "https://x.com/SprinterReport/status/2128628101450002646",
+        "https://x.com/IsraelArmyX/status/2128529364308627768",
+        "https://x.com/AlArabiya_Eng/status/2128410594764112301",
+        "https://x.com/OpulentVocation/status/2128478130436227177",
+        "https://x.com/HIT/status/2128499739226222866",
+        "https://x.com/investingclinic/status/2128301965260316903",
+        "https://x.com/GrumpyNews_/status/2128536988336918957",
+        "https://x.com/RADcreate/status/2128402341057499214"
+      ]
+    },
+    {
+      "slug": "nepal-flood-deaths",
+      "name": "Nepal declared thousands of the missing from the August floods to be dead.",
+      "posts": 24,
+      "engagements": 36,
+      "score": 56,
+      "terms": [
+        "Nepal",
+        "Missing",
+        "Declares",
+        "Flood",
+        "floods",
+        "August",
+        "missing",
+        "3915"
+      ],
+      "sampleUrls": [
+        "https://x.com/SanjayPipariya/status/2128492238166778098",
+        "https://x.com/Ameson069/status/2128594117382864901",
+        "https://x.com/Anewz_tv/status/2128498180740567418",
+        "https://x.com/Thenationth/status/2128446656404410632",
+        "https://x.com/Dis3eL/status/2128380417011277980",
+        "https://x.com/theuaetimes/status/2128355275778441289",
+        "https://x.com/NANHAO_London/status/2128485887390384559"
+      ]
+    },
+    {
+      "slug": "israel-coalition-talks",
+      "name": "Netanyahu offered Eisenkot the first turn in a unity government.",
+      "posts": 25,
+      "engagements": 27,
+      "score": 53,
+      "terms": [
+        "Eisenkot",
+        "Netanyahu",
+        "GOVERNMENT",
+        "Israel",
+        "Unity",
+        "Coalition",
+        "Bennett",
+        "Bloc"
+      ],
+      "sampleUrls": [
+        "https://x.com/PalestineChron/status/2128562211593269423",
+        "https://x.com/SaintOlovo/status/2128572210722017585",
+        "https://x.com/grok/status/2128321878158610728",
+        "https://x.com/grok/status/2128319884752744892",
+        "https://x.com/mrbarvaz/status/2128486257785254217",
+        "https://x.com/VijayKu69883117/status/2128330046859522354",
+        "https://x.com/shnayer1980/status/2128514775755698413",
+        "https://x.com/theharold_news/status/2128281262062236025"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/CBSNews/status/2128455525880799287",
+      "postId": "2128455525880799287",
+      "handle": "CBSNews",
+      "engagements": 1538,
+      "postedAt": "2026-12-03T11:45:16Z"
+    },
+    {
+      "slug": "denmark-france-nuclear",
+      "url": "https://x.com/CoffeReport/status/2128397992574992448",
+      "postId": "2128397992574992448",
+      "handle": "CoffeReport",
+      "engagements": 1198,
+      "postedAt": "2026-12-03T07:56:39Z"
+    },
+    {
+      "slug": "denmark-france-nuclear",
+      "url": "https://x.com/visegrad24/status/2128511813796929774",
+      "postId": "2128511813796929774",
+      "handle": "visegrad24",
+      "engagements": 907,
+      "postedAt": "2026-12-03T15:28:56Z"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/BedouinReport/status/2128497486444798440",
+      "postId": "2128497486444798440",
+      "handle": "BedouinReport",
+      "engagements": 72,
+      "postedAt": "2026-12-03T14:32:00Z"
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://x.com/SprinterReport/status/2128628101450002646",
+      "postId": "2128628101450002646",
+      "handle": "SprinterReport",
+      "engagements": 58,
+      "postedAt": "2026-12-03T23:11:02Z"
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://x.com/IsraelArmyX/status/2128529364308627768",
+      "postId": "2128529364308627768",
+      "handle": "IsraelArmyX",
+      "engagements": 35,
+      "postedAt": "2026-12-03T16:38:41Z"
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://x.com/AlArabiya_Eng/status/2128410594764112301",
+      "postId": "2128410594764112301",
+      "handle": "AlArabiya_Eng",
+      "engagements": 34,
+      "postedAt": "2026-12-03T08:46:44Z"
+    },
+    {
+      "slug": "denmark-france-nuclear",
+      "url": "https://x.com/RPMaverick75/status/2128606476927226090",
+      "postId": "2128606476927226090",
+      "handle": "RPMaverick75",
+      "engagements": 29,
+      "postedAt": "2026-12-03T21:45:06Z"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/Johnkennedyjr10/status/2128522302165807308",
+      "postId": "2128522302165807308",
+      "handle": "Johnkennedyjr10",
+      "engagements": 18,
+      "postedAt": "2026-12-03T16:10:37Z"
+    },
+    {
+      "slug": "nepal-flood-deaths",
+      "url": "https://x.com/SanjayPipariya/status/2128492238166778098",
+      "postId": "2128492238166778098",
+      "handle": "SanjayPipariya",
+      "engagements": 17,
+      "postedAt": "2026-12-03T14:11:09Z"
+    }
+  ]
+}
