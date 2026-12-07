@@ -127,9 +127,18 @@ if (databaseUrl && ahead.length) {
     const sourceByCode = new Map(warehouse.indicators.map((indicator) => [indicator.code, indicator.source]));
     for (let index = 0; index < ahead.length; index += 500) {
       const chunk = ahead.slice(index, index + 500);
+      await client.query(
+        `insert into dim_country (code, name, level, kind, iso3)
+         select distinct item.iso, item.iso, 'country', 'country', item.iso
+         from unnest($1::text[]) as item(iso)
+         where item.iso ~ '^[A-Z]{3}$'
+         on conflict (code) do nothing`,
+        [chunk.map((cell) => cell.iso)],
+      );
       const result = await client.query(
-        `insert into observations (year, location_id, indicator_id, value, is_estimate, source_id)
-         select item.year, locations.id, indicators.id, item.value, item.estimate, data_sources.id
+        `insert into observations (year, location_id, indicator_id, value, is_estimate, source_id, date_key, country_code)
+         select item.year, locations.id, indicators.id, item.value, item.estimate, data_sources.id,
+                'Y:' || item.year::text, item.iso
          from unnest($1::text[], $2::text[], $3::int[], $4::numeric[], $5::boolean[], $6::text[])
            as item(code, iso, year, value, estimate, source)
          join locations on locations.iso3 = item.iso

@@ -28,19 +28,21 @@ The assistant searches the press and X, matches stories to existing slugs, and w
 
 ```mermaid
 erDiagram
-  reports ||--o{ interest_findings : "slug"
-  reports ||--o{ topic_interest : "rank"
-  reports ||--o{ topic_bias_mix : "bias"
-  reports ||--o{ topic_sentiment : "emotion"
-  reports ||--o{ report_links : "citations"
-  reports ||--o{ report_people : "named people"
-  locations ||--o{ observations : "country-year"
-  indicators ||--o{ observations : "series"
-  data_sources ||--o{ observations : "citation"
-  subdivisions ||--o{ locations : "US-FL and the rest"
+  dim_date ||--o{ fact_observation : "year or day"
+  dim_country ||--o{ fact_observation : "iso3 or US-FL"
+  dim_topic ||--o{ topic_date : "slug"
+  dim_topic ||--o{ topic_country : "mentions"
+  dim_country ||--o{ topic_country : "iso3"
+  dim_date ||--o{ topic_date : "day"
+  dim_topic ||--o{ interest_findings : "slug"
+  dim_topic ||--o{ topic_interest : "rank"
+  dim_topic ||--o{ report_links : "posts"
+  dim_country ||--o{ dim_country : "parent USA"
 ```
 
-`observations` holds the country-year facts. `reports` and `interest_findings` hold the reading. Rank, bias, and sentiment are derived tables. Nothing in those tables is deleted by a later pass. A repeated finding is merged onto the canonical row and the extra row is kept in `archive`.
+`dim_date` has one row for each year from 1930 through 2026 (`grain = year`, key `Y:1975`) and one row for each day from 1 November 2026 through 31 December 2026 (`grain = day`, key `D:2026-12-07`). A day row also carries its year, so a daily fact can roll up to the annual row. `dim_country.code` is an ISO alpha-3 or a region code such as `US-FL`, whose parent is `USA`. PostGIS geometry sits on that row when the database has PostGIS. `dim_topic.slug` is the stable topic id. `topic_country` and `topic_date` are the bridges. `fact_observation` is the series view: series, iso3, region, grain, year, day, value, unit, source, and flag (`published` or `estimate`).
+
+`observations` holds the country-year facts. `reports` and `interest_findings` hold the reading. Rank, bias, and sentiment are derived tables. Nothing in those tables is deleted by a later pass. A repeated finding is merged onto the canonical row and the extra row is kept in `archive`. A series-level gap with a blank country stays unkeyed. A page-view header in alpha-2 is not stored as an alpha-3 key.
 
 Public-interest rank, stored by the daily pass:
 

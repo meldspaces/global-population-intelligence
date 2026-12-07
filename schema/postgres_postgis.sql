@@ -54,6 +54,9 @@ CREATE TABLE IF NOT EXISTS observations (
   confidence TEXT,
   source_id INT REFERENCES data_sources(id),
   notes TEXT,
+  date_key TEXT,
+  country_code TEXT,
+  topic_slug TEXT,
   UNIQUE(year, location_id, indicator_id, source_id)
 );
 CREATE INDEX IF NOT EXISTS idx_obs_year_loc ON observations(year, location_id);

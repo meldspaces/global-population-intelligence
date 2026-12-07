@@ -1,5 +1,7 @@
 # Assistant files
 
+Warehouse facts join on three keys. `date_key` is `Y:1930` through `Y:2026` for a year and `D:2026-11-01` onward for a day. `country_code` is ISO alpha-3, or a region such as `US-FL`. `topic_slug` is the existing report slug. A new table written by this routine uses those three columns. The series view is `fact_observation`.
+
 The page address `series` is separate from these files. Short names map to the warehouse codes: `homicide`, `calories`, `conflict`, `gdp`, `alcohol`, `temperature`, `earthquake`, `disaster`, `food`, `refugees`, `refugees-origin`, `population`, `life-expectancy`.
 
 This folder is what the daily routine writes. Commit it on the `data` branch, not on `main`. The 12:00 UTC cron reads the `data` branch and stores every JSON file it finds. A later commit for 1–7 December is picked up on the next run. Nothing here redeploys the site.

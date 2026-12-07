@@ -153,9 +153,11 @@ export const listTopicDay = createServerFn({ method: "GET" })
         select distinct on (f.report_slug)
                f.report_slug, coalesce(i.score, f.priority) as priority, f.observed_on, f.topic, f.summary
         from interest_findings f
+        join dim_date d on d.date_key = f.date_key and d.grain = 'day'
+        join dim_topic t on t.slug = f.topic_slug
         left join topic_interest i
-          on i.report_slug = f.report_slug and i.observed_on = f.observed_on
-        where f.observed_on = cast(${day} as date)
+          on i.topic_slug = t.slug and i.date_key = d.date_key
+        where d.day = cast(${day} as date)
         order by f.report_slug, coalesce(i.score, f.priority) desc
       ) f on f.report_slug = r.slug
       left join topic_context c on c.report_slug = r.slug and c.observed_on = f.observed_on
@@ -175,6 +177,7 @@ export type TopicDeckCard = {
   rankScore: number;
   pageDay: string | null;
   countries: { iso3: string; mentions: number }[];
+  seriesCodes: string[];
   bias: { left: number; center: number; right: number; unrated: number };
   sentiment: { emotion: string; score: number }[];
 };
@@ -183,7 +186,7 @@ export const listTopicDeck = createServerFn({ method: "GET" }).handler(async ():
   const { getSql } = await import("@/lib/db");
   const sql = await getSql();
   const rows = await sql<Record<string, unknown>>`
-    select r.slug, r.title, r.dek, r.category, r.icon_key,
+    select r.slug, r.title, r.dek, r.category, r.icon_key, r.series_codes,
            coalesce(i.rank_index, 0) as rank_index,
            coalesce(i.rank_score, r.priority) as rank_score,
            f.observed_on::text as page_day,
@@ -192,22 +195,22 @@ export const listTopicDeck = createServerFn({ method: "GET" }).handler(async ():
            coalesce(b.right_share, 0) as right_share,
            coalesce(b.unrated_share, 100) as unrated_share
     from reports r
+    join dim_topic t on t.slug = r.slug
     left join lateral (
       select observed_on from interest_findings
-      where report_slug = r.slug
+      where topic_slug = t.slug
       order by observed_on desc, priority desc
       limit 1
     ) f on true
-    left join topic_interest i on i.report_slug = r.slug and i.observed_on = f.observed_on
-    left join topic_bias_mix b on b.report_slug = r.slug and b.observed_on = f.observed_on
+    left join topic_interest i on i.topic_slug = t.slug and i.observed_on = f.observed_on
+    left join topic_bias_mix b on b.topic_slug = t.slug and b.observed_on = f.observed_on
     order by coalesce(i.rank_index, 1000), r.priority desc, r.slug
   `;
   const places = await sql<{ slug: string; iso3: string; mentions: number }>`
-    select report_slug as slug, focus_iso as iso3, count(*)::int as mentions
-    from topic_context
-    where focus_iso is not null
-    group by report_slug, focus_iso
-    order by report_slug, mentions desc, focus_iso
+    select topic_slug as slug, country_code as iso3, sum(mentions)::int as mentions
+    from topic_country
+    group by topic_slug, country_code
+    order by topic_slug, mentions desc, country_code
   `;
   const moods = await sql<{ slug: string; emotion: string; score: number }>`
     select distinct on (report_slug, emotion) report_slug as slug, emotion, score
@@ -236,6 +239,7 @@ export const listTopicDeck = createServerFn({ method: "GET" }).handler(async ():
     rankScore: Number(row.rank_score) || 0,
     pageDay: row.page_day ? String(row.page_day).slice(0, 10) : null,
     countries: bySlug.get(String(row.slug)) ?? [],
+    seriesCodes: asArray(row.series_codes),
     bias: {
       left: Number(row.left_share) || 0,
       center: Number(row.center_share) || 0,
@@ -271,7 +275,9 @@ export const listDayStories = createServerFn({ method: "GET" })
         select r.slug, r.tab_label, l.title, l.url, l.summary, l.og_image, l.favicon_url, l.published_on::text as published_on
         from report_links l
         join reports r on r.id = l.report_id
-        join interest_findings f on f.report_slug = r.slug and f.observed_on = cast(${day} as date)
+        join dim_topic t on t.slug = r.slug
+        join interest_findings f on f.topic_slug = t.slug and f.observed_on = cast(${day} as date)
+        join dim_date d on d.date_key = f.date_key and d.day = cast(${day} as date)
         where l.kind <> 'social' and l.kind <> 'data'
           and l.relevance >= 60
           and coalesce(l.link_status, 'live') <> 'dead'
@@ -303,9 +309,15 @@ export const listDayCopy = createServerFn({ method: "GET" })
     try {
       const { getSql } = await import("@/lib/db");
       const sql = await getSql();
-      const days = await sql<{ summary: string }>`select summary from day_briefs where observed_on = cast(${day} as date)`;
+      const days = await sql<{ summary: string }>`
+        select summary from day_briefs
+        join dim_date d on d.date_key = day_briefs.date_key and d.day = cast(${day} as date)
+      `;
       const topics = await sql<{ slug: string; summary: string }>`
-        select report_slug as slug, summary from topic_briefs where observed_on = cast(${day} as date)
+        select topic_slug as slug, summary
+        from topic_briefs
+        join dim_date d on d.date_key = topic_briefs.date_key and d.day = cast(${day} as date)
+        where topic_slug is not null
       `;
       return {
         day: days[0]?.summary ?? null,

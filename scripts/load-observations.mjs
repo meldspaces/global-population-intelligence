@@ -109,6 +109,7 @@ try {
   const values = [];
   const estimates = [];
   const sources = [];
+  const isos = [];
   for (const [code, byCountry] of Object.entries(warehouse.series)) {
     const indicator = indicatorIds.get(code);
     if (!indicator) continue;
@@ -123,17 +124,32 @@ try {
         values.push(value);
         estimates.push(flag === 1 || (code === "conflict_deaths" && year >= 2026));
         sources.push(indicator.sourceId);
+        isos.push(iso3);
       }
     }
   }
+
+  await client.query(
+    `insert into dim_country (code, name, level, kind, iso3)
+     select iso3, name, 'country', 'country', iso3
+     from locations
+     where iso3 ~ '^[A-Z]{3}$'
+     on conflict (code) do update set name = excluded.name`,
+  ).catch((error) => {
+    console.log(`[observations] dim_country left as it is: ${error.message}`);
+  });
 
   const chunk = 2000;
   let inserted = 0;
   for (let index = 0; index < years.length; index += chunk) {
     const end = index + chunk;
     const result = await client.query(
-      `insert into observations (year, location_id, indicator_id, value, is_estimate, source_id)
-       select * from unnest($1::int[], $2::int[], $3::int[], $4::numeric[], $5::boolean[], $6::int[])
+      `insert into observations (year, location_id, indicator_id, value, is_estimate, source_id, date_key, country_code)
+       select year, location_id, indicator_id, value, is_estimate, source_id,
+              case when year between 1 and 2026 then 'Y:' || year::text else null end,
+              iso3
+       from unnest($1::int[], $2::int[], $3::int[], $4::numeric[], $5::boolean[], $6::int[], $7::text[])
+         as row(year, location_id, indicator_id, value, is_estimate, source_id, iso3)
        on conflict (year, location_id, indicator_id, source_id) do nothing`,
       [
         years.slice(index, end),
@@ -142,6 +158,7 @@ try {
         values.slice(index, end),
         estimates.slice(index, end),
         sources.slice(index, end),
+        isos.slice(index, end),
       ],
     );
     inserted += result.rowCount ?? 0;
