@@ -36,6 +36,7 @@ import { markInterest, storeAssistantBriefs, writeDayCopy } from "./write-briefs
 import { parseBriefFile } from "./brief-file.mjs";
 import { assignRanks, rankScore } from "./rank-formula.mjs";
 import { applyTopicCleanup } from "./apply-topic-cleanup.mjs";
+import { ensureContinuingTopics, refreshTopicSpan } from "./continuing-topics.mjs";
 import { shortTitle, wordCount } from "./short-title.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -138,6 +139,14 @@ if (database && migrate.code === 0) {
       console.log(`[topics] redirects ${applied.redirects} demoted ${applied.demoted} removed ${applied.removed}`);
     } catch (error) {
       console.log(`[topics] cleanup skipped: ${error instanceof Error ? error.message : String(error)}`);
+    }
+    try {
+      const more = await ensureContinuingTopics(client);
+      const merged = await applyTopicCleanup(client, { redirects: more, demote: [], remove: [] });
+      await refreshTopicSpan(client);
+      console.log(`[topics] continuing redirects ${merged.redirects}`);
+    } catch (error) {
+      console.log(`[topics] continuing skipped: ${error instanceof Error ? error.message : String(error)}`);
     }
     try {
       const titled = await shortenStoredTitles(client);
@@ -438,43 +447,46 @@ async function shortenStoredTitles(client) {
 }
 
 async function storeParsedNews(client, parsed) {
-  const catalog = await client.query(`select slug from reports`);
+  const catalog = await client.query(`select slug, normalized_key as "normalizedKey" from reports`);
   const known = new Set(catalog.rows.map((row) => row.slug));
   let articles = 0;
   for (const article of parsed.articles) {
-    if (!known.has(article.slug)) {
-      if (!article.create) continue;
+    const match = matchTopic(
+      { slug: article.slug, name: article.title, summary: article.summary },
+      catalog.rows,
+    );
+    const slug = match.slug || article.slug;
+    if (!known.has(slug)) {
+      if (!article.create && !match.matched) continue;
       await client.query(
         `insert into reports
            (slug, title, dek, tab_label, category, icon_key, priority, evidence, as_of, series_codes, analysis, span)
          values ($1, $2, $3, $4, 'other', 'globe', 70, 60, $5::date, '{}', '[]'::jsonb, 'regular')
          on conflict (slug) do nothing`,
-        [article.slug, article.title, article.summary, article.title.slice(0, 48), parsed.date],
+        [slug, article.title, article.summary, article.title.slice(0, 48), parsed.date],
       );
-      await client.query(
-        `insert into interest_findings
-           (observed_on, topic, category, summary, search_query, priority, source_url, report_slug, pipeline_status, channel)
-         values ($1::date, $2, 'other', $3, $4, 70, $5, $4, 'shipped', 'press')
-         on conflict (observed_on, topic) do nothing`,
-        [parsed.date, article.title, article.summary, article.slug, article.url],
-      );
-      await client.query(
-        `update interest_findings set priority = $3
-         where observed_on = $1::date and report_slug = $2`,
-        [parsed.date, article.slug, article.priority ?? 70],
-      );
-      await client.query(
-        `update reports set span = $2, priority = $3, title = case when span = 'minor' then title else $4 end
-         where slug = $1`,
-        [article.slug, article.headline === false ? "minor" : "regular", article.priority ?? 70, article.title],
-      );
-      known.add(article.slug);
+      known.add(slug);
+      catalog.rows.push({ slug, normalizedKey: slug });
     }
+    await client.query(
+      `insert into interest_findings
+         (observed_on, topic, category, summary, search_query, priority, source_url, report_slug, pipeline_status, channel)
+       values ($1::date, $2, 'other', $3, $4, $5, $6, $4, 'shipped', 'press')
+       on conflict (observed_on, report_slug) do nothing`,
+      [parsed.date, article.title, article.summary, slug, article.priority ?? 70, article.url],
+    );
     await client.query(
       `update interest_findings set priority = $3
        where observed_on = $1::date and report_slug = $2`,
-      [parsed.date, article.slug, article.priority ?? 70],
+      [parsed.date, slug, article.priority ?? 70],
     );
+    if (!match.matched) {
+      await client.query(
+        `update reports set span = $2, priority = $3, title = case when span = 'minor' then title else $4 end
+         where slug = $1`,
+        [slug, article.headline === false ? "minor" : "regular", article.priority ?? 70, article.title],
+      );
+    }
     const inserted = await client.query(
       `insert into report_links
          (report_id, kind, title, url, published_on, excerpt, summary, relevance, relevance_reason)
@@ -482,7 +494,7 @@ async function storeParsedNews(client, parsed) {
        from reports r
        where r.slug = $1
        on conflict (report_id, url) do nothing`,
-      [article.slug, article.kind, article.title, article.url, article.publishedOn, article.summary],
+      [slug, article.kind, article.title, article.url, article.publishedOn, article.summary],
     );
     articles += inserted.rowCount ?? 0;
   }

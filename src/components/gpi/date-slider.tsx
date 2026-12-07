@@ -6,11 +6,13 @@ export function DateSlider({
   date,
   onScrub,
   onCommit,
+  spanLabel,
 }: {
   marks: string[];
   date: string;
   onScrub: (date: string) => void;
   onCommit: (date: string) => void;
+  spanLabel?: string | null;
 }) {
   const index = Math.max(0, marks.indexOf(date));
   const [playing, setPlaying] = useState(false);
@@ -47,7 +49,7 @@ export function DateSlider({
         <span data-date={date}>{formatMark(date)}</span>
         <span className="fine">
           {index + 1} of {marks.length}
-          {isDailyDate(date) ? " · news day" : " · statistical year"}
+          {spanLabel ? ` · ${spanLabel}` : isDailyDate(date) ? " · news day" : " · statistical year"}
         </span>
       </div>
       <div className="timeline">

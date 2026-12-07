@@ -14,6 +14,7 @@ export function TopicBoard({
   reports,
   onScrub,
   onCommit,
+  spanLabel,
   onCountries,
   onOpenTopic,
   hrefSearch,
@@ -27,6 +28,7 @@ export function TopicBoard({
   reports: ReportCard[];
   onScrub: (date: string) => void;
   onCommit: (date: string) => void;
+  spanLabel?: string | null;
   onCountries: (isos: string[]) => void;
   onOpenTopic?: (slug: string) => void;
   hrefSearch: PageSearch;
@@ -79,7 +81,7 @@ export function TopicBoard({
             </ul>
         </header>
         <div className="header-tools">
-          {marks.length > 0 && date && <DateSlider marks={marks} date={date} onScrub={onScrub} onCommit={onCommit} />}
+          {marks.length > 0 && date && <DateSlider marks={marks} date={date} onScrub={onScrub} onCommit={onCommit} spanLabel={spanLabel} />}
           <label className="finder">
             <span className="sr-only">Filter timeline</span>
             <input

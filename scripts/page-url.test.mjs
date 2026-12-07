@@ -8,6 +8,8 @@ import {
   pageHref,
   parsePageSearch,
   timelineMarks,
+  topicSpanMarks,
+  snapDate,
   toggleCountryList,
 } from "./page-url.mjs";
 
@@ -86,6 +88,15 @@ test("pinning a country uses the same list and stops at five", () => {
   assert.deepEqual(toggleCountryList(["UKR", "UKR"], "ITA"), ["UKR", "ITA"]);
   assert.deepEqual(toggleCountryList(["USA", "ITA", "FRA", "DEU", "GBR"], "CAN"), ["USA", "ITA", "FRA", "DEU", "GBR"]);
   assert.deepEqual(toggleCountryList(["USA", "ITA", "FRA", "DEU", "GBR"], "USA"), ["ITA", "FRA", "DEU", "GBR"]);
+});
+
+test("a continuing topic slider is that topic's years and days", () => {
+  const marks = topicSpanMarks(["2026-11-16", "2026-11-24"], 2014);
+  assert.equal(marks[0], "2014");
+  assert.ok(marks.includes("2022"));
+  assert.equal(marks.at(-1), "2026-11-24");
+  assert.equal(snapDate("2026-11-18", marks), "2026-11-16");
+  assert.equal(snapDate("2022-06-01", ["2014", "2022", "2026-11-16"]), "2022");
 });
 
 test("the slider places years before November 2026 days", () => {

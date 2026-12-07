@@ -183,6 +183,39 @@ export function pageHref(search) {
   return query ? `/?${query}` : "/";
 }
 
+export function topicSpanMarks(days, historyStart) {
+  const covered = [...new Set((days ?? []).filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day)))].sort();
+  const start = Number(historyStart);
+  const years = [];
+  if (Number.isInteger(start) && start >= YEAR_MIN && start <= YEAR_MAX) {
+    const end = covered.length ? Number(covered[covered.length - 1].slice(0, 4)) : start;
+    for (let year = start; year <= Math.min(YEAR_MAX, end); year += 1) years.push(String(year));
+  }
+  return [...years, ...covered];
+}
+
+function markTime(mark) {
+  if (/^\d{4}$/.test(mark)) return Date.parse(`${mark}-01-01T00:00:00Z`);
+  return Date.parse(`${mark}T00:00:00Z`);
+}
+
+export function snapDate(date, marks) {
+  if (!marks?.length) return date;
+  if (marks.includes(date)) return date;
+  const target = markTime(date);
+  if (!Number.isFinite(target)) return marks[0];
+  let best = marks[0];
+  let bestDist = Infinity;
+  for (const mark of marks) {
+    const dist = Math.abs(markTime(mark) - target);
+    if (dist < bestDist) {
+      best = mark;
+      bestDist = dist;
+    }
+  }
+  return best;
+}
+
 export function timelineMarks(recordedDays, today) {
   const years = Array.from({ length: YEAR_MAX - YEAR_MIN + 1 }, (_, index) => String(YEAR_MIN + index));
   const daily = new Set();

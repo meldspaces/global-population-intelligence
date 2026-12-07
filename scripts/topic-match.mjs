@@ -1,5 +1,7 @@
 /** Match a news candidate to a topic that already has a stable slug. */
 
+import { continuingFor } from "./continuing-topics.mjs";
+
 export function normalizeKey(value) {
   return String(value ?? "")
     .toLowerCase()
@@ -15,6 +17,9 @@ export function normalizeKey(value) {
  */
 export function matchTopic(candidate, topics) {
   const slug = normalizeKey(candidate?.slug || candidate?.name || "");
+  const described = `${candidate?.slug || ""} ${candidate?.name || ""} ${candidate?.summary || ""}`;
+  const family = continuingFor(described);
+  if (family) return { slug: family.slug, matched: true, created: false };
   if (!slug) return { slug: null, matched: false, created: false };
   const rows = topics ?? [];
   const exact = rows.find((row) => row.slug === slug || row.normalizedKey === slug || row.normalized_key === slug);

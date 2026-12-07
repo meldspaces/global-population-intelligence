@@ -157,7 +157,7 @@ export const listTopicDay = createServerFn({ method: "GET" })
     const rows = await sql<Record<string, unknown>>`
       select r.slug, r.title, r.dek, coalesce(f.topic, r.title) as tab_label,
              r.category, r.icon_key, f.priority, r.evidence,
-             f.observed_on::text as as_of, r.span, r.series_codes,
+             f.observed_on::text as as_of, r.span, r.series_codes, r.focus_iso,
              c.label as context_label, c.value_text as context_value,
              c.aligned as context_aligned, c.note as context_note,
              c.focus_iso as context_focus,
@@ -480,9 +480,12 @@ export const getReport = createServerFn({ method: "GET" })
     const sql = await getSql();
     let slug = data.slug;
     try {
-      const redirected = await sql<{ new_slug: string }>`select new_slug from topic_redirects where old_slug = ${data.slug} limit 1`;
-      const next = redirected[0]?.new_slug;
-      if (next && /^[a-z0-9-]{1,80}$/.test(next)) slug = next;
+      for (let hop = 0; hop < 4; hop += 1) {
+        const redirected = await sql<{ new_slug: string }>`select new_slug from topic_redirects where old_slug = ${slug} limit 1`;
+        const next = redirected[0]?.new_slug;
+        if (!next || next === slug || !/^[a-z0-9-]{1,80}$/.test(next)) break;
+        slug = next;
+      }
     } catch {
       slug = data.slug;
     }
@@ -633,6 +636,7 @@ export type TopicDayPage = {
   posts: TopicPost[];
   places: TopicPlace[];
   days: string[];
+  historyStart: number | null;
   requests: { country: string; hits: number }[];
 };
 
@@ -701,6 +705,17 @@ export const getTopicDay = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<TopicDayPage | null> => {
     const { getSql } = await import("@/lib/db");
     const sql = await getSql();
+    let slug = data.slug;
+    try {
+      for (let hop = 0; hop < 4; hop += 1) {
+        const redirected = await sql<{ new_slug: string }>`select new_slug from topic_redirects where old_slug = ${slug} limit 1`;
+        const next = redirected[0]?.new_slug;
+        if (!next || next === slug || !/^[a-z0-9-]{1,80}$/.test(next)) break;
+        slug = next;
+      }
+    } catch {
+      slug = data.slug;
+    }
     const rows = await sql<Record<string, unknown>>`
       select t.observed_on::text as day, t.report_slug, t.label, t.days_on_record, t.streak,
              t.label_streak, t.trend_note, t.fact_check, f.summary, c.focus_iso
@@ -708,29 +723,32 @@ export const getTopicDay = createServerFn({ method: "GET" })
       join interest_findings f on f.report_slug = t.report_slug and f.observed_on = t.observed_on
       left join topic_context c on c.report_slug = t.report_slug and c.observed_on = t.observed_on
       where t.observed_on = cast(${data.day} as date)
-        and t.report_slug = ${data.slug}
+        and t.report_slug = ${slug}
       order by f.priority desc
       limit 1
     `;
     const row = rows[0];
     if (!row) return null;
     const days = await sql<{ day: string }>`
-      select observed_on::text as day
-      from topic_trends
-      where report_slug = ${data.slug}
-      order by observed_on
+      select observed_on::text as day from interest_findings where report_slug = ${slug}
+      union
+      select observed_on::text as day from topic_trends where report_slug = ${slug}
+      order by 1
     `;
+    const history = await sql<{ history_start: number | null }>`
+      select history_start from dim_topic where slug = ${slug} limit 1
+    `.catch(() => [] as { history_start: number | null }[]);
     const posts = await sql<Record<string, unknown>>`
       select l.title, l.url, l.account, l.excerpt, l.published_on::text as published_on
       from report_links l
       join reports r on r.id = l.report_id
-      where r.slug = ${data.slug}
+      where r.slug = ${slug}
         and l.kind in ('social', 'article')
         and (
           l.published_on between cast(${data.day} as date) - 1 and cast(${data.day} as date) + 1
           or l.url in (
             select source_url from interest_findings
-            where report_slug = ${data.slug} and observed_on = cast(${data.day} as date)
+            where report_slug = ${slug} and observed_on = cast(${data.day} as date)
           )
         )
       order by case when l.kind = 'social' then 0 else 1 end, l.relevance desc
@@ -740,7 +758,7 @@ export const getTopicDay = createServerFn({ method: "GET" })
     const places = await sql<Record<string, unknown>>`
       select observed_on::text as day, iso3, place_name, place_level, source_url, note
       from place_sources
-      where report_slug = ${data.slug}
+      where report_slug = ${slug}
       order by iso3, observed_on, place_name
     `;
     const path = `/days/${data.day}/${data.slug}`;
@@ -761,6 +779,7 @@ export const getTopicDay = createServerFn({ method: "GET" })
       factCheck: String(row.fact_check),
       iso3: row.focus_iso ? String(row.focus_iso) : null,
       days: days.map((item) => String(item.day).slice(0, 10)),
+      historyStart: history[0]?.history_start == null ? null : Number(history[0].history_start),
       posts: lead.map((post) => ({
         title: String(post.title),
         url: String(post.url),

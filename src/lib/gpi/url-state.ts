@@ -8,6 +8,8 @@ import {
   pageHref as pageHrefValue,
   parsePageSearch as parsePageSearchValue,
   timelineMarks as timelineMarksValue,
+  topicSpanMarks as topicSpanMarksValue,
+  snapDate as snapDateValue,
   countryList as pageUrlCountryList,
   toggleCountryList as toggleCountryListValue,
   COUNTRY_LIMIT as COUNTRY_LIMIT_VALUE,
@@ -73,6 +75,14 @@ export function pageHref(search: PageSearch): string {
 
 export function timelineMarks(recordedDays: string[], today: string): string[] {
   return timelineMarksValue(recordedDays, today);
+}
+
+export function topicSpanMarks(days: string[], historyStart?: number | null): string[] {
+  return topicSpanMarksValue(days, historyStart);
+}
+
+export function snapDate(date: string, marks: string[]): string {
+  return snapDateValue(date, marks);
 }
 
 export function legacyPathToSearch(pathname: string): PageSearch | null {

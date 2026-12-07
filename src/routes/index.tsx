@@ -35,6 +35,8 @@ import {
   pageHref,
   parsePageSearch,
   timelineMarks,
+  topicSpanMarks,
+  snapDate,
   type PageSearch,
 } from "@/lib/gpi/url-state";
 
@@ -178,7 +180,10 @@ function Home() {
     setLiveDate(activeDate);
   }, [activeDate]);
   const daily = isDailyDate(liveDate);
-  const marks = timelineMarks(data.days, today);
+  const topicDays = search.topic ? data.detail?.topic?.days ?? [] : [];
+  const historyStart = search.topic ? data.detail?.topic?.historyStart ?? null : null;
+  const topicMarks = search.topic && (topicDays.length > 0 || historyStart) ? topicSpanMarks(topicDays, historyStart) : null;
+  const marks = topicMarks ?? timelineMarks(data.days, today);
   const countries = countryList(search.country);
   const primary = countries[0];
   const seriesCode = search.series && INDICATORS.some((item) => item.code === search.series) ? search.series : null;
@@ -239,8 +244,9 @@ function Home() {
 
   function commitDate(next: string) {
     if (scrubTimer.current) window.clearTimeout(scrubTimer.current);
-    setLiveDate(next);
-    go({ date: next }, false);
+    const snapped = snapDate(next, marks);
+    setLiveDate(snapped);
+    go({ date: snapped }, false);
   }
 
   useEffect(() => {
@@ -298,6 +304,7 @@ function Home() {
         onOpenTopic={openTopic}
         onScrub={scrubDate}
         onCommit={commitDate}
+        spanLabel={topicMarks ? "This topic" : null}
         onCountries={(isos) => go({ country: isos.join(",") || undefined, region: undefined }, false)}
         brief={
           liveDate === activeDate
