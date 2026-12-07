@@ -39,6 +39,16 @@ export async function applyTopicCleanup(client, cleanup) {
       [row.from, row.to],
     );
     await client.query(
+      `delete from interest_findings
+       where report_slug = $1
+         and exists (
+           select 1 from interest_findings kept
+           where kept.report_slug = $2
+             and kept.observed_on = interest_findings.observed_on
+         )`,
+      [row.from, row.to],
+    );
+    await client.query(
       `update interest_findings
        set report_slug = $2, priority = least(priority, 8)
        where report_slug = $1

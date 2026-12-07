@@ -359,14 +359,7 @@ if (reportDir) {
   await writeFile(join(reportDir, `${day}.json`), `${JSON.stringify(report, null, 2)}\n`);
 }
 
-console.log("--- daily report ---");
-console.log(JSON.stringify({
-  ok: report.ok,
-  day,
-  stored: report.stored,
-  newsArticles: report.interest?.newsArticles ?? 0,
-  keys: report.keys,
-}));
+console.log(`[daily] ok=${report.ok} day=${day} stored=${report.stored} news=${report.interest?.newsArticles ?? 0}`);
 console.log("--- end daily report ---");
 
 process.exit(report.ok ? 0 : 1);
