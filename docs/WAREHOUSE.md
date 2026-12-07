@@ -30,6 +30,24 @@ Rollback, run by hand and not on startup: `migrations/rollback/0029_topic_identi
 
 The atlas on the page still reads the shipped file, so a visitor sees every series even before this load finishes. The six original series are homicide, calories, conflict deaths, GDP per person, alcohol, and temperature. Later series are in the same file. The status bar lists every one of them for the selected country and year.
 
+## Rank formula
+
+`rank_score = 100 * (0.50 * interest + 0.30 * coverage + 0.20 * recency)`
+
+- interest is the stored X signal score, clamped to 0–100, divided by 100. It is 0 when no signal is stored.
+- coverage is `ln(1 + cited links) / ln(21)`, capped at 1. Cited links are those with relevance of at least 60 that are not marked dead.
+- recency is `exp(-days since the latest finding / 14)`.
+
+Rank 1 is the highest score. `scripts/derive-context.mjs` writes `topic_interest.rank_score` and `rank_index`, `topic_bias_mix`, and `topic_sentiment`. Bias counts only marks that name a published rater. Sentiment is a word list in `scripts/lexicon.mjs`, not a model call.
+
+## What the assistant still judges
+
+The scripts do not choose the day's topics, read X, or write analysis. The assistant does that, then the scripts store and rank it. Each cycle should move one more judgment into a script when the rule is stable.
+
+## GitHub issues
+
+File at most one issue a day. Use it for a new requirement or a learning that is not already open. Label `run:YYYY-MM-DD`. Do not file the backlog.
+
 ## Interest file
 
 The daily assistant writes the file. The app does not call X.

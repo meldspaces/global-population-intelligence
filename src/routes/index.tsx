@@ -1,28 +1,31 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { ActivityMap } from "@/components/gpi/activity-map";
-import { DayPosts } from "@/components/gpi/day-posts";
 import { DayRollup } from "@/components/gpi/day-rollup";
 import { DayTopic } from "@/components/gpi/day-topic";
 import { Dashboard } from "@/components/gpi/dashboard";
-import { LocalNews } from "@/components/gpi/local-news";
+import { MapView } from "@/components/gpi/map-view";
 import { RunLog } from "@/components/gpi/run-log";
-import { TopicBoard } from "@/components/gpi/topic-board";
 import { SeriesIndex } from "@/components/gpi/series-index";
-import { INDICATORS, countryByCode } from "@/lib/gpi/model";
+import { TopicBoard } from "@/components/gpi/topic-board";
+import { TopicDeck } from "@/components/gpi/topic-deck";
+import { TopicFacts } from "@/components/gpi/topic-facts";
+import { INDICATORS, countryByCode, type ChartMode } from "@/lib/gpi/model";
+import statesJson from "../../public/geo/us-states.json";
 import {
   getReport,
   getTopicDay,
   listDayPosts,
-  listMaintained,
   listRuns,
   listSeriesIndex,
   listTopicDay,
+  listTopicDeck,
+  type TopicDeckCard,
   type ReportDetail,
   type TopicDayPage,
 } from "@/lib/gpi/reports";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 import {
   dateYear,
+  countryList,
   isDailyDate,
   pageHref,
   parsePageSearch,
@@ -40,6 +43,7 @@ const emptyHome = {
   posts: [],
   warning: null as string | null,
   detail: null as { topic: TopicDayPage; report: ReportDetail } | null,
+  deck: [] as TopicDeckCard[],
 };
 
 function newYorkToday() {
@@ -60,11 +64,11 @@ export const Route = createFileRoute("/")({
     try {
       const topics = await listTopicDay({ data: isDailyDate(deps.date) ? deps.date : null });
       const activeDay = isDailyDate(deps.date) ? deps.date : topics.day;
-      const [posts, catalog, index, runs] = await Promise.all([
+      const [posts, index, runs, deck] = await Promise.all([
         listDayPosts({ data: daily ? activeDay : null }).catch(() => []),
-        listMaintained().catch(() => []),
         listSeriesIndex().catch(() => []),
         listRuns().catch(() => []),
+        listTopicDeck().catch(() => []),
       ]);
       let detail: { topic: TopicDayPage; report: ReportDetail } | null = null;
       if (deps.topic && isDailyDate(activeDay) && !INDICATORS.some((item) => item.code === deps.topic)) {
@@ -77,7 +81,7 @@ export const Route = createFileRoute("/")({
       const warning = topics.days.length
         ? null
         : "No recorded day is in the warehouse yet. The map and the tables stay empty until a day is stored.";
-      return { ...topics, catalog, index, runs, posts, warning, detail, today };
+      return { ...topics, index, runs, posts, warning, detail, today, deck };
     } catch (error) {
       console.error("[reports] unavailable", error);
       return {
@@ -147,15 +151,43 @@ function Home() {
   const activeDate = search.date ?? (isDailyDate(data.day) ? data.day : today);
   const daily = isDailyDate(activeDate);
   const marks = timelineMarks(data.days, today);
-  const country = search.country ? countryByCode(search.country) : undefined;
-  const series = search.topic && INDICATORS.some((item) => item.code === search.topic) ? search.topic : null;
+  const countries = countryList(search.country);
+  const primary = countries[0];
+  const country = primary ? countryByCode(primary) : undefined;
+  const seriesCode = search.series && INDICATORS.some((item) => item.code === search.series) ? search.series : null;
   const railReports = daily ? data.reports : [];
+  const states = search.region === "US" || search.region?.startsWith("US-");
+  const stateFeatures = (statesJson as { features: { type: "Feature"; properties: { code: string; name: string }; geometry: { type: string; coordinates: unknown } }[] }).features.map((feature) => ({
+    type: "Feature" as const,
+    geometry: feature.geometry,
+    properties: {
+      iso3: feature.properties.code,
+      name: feature.properties.name,
+      color: search.region === feature.properties.code ? "#8a3b16" : "#d7c4ae",
+      valueLabel: feature.properties.name,
+    },
+  }));
 
   function go(next: PageSearch, replace: boolean) {
     void navigate({
-      search: parsePageSearch(next),
+      search: parsePageSearch({ ...search, ...next }),
       replace,
     });
+  }
+
+  function toggleCountry(iso3: string) {
+    if (iso3 === "USA" && !search.region) {
+      go({ region: "US", country: "USA" }, false);
+      return;
+    }
+    if (iso3.startsWith("US-")) {
+      go({ region: iso3, country: "USA" }, false);
+      return;
+    }
+    const next = new Set(countries);
+    if (next.has(iso3)) next.delete(iso3);
+    else if (next.size < 10) next.add(iso3);
+    go({ country: [...next].join(",") || undefined, region: undefined }, false);
   }
 
   return (
@@ -168,13 +200,10 @@ function Home() {
       <TopicBoard
         date={activeDate}
         marks={marks}
-        countryCode={search.country ?? null}
+        countryCode={primary ?? null}
         reports={railReports}
-        catalog={data.catalog}
-        onDate={(next, source) =>
-          go({ country: search.country, topic: search.topic, date: next }, source === "slider")
-        }
-        onCountry={(iso) => go({ country: iso ?? undefined, date: search.date, topic: search.topic }, false)}
+        onDate={(next, source) => go({ date: next }, source === "slider")}
+        onCountry={(iso) => go({ country: iso ?? undefined }, false)}
         afterRail={
           <>
             {daily && (
@@ -186,17 +215,44 @@ function Home() {
               />
             )}
             {data.detail && (
-              <DayTopic topic={data.detail.topic} report={data.detail.report} iso={search.country} />
+              <DayTopic topic={data.detail.topic} report={data.detail.report} iso={primary} />
             )}
-            {search.topic && daily && !data.detail && !series && (
+            {search.topic && daily && !data.detail && !seriesCode && (
               <p className="fine">No stored page for {search.topic} on {activeDate}.</p>
             )}
           </>
         }
       />
-      {daily && <ActivityMap day={activeDate} reports={railReports} />}
-      {daily && <DayPosts day={activeDate} posts={data.posts} />}
-      {daily && <LocalNews reports={railReports} />}
+      <MapView
+        wide
+        code={search.topic ? "" : seriesCode ?? ""}
+        year={dateYear(activeDate) ?? 2024}
+        focus={primary ?? ""}
+        selected={countries}
+        fitTo={search.topic ? countries : []}
+        activity={search.topic || seriesCode || states ? undefined : railReports.map((report) => ({ iso3: report.focusIso ?? "", count: 1 })).filter((row) => row.iso3)}
+        asOf={daily ? activeDate : null}
+        features={states ? stateFeatures : undefined}
+        onSelect={toggleCountry}
+      />
+      {states && (
+        <label className="series-index">
+          State or territory
+          <select value={search.region ?? "US"} onChange={(event) => go({ region: event.target.value }, false)}>
+            <option value="US">All states</option>
+            {stateFeatures.map((feature) => (
+              <option key={feature.properties.iso3} value={feature.properties.iso3}>{feature.properties.name}</option>
+            ))}
+          </select>
+        </label>
+      )}
+      <TopicDeck
+        cards={data.deck}
+        search={search}
+        countries={data.deck.flatMap((card) => card.countries).filter((country, index, list) => list.findIndex((item) => item.iso3 === country.iso3) === index).map((country) => ({ iso3: country.iso3, name: countryByCode(country.iso3)?.name ?? country.iso3 }))}
+        onSearch={(next) => go(next, true)}
+      />
+      {data.detail && <TopicFacts report={data.detail.report} search={search} />}
       {country && !daily && (
         <p className="series-index fine">
           {country.name} ({country.iso3}) in {activeDate}. The table below is the published series for that year.
@@ -209,8 +265,11 @@ function Home() {
       </details>
       <Dashboard
         pinnedYear={daily ? null : dateYear(activeDate)}
-        pinnedFocus={search.country}
-        pinnedCode={series}
+        pinnedFocus={primary}
+        pinnedCode={seriesCode}
+        pinnedMode={(search.chart as ChartMode | undefined) ?? null}
+        onMode={(mode) => go({ chart: mode }, true)}
+        onSeries={(code) => go({ series: code }, true)}
       />
     </>
   );

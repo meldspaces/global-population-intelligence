@@ -147,6 +147,20 @@ try {
     inserted += result.rowCount ?? 0;
   }
 
+  try {
+    await client.query(`alter table subdivisions add column if not exists geom geometry(Geometry, 4326)`);
+    const states = JSON.parse(await readFile(join(root, "public/geo/us-states.json"), "utf8"));
+    for (const feature of states.features ?? []) {
+      await client.query(
+        `update subdivisions set geom = ST_SetSRID(ST_GeomFromGeoJSON($2), 4326)
+         where code = $1 and geom is null`,
+        [feature.properties.code, JSON.stringify(feature.geometry)],
+      );
+    }
+  } catch (error) {
+    console.log(`[observations] subdivisions skipped: ${error.message}`);
+  }
+
   const after = await client.query("select count(*)::int as n from observations");
   const located = await client.query("select count(*)::int as n from locations where geom is not null");
   console.log(

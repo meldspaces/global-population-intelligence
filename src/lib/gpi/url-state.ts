@@ -8,6 +8,7 @@ import {
   pageHref as pageHrefValue,
   parsePageSearch as parsePageSearchValue,
   timelineMarks as timelineMarksValue,
+  countryList as pageUrlCountryList,
   DAILY_START as DAILY_START_VALUE,
   YEAR_MAX as YEAR_MAX_VALUE,
   YEAR_MIN as YEAR_MIN_VALUE,
@@ -21,7 +22,16 @@ export type PageSearch = {
   country?: string;
   date?: string;
   topic?: string;
+  region?: string;
+  sort?: string;
+  chart?: string;
+  series?: string;
+  q?: string;
 };
+
+export function countryList(raw: string | null | undefined): string[] {
+  return pageUrlCountryList(raw);
+}
 
 export function normalizeTopic(raw: string | null | undefined): string | null {
   return normalizeTopicValue(raw);

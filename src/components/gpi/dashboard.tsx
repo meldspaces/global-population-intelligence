@@ -21,6 +21,7 @@ import {
 
 const MODES: { id: ChartMode; label: string }[] = [
   { id: "trend", label: "Trend" },
+  { id: "area", label: "Area" },
   { id: "overlay", label: "Overlay" },
   { id: "scatter", label: "Scatter" },
   { id: "bars", label: "Rank" },
@@ -32,17 +33,23 @@ export function Dashboard({
   pinnedYear,
   pinnedFocus,
   pinnedCode,
+  pinnedMode,
+  onMode,
+  onSeries,
 }: {
   pinnedYear?: number | null;
   pinnedFocus?: string | null;
   pinnedCode?: string | null;
+  pinnedMode?: ChartMode | null;
+  onMode?: (mode: ChartMode) => void;
+  onSeries?: (code: string) => void;
 }) {
   const [code, setCode] = useState(pinnedCode || START);
   const [year, setYear] = useState(() => pinnedYear ?? defaultYear(pinnedCode || START));
   const [focus, setFocus] = useState(pinnedFocus || "USA");
   const [pins, setPins] = useState<string[]>([]);
   const [compare, setCompare] = useState<string | null>("alcohol_per_capita");
-  const [mode, setMode] = useState<ChartMode>("trend");
+  const [mode, setMode] = useState<ChartMode>(pinnedMode || "trend");
   const [log, setLog] = useState(false);
   const [query, setQuery] = useState("");
   const [MapView, setMapView] = useState<ComponentType<MapViewProps> | null>(null);
@@ -65,6 +72,10 @@ export function Dashboard({
   const broadYear = defaultYear(code);
   const logAllowed = mode === "trend" || mode === "bars";
   const clampedYear = Math.min(yearBounds.maxYear, Math.max(yearBounds.minYear, year));
+
+  useEffect(() => {
+    if (pinnedMode) setMode(pinnedMode);
+  }, [pinnedMode]);
 
   useEffect(() => {
     if (pinnedCode) setCode(pinnedCode);
@@ -102,6 +113,7 @@ export function Dashboard({
   function selectIndicator(next: string) {
     const bounds = coverageFor(next);
     setCode(next);
+    onSeries?.(next);
     setYear((current) => Math.min(bounds.maxYear, Math.max(bounds.minYear, current)));
     if (compare === next) {
       setCompare(INDICATORS.find((item) => item.code !== next)?.code ?? null);
@@ -249,7 +261,10 @@ export function Dashboard({
                   type="button"
                   className="chip"
                   aria-pressed={mode === item.id}
-                  onClick={() => setMode(item.id)}
+                  onClick={() => {
+                setMode(item.id);
+                onMode?.(item.id);
+              }}
                 >
                   {item.label}
                 </button>

@@ -70,6 +70,8 @@ if (migrate.code === 0) {
   maintain = await step("maintain", "scripts/server-maintain.mjs");
   integrity = await step("integrity", "scripts/warehouse-integrity.mjs");
   await step("observations", "scripts/load-observations.mjs");
+  await step("derive", "scripts/derive-context.mjs");
+  await step("links", "scripts/enrich-links.mjs");
 }
 
 const fileCheck = parseIntegrity(`${integrity.stdout}\n${integrity.stderr}`);

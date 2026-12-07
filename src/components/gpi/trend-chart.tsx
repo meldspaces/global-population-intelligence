@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import {
+  Area,
   Bar,
   BarChart,
   CartesianGrid,
@@ -106,7 +107,7 @@ export function TrendChart(props: TrendChartProps) {
 
   let body = <p className="chart-empty">No observations for this selection.</p>;
 
-  if (props.mode === "trend" && trend.length) {
+  if ((props.mode === "trend" || props.mode === "area") && trend.length) {
     body = (
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={trend} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
@@ -121,18 +122,32 @@ export function TrendChart(props: TrendChartProps) {
           <Tooltip contentStyle={tooltipStyle} />
           <Legend />
           <ReferenceLine x={props.year} stroke={ink.copper} strokeDasharray="3 3" />
-          {isos.map((iso, index) => (
-            <Line
-              key={iso}
-              type="monotone"
-              dataKey={iso}
-              name={countryByCode(iso)?.name ?? iso}
-              stroke={SERIES[index % SERIES.length]}
-              strokeWidth={iso === props.focus ? 2.4 : 1.6}
-              dot={false}
-              connectNulls={false}
-            />
-          ))}
+          {isos.map((iso, index) =>
+            props.mode === "area" ? (
+              <Area
+                key={iso}
+                type="monotone"
+                dataKey={iso}
+                name={countryByCode(iso)?.name ?? iso}
+                stroke={SERIES[index % SERIES.length]}
+                fill={SERIES[index % SERIES.length]}
+                fillOpacity={0.18}
+                strokeWidth={iso === props.focus ? 2.4 : 1.6}
+                connectNulls={false}
+              />
+            ) : (
+              <Line
+                key={iso}
+                type="monotone"
+                dataKey={iso}
+                name={countryByCode(iso)?.name ?? iso}
+                stroke={SERIES[index % SERIES.length]}
+                strokeWidth={iso === props.focus ? 2.4 : 1.6}
+                dot={false}
+                connectNulls={false}
+              />
+            ),
+          )}
         </ComposedChart>
       </ResponsiveContainer>
     );

@@ -21,6 +21,14 @@ export type MapViewProps = {
   onSelect: (iso3: string) => void;
   activity?: { iso3: string; count: number }[];
   asOf?: string | null;
+  selected?: string[];
+  fitTo?: string[];
+  wide?: boolean;
+  features?: Array<{
+    type: "Feature";
+    properties: { iso3: string; name: string; color?: string; valueLabel?: string };
+    geometry: { type: string; coordinates: unknown };
+  }>;
 };
 
 type FeatureProps = {
@@ -183,7 +191,7 @@ function paintActivity(rows: { iso3: string; count: number }[], asOf: string | n
   };
 }
 
-export function MapView({ code, year, focus, onSelect, activity, asOf = null }: MapViewProps) {
+export function MapView({ code, year, focus, onSelect, activity, asOf = null, selected = [], fitTo = [], wide = false, features }: MapViewProps) {
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MlMap | null>(null);
   const popupRef = useRef<MlPopup | null>(null);
@@ -314,15 +322,36 @@ export function MapView({ code, year, focus, onSelect, activity, asOf = null }: 
     const map = mapRef.current;
     if (!ready || !map) return;
     const source = map.getSource("countries") as GeoJSONSource | undefined;
-    source?.setData(painted.data as never);
+    source?.setData((features ? { type: "FeatureCollection", features } : painted.data) as never);
     if (map.getLayer("focus-line")) {
-      map.setFilter("focus-line", ["==", ["get", "iso3"], focus]);
+      const chosen = selected.length ? selected : focus ? [focus] : [];
+      map.setFilter("focus-line", chosen.length ? ["in", ["get", "iso3"], ["literal", chosen]] : ["==", ["get", "iso3"], ""]);
     }
-  }, [painted, focus, ready]);
+  }, [painted, focus, ready, selected, features]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!ready || !map || !focus) return;
+    if (!ready || !map) return;
+    const targets = fitTo.length ? fitTo : focus ? [focus] : [];
+    if (!targets.length) return;
+    const boxes = targets.map((iso) => frameFor(iso)).filter((frame): frame is NonNullable<ReturnType<typeof frameFor>> => Boolean(frame?.bounds));
+    if (!boxes.length) return;
+    const bounds = boxes.reduce(
+      (box, frame) => {
+        const [[minX, minY], [maxX, maxY]] = frame.bounds!;
+        return [
+          [Math.min(box[0][0], minX), Math.min(box[0][1], minY)],
+          [Math.max(box[1][0], maxX), Math.max(box[1][1], maxY)],
+        ] as [[number, number], [number, number]];
+      },
+      boxes[0].bounds!,
+    );
+    map.fitBounds(bounds, { padding: 36, duration: 0, maxZoom: 5 });
+  }, [fitTo, focus, ready]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map || !focus || fitTo.length) return;
     const frame = frameFor(focus);
     if (!frame) return;
     if (frame.bounds) map.fitBounds(frame.bounds, { padding: 36, duration: 0, maxZoom: 5 });
@@ -340,7 +369,7 @@ export function MapView({ code, year, focus, onSelect, activity, asOf = null }: 
   const indicator: Indicator | null = painted.indicator;
 
   return (
-    <div className="map-card">
+    <div className={wide ? "map-card map-wide" : "map-card"}>
       <div className="map-frame">
         <div ref={container} className="map-canvas" />
         {!ready && !mapError && <p className="map-fallback">Drawing countries…</p>}

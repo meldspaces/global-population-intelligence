@@ -61,25 +61,61 @@ function asText(value) {
   return null;
 }
 
+export const SORTS = ["interest", "recency", "coverage"];
+export const CHARTS = ["trend", "overlay", "scatter", "bars", "area"];
+export const COUNTRY_LIMIT = 10;
+
+export function countryList(raw) {
+  const text = asText(raw);
+  if (!text) return [];
+  const codes = [];
+  for (const part of text.split(",")) {
+    const code = normalizeCountry(part);
+    if (code && !codes.includes(code)) codes.push(code);
+    if (codes.length === COUNTRY_LIMIT) break;
+  }
+  return codes;
+}
+
+export function normalizeRegion(raw) {
+  const text = asText(raw)?.toUpperCase();
+  if (!text) return null;
+  if (text === "US") return "US";
+  return /^[A-Z]{2}-[A-Z0-9]{1,3}$/.test(text) ? text : null;
+}
+
 export function parsePageSearch(search) {
-  const dateRaw = asText(search?.date) ?? asText(search?.day);
-  const countryRaw = asText(search?.country);
-  const topicRaw = asText(search?.topic);
-  const date = normalizeDate(dateRaw);
-  const country = normalizeCountry(countryRaw);
-  const topic = normalizeTopic(topicRaw);
+  const date = normalizeDate(asText(search?.date) ?? asText(search?.day));
+  const countries = countryList(search?.country);
+  const topic = normalizeTopic(asText(search?.topic));
+  const region = normalizeRegion(search?.region);
+  const sort = SORTS.includes(search?.sort) ? search.sort : null;
+  const chart = CHARTS.includes(search?.chart) ? search.chart : null;
+  const q = asText(search?.q)?.trim().slice(0, 80) || null;
+  const series = normalizeTopic(asText(search?.series));
   return {
-    ...(country ? { country } : {}),
+    ...(countries.length ? { country: countries.join(",") } : {}),
     ...(date ? { date } : {}),
     ...(topic ? { topic } : {}),
+    ...(region ? { region } : {}),
+    ...(sort ? { sort } : {}),
+    ...(chart ? { chart } : {}),
+    ...(series ? { series } : {}),
+    ...(q ? { q } : {}),
   };
 }
 
 export function pageHref(search) {
   const params = new URLSearchParams();
-  if (search?.country) params.set("country", search.country);
+  const countries = countryList(search?.country);
+  if (countries.length) params.set("country", countries.join(","));
+  if (search?.region) params.set("region", search.region);
   if (search?.date) params.set("date", search.date);
   if (search?.topic) params.set("topic", search.topic);
+  if (search?.sort) params.set("sort", search.sort);
+  if (search?.chart) params.set("chart", search.chart);
+  if (search?.q) params.set("q", search.q);
+  if (search?.series) params.set("series", search.series);
   const query = params.toString();
   return query ? `/?${query}` : "/";
 }

@@ -19,7 +19,7 @@ export const Route = createRootRoute({
       { name: "theme-color", content: "#f3efe6" },
     ],
     links: [
-      { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+      { rel: "icon", type: "image/png", href: "/favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
@@ -41,7 +41,9 @@ export const Route = createRootRoute({
         <AuthProvider>
           <Outlet />
           <footer className="site-foot">
-            <span>{SITE_NAME}</span>
+            <img src="/brand/meld-logo-metallic.png" alt="" className="brand-mark" />
+            <span>A MeldSpaces Project</span>
+            <a href="/privacy">Privacy</a>
             <a href={LINKEDIN_URL}>LinkedIn</a>
             <a href={SOURCE_URL}>Source on GitHub</a>
           </footer>

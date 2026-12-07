@@ -10,7 +10,6 @@ export function TopicBoard({
   marks,
   countryCode,
   reports,
-  catalog,
   onDate,
   onCountry,
   afterRail,
@@ -19,7 +18,6 @@ export function TopicBoard({
   marks: string[];
   countryCode: string | null;
   reports: ReportCard[];
-  catalog: ReportCard[];
   onDate: (date: string, source: "slider" | "calendar") => void;
   onCountry: (iso: string | null) => void;
   afterRail?: ReactNode;
@@ -34,8 +32,6 @@ export function TopicBoard({
   const tabs = reports.slice(0, 10).filter(inPlace);
   const index = date ? marks.indexOf(date) : -1;
   const daily = isDailyDate(date);
-  const today = new Set(reports.slice(0, 10).map((report) => report.slug));
-  const rollup = (catalog.length ? catalog : reports).filter(inPlace);
   const linkFor = (slug: string, mark: string | null) =>
     pageHref({
       ...(countryCode ? { country: countryCode } : {}),
@@ -47,7 +43,10 @@ export function TopicBoard({
     <section className="topic-board" aria-label="Topics">
       <header className="home-mast">
         <p className="kicker">The day's news</p>
-        <h1>Global Population Intelligence</h1>
+        <h1 className="brand-title">
+          <img src="/brand/meld-logo-metallic.png" alt="" />
+          Global Population Intelligence
+        </h1>
         <p className="lede">
           The topics people are talking about, then the published statistics for the countries in those stories. A headline count is not copied into a table.
         </p>
@@ -142,37 +141,6 @@ export function TopicBoard({
         </nav>
       )}
       {afterRail}
-      <h2>All topics</h2>
-      {rollup.length === 0 && (
-        <p className="fine">No recorded topic is focused on {country?.name ?? "that country"}.</p>
-      )}
-      <div className="mosaic">
-        {rollup.map((report) => {
-          const pageDay = report.pageDay ?? (today.has(report.slug) && daily ? date : null);
-          const body = (
-            <>
-              <span className="report-kicker">
-                <TopicIcon name={report.iconKey} />
-                {report.category}
-                {today.has(report.slug) && daily && <span className="report-rank">Today</span>}
-              </span>
-              <strong>{report.contextLabel ?? report.tabLabel}</strong>
-              <span className="report-dek">{report.findingSummary ?? report.dek}</span>
-              <span className="report-meta">{pageDay ?? report.asOf}</span>
-            </>
-          );
-          return (
-            <Link
-              key={report.slug}
-              to={linkFor(report.slug, pageDay ?? date)}
-              className={`report-card span-${report.span}${today.has(report.slug) && daily ? " is-active" : ""}`}
-              data-category={report.category}
-            >
-              {body}
-            </Link>
-          );
-        })}
-      </div>
       <p className="fine topic-note">
         Each address carries the country, the date, and the topic. A year from 1930 to 2026 is annual. A day from November 2026 is that day's news. The same topic keeps its slug.
       </p>

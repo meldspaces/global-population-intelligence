@@ -21,7 +21,7 @@ async function warehouseAudit() {
     const rows = await sql<{ phase: string; table_name: string; row_count: number }>`
       select phase, table_name, row_count::int as row_count
       from migration_audits
-      where migration_name = '0029_topic_identity'
+      where migration_name in ('0029_topic_identity', '0030_dimensions')
       order by id
     `;
     return {

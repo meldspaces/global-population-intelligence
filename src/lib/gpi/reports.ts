@@ -49,6 +49,13 @@ export type ReportLink = {
   biasRater: string | null;
   biasCheckedOn: string | null;
   forDay: boolean;
+  ogImage: string | null;
+  faviconUrl: string | null;
+  summary: string | null;
+  linkStatus: string | null;
+  postId: string | null;
+  engagements: number | null;
+  postedAt: string | null;
 };
 
 export type ReportPerson = {
@@ -56,6 +63,8 @@ export type ReportPerson = {
   role: string;
   sourceTitle: string;
   sourceUrl: string;
+  photoUrl: string | null;
+  wikiUrl: string | null;
 };
 
 export type ReportDetail = ReportCard & {
@@ -155,6 +164,96 @@ export const listTopicDay = createServerFn({ method: "GET" })
     `;
     return { day, days, reports: rows.map(card) };
   });
+
+export type TopicDeckCard = {
+  slug: string;
+  title: string;
+  dek: string;
+  category: string;
+  iconKey: string;
+  rankIndex: number;
+  rankScore: number;
+  pageDay: string | null;
+  countries: { iso3: string; mentions: number }[];
+  bias: { left: number; center: number; right: number; unrated: number };
+  sentiment: { emotion: string; score: number }[];
+};
+
+export const listTopicDeck = createServerFn({ method: "GET" }).handler(async (): Promise<TopicDeckCard[]> => {
+  const { getSql } = await import("@/lib/db");
+  const sql = await getSql();
+  const rows = await sql<Record<string, unknown>>`
+    select r.slug, r.title, r.dek, r.category, r.icon_key,
+           coalesce(i.rank_index, 0) as rank_index,
+           coalesce(i.rank_score, r.priority) as rank_score,
+           f.observed_on::text as page_day,
+           coalesce(b.left_share, 0) as left_share,
+           coalesce(b.center_share, 0) as center_share,
+           coalesce(b.right_share, 0) as right_share,
+           coalesce(b.unrated_share, 100) as unrated_share
+    from reports r
+    left join lateral (
+      select observed_on from interest_findings
+      where report_slug = r.slug
+      order by observed_on desc, priority desc
+      limit 1
+    ) f on true
+    left join topic_interest i on i.report_slug = r.slug and i.observed_on = f.observed_on
+    left join topic_bias_mix b on b.report_slug = r.slug and b.observed_on = f.observed_on
+    order by coalesce(i.rank_index, 1000), r.priority desc, r.slug
+  `;
+  const places = await sql<{ slug: string; iso3: string; mentions: number }>`
+    select report_slug as slug, focus_iso as iso3, count(*)::int as mentions
+    from topic_context
+    where focus_iso is not null
+    group by report_slug, focus_iso
+    order by report_slug, mentions desc, focus_iso
+  `;
+  const moods = await sql<{ slug: string; emotion: string; score: number }>`
+    select distinct on (report_slug, emotion) report_slug as slug, emotion, score
+    from topic_sentiment
+    order by report_slug, emotion, observed_on desc
+  `;
+  const bySlug = new Map<string, { iso3: string; mentions: number }[]>();
+  for (const place of places) {
+    const list = bySlug.get(place.slug) ?? [];
+    list.push({ iso3: place.iso3, mentions: Number(place.mentions) });
+    bySlug.set(place.slug, list);
+  }
+  const moodBySlug = new Map<string, { emotion: string; score: number }[]>();
+  for (const mood of moods) {
+    const list = moodBySlug.get(mood.slug) ?? [];
+    list.push({ emotion: mood.emotion, score: Number(mood.score) });
+    moodBySlug.set(mood.slug, list);
+  }
+  return rows.map((row) => ({
+    slug: String(row.slug),
+    title: String(row.title),
+    dek: String(row.dek),
+    category: String(row.category),
+    iconKey: String(row.icon_key),
+    rankIndex: Number(row.rank_index) || 0,
+    rankScore: Number(row.rank_score) || 0,
+    pageDay: row.page_day ? String(row.page_day).slice(0, 10) : null,
+    countries: bySlug.get(String(row.slug)) ?? [],
+    bias: {
+      left: Number(row.left_share) || 0,
+      center: Number(row.center_share) || 0,
+      right: Number(row.right_share) || 0,
+      unrated: Number(row.unrated_share) || 0,
+    },
+    sentiment: moodBySlug.get(String(row.slug)) ?? [],
+  }));
+});
+
+export const listSubdivisions = createServerFn({ method: "GET" }).handler(async () => {
+  const { getSql } = await import("@/lib/db");
+  const sql = await getSql();
+  const rows = await sql<{ code: string; name: string; kind: string }>`
+    select code, name, kind from subdivisions where country_iso3 = 'USA' order by name
+  `;
+  return rows.map((row) => ({ code: row.code, name: row.name, kind: row.kind }));
+});
 
 export const listMaintained = createServerFn({ method: "GET" }).handler(async (): Promise<ReportCard[]> => {
   const { getSql } = await import("@/lib/db");
@@ -289,7 +388,8 @@ export const getReport = createServerFn({ method: "GET" })
     const links = await sql<Record<string, unknown>>`
       select l.kind, l.title, l.url, l.author, l.account, l.published_on, l.excerpt,
              l.relevance, l.relevance_reason, l.bias_author, l.bias_account, l.bias_post,
-             l.bias_rater, l.bias_checked_on
+             l.bias_rater, l.bias_checked_on, l.og_image, l.favicon_url, l.summary,
+             l.link_status, l.post_id, l.engagements, l.posted_at
       from report_links l
       join reports r on r.id = l.report_id
       where r.slug = ${data.slug}
@@ -304,7 +404,7 @@ export const getReport = createServerFn({ method: "GET" })
     const citedUrls = new Set(cited.map((item) => item.source_url));
     if (row.context_source) citedUrls.add(String(row.context_source));
     const people = await sql<Record<string, unknown>>`
-      select p.name, p.role, p.source_title, p.source_url
+      select p.name, p.role, p.source_title, p.source_url, p.photo_url, p.wiki_url
       from report_people p
       join reports r on r.id = p.report_id
       where r.slug = ${data.slug}
@@ -358,6 +458,13 @@ export const getReport = createServerFn({ method: "GET" })
           biasRater: link.bias_rater ? String(link.bias_rater) : null,
           biasCheckedOn: link.bias_checked_on ? String(link.bias_checked_on).slice(0, 10) : null,
           forDay: kind !== "data" && (citedUrls.has(url) || nearDay(publishedOn, observedDay)),
+          ogImage: link.og_image ? String(link.og_image) : null,
+          faviconUrl: link.favicon_url ? String(link.favicon_url) : null,
+          summary: link.summary ? String(link.summary) : null,
+          linkStatus: link.link_status ? String(link.link_status) : null,
+          postId: link.post_id ? String(link.post_id) : null,
+          engagements: link.engagements == null ? null : Number(link.engagements),
+          postedAt: link.posted_at ? String(link.posted_at) : null,
         };
       }),
       people: people.map((person) => ({
@@ -365,6 +472,8 @@ export const getReport = createServerFn({ method: "GET" })
         role: String(person.role),
         sourceTitle: String(person.source_title),
         sourceUrl: String(person.source_url),
+        photoUrl: person.photo_url ? String(person.photo_url) : null,
+        wikiUrl: person.wiki_url ? String(person.wiki_url) : null,
       })),
       finding: findings[0]?.summary ?? null,
       observedDay,

@@ -2,6 +2,54 @@
 
 A public page for the day's news, with the statistics that sit underneath it.
 
+![Atlas](docs/images/atlas.png)
+
+The page is one address. Filters, the map, the topic list, and the chart write `country`, `region`, `date`, `topic`, `series`, `chart`, `sort`, and `q` into that address. A year such as `1975` is annual. A day from 1 November 2026 is a news day. Country codes are ISO 3166-1 alpha-3, up to ten, comma-separated. A US state is `region=US-FL`. `region=US` opens the state layer.
+
+![Topic](docs/images/topic.png)
+
+## How a visit is assembled
+
+```mermaid
+flowchart LR
+  visitor[Visitor] --> page[One page]
+  page --> params[URL parameters]
+  params --> queries[Warehouse queries]
+  queries --> page
+  cron[Daily scripts] --> warehouse[(Postgres and PostGIS)]
+  assistant[Assistant judgment] --> interest[Interest file]
+  interest --> cron
+  queries --> warehouse
+```
+
+The assistant searches the press and X, matches stories to existing slugs, and writes an interest file. Scripts then store signals, rank topics, mix published bias, score sentiment with a fixed word list, and cache citation metadata. The page only reads those rows.
+
+## Warehouse
+
+```mermaid
+erDiagram
+  reports ||--o{ interest_findings : "slug"
+  reports ||--o{ topic_interest : "rank"
+  reports ||--o{ topic_bias_mix : "bias"
+  reports ||--o{ topic_sentiment : "emotion"
+  reports ||--o{ report_links : "citations"
+  reports ||--o{ report_people : "named people"
+  locations ||--o{ observations : "country-year"
+  indicators ||--o{ observations : "series"
+  data_sources ||--o{ observations : "citation"
+  subdivisions ||--o{ locations : "US-FL and the rest"
+```
+
+`observations` holds the country-year facts. `reports` and `interest_findings` hold the reading. Rank, bias, and sentiment are derived tables. Nothing in those tables is deleted by a later pass. A repeated finding is merged onto the canonical row and the extra row is kept in `archive`.
+
+Public-interest rank, stored by the daily pass:
+
+`100 * (0.50 * interest + 0.30 * coverage + 0.20 * recency)`
+
+Interest is the X signal score. Coverage is the log of cited links. Recency fades over 14 days. The formula is in `scripts/rank-formula.mjs`.
+
+## What the page shows
+
 Each morning the page takes the subjects people are actually talking about and keeps five to ten of them. A war, a storm, an election, a voyage. The story stays in its own words. The numbers come from published country tables, such as homicide, income, temperature, battle deaths, and people recorded as refugees. A headline count is not copied into those tables. If the sources disagree, both are kept and neither is invented.
 
 The map opens on the country in the story. A darker country on the home page means more of that day's topics name it. That shade is not a rate. Older days stay where they were, and the date slider reads them back.

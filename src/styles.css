@@ -463,6 +463,47 @@ table button {
   }
 }
 
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.brand-title img,
+.brand-mark {
+  height: 1.15em;
+  width: auto;
+}
+
+.site-foot .brand-mark {
+  height: 1.4rem;
+}
+
+.topic-deck { max-width: 76rem; margin: 0 auto; padding: 0 1rem 1rem; }
+.deck-tools { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.6rem; }
+.deck-tools input, .deck-tools select { min-height: 2.75rem; border-radius: 999px; border: 1px solid var(--color-line); padding: 0 0.8rem; background: var(--color-surface); color: inherit; }
+.deck-scroll { height: 26rem; overflow: auto; border: 1px solid var(--color-line); border-radius: 1rem; background: var(--color-surface); }
+.deck-card { display: grid; grid-template-columns: 3.2rem 1fr; gap: 0.6rem; margin: 0.4rem; padding: 0.7rem; border-bottom: 1px solid var(--color-line); }
+.deck-rank { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; line-height: 1; }
+.bias-bar { display: flex; height: 0.45rem; border-radius: 999px; overflow: hidden; background: var(--color-line); margin: 0.35rem 0; }
+.bias-left { background: #2f5f9e; }
+.bias-center { background: #c5c1b8; }
+.bias-right { background: #9a3b3b; }
+.bias-unrated { background: transparent; }
+.flag-row { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.flag-row button { min-width: 2rem; min-height: 2rem; }
+.people-row, .news-grid, .post-row { display: grid; gap: 0.7rem; }
+.person-card, .news-card { border: 1px solid var(--color-line); border-radius: 0.9rem; padding: 0.7rem; background: var(--color-surface); color: inherit; text-decoration: none; }
+.person-card img, .news-card img { width: 100%; max-height: 8rem; object-fit: cover; border-radius: 0.5rem; }
+.news-source { display: flex; gap: 0.35rem; align-items: center; }
+.news-source img { width: 1rem; height: 1rem; }
+.topic-chip { display: inline-block; border: 1px solid var(--color-line); border-radius: 999px; padding: 0.1rem 0.5rem; }
+.topic-facts, .map-wide { max-width: 76rem; margin: 0 auto; padding: 0 1rem 1rem; }
+.map-wide .map-frame { height: 28rem; }
+@media (min-width: 40rem) {
+  .people-row, .news-grid { grid-template-columns: 1fr 1fr; }
+}
+
 .home-mast h1 {
   font-family: var(--font-serif);
   font-weight: 560;

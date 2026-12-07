@@ -2,7 +2,7 @@ import warehouseJson from "./warehouse.json";
 
 export type Scale = "sequential" | "diverging";
 export type Transform = "linear" | "sqrt";
-export type ChartMode = "trend" | "overlay" | "scatter" | "bars";
+export type ChartMode = "trend" | "overlay" | "scatter" | "bars" | "area";
 
 export type Indicator = {
   code: string;
