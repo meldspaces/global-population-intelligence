@@ -2,7 +2,7 @@ import { useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import type { ReportCard } from "@/lib/gpi/reports";
 import { TopicIcon } from "@/components/gpi/topic-icon";
-import { countryByCode, searchCountries } from "@/lib/gpi/model";
+import { searchCountries } from "@/lib/gpi/model";
 import { DateSlider } from "@/components/gpi/date-slider";
 import { COUNTRY_LIMIT, isDailyDate, pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
@@ -45,51 +45,68 @@ export function TopicBoard({
 
   return (
     <section className="topic-board" aria-label="Topics">
-      <header className="home-mast">
-        <p className="kicker">The day's news</p>
-        <h1 className="brand-title">
-          <img src="/brand/meld-logo-metallic.png" alt="" />
-          Global Population Intelligence
-        </h1>
-        {brief && <p className="lede">{brief}</p>}
-        {!!chips?.length && (
-          <ul className="param-chips">
-            {chips.map((chip) => (
-              <li key={chip.key}>
-                <span>{chip.label}</span>
-                <button type="button" aria-label={`Remove ${chip.label}`} onClick={chip.onRemove}>
-                  ×
-                </button>
-              </li>
+      <div className="site-header">
+        <header className="home-mast">
+          <h1 className="brand-title">
+            <img src="/brand/meld-logo-metallic.png" alt="" />
+            Global Population Intelligence
+          </h1>
+          {brief && <p className="lede">{brief}</p>}
+          {!!chips?.length && (
+            <ul className="param-chips scroll-quiet">
+              {chips.map((chip) => (
+                <li key={chip.key}>
+                  <span>{chip.label}</span>
+                  <button
+                    type="button"
+                    aria-label={`Remove ${chip.label}`}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={chip.onRemove}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </header>
+        <div className="header-tools">
+          {marks.length > 0 && date && <DateSlider marks={marks} date={date} onScrub={onScrub} onCommit={onCommit} />}
+          <label className="finder">
+            <span>Filter timeline</span>
+            <input
+              value={place}
+              onChange={(event) => setPlace(event.target.value)}
+              onMouseDown={(event) => {
+                event.preventDefault();
+                event.currentTarget.focus({ preventScroll: true });
+              }}
+              placeholder="Add a country"
+              role="combobox"
+              aria-expanded={matches.length > 0}
+              aria-controls="timeline-countries"
+              disabled={countries.length >= COUNTRY_LIMIT}
+            />
+          </label>
+        </div>
+        {daily && tabs.length > 0 && date && (
+          <nav className="topic-rail scroll-quiet" aria-label="Topics on this day">
+            {tabs.map((report) => (
+              <Link
+                key={report.slug}
+                to={linkFor(report.slug)}
+                className={hrefSearch.topic === report.slug ? "topic-tab is-on" : "topic-tab"}
+                aria-current={hrefSearch.topic === report.slug ? "page" : undefined}
+                resetScroll={false}
+              >
+                <TopicIcon name={report.iconKey} />
+                <span>{report.contextLabel ?? report.tabLabel}</span>
+              </Link>
             ))}
-          </ul>
+          </nav>
         )}
-      </header>
-      {marks.length > 0 && date && <DateSlider marks={marks} date={date} onScrub={onScrub} onCommit={onCommit} />}
-      <label className="finder">
-        <span>Filter timeline</span>
-        <input
-          value={place}
-          onChange={(event) => setPlace(event.target.value)}
-          placeholder={countries.length ? "Add another country" : "Add a country"}
-          role="combobox"
-          aria-expanded={matches.length > 0}
-          aria-controls="timeline-countries"
-          disabled={countries.length >= COUNTRY_LIMIT}
-        />
-      </label>
-      {countries.length > 0 && (
-        <ul className="picker-chips" aria-label="Selected countries">
-          {countries.map((iso3) => (
-            <li key={iso3}>
-              <button type="button" onClick={() => onCountries(countries.filter((item) => item !== iso3))}>
-                {countryByCode(iso3)?.name ?? iso3}
-                <span aria-hidden="true"> ×</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      )}
+        {daily && tabs.length === 0 && <p className="empty-data">No available data</p>}
+      </div>
       {matches.length > 0 && (
         <ul id="timeline-countries" className="matches">
           {matches.map((item) => (
@@ -101,23 +118,6 @@ export function TopicBoard({
             </li>
           ))}
         </ul>
-      )}
-      {daily && tabs.length === 0 && <p className="empty-data">No available data</p>}
-      {daily && tabs.length > 0 && date && (
-        <nav className="topic-rail" aria-label="Topics on this day">
-          {tabs.map((report) => (
-            <Link
-              key={report.slug}
-              to={linkFor(report.slug)}
-              className={hrefSearch.topic === report.slug ? "topic-tab is-on" : "topic-tab"}
-              aria-current={hrefSearch.topic === report.slug ? "page" : undefined}
-              resetScroll={false}
-            >
-              <TopicIcon name={report.iconKey} />
-              <span>{report.contextLabel ?? report.tabLabel}</span>
-            </Link>
-          ))}
-        </nav>
       )}
       {afterRail}
     </section>

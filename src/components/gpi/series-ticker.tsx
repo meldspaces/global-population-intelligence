@@ -29,11 +29,20 @@ export function SeriesTicker() {
   const placeLabel = countries.length > 1 ? `${countries.length} countries` : country ? country.name : "World";
 
   function choose(code: string) {
-    void navigate({ to: "/", search: { ...search, series: code } });
+    const y = window.scrollY;
+    const until = performance.now() + 2000;
+    const timer = window.setInterval(() => {
+      if (performance.now() > until) {
+        window.clearInterval(timer);
+        return;
+      }
+      if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+    }, 40);
+    void navigate({ to: "/", search: { ...search, series: code }, resetScroll: false });
   }
 
   return (
-    <div className="series-ticker" aria-label="Series">
+    <div className="series-ticker scroll-quiet" aria-label="Series">
       {coverage().map((row) => {
         const indicator = indicatorByCode(row.code);
         const carryForward = daily || year > row.maxYear;
@@ -49,6 +58,10 @@ export function SeriesTicker() {
             type="button"
             className={pressed ? "ticker-card is-on" : "ticker-card"}
             aria-pressed={pressed}
+            onMouseDown={(event) => {
+              event.preventDefault();
+              event.currentTarget.focus({ preventScroll: true });
+            }}
             onClick={() => choose(row.code)}
           >
             <span className="ticker-name">{indicator.short}</span>

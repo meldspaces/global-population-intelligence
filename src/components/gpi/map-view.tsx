@@ -273,7 +273,6 @@ export function MapView({
           dragRotate: false,
           pitchWithRotate: false,
         });
-        map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "top-right");
         map.on("load", () => {
           const current = map;
           if (!current || !dataRef.current) return;

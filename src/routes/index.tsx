@@ -239,10 +239,10 @@ function Home() {
       const hold = holdScroll.current;
       if (performance.now() < hold.until && Math.abs(window.scrollY - hold.y) > 1) window.scrollTo(0, hold.y);
     };
-    document.addEventListener("click", onClick, true);
+    document.addEventListener("pointerdown", onClick, true);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      document.removeEventListener("click", onClick, true);
+      document.removeEventListener("pointerdown", onClick, true);
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
@@ -311,10 +311,10 @@ function Home() {
             onRemove: () => go({ country: countries.filter((item) => item !== iso).join(",") || undefined }, false),
           })),
           ...(search.region ? [{ key: "region", label: search.region.startsWith("US-") ? stateFeatures.find((feature) => feature.properties.iso3 === search.region)?.properties.name ?? search.region : "United States states", onRemove: () => go({ region: undefined }, false) }] : []),
-          ...(search.topic ? [{ key: "topic", label: search.topic, onRemove: () => go({ topic: undefined }, false) }] : []),
-          ...(search.series ? [{ key: "series", label: search.series, onRemove: () => go({ series: undefined }, false) }] : []),
-          ...(search.chart ? [{ key: "chart", label: search.chart, onRemove: () => go({ chart: undefined }, false) }] : []),
-          ...(search.sort ? [{ key: "sort", label: search.sort, onRemove: () => go({ sort: undefined }, false) }] : []),
+          ...(search.topic ? [{ key: "topic", label: data.reports.find((report) => report.slug === search.topic)?.tabLabel ?? data.deck.find((card) => card.slug === search.topic)?.title ?? data.detail?.report.title ?? search.topic, onRemove: () => go({ topic: undefined }, false) }] : []),
+          ...(seriesCode ? [{ key: "series", label: indicatorByCode(seriesCode).short, onRemove: () => go({ series: undefined }, false) }] : []),
+          ...(search.chart ? [{ key: "chart", label: { trend: "Trend", area: "Area", overlay: "Overlay", scatter: "Scatter", bars: "Rank" }[search.chart] ?? search.chart, onRemove: () => go({ chart: undefined }, false) }] : []),
+          ...(search.sort ? [{ key: "sort", label: { interest: "Interest", recency: "Recency", coverage: "Coverage" }[search.sort] ?? search.sort, onRemove: () => go({ sort: undefined }, false) }] : []),
           ...(search.q ? [{ key: "q", label: search.q, onRemove: () => go({ q: undefined }, false) }] : []),
           ...(search.date ? [{ key: "date", label: search.date, onRemove: () => go({ date: undefined }, false) }] : []),
         ]}

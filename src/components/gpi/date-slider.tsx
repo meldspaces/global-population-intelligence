@@ -91,6 +91,10 @@ export function DateSlider({
         <span>Calendar</span>
         <input
           type="date"
+          onFocus={(event) => {
+            const y = window.scrollY;
+            requestAnimationFrame(() => window.scrollTo(0, y));
+          }}
           min="1930-01-01"
           max={[...marks].reverse().find((mark) => isDailyDate(mark)) ?? "2026-12-31"}
           value={isDailyDate(date) ? date : `${date}-01-01`}
