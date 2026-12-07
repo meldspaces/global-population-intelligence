@@ -13,8 +13,6 @@ export function DateSlider({
   onCommit: (date: string) => void;
 }) {
   const index = Math.max(0, marks.indexOf(date));
-  const dailyStart = Math.max(0, marks.findIndex((mark) => isDailyDate(mark)));
-  const split = marks.length > 1 ? (dailyStart / (marks.length - 1)) * 100 : 100;
   const [playing, setPlaying] = useState(false);
   const indexRef = useRef(index);
   const scrubRef = useRef(onScrub);
@@ -53,10 +51,10 @@ export function DateSlider({
         </span>
       </div>
       <div className="timeline">
-        <div
-          className="timeline-segments"
-          style={{ background: `linear-gradient(90deg, #c4b8a4 0 ${split}%, #8a3b16 ${split}% 100%)` }}
-        />
+        <div className="timeline-segments" aria-hidden="true">
+          <span className="seg-year" />
+          <span className={`seg-day day-count-${Math.min(marks.filter((mark) => isDailyDate(mark)).length, 80)}`} />
+        </div>
         <input
           className="timeline-range"
           type="range"

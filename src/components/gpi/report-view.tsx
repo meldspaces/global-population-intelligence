@@ -114,7 +114,6 @@ export function ReportView({
               onClick={() => selectSeries(item.code)}
             >
               {item.short}
-              {item.latestYear ? "" : " · no row"}
             </button>
           ))}
         </div>
@@ -122,7 +121,7 @@ export function ReportView({
           <span>
             Year {viewYear}
             {viewYear === clampedYear && isPreliminary(code, viewYear) ? " · preliminary" : ""}
-            {viewYear !== clampedYear ? " · no row in this series" : ""}
+            {viewYear !== clampedYear ? " · No available data" : ""}
             {" · "}
             {focusCountry?.name ?? focus}
           </span>
@@ -157,7 +156,7 @@ export function ReportView({
                       ? `. Prior ${reading.priorYear}: ${formatWithUnit(reading.priorValue, indicator)}`
                       : ""
                   }.`
-                : `${focusCountry?.name ?? focus} has no row in ${indicator.short}.`}
+                : "No available data"}
             </p>
             {mode === "overlay" && compare && (
               <p className="fine">
@@ -186,7 +185,6 @@ export function ReportView({
                 {countrySources.filter((item) => item.code !== code).map((item) => (
                   <option key={item.code} value={item.code}>
                     {item.short}
-                    {item.latestYear ? "" : " · no row"}
                   </option>
                 ))}
               </select>

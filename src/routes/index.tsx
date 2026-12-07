@@ -9,7 +9,7 @@ import { SeriesIndex } from "@/components/gpi/series-index";
 import { TopicBoard } from "@/components/gpi/topic-board";
 import { TopicDeck } from "@/components/gpi/topic-deck";
 import { DayStories, TopicFacts } from "@/components/gpi/topic-facts";
-import { INDICATORS, countryByCode, type ChartMode } from "@/lib/gpi/model";
+import { INDICATORS, countryByCode, indicatorByCode, type ChartMode } from "@/lib/gpi/model";
 import statesJson from "../../public/geo/us-states.json";
 import {
   getReport,
@@ -119,17 +119,15 @@ export const Route = createFileRoute("/")({
     const label = loaderData?.detail?.report?.title || loaderData?.detail?.topic?.label;
     const blurb = loaderData?.brief || loaderData?.detail?.report?.title || loaderData?.detail?.topic?.label;
     const url = `${SITE_URL}${pageHref(search)}`;
-    const title = label && day
-      ? `${label} · ${day} · ${SITE_NAME}`
-      : day
-        ? `${SITE_NAME} — ${day}`
-        : `${SITE_NAME} — country-year evidence for the day's news`;
+    const seriesLabel = search.series && INDICATORS.some((item) => item.code === search.series) ? indicatorByCode(search.series).short : "";
+    const title = [label, seriesLabel, day].filter(Boolean).join(" · ") || `${SITE_NAME} — country-year evidence for the day's news`;
+    const titled = title.includes(SITE_NAME) ? title : `${title} · ${SITE_NAME}`;
     const description = blurb ? String(blurb).slice(0, 180) : SITE_DESCRIPTION;
     return {
       meta: [
-        { title },
+        { title: titled },
         { name: "description", content: description },
-        { property: "og:title", content: title },
+        { property: "og:title", content: titled },
         { property: "og:description", content: description },
         { property: "og:type", content: "website" },
         { property: "og:url", content: url },

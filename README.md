@@ -4,7 +4,7 @@ A public page for the day's news, with the statistics that sit underneath it.
 
 ![Atlas](docs/images/atlas.png)
 
-The page is one address. Filters, the map, the topic list, and the chart write `country`, `region`, `date`, `topic`, `series`, `chart`, `sort`, and `q` into that address. A year such as `1975` is annual. A day from 1 November 2026 is a news day. Country codes are ISO 3166-1 alpha-3, up to ten, comma-separated. A US state is `region=US-FL`. `region=US` opens the state layer.
+The page is one address. Filters, the map, the topic list, and the chart write `country`, `region`, `date`, `topic`, `series`, `chart`, `sort`, and `q` into that address. A series uses a short name, such as `series=homicide` or `series=calories`. A year such as `1975` is annual. A day from 1 November 2026 is a news day. Country codes are ISO 3166-1 alpha-3, up to ten, comma-separated. A US state is `region=US-FL`. `region=US` opens the state layer.
 
 ![Topic](docs/images/topic.png)
 

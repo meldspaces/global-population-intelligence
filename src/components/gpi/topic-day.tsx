@@ -32,7 +32,7 @@ export function TopicDay({
   }
 
   async function copyEmbed() {
-    const snippet = `<iframe src="${embedUrl}" title="${topic.label}" width="100%" height="720" style="border:0"></iframe>`;
+    const snippet = `<iframe src="${embedUrl}" title="${topic.label}" width="100%" height="720"></iframe>`;
     await navigator.clipboard.writeText(snippet);
     setCopied("Embed code copied");
   }

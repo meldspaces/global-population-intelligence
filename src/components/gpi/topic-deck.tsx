@@ -1,22 +1,16 @@
 import { useMemo, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import iso2 from "@/lib/gpi/iso2.json";
+import { flagEmoji } from "@/lib/gpi/flags";
 import { countryByCode } from "@/lib/gpi/model";
 import type { TopicDeckCard } from "@/lib/gpi/reports";
 import { pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
-const ISO3 = new Map(Object.entries(iso2 as Record<string, string>).map(([alpha2, alpha3]) => [alpha3, alpha2]));
-
-function flag(iso3: string): string {
-  const alpha2 = ISO3.get(iso3);
-  if (!alpha2) return iso3;
-  return [...alpha2.toUpperCase()].map((char) => String.fromCodePoint(127397 + char.charCodeAt(0))).join("");
+function heatClass(score: number): string {
+  return `rank-heat-${Math.min(9, Math.max(0, Math.floor(score / 10)))}`;
 }
 
-function intensity(score: number): string {
-  const t = Math.min(1, Math.max(0, score / 100));
-  const mix = (from: number, to: number) => Math.round(from + (to - from) * t);
-  return `rgb(${mix(120, 140)}, ${mix(72, 42)}, ${mix(36, 18)})`;
+function shareClass(percent: number): string {
+  return `share-${Math.min(20, Math.max(0, Math.round(percent / 5)))}`;
 }
 
 export function TopicDeck({
@@ -30,7 +24,8 @@ export function TopicDeck({
   countries: { iso3: string; name: string }[];
   onSearch: (next: PageSearch) => void;
 }) {
-  const [scroll, setScroll] = useState(0);
+  const [picker, setPicker] = useState("");
+  const [open, setOpen] = useState(false);
   const selected = new Set((search.country ?? "").split(",").filter(Boolean));
   const query = (search.q ?? "").toLowerCase();
   const filtered = useMemo(() => {
@@ -49,11 +44,7 @@ export function TopicDeck({
     return rows;
   }, [cards, query, search.sort, search.country]);
 
-  const cardHeight = 148;
-  const view = 420;
-  const start = Math.max(0, Math.floor(scroll / cardHeight) - 1);
-  const end = Math.min(filtered.length, start + Math.ceil(view / cardHeight) + 3);
-  const windowed = filtered.slice(start, end);
+  const picked = countries.filter((country) => country.name.toLowerCase().includes(picker.toLowerCase()));
 
   function toggleCountry(iso3: string) {
     const next = new Set(selected);
@@ -85,69 +76,73 @@ export function TopicDeck({
             <option value="coverage">Coverage</option>
           </select>
         </label>
-        <details className="country-filter">
-          <summary>Countries{selected.size ? ` (${selected.size})` : ""}</summary>
-          <div className="country-menu">
-            {countries.map((country) => (
-              <label key={country.iso3}>
-                <input
-                  type="checkbox"
-                  checked={selected.has(country.iso3)}
-                  onChange={() => toggleCountry(country.iso3)}
-                />
-                {country.name}
-              </label>
-            ))}
-          </div>
-        </details>
-      </div>
-      <div
-        className="deck-scroll"
-        onScroll={(event) => setScroll(event.currentTarget.scrollTop)}
-      >
-        <div style={{ height: filtered.length * cardHeight, position: "relative" }}>
-          <div style={{ position: "absolute", top: start * cardHeight, left: 0, right: 0 }}>
-            {windowed.map((card, offset) => {
-              const emotions = card.sentiment.filter((item) => item.emotion !== "unrated" && item.score > 0);
-              const rank = start + offset + 1;
-              return (
-              <article key={card.slug} className="deck-card" style={{ height: cardHeight - 8 }}>
-                <div className="deck-rank" style={{ color: intensity(card.rankScore) }} title={`Interest score ${Math.round(card.rankScore)}`}>
-                  {rank}
-                </div>
-                <div className="deck-body">
-                  <Link to={pageHref({ ...search, topic: card.slug })}>
-                    <strong className="deck-title">{card.title}</strong>
-                  </Link>
-                  <div
-                    className="bias-bar"
-                    aria-label={`Bias from published raters. Left ${card.bias.left}%, center ${card.bias.center}%, right ${card.bias.right}%, unrated ${card.bias.unrated}%.`}
-                  >
-                    <span style={{ width: `${card.bias.left}%` }} className="bias-left" title="Left" />
-                    <span style={{ width: `${card.bias.center}%` }} className="bias-center" title="Center" />
-                    <span style={{ width: `${card.bias.right}%` }} className="bias-right" title="Right" />
-                    <span style={{ width: `${card.bias.unrated}%` }} className="bias-unrated" title="Unrated" />
-                  </div>
-                  <p className="fine">
-                    {emotions.length
-                      ? emotions.map((item) => `${item.emotion} ${item.score}`).join(" · ")
-                      : "Sentiment unrated"}
-                  </p>
-                  <div className="flag-row">
-                    {card.countries.slice(0, 8).map((country) => (
-                      <button key={country.iso3} type="button" onClick={() => toggleCountry(country.iso3)} title={countryByCode(country.iso3)?.name ?? country.iso3}>
-                        <span aria-hidden="true">{flag(country.iso3)}</span>
-                        <span className="sr-only">{country.iso3}</span>
+        <div className="country-picker">
+          <button type="button" className="picker-toggle" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+            Countries{selected.size ? ` (${selected.size})` : ""}
+          </button>
+          {selected.size > 0 && (
+            <div className="picker-chips">
+              {[...selected].map((iso3) => (
+                <button key={iso3} type="button" className="picker-chip" onClick={() => toggleCountry(iso3)}>
+                  <span aria-hidden="true">{flagEmoji(iso3)}</span>
+                  {countryByCode(iso3)?.name ?? iso3}
+                  <span aria-hidden="true">×</span>
+                </button>
+              ))}
+            </div>
+          )}
+          {open && (
+            <div className="picker-panel">
+              <input value={picker} onChange={(event) => setPicker(event.target.value)} placeholder="Search countries" />
+              <ul>
+                {picked.map((country) => {
+                  const on = selected.has(country.iso3);
+                  return (
+                    <li key={country.iso3}>
+                      <button type="button" aria-pressed={on} disabled={!on && selected.size >= 10} onClick={() => toggleCountry(country.iso3)}>
+                        <span aria-hidden="true">{flagEmoji(country.iso3)}</span>
+                        {country.name}
                       </button>
-                    ))}
-                  </div>
-                </div>
-              </article>
-              );
-            })}
-            {filtered.length === 0 && <p className="fine">No topic matches that search.</p>}
-          </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
         </div>
+      </div>
+      <div className="deck-scroll">
+        {filtered.map((card, index) => {
+          const emotions = card.sentiment.filter((item) => item.emotion !== "unrated" && item.score > 0);
+          return (
+            <article key={card.slug} className="deck-card">
+              <div className={`deck-rank ${heatClass(card.rankScore)}`} title={`Interest score ${Math.round(card.rankScore)}`}>
+                {index + 1}
+              </div>
+              <div className="deck-body">
+                <Link to={pageHref({ ...search, topic: card.slug })}>
+                  <strong className="deck-title">{card.title}</strong>
+                </Link>
+                <div className="bias-bar" aria-label={`Bias from published raters. Left ${card.bias.left}%, center ${card.bias.center}%, right ${card.bias.right}%, unrated ${card.bias.unrated}%.`}>
+                  <span className={`bias-left ${shareClass(card.bias.left)}`} title="Left" />
+                  <span className={`bias-center ${shareClass(card.bias.center)}`} title="Center" />
+                  <span className={`bias-right ${shareClass(card.bias.right)}`} title="Right" />
+                  <span className={`bias-unrated ${shareClass(card.bias.unrated)}`} title="Unrated" />
+                </div>
+                <p className="fine">{emotions.length ? emotions.map((item) => `${item.emotion} ${item.score}`).join(" · ") : "No available data"}</p>
+                <div className="flag-row">
+                  {card.countries.slice(0, 8).map((country) => (
+                    <button key={country.iso3} type="button" onClick={() => toggleCountry(country.iso3)} title={countryByCode(country.iso3)?.name ?? country.iso3}>
+                      <span aria-hidden="true">{flagEmoji(country.iso3)}</span>
+                      <span className="sr-only">{country.iso3}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+        {filtered.length === 0 && <p className="empty-data">No available data</p>}
       </div>
     </section>
   );

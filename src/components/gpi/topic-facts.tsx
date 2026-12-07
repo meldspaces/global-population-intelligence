@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import type { DayStory, ReportDetail } from "@/lib/gpi/reports";
+import { EmptyData } from "@/components/gpi/empty-data";
 import { publicSentence } from "@/lib/gpi/public-copy";
 import { pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
@@ -11,10 +12,10 @@ function postId(url: string, explicit: string | null): string | null {
 }
 
 export function DayStories({ day, stories, search }: { day: string; stories: DayStory[]; search: PageSearch }) {
-  if (!stories.length) return null;
   return (
     <section className="topic-facts" aria-label="Stories">
       <h2>Stories</h2>
+      {stories.length === 0 && <EmptyData />}
       <div className="news-grid">
         {stories.map((story) => (
           <article key={story.url} className="news-card">
@@ -55,7 +56,7 @@ export function TopicFacts({ report, search }: { report: ReportDetail; search: P
   return (
     <section className="topic-facts" aria-label="Topic evidence">
       <h2>People named in the sources</h2>
-      {report.people.length === 0 && <p className="fine">No person is named by a cited source for this topic.</p>}
+      {report.people.length === 0 && <EmptyData />}
       <div className="people-row">
         {report.people.map((person) => (
           <article key={`${person.name}-${person.sourceUrl}`} className="person-card">
@@ -68,7 +69,7 @@ export function TopicFacts({ report, search }: { report: ReportDetail; search: P
       </div>
 
       <h2>Posts</h2>
-      {posts.length === 0 && <p className="fine">No social post is stored for this topic yet.</p>}
+      {posts.length === 0 && <EmptyData />}
       <div className="post-row">
         {posts.map((post) => {
           const id = postId(post.url, post.postId);
@@ -86,7 +87,7 @@ export function TopicFacts({ report, search }: { report: ReportDetail; search: P
       </div>
 
       <h2>Stories</h2>
-      {stories.length === 0 && <p className="fine">No article with a live link is stored for this topic.</p>}
+      {stories.length === 0 && <EmptyData />}
       <div className="news-grid">
         {stories.map((story) => (
           <a key={story.url} href={story.url} className="news-card">

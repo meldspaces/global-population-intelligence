@@ -49,6 +49,8 @@ test("search params and old paths share one address", () => {
   );
   assert.equal(parsePageSearch({ region: "us-fl" }).region, "US-FL");
   assert.equal(parsePageSearch({ map: "states" }).map, "states");
+  assert.equal(parsePageSearch({ series: "homicide" }).series, "homicide_rate_per_100k");
+  assert.equal(pageHref({ series: "homicide_rate_per_100k" }), "/?series=homicide");
   assert.equal(parsePageSearch({ map: "nope" }).map, undefined);
   assert.equal(pageHref({ map: "preview", topic: "aging-world-dependency" }), "/?topic=aging-world-dependency&map=preview");
   assert.deepEqual(legacyPathToSearch("/days/2026-12-07/aging-world-dependency/ITA"), {

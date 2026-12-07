@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState, type ComponentType } from "react";
-import { StatusBar } from "@/components/gpi/status-bar";
 import type { TrendChartProps } from "@/components/gpi/trend-chart";
 import {
   coverageFor,
@@ -142,7 +141,7 @@ export function Dashboard({
           <span>
             Year {viewYear}
             {viewYear === clampedYear && isPreliminary(code, viewYear) ? " · preliminary" : ""}
-            {viewYear !== clampedYear ? " · no row in this series" : ""}
+            {viewYear !== clampedYear ? " · No available data" : ""}
           </span>
           {viewYear === clampedYear && (
             <input
@@ -280,7 +279,7 @@ export function Dashboard({
               })}
               {tableRows.length === 0 && (
                 <tr>
-                  <td colSpan={4}>No rows in {viewYear}.</td>
+                  <td colSpan={4}><span className="empty-data">No available data</span></td>
                 </tr>
               )}
             </tbody>
@@ -288,7 +287,6 @@ export function Dashboard({
         </div>
       </section>
 
-      <StatusBar code={code} year={viewYear} focus={focus} onSelectIndicator={selectIndicator} />
     </div>
   );
 }

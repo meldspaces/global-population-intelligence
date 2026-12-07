@@ -1,6 +1,7 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
 import { AuthProvider } from "@/lib/auth/provider";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { SeriesTicker } from "@/components/gpi/series-ticker";
 import { LINKEDIN_URL, SITE_NAME, SOURCE_URL } from "@/lib/gpi/site";
 
 import appCss from "../styles.css?url";
@@ -40,6 +41,7 @@ export const Route = createRootRoute({
         <PreviewHostBridge />
         <AuthProvider>
           <Outlet />
+          <SeriesTicker />
           <footer className="site-foot">
             <img src="/brand/meld-logo-metallic.png" alt="" className="brand-mark" />
             <span>A MeldSpaces Project</span>

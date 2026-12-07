@@ -40,7 +40,7 @@ function Stat({ block }: { block: AnalysisBlock }) {
   if (block.type === "stat_year") {
     const indicator = indicatorByCode(block.series);
     const summary = yearSummary(block.series, block.year);
-    if (!summary.n || summary.median === null) return <p>No rows in {block.year}.</p>;
+    if (!summary.n || summary.median === null) return <p className="empty-data">No available data</p>;
     const warm =
       indicator.code === "temperature_anomaly"
         ? ` ${summary.above} of ${summary.n} countries were above their recent average. Median ${formatWithUnit(summary.median, indicator)}.`
@@ -55,7 +55,7 @@ function Stat({ block }: { block: AnalysisBlock }) {
   if (block.type === "stat_top") {
     const indicator = indicatorByCode(block.series);
     const top = yearSummary(block.series, block.year).top.slice(0, block.n);
-    if (!top.length) return <p>No rows in {block.year}.</p>;
+    if (!top.length) return <p className="empty-data">No available data</p>;
     return (
       <p className="stat-line">
         Highest in {block.year}:{" "}

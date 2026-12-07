@@ -118,9 +118,7 @@ export function TopicBoard({
           ))}
         </ul>
       )}
-      {daily && tabs.length === 0 && (
-        <p className="fine">No topic is recorded for this day{country ? ` in ${country.name}` : ""}.</p>
-      )}
+      {daily && tabs.length === 0 && <p className="empty-data">No available data</p>}
       {daily && tabs.length > 0 && date && (
         <nav className="topic-rail" aria-label="Topics on this day">
           {tabs.map((report) => (

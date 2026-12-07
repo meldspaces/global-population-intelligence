@@ -164,7 +164,7 @@ function paintWorld(code: string, year: number, focus: string) {
           iso3: feature.properties.iso3,
           name: feature.properties.name,
           color: paintColor(value, stats, indicator),
-          valueLabel: value === null ? `No row in ${year}` : `${year}: ${formatWithUnit(value, indicator)}`,
+          valueLabel: value === null ? "No available data" : `${year}: ${formatWithUnit(value, indicator)}`,
         };
         return { ...feature, properties };
       }),
@@ -225,8 +225,6 @@ export function MapView({
     () => (activity ? paintActivity(activity, asOf) : paintWorld(code, year, focus)),
     [activity, asOf, code, year, focus],
   );
-  const focusCountry = countryByCode(focus);
-
   selectRef.current = onSelect;
   focusRef.current = focus;
   dataRef.current = painted.data;
@@ -461,12 +459,7 @@ export function MapView({
             <span>{painted.stats ? formatWithUnit(painted.stats.high, indicator) : "High"}</span>
           </div>
         </div>
-      ) : (
-        <p className="fine">
-          {asOf ? asOf : year}. Darker marks more of the day’s topics, weighted by public interest. Boundaries: Natural Earth.
-          {focusCountry && !focusCountry.mapped ? ` ${focusCountry.name} has no polygon on this map.` : ""}
-        </p>
-      )}
+      ) : null}
     </div>
   );
 }

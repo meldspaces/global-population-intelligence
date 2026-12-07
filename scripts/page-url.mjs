@@ -64,6 +64,35 @@ function asText(value) {
 export const SORTS = ["interest", "recency", "coverage"];
 export const CHARTS = ["trend", "overlay", "scatter", "bars", "area"];
 export const MAPS = ["preview", "states"];
+const SERIES_ALIAS = {
+  homicide: "homicide_rate_per_100k",
+  calories: "calorie_supply",
+  conflict: "conflict_deaths",
+  gdp: "gdp_per_capita",
+  alcohol: "alcohol_per_capita",
+  temperature: "temperature_anomaly",
+  earthquake: "earthquake_deaths",
+  disaster: "disaster_deaths",
+  food: "food_insecurity",
+  refugees: "refugee_asylum",
+  "refugees-origin": "refugee_origin",
+  population: "population",
+  "life-expectancy": "life_expectancy",
+};
+const SERIES_SHORT = Object.fromEntries(Object.entries(SERIES_ALIAS).map(([short, code]) => [code, short]));
+const SERIES_CODES = new Set(Object.values(SERIES_ALIAS));
+
+export function canonicalSeries(raw) {
+  const text = normalizeTopic(asText(raw));
+  if (!text) return null;
+  if (SERIES_ALIAS[text]) return SERIES_ALIAS[text];
+  if (SERIES_CODES.has(text)) return text;
+  return null;
+}
+
+function seriesParam(code) {
+  return SERIES_SHORT[code] || code;
+}
 export const COUNTRY_LIMIT = 10;
 
 export function countryList(raw) {
@@ -93,7 +122,7 @@ export function parsePageSearch(search) {
   const sort = SORTS.includes(search?.sort) ? search.sort : null;
   const chart = CHARTS.includes(search?.chart) ? search.chart : null;
   const q = asText(search?.q)?.trim().slice(0, 80) || null;
-  const series = normalizeTopic(asText(search?.series));
+  const series = canonicalSeries(search?.series);
   const map = MAPS.includes(search?.map) ? search.map : null;
   return {
     ...(countries.length ? { country: countries.join(",") } : {}),
@@ -118,7 +147,7 @@ export function pageHref(search) {
   if (search?.sort) params.set("sort", search.sort);
   if (search?.chart) params.set("chart", search.chart);
   if (search?.q) params.set("q", search.q);
-  if (search?.series) params.set("series", search.series);
+  if (search?.series) params.set("series", seriesParam(search.series));
   if (search?.map) params.set("map", search.map);
   const query = params.toString();
   return query ? `/?${query}` : "/";

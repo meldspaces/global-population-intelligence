@@ -132,6 +132,12 @@ export function totalPoints(): number {
   return coverage().reduce((sum, row) => sum + row.points, 0);
 }
 
+export function countrySpan(code: string, iso3: string): { minYear: number; maxYear: number } | null {
+  const points = indexes[code]?.ordered.get(iso3);
+  if (!points?.length) return null;
+  return { minYear: points[0][0], maxYear: points[points.length - 1][0] };
+}
+
 export function valueAt(code: string, iso3: string, year: number): number | null {
   const value = indexes[code]?.byIso.get(iso3)?.get(year);
   return value === undefined ? null : value;
