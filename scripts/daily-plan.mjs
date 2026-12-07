@@ -133,6 +133,17 @@ export function buildRunReport({
   };
 }
 
+export function parseCoverage(text) {
+  const source = String(text);
+  const match = source.match(/--- coverage ---\n([\s\S]*?)\n--- end coverage ---/);
+  if (!match) return null;
+  try {
+    return JSON.parse(match[1]);
+  } catch {
+    return null;
+  }
+}
+
 export function parseMaintain(text) {
   const match = String(text).match(/snapshots added:\s*(\d+)/);
   return match ? Number(match[1]) : 0;

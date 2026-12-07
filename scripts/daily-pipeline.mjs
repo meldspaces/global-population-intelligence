@@ -25,6 +25,7 @@ import {
   newYorkDay,
   parseIntegrity,
   parseMaintain,
+  parseCoverage,
   selectTopics,
   suggestImprovements,
 } from "./daily-plan.mjs";
@@ -84,8 +85,10 @@ if (migrate.code === 0) {
   await step("derive", "scripts/derive-context.mjs");
   if (!backfill) await step("links", "scripts/enrich-links.mjs");
 }
+const coverageRun = await step("coverage", "scripts/coverage-audit.mjs");
 
 const fileCheck = parseIntegrity(`${integrity.stdout}\n${integrity.stderr}`);
+const coverage = parseCoverage(`${coverageRun.stdout}\n${coverageRun.stderr}`);
 const maintainAdded = parseMaintain(`${maintain.stdout}\n${maintain.stderr}`);
 const validationFailures = [...fileCheck.conflicts];
 if (fileCheck.corrupt > 0 && validationFailures.length === 0) {
@@ -233,6 +236,21 @@ const suggestions = suggestImprovements({
 if (!database) {
   suggestions.unshift("DATABASE_URL is unset. The pass checked the shipped file and wrote nothing.");
 }
+if (coverage?.interest?.decemberMissing?.length) {
+  suggestions.unshift(
+    `December interest files still missing: ${coverage.interest.decemberMissing.join(", ")}. Do not invent a day's topics.`,
+  );
+}
+if (coverage?.annual?.series) {
+  const open = coverage.annual.series
+    .filter((row) => row.latestYear && row.latestYear < 2026)
+    .map((row) => `${row.code} through ${row.latestYear}`);
+  if (open.length) {
+    suggestions.unshift(
+      `Annual series stop before 2026 where the publisher has not released a later year: ${open.join("; ")}. No cell was interpolated.`,
+    );
+  }
+}
 if (reportInterest.unmatched.length) {
   suggestions.unshift(
     `Match these interest signals to an existing slug before creating a topic: ${reportInterest.unmatched.join(", ")}.`,
@@ -284,6 +302,21 @@ if (database && migrate.code === 0 && !validationFailures.some((line) => line.st
 report.interest = reportInterest;
 report.briefs = briefs;
 report.duplicates = duplicates;
+report.coverage = coverage
+  ? {
+      invalid: coverage.invalid,
+      interestDays: coverage.interest?.covered,
+      interestMissing: coverage.interest?.missingCount,
+      decemberInterest: `${coverage.interest?.decemberCovered}/${coverage.interest?.decemberDays}`,
+      series: (coverage.annual?.series ?? []).map((row) => ({
+        code: row.code,
+        yearsCovered: row.yearsCovered,
+        latestYear: row.latestYear,
+        invalid: row.invalid,
+        historicalBeforeModern: row.historicalBeforeModern,
+      })),
+    }
+  : null;
 report.steps = steps;
 report.ok = !failed && fileCheck.corrupt === 0;
 

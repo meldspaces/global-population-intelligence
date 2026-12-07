@@ -101,3 +101,5 @@ Assistant descriptions use this file. A sentence that is an internal note or a l
 `npm run gpi:daily -- --date 2026-12-07 --briefs data/briefs/2026-12-07.json`
 
 The cycle report on `run_reports.cycle_report` has `dbChanges`, `bugfixes`, `uiAdjustments`, `sources`, and `refreshed`. The assistant records its half with `node scripts/record-cycle.mjs --date YYYY-MM-DD --ui "..." --sources "..."`.
+
+`npm run gpi:coverage` is also part of the daily cron. It counts, for each series, how many years from 1930 through 2026 have a published country row, and which days since 2026-11-01 have an interest file. A missing year is a gap. Nothing is interpolated. Britain’s 1274 calorie figure is in the Our World in Data long-run file, so the audit calls it historical rather than invalid. `/api/health` includes the same annual summary.

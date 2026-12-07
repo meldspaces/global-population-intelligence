@@ -11,7 +11,7 @@ function fail(message) {
 }
 
 const health = await get("/api/health");
-if (health.status !== 200 || !health.text.includes('"ok"')) fail(`health ${health.status}`);
+if (health.status !== 200 || !health.text.includes('"ok"') || !health.text.includes('"coverage"')) fail(`health ${health.status}`);
 
 const rollup = await get("/api/rollup");
 if (rollup.status !== 200) fail(`rollup ${rollup.status} ${rollup.text.slice(0, 180)}`);
