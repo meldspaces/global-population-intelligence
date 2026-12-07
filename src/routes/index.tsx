@@ -23,7 +23,7 @@ import {
   type ReportDetail,
   type TopicDayPage,
 } from "@/lib/gpi/reports";
-import { dayBrief, publicSentence } from "@/lib/gpi/public-copy";
+import { dayBrief, humanDate, humanizeCopy, publicSentence } from "@/lib/gpi/public-copy";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 import {
   dateYear,
@@ -40,6 +40,7 @@ const emptyHome = {
   day: null as string | null,
   days: [] as string[],
   reports: [],
+  stats: { sources: 0, news: 0, posts: 0, engagement: 0 },
   catalog: [],
   index: [],
   runs: [],
@@ -120,7 +121,7 @@ export const Route = createFileRoute("/")({
     const blurb = loaderData?.brief || loaderData?.detail?.report?.title || loaderData?.detail?.topic?.label;
     const url = `${SITE_URL}${pageHref(search)}`;
     const seriesLabel = search.series && INDICATORS.some((item) => item.code === search.series) ? indicatorByCode(search.series).short : "";
-    const title = [label, seriesLabel, day].filter(Boolean).join(" · ") || `${SITE_NAME} — country-year evidence for the day's news`;
+    const title = [label, seriesLabel, day ? humanDate(String(day)) : ""].filter(Boolean).join(" · ") || `${SITE_NAME} — country-year evidence for the day's news`;
     const titled = title.includes(SITE_NAME) ? title : `${title} · ${SITE_NAME}`;
     const description = blurb ? String(blurb).slice(0, 180) : SITE_DESCRIPTION;
     return {
@@ -309,7 +310,7 @@ function Home() {
             onRemove: () => go({ country: countries.filter((item) => item !== iso).join(",") || undefined }, false),
           })),
           ...(search.region ? [{ key: "region", label: search.region.startsWith("US-") ? stateFeatures.find((feature) => feature.properties.iso3 === search.region)?.properties.name ?? search.region : "United States states", onRemove: () => go({ region: undefined }, false) }] : []),
-          ...(search.topic ? [{ key: "topic", label: data.reports.find((report) => report.slug === search.topic)?.tabLabel ?? data.deck.find((card) => card.slug === search.topic)?.title ?? data.detail?.report.title ?? search.topic, onRemove: () => go({ topic: undefined }, false) }] : []),
+          ...(search.topic ? [{ key: "topic", label: publicSentence(data.reports.find((report) => report.slug === search.topic)?.title) ?? publicSentence(data.deck.find((card) => card.slug === search.topic)?.title) ?? publicSentence(data.detail?.report.title) ?? search.topic, onRemove: () => go({ topic: undefined }, false) }] : []),
           ...(seriesCode ? [{ key: "series", label: indicatorByCode(seriesCode).short, onRemove: () => go({ series: undefined }, false) }] : []),
           ...(search.chart ? [{ key: "chart", label: { trend: "Trend", area: "Area", overlay: "Overlay", scatter: "Scatter", bars: "Rank" }[search.chart] ?? search.chart, onRemove: () => go({ chart: undefined }, false) }] : []),
           ...(search.compare ? [{ key: "compare", label: indicatorByCode(search.compare).short, onRemove: () => go({ compare: undefined }, false) }] : []),
@@ -324,8 +325,10 @@ function Home() {
               <DayRollup
                 day={liveDate}
                 reports={filteredReports}
-                seriesCount={data.index.length}
-                country={primary}
+                countriesNamed={new Set(filteredReports.flatMap((report) => mentions(report))).size}
+                sources={data.stats?.sources ?? 0}
+                news={data.stories.filter((story) => filteredReports.some((report) => report.slug === story.slug)).length}
+                engagement={data.stats?.engagement ?? 0}
               />
             )}
             {data.detail?.topic && data.detail.topic.day === liveDate && (
@@ -341,6 +344,8 @@ function Home() {
                 onChartMode={(mode) => go({ chart: mode }, true)}
                 onCompare={(code) => go({ compare: code || undefined }, true)}
                 onLog={(on) => go({ log: on ? "1" : undefined }, true)}
+                seriesCode={seriesCode}
+                onSeries={(code) => go({ series: code, compare: search.compare === code ? undefined : search.compare }, true)}
                 search={{ ...search, date: liveDate }}
                 pinnedYear={dateYear(liveDate)}
               />
@@ -358,6 +363,8 @@ function Home() {
                 onChartMode={(mode) => go({ chart: mode }, true)}
                 onCompare={(code) => go({ compare: code || undefined }, true)}
                 onLog={(on) => go({ log: on ? "1" : undefined }, true)}
+                seriesCode={seriesCode}
+                onSeries={(code) => go({ series: code, compare: search.compare === code ? undefined : search.compare }, true)}
               />
             )}
             {search.topic && daily && liveDate === activeDate && !data.detail && !seriesCode && (
@@ -368,24 +375,21 @@ function Home() {
       />
       <MapView
         wide
-        code={seriesCode && !states ? seriesCode : ""}
+        code={states ? "" : seriesCode || "population"}
+        carryForward={daily}
         year={dateYear(liveDate) ?? 2024}
         focus={states && search.region?.startsWith("US-") ? search.region : primary ?? ""}
-        selected={states && search.region?.startsWith("US-") ? [search.region] : countries}
-        fitTo={states ? (search.region?.startsWith("US-") ? [search.region] : stateFeatures.map((feature) => feature.properties.iso3)) : countries}
-        activity={
-          seriesCode || states || liveDate !== activeDate
-            ? undefined
-            : (countries.length ? filteredReports : railReports).flatMap((report) => {
-                const card = data.deck.find((item) => item.slug === report.slug);
-                const places = card?.countries.length
-                  ? card.countries
-                  : report.focusIso
-                    ? [{ iso3: report.focusIso, mentions: 1 }]
-                    : [];
-                return places.map((place) => ({ iso3: place.iso3, count: place.mentions, score: card?.rankScore ?? report.priority }));
-              })
+        selected={
+          states && search.region?.startsWith("US-")
+            ? [search.region]
+            : countries.length
+              ? countries
+              : search.topic
+                ? mentions({ slug: search.topic, focusIso: data.detail?.report.focusIso })
+                : []
         }
+        fitTo={states ? (search.region?.startsWith("US-") ? [search.region] : stateFeatures.map((feature) => feature.properties.iso3)) : countries}
+        activity={undefined}
         asOf={daily ? liveDate : null}
         features={states ? stateFeatures : undefined}
         places={(countries.length ? filteredReports : railReports).reduce<Record<string, { name: string; summary: string; topics: { slug: string; title: string; href: string }[] }>>((bucket, report) => {

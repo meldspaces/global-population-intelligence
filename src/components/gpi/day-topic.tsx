@@ -17,6 +17,8 @@ export function DayTopic({
   onChartMode,
   onCompare,
   onLog,
+  seriesCode = null,
+  onSeries,
   search,
   pinnedYear,
 }: {
@@ -31,6 +33,8 @@ export function DayTopic({
   onChartMode?: (mode: ChartMode) => void;
   onCompare?: (code: string | null) => void;
   onLog?: (on: boolean) => void;
+  seriesCode?: string | null;
+  onSeries?: (code: string) => void;
   search: PageSearch;
   pinnedYear?: number | null;
 }) {
@@ -71,6 +75,8 @@ export function DayTopic({
         onChartMode={onChartMode}
         onCompare={onCompare}
         onLog={onLog}
+        seriesCode={seriesCode}
+        onSeries={onSeries}
       />
     </>
   );

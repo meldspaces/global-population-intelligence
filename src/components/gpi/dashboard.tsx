@@ -141,7 +141,7 @@ export function Dashboard({
             {viewYear === clampedYear && isPreliminary(code, viewYear) ? " · preliminary" : ""}
             {viewYear !== clampedYear ? " · No available data" : ""}
           </span>
-          {viewYear === clampedYear && (
+          {pinnedYear == null && viewYear === clampedYear && (
             <input
               type="range"
               min={yearBounds.minYear}
@@ -151,7 +151,7 @@ export function Dashboard({
             />
           )}
         </label>
-        {sparse && (
+        {pinnedYear == null && sparse && (
           <button type="button" className="text-button" onClick={() => setYear(broadYear)}>
             Most complete year: {broadYear}
           </button>

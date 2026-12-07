@@ -20,10 +20,18 @@ export type ReportCard = {
   focusIso?: string | null;
 };
 
+export type DayStats = {
+  sources: number;
+  news: number;
+  posts: number;
+  engagement: number;
+};
+
 export type TopicDay = {
   day: string | null;
   days: string[];
   reports: ReportCard[];
+  stats: DayStats;
 };
 
 export type AnalysisBlock =
@@ -137,11 +145,11 @@ export const listTopicDay = createServerFn({ method: "GET" })
       order by observed_on
     `;
     const days = dayRows.map((row) => String(row.day).slice(0, 10));
-    if (!days.length) return { day: null, days: [], reports: [] };
+    if (!days.length) return { day: null, days: [], reports: [], stats: { sources: 0, news: 0, posts: 0, engagement: 0 } };
     const day = snapDay(days, requested);
     // At most 10 tabs. The daily pass records at least 5, from that day's public interest.
     const rows = await sql<Record<string, unknown>>`
-      select r.slug, r.title, r.dek, coalesce(c.label, f.topic) as tab_label,
+      select r.slug, r.title, r.dek, coalesce(f.topic, r.title) as tab_label,
              r.category, r.icon_key, f.priority, r.evidence,
              f.observed_on::text as as_of, r.span, r.series_codes,
              c.label as context_label, c.value_text as context_value,
@@ -164,7 +172,23 @@ export const listTopicDay = createServerFn({ method: "GET" })
       order by f.priority desc
       limit 10
     `;
-    return { day, days, reports: rows.map(card) };
+    let stats: DayStats = { sources: 0, news: 0, posts: 0, engagement: 0 };
+    try {
+      const [count] = await sql<{ sources: number; news: number; posts: number; engagement: number }>`
+        select
+          count(*) filter (where l.kind = 'data')::int as sources,
+          count(*) filter (where l.kind not in ('data', 'social'))::int as news,
+          count(*) filter (where l.kind = 'social')::int as posts,
+          coalesce(sum(l.engagements) filter (where l.kind = 'social'), 0)::int as engagement
+        from report_links l
+        join reports r on r.id = l.report_id
+        join interest_findings f on f.report_slug = r.slug and f.observed_on = cast(${day} as date)
+      `;
+      if (count) stats = { sources: Number(count.sources) || 0, news: Number(count.news) || 0, posts: Number(count.posts) || 0, engagement: Number(count.engagement) || 0 };
+    } catch {
+      stats = { sources: 0, news: 0, posts: 0, engagement: 0 };
+    }
+    return { day, days, reports: rows.map(card), stats };
   });
 
 export type TopicDeckCard = {

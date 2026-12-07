@@ -3,6 +3,8 @@ export {
   heatColor,
   heatRows,
   heatScore,
+  humanDate,
+  humanizeCopy,
   isInternalCopy,
   publicSentence,
   sourceHost,

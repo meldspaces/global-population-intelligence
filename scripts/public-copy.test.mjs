@@ -18,7 +18,10 @@ test("briefs stay factual and name a source when one is stored", () => {
     "Aging accelerates as fertility stays below replacement. Source: reuters.com.",
   );
   assert.equal(topicBrief({ title: "The toll was not imported.", day: "2026-12-07" }), null);
-  assert.match(dayBrief("2026-12-07", ["Aging accelerates.", "The count was not imported."]), /^2026-12-07\. Aging accelerates\.$/);
+  assert.match(dayBrief("2026-12-07", ["Aging accelerates.", "The count was not imported."]), /^7 December 2026\. Aging accelerates\.$/);
+  assert.equal(isInternalCopy("Figures for 2026-12-07 come from the topics stored that day and the tables already on file."), true);
+  assert.equal(isInternalCopy("Linked to a table"), true);
+  assert.equal(isInternalCopy("Thin evidence"), true);
 });
 
 test("country heat uses the same 0-100 scale as topic rank", () => {
@@ -50,6 +53,12 @@ test("the interface does not render internal note fields", async () => {
     "Validation failures",
     "not a country-year",
     "not a battle-death",
+    "Linked to a table",
+    "Context only",
+    "Tables on file",
+    "Thin evidence",
+    "topics stored that day",
+    "tables already on file",
   ];
   const files = [...(await walk("src/components")), ...(await walk("src/routes"))];
   const hits = [];

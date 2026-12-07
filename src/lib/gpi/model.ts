@@ -226,6 +226,24 @@ export function contextAggregate(
   return { value, year: earliest.year, kind: readings.find((row) => row.kind)?.kind };
 }
 
+/** One reading per country. Daily dates carry the latest year at or before the requested year. */
+export function seriesReadings(
+  code: string,
+  year: number,
+  carryForward: boolean,
+): { iso3: string; value: number; year: number }[] {
+  const index = indexes[code];
+  if (!index) return [];
+  const rows: { iso3: string; value: number; year: number }[] = [];
+  for (const iso of index.ordered.keys()) {
+    const reading = contextReading(code, iso, year, carryForward);
+    if (!reading) continue;
+    rows.push({ iso3: iso, value: reading.value, year: reading.year });
+  }
+  rows.sort((a, b) => b.value - a.value || a.iso3.localeCompare(b.iso3));
+  return rows;
+}
+
 export function priorPoint(
   code: string,
   iso3: string,

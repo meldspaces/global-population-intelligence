@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { compareCountries, contextReading, dualSeriesRows, formatAxis, indicatorByCode } from "./model.ts";
+import { compareCountries, contextReading, dualSeriesRows, formatAxis, indicatorByCode, seriesReadings } from "./model.ts";
 
 type Point = [number, number, ...number[]];
 type Warehouse = {
@@ -112,6 +112,14 @@ test("a compared series keeps its own values and the axis shows units", () => {
   assert.ok(both);
   assert.ok((both["UKR|gdp_per_capita"] ?? 0) > 1000);
   assert.ok((both["UKR|alcohol_per_capita"] ?? 0) < 40);
+  const exactHomicide = seriesReadings("homicide_rate_per_100k", 2026, false).length;
+  const carriedHomicide = seriesReadings("homicide_rate_per_100k", 2026, true);
+  assert.ok(carriedHomicide.length > exactHomicide);
+  assert.ok(carriedHomicide.length > 150);
+  assert.ok(carriedHomicide.every((row) => row.year <= 2026 && Number.isFinite(row.value)));
+  const population = seriesReadings("population", 2026, true);
+  assert.ok(population.length > 150);
+  assert.ok(population.every((row) => row.year <= 2026));
   assert.equal(formatAxis(45000, indicatorByCode("gdp_per_capita")), "$45k");
   assert.equal(formatAxis(8.7, indicatorByCode("alcohol_per_capita")), "8.7 L");
 });

@@ -1,66 +1,64 @@
 import { Link } from "@tanstack/react-router";
 import type { ReportCard } from "@/lib/gpi/reports";
-import { publicSentence } from "@/lib/gpi/public-copy";
+import { humanDate, publicSentence } from "@/lib/gpi/public-copy";
 import { pageHref } from "@/lib/gpi/url-state";
+
+function compact(value: number): string {
+  const abs = Math.abs(value);
+  if (abs >= 1_000_000) return `${(value / 1_000_000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (abs >= 10_000) return `${(value / 1_000).toFixed(1).replace(/\.0$/, "")}k`;
+  return value.toLocaleString("en-US");
+}
 
 export function DayRollup({
   day,
   reports,
-  seriesCount,
-  country,
+  countriesNamed,
+  sources,
+  news,
+  engagement,
 }: {
   day: string | null;
   reports: ReportCard[];
-  seriesCount: number;
-  country?: string;
+  countriesNamed: number;
+  sources: number;
+  news: number;
+  engagement: number;
 }) {
-  const countries = new Set(reports.map((report) => report.focusIso).filter(Boolean));
-  const linked = reports.filter((report) => report.contextAligned === true).length;
-  const contextOnly = reports.filter((report) => report.contextAligned === false).length;
-  const thin = reports.filter((report) => report.evidence < 60).length;
   const lead = reports[0];
+  const when = day ? humanDate(day) : "";
 
   return (
-    <section className="series-index day-rollup" aria-label="Day rollup">
-      <h2>This day</h2>
-      <p className="fine">
-        {day
-          ? `Figures for ${day} come from the topics stored that day and the tables already on file.`
-          : "No day is recorded, so these figures stay at zero."}
-      </p>
+    <section className="series-index day-rollup" aria-label="This day">
+      <h2>{when || "This day"}</h2>
       <div className="rollup-grid">
         <div>
           <strong>{reports.length}</strong>
           <span>Topics</span>
         </div>
         <div>
-          <strong>{countries.size}</strong>
-          <span>Countries named</span>
+          <strong>{countriesNamed}</strong>
+          <span>Countries</span>
         </div>
         <div>
-          <strong>{linked}</strong>
-          <span>Linked to a table</span>
+          <strong>{sources}</strong>
+          <span>Sources cited</span>
         </div>
         <div>
-          <strong>{contextOnly}</strong>
-          <span>Context only</span>
+          <strong>{news}</strong>
+          <span>News stories</span>
         </div>
         <div>
-          <strong>{seriesCount}</strong>
-          <span>Tables on file</span>
-        </div>
-        <div>
-          <strong>{thin}</strong>
-          <span>Thin evidence</span>
+          <strong>{compact(engagement)}</strong>
+          <span>X engagement</span>
         </div>
       </div>
       {lead && day ? (
         <p className="finding">
-          <Link to={pageHref({ date: day, topic: lead.slug, ...(country ? { country } : {}) })}>{lead.title}</Link>{" "}
-          {publicSentence(lead.findingSummary) ?? publicSentence(lead.dek)}
+          Top interest: <Link to={pageHref({ date: day, topic: lead.slug })}>{publicSentence(lead.title) ?? lead.title}</Link>
         </p>
       ) : (
-        <p className="fine">No topic is stored for this day.</p>
+        <p className="fine">No available data</p>
       )}
     </section>
   );

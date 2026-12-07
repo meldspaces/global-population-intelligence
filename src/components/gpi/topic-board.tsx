@@ -4,6 +4,7 @@ import type { ReportCard } from "@/lib/gpi/reports";
 import { TopicIcon } from "@/components/gpi/topic-icon";
 import { searchCountries } from "@/lib/gpi/model";
 import { DateSlider } from "@/components/gpi/date-slider";
+import { humanizeCopy, publicSentence } from "@/lib/gpi/public-copy";
 import { COUNTRY_LIMIT, isDailyDate, pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
 export function TopicBoard({
@@ -36,6 +37,13 @@ export function TopicBoard({
   const tabs = reports.slice(0, 10);
   const daily = date ? isDailyDate(date) : false;
   const linkFor = (slug: string) => pageHref({ ...hrefSearch, date: date ?? hrefSearch.date, topic: slug });
+  const topicName = (report: { title: string; tabLabel: string; contextLabel: string | null }) => {
+    const tab = publicSentence(report.tabLabel);
+    const title = publicSentence(report.title);
+    const place = publicSentence(report.contextLabel);
+    if (tab && place && tab === place) return title ?? tab;
+    return tab ?? title ?? report.title;
+  };
 
   function addCountry(iso3: string) {
     if (countries.includes(iso3) || countries.length >= COUNTRY_LIMIT) return;
@@ -51,7 +59,7 @@ export function TopicBoard({
             <img src="/brand/meld-logo-metallic.png" alt="" />
             Global Population Intelligence
           </h1>
-          {brief && <p className="lede">{brief}</p>}
+          {brief && <p className="lede">{humanizeCopy(brief)}</p>}
           {!!chips?.length && (
             <ul className="param-chips scroll-quiet">
               {chips.map((chip) => (
@@ -100,7 +108,7 @@ export function TopicBoard({
                 resetScroll={false}
               >
                 <TopicIcon name={report.iconKey} />
-                <span>{report.contextLabel ?? report.tabLabel}</span>
+                <span>{topicName(report)}</span>
               </Link>
             ))}
           </nav>

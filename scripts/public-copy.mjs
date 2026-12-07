@@ -2,7 +2,7 @@
 /** User-facing sentences. Internal notes stay in run reports and context notes. */
 
 const INTERNAL =
-  /not imported|not written|were not (added|merged|averaged|combined|imported)|was not (added|imported|written)|headline count|suggested next|pipeline|validation failure|mechanical pass|snapshot|context only|nothing was invented|do not invent|\bETL\b|country-year cell|not a rate|not a country-year/i;
+  /not imported|not written|were not (added|merged|averaged|combined|imported)|was not (added|imported|written)|headline count|suggested next|pipeline|validation failure|mechanical pass|snapshot|context only|nothing was invented|do not invent|\bETL\b|country-year cell|not a rate|not a country-year|linked to a table|tables on file|tables already on file|thin evidence|topics stored that day/i;
 
 const VOICE =
   /\b(we believe|clearly (evil|heroic)|tragic failure|disaster of their own making|the right side|the wrong side)\b/i;
@@ -33,6 +33,18 @@ export function topicBrief({ title, source, day }) {
   return day ? `${lead} Recorded ${day}.` : lead;
 }
 
+export function humanDate(day) {
+  const text = String(day ?? "").trim();
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+  if (!match) return text;
+  const stamp = new Date(Date.UTC(Number(match[1]), Number(match[2]) - 1, Number(match[3])));
+  return stamp.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+}
+
+export function humanizeCopy(text) {
+  return String(text ?? "").replace(/\b(\d{4}-\d{2}-\d{2})\b/g, (iso) => humanDate(iso));
+}
+
 export function dayBrief(day, titles) {
   const lines = [];
   for (const title of titles ?? []) {
@@ -41,7 +53,7 @@ export function dayBrief(day, titles) {
     if (lines.length === 3) break;
   }
   if (!lines.length || !day) return null;
-  return `${day}. ${lines.join(" ")}`;
+  return `${humanDate(day)}. ${lines.join(" ")}`;
 }
 
 /** Same 0–100 scale as topic rank: half the interest score, half the share of topic count. */

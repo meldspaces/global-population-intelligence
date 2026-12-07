@@ -34,6 +34,8 @@ export function ReportView({
   onChartMode,
   onCompare,
   onLog,
+  seriesCode = null,
+  onSeries,
 }: {
   report: ReportDetail;
   embedded?: boolean;
@@ -46,6 +48,8 @@ export function ReportView({
   onChartMode?: (mode: ChartMode) => void;
   onCompare?: (code: string | null) => void;
   onLog?: (on: boolean) => void;
+  seriesCode?: string | null;
+  onSeries?: (code: string) => void;
 }) {
   const seriesList = report.seriesCodes;
   const openingFocus = report.focusIso ?? "";
@@ -80,6 +84,10 @@ export function ReportView({
   }, [chartMode]);
 
   useEffect(() => {
+    if (seriesCode) setCode(seriesCode);
+  }, [seriesCode]);
+
+  useEffect(() => {
     if (compareCode !== undefined) setCompare(compareCode);
   }, [compareCode]);
 
@@ -107,10 +115,13 @@ export function ReportView({
   function selectSeries(nextCode: string) {
     const nextBounds = coverageFor(nextCode);
     setCode(nextCode);
-    setYear((current) => Math.min(nextBounds.maxYear, Math.max(nextBounds.minYear, current)));
-    const next = overlayFor(focus, nextCode, seriesList);
-    setCompare(next);
-    setMode((current) => (!next && current === "overlay" ? "trend" : current));
+    onSeries?.(nextCode);
+    if (!onSeries) setYear((current) => Math.min(nextBounds.maxYear, Math.max(nextBounds.minYear, current)));
+    if (!onCompare) {
+      const next = overlayFor(focus, nextCode, seriesList);
+      setCompare(next);
+      setMode((current) => (!next && current === "overlay" ? "trend" : current));
+    } else if (compare === nextCode) onCompare(null);
   }
 
   return (
@@ -120,7 +131,7 @@ export function ReportView({
           <p className="kicker">
             <TopicIcon name={report.iconKey} /> {report.category} · {report.observedDay ?? report.asOf}
           </p>
-          <h1>{report.contextLabel ?? report.title}</h1>
+          <h1>{publicSentence(report.title) ?? report.title}</h1>
           {publicSentence(report.dek) && <p className="lede">{publicSentence(report.dek)}</p>}
           {publicSentence(report.finding) && <p className="finding">{publicSentence(report.finding)}</p>}
           {publicSentence(report.contextValue) && (
@@ -153,7 +164,7 @@ export function ReportView({
             {" · "}
             {compared}
           </span>
-          {viewYear === clampedYear && (
+          {pinnedYear == null && viewYear === clampedYear && (
             <input
               type="range"
               min={bounds.minYear}

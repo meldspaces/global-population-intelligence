@@ -10,10 +10,10 @@ import {
   MAP_OCEAN,
   NO_DATA,
   paintColor,
-  ranking,
+  seriesReadings,
   type Indicator,
 } from "@/lib/gpi/model";
-import { heatColor, heatRows } from "@/lib/gpi/public-copy";
+import { heatColor, heatRows, humanDate } from "@/lib/gpi/public-copy";
 
 export const STATE_LAYERS: Record<string, string> = { USA: "US" };
 
@@ -29,6 +29,7 @@ export type MapViewProps = {
   focus: string;
   onSelect: (iso3: string) => void;
   activity?: { iso3: string; count: number; score?: number }[];
+  carryForward?: boolean;
   asOf?: string | null;
   selected?: string[];
   fitTo?: string[];
@@ -77,8 +78,6 @@ function escapeHtml(value: string): string {
 }
 
 const WORLD_BOUNDS: [[number, number], [number, number]] = [[-168, -56], [188, 78]];
-const HIGHLIGHT = "#b4532a";
-
 function pointsFor(iso3: string): Array<[number, number]> {
   const feature = WORLD.features.find((item) => item.properties.iso3 === iso3);
   if (!feature) return [];
@@ -145,20 +144,20 @@ function frameFor(iso3: string): { bounds?: [[number, number], [number, number]]
   return { center: [lon, lat] };
 }
 
-function paintWorld(code: string, year: number, focus: string) {
+function paintWorld(code: string, year: number, carryForward: boolean) {
   if (!code) {
     return {
       indicator: null,
       stats: null,
+      colored: 0,
       data: {
         type: "FeatureCollection" as const,
         features: WORLD.features.map((feature) => {
-          const on = feature.properties.iso3 === focus;
           const properties: FeatureProps = {
             iso3: feature.properties.iso3,
             name: feature.properties.name,
-            color: on ? HIGHLIGHT : NO_DATA,
-            valueLabel: on ? "In this story" : "",
+            color: NO_DATA,
+            valueLabel: "",
           };
           return { ...feature, properties };
         }),
@@ -166,51 +165,49 @@ function paintWorld(code: string, year: number, focus: string) {
     };
   }
   const indicator = indicatorByCode(code);
-  const rows = ranking(code, year);
+  const rows = seriesReadings(code, year, carryForward);
   const stats = colorStats(
     rows.map((row) => row.value),
     indicator.scale,
   );
-  const values = new Map(rows.map((row) => [row.iso3, row.value]));
+  const values = new Map(rows.map((row) => [row.iso3, row]));
+  const features = WORLD.features.map((feature) => {
+    const reading = values.get(feature.properties.iso3) ?? null;
+    const properties: FeatureProps = {
+      iso3: feature.properties.iso3,
+      name: feature.properties.name,
+      color: paintColor(reading?.value ?? null, stats, indicator),
+      valueLabel: reading ? `${reading.year}: ${formatWithUnit(reading.value, indicator)}` : "No available data",
+    };
+    return { ...feature, properties };
+  });
   return {
     indicator,
     stats,
-    data: {
-      type: "FeatureCollection" as const,
-      features: WORLD.features.map((feature) => {
-        const value = values.has(feature.properties.iso3) ? values.get(feature.properties.iso3)! : null;
-        const properties: FeatureProps = {
-          iso3: feature.properties.iso3,
-          name: feature.properties.name,
-          color: paintColor(value, stats, indicator),
-          valueLabel: value === null ? "No available data" : `${year}: ${formatWithUnit(value, indicator)}`,
-        };
-        return { ...feature, properties };
-      }),
-    },
+    colored: features.filter((feature) => feature.properties.color !== NO_DATA).length,
+    data: { type: "FeatureCollection" as const, features },
   };
 }
 
 function paintActivity(rows: { iso3: string; count: number; score?: number }[], asOf: string | null) {
   const heats = new Map(heatRows(rows).map((row) => [row.iso3, row]));
+  const features = WORLD.features.map((feature) => {
+    const heat = heats.get(feature.properties.iso3);
+    const properties: FeatureProps = {
+      iso3: feature.properties.iso3,
+      name: feature.properties.name,
+      color: heat ? heatColor(heat.heat) : NO_DATA,
+      valueLabel: heat
+        ? `${asOf ? humanDate(asOf) : "This day"} · ${heat.count} topic${heat.count === 1 ? "" : "s"}`
+        : "",
+    };
+    return { ...feature, properties };
+  });
   return {
     indicator: null,
     stats: null,
-    data: {
-      type: "FeatureCollection" as const,
-      features: WORLD.features.map((feature) => {
-        const heat = heats.get(feature.properties.iso3);
-        const properties: FeatureProps = {
-          iso3: feature.properties.iso3,
-          name: feature.properties.name,
-          color: heat ? heatColor(heat.heat) : NO_DATA,
-          valueLabel: heat
-            ? `${asOf ?? "This day"} · ${heat.count} topic${heat.count === 1 ? "" : "s"} · ${heat.heat}`
-            : "",
-        };
-        return { ...feature, properties };
-      }),
-    },
+    colored: features.filter((feature) => feature.properties.color !== NO_DATA).length,
+    data: { type: "FeatureCollection" as const, features },
   };
 }
 
@@ -220,6 +217,7 @@ export function MapView({
   focus,
   onSelect,
   activity,
+  carryForward = false,
   asOf = null,
   selected = [],
   fitTo = [],
@@ -238,8 +236,8 @@ export function MapView({
   const placesRef = useRef(places);
   placesRef.current = places;
   const painted = useMemo(
-    () => (activity ? paintActivity(activity, asOf) : paintWorld(code, year, focus)),
-    [activity, asOf, code, year, focus],
+    () => (activity ? paintActivity(activity, asOf) : paintWorld(code, year, carryForward)),
+    [activity, asOf, code, year, carryForward],
   );
   selectRef.current = onSelect;
   focusRef.current = focus;
@@ -373,16 +371,7 @@ export function MapView({
     if (!ready || !map) return;
     const source = map.getSource("countries") as GeoJSONSource | undefined;
     const base = features ? { type: "FeatureCollection" as const, features } : painted.data;
-    const chosen = new Set(selected);
-    const masked = !features && chosen.size
-      ? {
-          ...base,
-          features: base.features.map((feature) => chosen.has(feature.properties.iso3)
-            ? feature
-            : { ...feature, properties: { ...feature.properties, color: NO_DATA, valueLabel: "" } }),
-        }
-      : base;
-    source?.setData(masked as never);
+    source?.setData(base as never);
     const marked = new Set(selected.length ? selected : focus ? [focus] : []);
     const collection = (features ? { type: "FeatureCollection", features } : painted.data) as {
       features: { properties: { iso3: string } }[];
@@ -441,7 +430,7 @@ export function MapView({
 
   return (
     <div className={wide ? "map-card map-wide" : "map-card"}>
-      <div className="map-frame">
+      <div className="map-frame" data-colored={painted.colored} data-series={code || ""}>
         <div ref={container} className="map-canvas" />
         {!ready && !mapError && <p className="map-fallback">Drawing countries…</p>}
         {mapError && <p className="map-fallback">The map did not start.</p>}
@@ -451,7 +440,7 @@ export function MapView({
           <div className={indicator.scale === "diverging" ? "legend legend-div" : "legend legend-seq"} />
           <div className="legend-labels">
             <span>{painted.stats ? formatWithUnit(painted.stats.low, indicator) : "Low"}</span>
-            <span>{indicator.short}, {year}</span>
+            <span>{indicator.short}, {carryForward ? `latest by ${year}` : year}</span>
             <span>{painted.stats ? formatWithUnit(painted.stats.high, indicator) : "High"}</span>
           </div>
         </div>

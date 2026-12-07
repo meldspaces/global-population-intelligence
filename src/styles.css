@@ -1109,7 +1109,7 @@ a.stat-card {
 }
 
 .topic-tab span {
-  max-width: 9rem;
+  max-width: 14rem;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;

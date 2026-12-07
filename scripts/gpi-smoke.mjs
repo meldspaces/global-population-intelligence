@@ -211,6 +211,7 @@ async function browserUx(base) {
     console.log(`ux browser ok header ${desktopReport.headerH}/${mobileReport.headerH}px`);
     await pinCountries(browser, base);
     await chartCheck(browser, base);
+    await homeTopics(browser, base);
   } finally {
     await browser.close();
   }
@@ -334,6 +335,40 @@ async function chartCheck(browser, base) {
   console.log("chart ok Ukraine + Russia, alcohol on a second axis");
   await page.close();
   await mobile.close();
+}
+
+async function homeTopics(browser, base) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(`${base}/?date=2026-12-07`, { waitUntil: "networkidle0", timeout: 60000 });
+  await page.waitForSelector(".topic-rail .topic-tab, .empty-data", { timeout: 20000 });
+  const home = await page.evaluate(() => {
+    const tabs = [...document.querySelectorAll(".topic-rail .topic-tab span")].map((el) => el.textContent?.trim() ?? "");
+    const lede = document.querySelector(".site-header .lede")?.textContent ?? "";
+    const rollup = document.querySelector(".day-rollup")?.innerText ?? "";
+    const colored = Number(document.querySelector(".map-frame")?.getAttribute("data-colored") ?? "0");
+    const series = document.querySelector(".map-frame")?.getAttribute("data-series") ?? "";
+    return { tabs, lede, rollup, colored, series };
+  });
+  const countryOnly = ["South Korea", "United States", "Italy", "India", "China", "Greece", "Moldova"];
+  if (home.tabs.length && home.tabs.every((tab) => countryOnly.includes(tab))) {
+    fail(`topic pills are countries: ${home.tabs.join("|")}`);
+  }
+  if (/\d{4}-\d{2}-\d{2}/.test(home.lede)) fail(`header summary has an ISO date: ${home.lede}`);
+  for (const phrase of ["Tables on file", "Thin evidence", "Linked to a table", "Context only", "topics stored that day"]) {
+    if (home.rollup.includes(phrase)) fail(`day rollup still says ${phrase}`);
+  }
+  if (!home.rollup.includes("Topics") || !home.rollup.includes("Sources cited") || !home.rollup.includes("X engagement")) {
+    fail(`day rollup missing public stats: ${home.rollup.slice(0, 240)}`);
+  }
+  if (home.series !== "population") fail(`rollup map series ${home.series}`);
+  if (home.colored < 150) fail(`rollup map colored ${home.colored} countries`);
+  await page.goto(`${base}/?date=2026-12-07&series=homicide`, { waitUntil: "networkidle0", timeout: 60000 });
+  await page.waitForFunction(() => document.querySelector(".map-frame")?.getAttribute("data-series") === "homicide_rate_per_100k", { timeout: 15000 });
+  const homicide = await page.evaluate(() => Number(document.querySelector(".map-frame")?.getAttribute("data-colored") ?? "0"));
+  if (homicide < 150) fail(`homicide map colored ${homicide}`);
+  console.log(`home topics ok colored population ${home.colored} homicide ${homicide}`);
+  await page.close();
 }
 
 function assertUx(report, label) {
