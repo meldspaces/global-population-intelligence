@@ -72,6 +72,7 @@ export function Dashboard({
   const broadYear = defaultYear(code);
   const logAllowed = mode === "trend" || mode === "bars";
   const clampedYear = Math.min(yearBounds.maxYear, Math.max(yearBounds.minYear, year));
+  const viewYear = year;
 
   useEffect(() => {
     if (pinnedMode) setMode(pinnedMode);
@@ -114,7 +115,7 @@ export function Dashboard({
     const bounds = coverageFor(next);
     setCode(next);
     onSeries?.(next);
-    setYear((current) => Math.min(bounds.maxYear, Math.max(bounds.minYear, current)));
+    setYear((current) => pinnedYear ?? Math.min(bounds.maxYear, Math.max(bounds.minYear, current)));
     if (compare === next) {
       setCompare(INDICATORS.find((item) => item.code !== next)?.code ?? null);
     }
@@ -184,16 +185,19 @@ export function Dashboard({
         </div>
         <label className="year-control">
           <span>
-            Year {clampedYear}
-            {isPreliminary(code, clampedYear) ? " · preliminary" : ""}
+            Year {viewYear}
+            {viewYear === clampedYear && isPreliminary(code, viewYear) ? " · preliminary" : ""}
+            {viewYear !== clampedYear ? " · no row in this series" : ""}
           </span>
-          <input
-            type="range"
-            min={yearBounds.minYear}
-            max={yearBounds.maxYear}
-            value={clampedYear}
-            onChange={(event) => setYear(Number(event.target.value))}
-          />
+          {viewYear === clampedYear && (
+            <input
+              type="range"
+              min={yearBounds.minYear}
+              max={yearBounds.maxYear}
+              value={viewYear}
+              onChange={(event) => setYear(Number(event.target.value))}
+            />
+          )}
         </label>
         {sparse && (
           <button type="button" className="text-button" onClick={() => setYear(broadYear)}>
@@ -207,7 +211,7 @@ export function Dashboard({
           <div className="panel-head">
             <h2>Map</h2>
             <p>
-              {indicator.name}, {clampedYear}
+              {indicator.name}, {viewYear}
             </p>
           </div>
           <label className="finder">
@@ -238,11 +242,11 @@ export function Dashboard({
               <p className="map-fallback">{viewError}</p>
             </div>
           ) : MapView ? (
-            <MapView code={code} year={clampedYear} focus={focus} onSelect={selectCountry} />
+            <MapView code={code} year={viewYear} focus={focus} onSelect={selectCountry} />
           ) : (
             <div className="map-frame">
               <p className="map-fallback">
-                Preparing the map for {indicator.short}, {clampedYear}.
+                Preparing the map for {indicator.short}, {viewYear}.
               </p>
             </div>
           )}
@@ -314,7 +318,7 @@ export function Dashboard({
               mode={mode}
               code={code}
               compare={compare}
-              year={clampedYear}
+              year={viewYear}
               focus={focus}
               pins={pins}
               log={log && logAllowed}
@@ -330,7 +334,7 @@ export function Dashboard({
 
       <section className="panel rank-panel" aria-label="Ranking">
         <div className="panel-head">
-          <h2>Highest in {clampedYear}</h2>
+          <h2>Highest in {viewYear}</h2>
           <p>
             {indicator.unit} · {reporting} countries
           </p>
@@ -338,7 +342,7 @@ export function Dashboard({
         <div className="table-wrap">
           <table>
             <caption className="sr-only">
-              Countries ranked by {indicator.name} in {clampedYear}
+              Countries ranked by {indicator.name} in {viewYear}
             </caption>
             <thead>
               <tr>
@@ -366,7 +370,7 @@ export function Dashboard({
               })}
               {tableRows.length === 0 && (
                 <tr>
-                  <td colSpan={4}>No rows in {clampedYear}.</td>
+                  <td colSpan={4}>No rows in {viewYear}.</td>
                 </tr>
               )}
             </tbody>
@@ -374,7 +378,7 @@ export function Dashboard({
         </div>
       </section>
 
-      <StatusBar code={code} year={clampedYear} focus={focus} onSelectIndicator={selectIndicator} />
+      <StatusBar code={code} year={viewYear} focus={focus} onSelectIndicator={selectIndicator} />
     </div>
   );
 }

@@ -631,10 +631,41 @@ a.stat-card {
 }
 
 .day-slider input,
-.day-calendar input {
+.day-calendar input,
+.timeline-range {
   width: 100%;
   min-height: 2.75rem;
   accent-color: var(--color-copper);
+  touch-action: manipulation;
+}
+
+.timeline {
+  position: relative;
+  height: 2.75rem;
+  display: flex;
+  align-items: center;
+}
+
+.timeline-segments {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 0.45rem;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.timeline-range {
+  position: relative;
+  background: transparent;
+  margin: 0;
+}
+
+.timeline-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .day-calendar {

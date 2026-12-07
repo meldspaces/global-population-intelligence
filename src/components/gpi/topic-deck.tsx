@@ -112,7 +112,7 @@ export function TopicDeck({
                   {card.rankIndex || "–"}
                 </div>
                 <div>
-                  <Link to={pageHref({ ...search, topic: card.slug, date: card.pageDay ?? search.date })}>
+                  <Link to={pageHref({ ...search, topic: card.slug })}>
                     <strong>{card.title}</strong>
                   </Link>
                   <p>{card.dek}</p>

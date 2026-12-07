@@ -31,10 +31,12 @@ export function ReportView({
   report,
   embedded = false,
   onCountry,
+  pinnedYear,
 }: {
   report: ReportDetail;
   embedded?: boolean;
   onCountry?: (iso3: string) => void;
+  pinnedYear?: number | null;
 }) {
   const seriesList = report.seriesCodes;
   const openingFocus = report.focusIso ?? "";
@@ -43,7 +45,7 @@ export function ReportView({
   const openingOverlay = overlayFor(openingFocus, openingCode, seriesList);
   const openingYear = report.focusYear ?? (openingCode ? defaultYear(openingCode) : 2024);
   const [code, setCode] = useState(openingCode);
-  const [year, setYear] = useState(openingYear);
+  const [year, setYear] = useState(pinnedYear ?? openingYear);
   const [focus, setFocus] = useState(openingFocus);
   const [mode, setMode] = useState<ChartMode>(openingOverlay ? "overlay" : "trend");
   const [compare, setCompare] = useState<string | null>(openingOverlay);
@@ -65,12 +67,17 @@ export function ReportView({
     };
   }, []);
 
+  useEffect(() => {
+    if (pinnedYear) setYear(pinnedYear);
+  }, [pinnedYear]);
+
   const bounds = coverageFor(code);
   const clampedYear = Math.min(bounds.maxYear, Math.max(bounds.minYear, year));
+  const viewYear = year;
   const focusCountry = countryByCode(focus);
   const matches = searchCountries(query);
   const indicator = indicatorByCode(code);
-  const tone = sentimentFor(code, clampedYear);
+  const tone = sentimentFor(code, viewYear);
   const logAllowed = mode === "trend" || mode === "bars";
   const posts = report.links.filter((link) => link.kind === "social");
   const dayLinks = report.links.filter((link) => link.kind !== "data" && link.kind !== "social" && link.forDay);
@@ -157,24 +164,27 @@ export function ReportView({
         </div>
         <label className="year-control">
           <span>
-            Year {clampedYear}
-            {isPreliminary(code, clampedYear) ? " · preliminary" : ""}
+            Year {viewYear}
+            {viewYear === clampedYear && isPreliminary(code, viewYear) ? " · preliminary" : ""}
+            {viewYear !== clampedYear ? " · no row in this series" : ""}
             {" · "}
             {focusCountry?.name ?? focus}
           </span>
-          <input
-            type="range"
-            min={bounds.minYear}
-            max={bounds.maxYear}
-            value={clampedYear}
-            onChange={(event) => setYear(Number(event.target.value))}
-          />
+          {viewYear === clampedYear && (
+            <input
+              type="range"
+              min={bounds.minYear}
+              max={bounds.maxYear}
+              value={viewYear}
+              onChange={(event) => setYear(Number(event.target.value))}
+            />
+          )}
         </label>
       </section>
 
       <Analysis
         blocks={report.analysis}
-        year={clampedYear}
+        year={viewYear}
         iso={focus || undefined}
         asOf={report.observedDay}
         finding={report.finding}
@@ -185,7 +195,7 @@ export function ReportView({
           <div className="panel-head">
             <h2>Map</h2>
             <p>
-              {indicator.short}, {clampedYear}
+              {indicator.short}, {viewYear}
             </p>
           </div>
           <label className="finder">
@@ -217,14 +227,14 @@ export function ReportView({
           {MapView ? (
             <MapView
               code={code}
-              year={clampedYear}
+              year={viewYear}
               focus={focus}
               onSelect={(iso3) => chooseCountry(iso3)}
             />
           ) : (
             <div className="map-frame">
               <p className="map-fallback">
-                Preparing the map for {indicator.short}, {clampedYear}.
+                Preparing the map for {indicator.short}, {viewYear}.
               </p>
             </div>
           )}
@@ -290,7 +300,7 @@ export function ReportView({
               mode={mode}
               code={code}
               compare={compare}
-              year={clampedYear}
+              year={viewYear}
               focus={focus}
               pins={[]}
               log={log && logAllowed}

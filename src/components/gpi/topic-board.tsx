@@ -3,23 +3,28 @@ import { Link } from "@tanstack/react-router";
 import type { ReportCard } from "@/lib/gpi/reports";
 import { TopicIcon } from "@/components/gpi/topic-icon";
 import { countryByCode, searchCountries } from "@/lib/gpi/model";
-import { isDailyDate, pageHref } from "@/lib/gpi/url-state";
+import { DateSlider } from "@/components/gpi/date-slider";
+import { isDailyDate, pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
 export function TopicBoard({
   date,
   marks,
   countryCode,
   reports,
-  onDate,
+  onScrub,
+  onCommit,
   onCountry,
+  hrefSearch,
   afterRail,
 }: {
   date: string | null;
   marks: string[];
   countryCode: string | null;
   reports: ReportCard[];
-  onDate: (date: string, source: "slider" | "calendar") => void;
+  onScrub: (date: string) => void;
+  onCommit: (date: string) => void;
   onCountry: (iso: string | null) => void;
+  hrefSearch: PageSearch;
   afterRail?: ReactNode;
 }) {
   const country = countryCode ? countryByCode(countryCode) : undefined;
@@ -30,14 +35,8 @@ export function TopicBoard({
   const matches = place && place !== country?.name ? searchCountries(place) : [];
   const inPlace = (report: ReportCard) => !countryCode || report.focusIso === countryCode;
   const tabs = reports.slice(0, 10).filter(inPlace);
-  const index = date ? marks.indexOf(date) : -1;
-  const daily = isDailyDate(date);
-  const linkFor = (slug: string, mark: string | null) =>
-    pageHref({
-      ...(countryCode ? { country: countryCode } : {}),
-      ...(mark ? { date: mark } : {}),
-      topic: slug,
-    });
+  const daily = date ? isDailyDate(date) : false;
+  const linkFor = (slug: string) => pageHref({ ...hrefSearch, date: date ?? hrefSearch.date, topic: slug });
 
   return (
     <section className="topic-board" aria-label="Topics">
@@ -51,40 +50,7 @@ export function TopicBoard({
           The topics people are talking about, then the published statistics for the countries in those stories. A headline count is not copied into a table.
         </p>
       </header>
-      {marks.length > 0 && date && (
-        <div className="day-controls">
-          <div className="day-readout">
-            <span>{formatMark(date)}</span>
-            <span className="fine">
-              {Math.max(index, 0) + 1} of {marks.length}
-              {daily ? " · news day" : " · statistical year"}
-            </span>
-          </div>
-          <label className="day-slider">
-            <span className="sr-only">Timelapse</span>
-            <input
-              type="range"
-              min={0}
-              max={Math.max(marks.length - 1, 0)}
-              step={1}
-              value={Math.max(index, 0)}
-              onChange={(event) => onDate(marks[Number(event.target.value)] ?? date, "slider")}
-            />
-          </label>
-          <label className="day-calendar">
-            <span>Calendar</span>
-            <input
-              type="date"
-              min="1930-01-01"
-              max="2026-12-31"
-              value={daily ? date : `${date}-01-01`}
-              onChange={(event) => {
-                if (event.target.value) onDate(event.target.value, "calendar");
-              }}
-            />
-          </label>
-        </div>
-      )}
+      {marks.length > 0 && date && <DateSlider marks={marks} date={date} onScrub={onScrub} onCommit={onCommit} />}
       <label className="finder">
         <span>Country</span>
         <input
@@ -133,7 +99,7 @@ export function TopicBoard({
       {daily && tabs.length > 0 && date && (
         <nav className="topic-rail" aria-label="Topics on this day">
           {tabs.map((report) => (
-            <Link key={report.slug} to={linkFor(report.slug, date)} className="topic-tab">
+            <Link key={report.slug} to={linkFor(report.slug)} className="topic-tab">
               <TopicIcon name={report.iconKey} />
               <span>{report.contextLabel ?? report.tabLabel}</span>
             </Link>
@@ -148,14 +114,3 @@ export function TopicBoard({
   );
 }
 
-function formatMark(mark: string): string {
-  const text = String(mark);
-  if (text.length === 4) return text;
-  const [year, month, date] = text.split("-").map(Number);
-  return new Date(Date.UTC(year, (month ?? 1) - 1, date ?? 1)).toLocaleDateString("en-GB", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}

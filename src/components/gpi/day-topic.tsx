@@ -9,21 +9,25 @@ export function DayTopic({
   topic,
   report,
   iso,
+  search,
+  pinnedYear,
 }: {
   topic: TopicDayPage;
   report: ReportDetail;
   iso?: string | null;
+  search: PageSearch;
+  pinnedYear?: number | null;
 }) {
   const navigate = useNavigate();
   const country = iso ? countryByCode(iso) : null;
   const focused = country ? { ...report, focusIso: country.iso3 } : report;
 
   function openSearch(next: PageSearch) {
-    void navigate({ href: pageHref(next) });
+    void navigate({ href: pageHref({ ...search, ...next, topic: topic.slug }) });
   }
 
   function openDay(next: string) {
-    openSearch({ date: next, topic: topic.slug, country: country?.iso3 });
+    openSearch({ date: next });
   }
 
   return (
@@ -31,9 +35,9 @@ export function DayTopic({
       {country && (
         <p className="fine country-crumb">
           {country.name} ({country.iso3}).{" "}
-          <Link to={pageHref({ date: topic.day, topic: topic.slug })}>Whole story for {topic.day}</Link>
+          <Link to={pageHref({ ...search, date: topic.day, topic: topic.slug, country: undefined })}>Whole story for {topic.day}</Link>
           {" · "}
-          <Link to={pageHref({ date: topic.day, topic: topic.slug, country: country.iso3 })}>
+          <Link to={pageHref({ ...search, date: topic.day, topic: topic.slug, country: country.iso3 })}>
             {country.name} ({country.iso3})
           </Link>
         </p>
@@ -42,9 +46,10 @@ export function DayTopic({
       <ReportView
         report={focused}
         embedded
+        pinnedYear={pinnedYear}
         onCountry={(next) => {
           if (!countryByCode(next)) return;
-          openSearch({ date: topic.day, topic: topic.slug, country: next });
+          openSearch({ date: topic.day, country: next });
         }}
       />
     </>

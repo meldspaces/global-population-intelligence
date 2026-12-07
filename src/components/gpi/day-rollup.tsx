@@ -7,11 +7,13 @@ export function DayRollup({
   reports,
   seriesCount,
   run,
+  country,
 }: {
   day: string | null;
   reports: ReportCard[];
   seriesCount: number;
   run: RunReport | undefined;
+  country?: string;
 }) {
   const countries = new Set(reports.map((report) => report.focusIso).filter(Boolean));
   const linked = reports.filter((report) => report.contextAligned === true).length;
@@ -55,7 +57,7 @@ export function DayRollup({
       </div>
       {lead && day ? (
         <p className="finding">
-          <Link to={pageHref({ date: day, topic: lead.slug })}>{lead.title}</Link>{" "}
+          <Link to={pageHref({ date: day, topic: lead.slug, ...(country ? { country } : {}) })}>{lead.title}</Link>{" "}
           {lead.findingSummary ?? lead.dek}
         </p>
       ) : (

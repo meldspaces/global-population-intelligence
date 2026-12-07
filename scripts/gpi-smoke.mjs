@@ -87,4 +87,68 @@ if (roll.duplicates && (roll.duplicates.topicDays !== 0 || roll.duplicates.slugs
   fail(`duplicate topics ${JSON.stringify(roll.duplicates)}`);
 }
 
+const combined = await get("/?country=USA,ITA&date=1975&topic=aging-world-dependency&region=US-FL&chart=area&series=population");
+if (combined.status !== 200 || !combined.text.includes("1975") || !combined.text.includes("Aging accelerates")) {
+  fail(`combined annual topic ${combined.status}`);
+}
+if (!combined.text.includes("region=US-FL") || !combined.text.includes("topic=aging-world-dependency")) {
+  fail("combined annual topic dropped region or topic from the document");
+}
+const combinedDay = await get("/?country=ITA&date=2026-12-07&topic=aging-world-dependency&sort=interest");
+if (combinedDay.status !== 200 || !combinedDay.text.includes("7 December 2026") || !combinedDay.text.includes("topic=aging-world-dependency")) {
+  fail(`combined daily topic ${combinedDay.status}`);
+}
+if (!combined.text.includes("timeline-range") || !combined.text.includes("Play")) {
+  fail("date slider is missing from the page");
+}
+
+if (process.env.GPI_BROWSER === "1") {
+  const { chromium } = await import("playwright");
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath: process.env.GPI_CHROME || "/usr/bin/google-chrome",
+    args: ["--no-sandbox", "--disable-dev-shm-usage"],
+  });
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on("pageerror", (error) => errors.push(String(error)));
+  await page.goto(`${base}/?country=USA&date=1975&topic=aging-world-dependency&region=US-FL&chart=area`, { waitUntil: "domcontentloaded" });
+  await page.locator(".timeline-range").waitFor({ timeout: 20000 });
+  await page.waitForTimeout(800);
+  const before = await page.locator("[data-date]").first().getAttribute("data-date");
+  if (before !== "1975") fail(`slider readout ${before}`);
+  if (!page.url().includes("topic=aging-world-dependency") || !page.url().includes("region=US-FL")) {
+    fail(`deep link lost params ${page.url()}`);
+  }
+  await page.locator(".timeline-range").focus();
+  await page.keyboard.press("ArrowRight");
+  await page.waitForTimeout(400);
+  const afterKey = await page.locator("[data-date]").first().getAttribute("data-date");
+  if (afterKey !== "1976") fail(`keyboard scrub ${afterKey}`);
+  if (!page.url().includes("date=1976") || !page.url().includes("topic=aging-world-dependency") || !page.url().includes("region=US-FL")) {
+    fail(`keyboard scrub url ${page.url()}`);
+  }
+  const yearText = (await page.locator(".year-control").allInnerTexts()).join(" | ");
+  if (!yearText.includes("1976")) fail(`chart year did not follow the slider: ${yearText}`);
+  await page.locator(".timeline-range").evaluate((node) => {
+    const input = node;
+    const next = Math.min(Number(input.max), Number(input.value) + 5);
+    input.value = String(next);
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("pointerup", { bubbles: true }));
+  });
+  await page.waitForTimeout(400);
+  const dragged = await page.locator("[data-date]").first().getAttribute("data-date");
+  if (dragged !== "1981") fail(`drag scrub ${dragged}`);
+  if (!page.url().includes("date=1981") || !page.url().includes("topic=aging-world-dependency")) {
+    fail(`drag scrub url ${page.url()}`);
+  }
+  await page.goBack();
+  await page.waitForTimeout(300);
+  if (!page.url().includes("date=1976")) fail(`back button ${page.url()}`);
+  if (errors.length) fail(`page errors ${errors.join(" | ")}`);
+  await browser.close();
+  console.log("slider scrub ok 1975 -> 1976 -> 1981, topic and region kept");
+}
+
 console.log(`smoke ok ${ny} ${country[2]} ${country[3]} ${country[1]}`);

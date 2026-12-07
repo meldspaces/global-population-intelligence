@@ -52,7 +52,7 @@ Interest is the X signal score. Coverage is the log of cited links. Recency fade
 
 Each morning the page takes the subjects people are actually talking about and keeps five to ten of them. A war, a storm, an election, a voyage. The story stays in its own words. The numbers come from published country tables, such as homicide, income, temperature, battle deaths, and people recorded as refugees. A headline count is not copied into those tables. If the sources disagree, both are kept and neither is invented.
 
-The map opens on the country in the story. A darker country on the home page means more of that day's topics name it. That shade is not a rate. Older days stay where they were, and the date slider reads them back.
+The map opens on the country in the story. A darker country on the home page means more of that day's topics name it. That shade is not a rate. The date slider at the top scrubs the whole page: the map, the charts, the topic list, the news, the posts, the people, and the status bar. Years from 1930 through 2026 are annual. From November 2026 each mark is one news day. Play runs the same scrub. The address updates as the mark settles, and the topic stays put.
 
 ## A page has two addresses
 
@@ -66,7 +66,7 @@ A statistical year, from 1930 through 2026:
 
 `/?country=UKR&date=1975&topic=ukraine-battle-deaths`
 
-News days are daily from 1 November 2026. A full date before that collapses to its year. Older paths such as `/days/2026-12-03/ukraine-battle-deaths/UKR` redirect to the query address. The same topic keeps its slug.
+News days are daily from 1 November 2026. A full date before that collapses to its year. Older paths such as `/days/2026-12-03/ukraine-battle-deaths/UKR` redirect to the query address. The same topic keeps its slug. Country, region, date, topic, series, chart, sort, and search combine. A state uses `region=US-FL`. Back and forward restore the address.
 
 The address without a country code is the whole story. Adding a country code does not create a second story. It only sets the map and the chart on that country. Choosing a country on the page updates the address.
 
