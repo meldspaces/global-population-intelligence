@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
 import type { GeoJSONSource, Map as MlMap, Popup as MlPopup } from "maplibre-gl";
 import worldJson from "@/lib/gpi/world-110m.json";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
@@ -34,8 +33,6 @@ export type MapViewProps = {
   selected?: string[];
   fitTo?: string[];
   wide?: boolean;
-  clickMode?: "preview" | "states";
-  onMode?: (mode: "preview" | "states") => void;
   places?: Record<string, MapPlace>;
   features?: Array<{
     type: "Feature";
@@ -79,6 +76,7 @@ function escapeHtml(value: string): string {
   });
 }
 
+const WORLD_BOUNDS: [[number, number], [number, number]] = [[-168, -56], [188, 78]];
 const HIGHLIGHT = "#b4532a";
 
 function pointsFor(iso3: string): Array<[number, number]> {
@@ -109,6 +107,27 @@ function boxOf(points: Array<[number, number]>) {
 }
 
 /** A tight frame. Countries that cross the date line use the unwrapped side, not a box that spans the world. */
+function frameForFeature(
+  iso3: string,
+  features: MapViewProps["features"],
+): { bounds?: [[number, number], [number, number]] } | null {
+  const feature = features?.find((item) => item.properties.iso3 === iso3);
+  if (!feature) return null;
+  const points: Array<[number, number]> = [];
+  const walk = (node: unknown) => {
+    if (!Array.isArray(node) || node.length === 0) return;
+    if (typeof node[0] === "number" && typeof node[1] === "number") {
+      points.push([node[0] as number, node[1] as number]);
+      return;
+    }
+    for (const child of node) walk(child);
+  };
+  walk(feature.geometry.coordinates);
+  if (!points.length) return null;
+  const raw = boxOf(points);
+  return { bounds: [[raw.minX, raw.minY], [raw.maxX, raw.maxY]] };
+}
+
 function frameFor(iso3: string): { bounds?: [[number, number], [number, number]]; center?: [number, number] } | null {
   const points = pointsFor(iso3);
   if (!points.length) return null;
@@ -206,8 +225,6 @@ export function MapView({
   fitTo = [],
   wide = false,
   features,
-  clickMode = "preview",
-  onMode,
   places = {},
 }: MapViewProps) {
   const container = useRef<HTMLDivElement>(null);
@@ -218,9 +235,8 @@ export function MapView({
   const dataRef = useRef<ReturnType<typeof paintWorld>["data"] | null>(null);
   const [ready, setReady] = useState(false);
   const [mapError, setMapError] = useState<string | null>(null);
-  const [preview, setPreview] = useState<string | null>(null);
-  const modeRef = useRef(clickMode);
-  modeRef.current = clickMode;
+  const placesRef = useRef(places);
+  placesRef.current = places;
   const painted = useMemo(
     () => (activity ? paintActivity(activity, asOf) : paintWorld(code, year, focus)),
     [activity, asOf, code, year, focus],
@@ -247,8 +263,12 @@ export function MapView({
             sources: {},
             layers: [{ id: "ocean", type: "background", paint: { "background-color": MAP_OCEAN } }],
           },
-          center: [12, 16],
-          zoom: 1.05,
+          center: [10, 12],
+          zoom: 1.4,
+          minZoom: 0.8,
+          maxZoom: 7.2,
+          renderWorldCopies: false,
+          cooperativeGestures: true,
           attributionControl: false,
           dragRotate: false,
           pitchWithRotate: false,
@@ -298,8 +318,12 @@ export function MapView({
             className: "gpi-popup",
           });
           popupRef.current = popup;
+          current.fitBounds(WORLD_BOUNDS, { padding: 12, duration: 0 });
+          current.setMinZoom(current.getZoom());
+          current.on("click", () => current.cooperativeGestures.disable());
+          current.getContainer().addEventListener("pointerleave", () => current.cooperativeGestures.enable());
           current.on("mousemove", "fill", (event) => {
-                        const feature = event.features?.[0];
+            const feature = event.features?.[0];
             const props = feature?.properties as FeatureProps | undefined;
             if (!props?.iso3) return;
             current.getCanvas().style.cursor = "pointer";
@@ -308,12 +332,12 @@ export function MapView({
             }
             hovered.id = props.iso3;
             current.setFeatureState({ source: "countries", id: props.iso3 }, { hover: true });
-            const value = props.valueLabel
-              ? escapeHtml(props.valueLabel)
-              : "No observation this year";
+            const place = placesRef.current[props.iso3];
+            const topics = (place?.topics ?? []).slice(0, 4).map((topic) => `<li>${escapeHtml(topic.title)}</li>`).join("");
+            const value = props.valueLabel ? escapeHtml(props.valueLabel) : "No observation this year";
             popup
               .setLngLat(event.lngLat)
-              .setHTML(`<strong>${escapeHtml(props.name)}</strong><div>${value}</div>`)
+              .setHTML(`<strong>${escapeHtml(props.name)}</strong><div>${value}</div>${topics ? `<ul>${topics}</ul>` : ""}`)
               .addTo(current);
           });
           current.on("mouseleave", "fill", () => {
@@ -325,8 +349,7 @@ export function MapView({
           current.on("click", "fill", (event) => {
             const iso3 = event.features?.[0]?.properties?.iso3;
             if (typeof iso3 !== "string" || !iso3) return;
-            if (modeRef.current === "states" || iso3.startsWith("US-")) selectRef.current(iso3);
-            else setPreview(iso3);
+            selectRef.current(iso3);
           });
           mapRef.current = current;
           current.resize();
@@ -350,16 +373,26 @@ export function MapView({
     const map = mapRef.current;
     if (!ready || !map) return;
     const source = map.getSource("countries") as GeoJSONSource | undefined;
-    source?.setData((features ? { type: "FeatureCollection", features } : painted.data) as never);
-    const chosen = new Set(selected.length ? selected : focus ? [focus] : []);
+    const base = features ? { type: "FeatureCollection" as const, features } : painted.data;
+    const chosen = new Set(selected);
+    const masked = !features && chosen.size
+      ? {
+          ...base,
+          features: base.features.map((feature) => chosen.has(feature.properties.iso3)
+            ? feature
+            : { ...feature, properties: { ...feature.properties, color: NO_DATA, valueLabel: "" } }),
+        }
+      : base;
+    source?.setData(masked as never);
+    const marked = new Set(selected.length ? selected : focus ? [focus] : []);
     const collection = (features ? { type: "FeatureCollection", features } : painted.data) as {
       features: { properties: { iso3: string } }[];
     };
     for (const feature of collection.features) {
-      map.setFeatureState({ source: "countries", id: feature.properties.iso3 }, { selected: chosen.has(feature.properties.iso3) });
+      map.setFeatureState({ source: "countries", id: feature.properties.iso3 }, { selected: marked.has(feature.properties.iso3) });
     }
     if (map.getLayer("focus-line")) {
-      map.setFilter("focus-line", chosen.size ? ["in", ["get", "iso3"], ["literal", [...chosen]]] : ["==", ["get", "iso3"], ""]);
+      map.setFilter("focus-line", marked.size ? ["in", ["get", "iso3"], ["literal", [...marked]]] : ["==", ["get", "iso3"], ""]);
     }
   }, [painted, focus, ready, selected, features]);
 
@@ -367,8 +400,13 @@ export function MapView({
     const map = mapRef.current;
     if (!ready || !map) return;
     const targets = fitTo.length ? fitTo : focus ? [focus] : [];
-    if (!targets.length) return;
-    const boxes = targets.map((iso) => frameFor(iso)).filter((frame): frame is NonNullable<ReturnType<typeof frameFor>> => Boolean(frame?.bounds));
+    if (!targets.length) {
+      map.fitBounds(WORLD_BOUNDS, { padding: 12, duration: 0, maxZoom: map.getMinZoom() || 2 });
+      return;
+    }
+    const boxes = targets
+      .map((iso) => frameForFeature(iso, features) ?? frameFor(iso))
+      .filter((frame): frame is NonNullable<ReturnType<typeof frameFor>> => Boolean(frame?.bounds));
     if (!boxes.length) return;
     const bounds = boxes.reduce(
       (box, frame) => {
@@ -380,15 +418,15 @@ export function MapView({
       },
       boxes[0].bounds!,
     );
-    map.fitBounds(bounds, { padding: 36, duration: 0, maxZoom: 5 });
-  }, [fitTo, focus, ready]);
+    map.fitBounds(bounds, { padding: 28, duration: 0, maxZoom: 6.8 });
+  }, [fitTo, focus, ready, features]);
 
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map || !focus || fitTo.length) return;
     const frame = frameFor(focus);
     if (!frame) return;
-    if (frame.bounds) map.fitBounds(frame.bounds, { padding: 36, duration: 0, maxZoom: 5 });
+    if (frame.bounds) map.fitBounds(frame.bounds, { padding: 28, duration: 0, maxZoom: 6.8 });
     else if (frame.center) map.jumpTo({ center: frame.center, zoom: 3.2 });
   }, [focus, ready]);
 
@@ -402,53 +440,12 @@ export function MapView({
 
   const indicator: Indicator | null = painted.indicator;
 
-  const place = preview ? places[preview] : undefined;
-  const previewName = place?.name ?? (preview ? countryByCode(preview)?.name ?? preview : "");
-
   return (
     <div className={wide ? "map-card map-wide" : "map-card"}>
-      <div className="map-actions" role="group" aria-label="Map click">
-        <button type="button" className="text-button" aria-pressed={clickMode === "preview"} onClick={() => onMode?.("preview")}>
-          Preview topics
-        </button>
-        <button type="button" className="text-button" aria-pressed={clickMode === "states"} onClick={() => onMode?.("states")}>
-          Show states
-        </button>
-      </div>
       <div className="map-frame">
         <div ref={container} className="map-canvas" />
         {!ready && !mapError && <p className="map-fallback">Drawing countries…</p>}
         {mapError && <p className="map-fallback">The map did not start.</p>}
-        {preview && (
-          <aside className="map-preview" role="dialog" aria-label={previewName}>
-            <header>
-              <strong>{previewName}</strong>
-              <button type="button" className="text-button" onClick={() => setPreview(null)}>
-                Close
-              </button>
-            </header>
-            <p>{place?.summary || "No topic names this country on the selected day."}</p>
-            <ul>
-              {(place?.topics ?? []).map((topic) => (
-                <li key={topic.slug}>
-                  <Link to={topic.href} onClick={() => setPreview(null)}>
-                    {topic.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-            <button
-              type="button"
-              className="text-button"
-              onClick={() => {
-                onSelect(preview);
-                setPreview(null);
-              }}
-            >
-              Show {previewName}
-            </button>
-          </aside>
-        )}
       </div>
       {indicator ? (
         <div className="legend-row">

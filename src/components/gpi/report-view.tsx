@@ -310,6 +310,7 @@ export function ReportView({
             topic: report.slug,
           })}
           className="text-button"
+          resetScroll={false}
         >
           Back to the atlas
         </Link>

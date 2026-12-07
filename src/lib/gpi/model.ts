@@ -207,6 +207,25 @@ export function contextReading(
   return { value: SUMMED.has(code) ? total : total / count, year: chosen, kind: readingKind(code, chosen) };
 }
 
+/** Sum counts and average rates across the selected countries. An empty list is the world aggregate. */
+export function contextAggregate(
+  code: string,
+  isos: string[],
+  year: number,
+  carryForward: boolean,
+): ContextReading | null {
+  if (!isos.length) return contextReading(code, null, year, carryForward);
+  const readings = isos
+    .map((iso) => contextReading(code, iso, year, carryForward))
+    .filter((row): row is ContextReading => Boolean(row));
+  if (!readings.length) return null;
+  const value = SUMMED.has(code)
+    ? readings.reduce((sum, row) => sum + row.value, 0)
+    : readings.reduce((sum, row) => sum + row.value, 0) / readings.length;
+  const earliest = readings.reduce((min, row) => (row.year < min.year ? row : min));
+  return { value, year: earliest.year, kind: readings.find((row) => row.kind)?.kind };
+}
+
 export function priorPoint(
   code: string,
   iso3: string,

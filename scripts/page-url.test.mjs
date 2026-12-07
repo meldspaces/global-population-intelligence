@@ -48,7 +48,11 @@ test("search params and old paths share one address", () => {
     "/?country=USA%2CITA&date=2026-12-07&topic=aging-world-dependency",
   );
   assert.equal(parsePageSearch({ region: "us-fl" }).region, "US-FL");
-  assert.equal(parsePageSearch({ map: "states" }).map, "states");
+  assert.equal(parsePageSearch({ region: "us-fl" }).country, "USA");
+  assert.equal(parsePageSearch({ country: "USA,ITA,FRA,DEU,GBR,CAN" }).country, "USA,ITA,FRA,DEU,GBR");
+  assert.equal(parsePageSearch({ map: "states" }).region, "US");
+  assert.equal(parsePageSearch({ map: "states" }).country, "USA");
+  assert.equal(parsePageSearch({ map: "states" }).map, undefined);
   assert.equal(parsePageSearch({ series: "homicide" }).series, "homicide_rate_per_100k");
   assert.equal(pageHref({ series: "homicide_rate_per_100k" }), "/?series=homicide");
   assert.equal(parsePageSearch({ map: "nope" }).map, undefined);

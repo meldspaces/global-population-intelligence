@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { DayRollup } from "@/components/gpi/day-rollup";
 import { DayTopic } from "@/components/gpi/day-topic";
@@ -7,7 +7,6 @@ import { Dashboard } from "@/components/gpi/dashboard";
 import { MapView } from "@/components/gpi/map-view";
 import { SeriesIndex } from "@/components/gpi/series-index";
 import { TopicBoard } from "@/components/gpi/topic-board";
-import { TopicDeck } from "@/components/gpi/topic-deck";
 import { DayStories, TopicFacts } from "@/components/gpi/topic-facts";
 import { INDICATORS, countryByCode, indicatorByCode, type ChartMode } from "@/lib/gpi/model";
 import statesJson from "../../public/geo/us-states.json";
@@ -178,7 +177,6 @@ function Home() {
   const marks = timelineMarks(data.days, today);
   const countries = countryList(search.country);
   const primary = countries[0];
-  const country = primary ? countryByCode(primary) : undefined;
   const seriesCode = search.series && INDICATORS.some((item) => item.code === search.series) ? search.series : null;
   const railReports = daily ? data.reports : [];
   function matchesCard(card: { slug: string; seriesCodes?: string[]; countries: { iso3: string }[] }) {
@@ -187,21 +185,17 @@ function Home() {
     if (countries.length && !card.countries.some((place) => countries.includes(place.iso3))) return false;
     return true;
   }
-  const filteredReports = railReports.filter((report) => {
-    if (search.topic && report.slug !== search.topic) return false;
+  function mentions(report: { slug: string; focusIso?: string | null }) {
+    const card = data.deck.find((item) => item.slug === report.slug);
+    const named = card?.countries.map((place) => place.iso3) ?? [];
+    return named.length ? named : report.focusIso ? [report.focusIso] : [];
+  }
+  const topicPills = railReports.filter((report) => {
     if (seriesCode && !report.seriesCodes.includes(seriesCode)) return false;
-    if (countries.length) {
-      const card = data.deck.find((item) => item.slug === report.slug);
-      const named = card?.countries.map((place) => place.iso3) ?? [];
-      const isos = named.length ? named : report.focusIso ? [report.focusIso] : [];
-      if (!isos.some((iso) => countries.includes(iso))) return false;
-    }
+    if (countries.length && !mentions(report).some((iso) => countries.includes(iso))) return false;
     return true;
   });
-  const deckCards = (daily && liveDate === activeDate
-    ? data.deck.filter((card) => filteredReports.some((report) => report.slug === card.slug))
-    : data.deck
-  ).filter((card) => matchesCard(card));
+  const filteredReports = topicPills.filter((report) => !search.topic || report.slug === search.topic);
   const states = search.region === "US" || search.region?.startsWith("US-");
   const stateFeatures = (statesJson as { features: { type: "Feature"; properties: { code: string; name: string }; geometry: { type: string; coordinates: unknown } }[] }).features.map((feature) => ({
     type: "Feature" as const,
@@ -214,12 +208,31 @@ function Home() {
     },
   }));
 
+  const scrollY = useRef<number | null>(null);
   function go(next: PageSearch, replace: boolean) {
+    scrollY.current = window.scrollY;
     void navigate({
       search: parsePageSearch({ ...searchRef.current, ...next }),
       replace,
+      resetScroll: false,
     });
   }
+  useLayoutEffect(() => {
+    if (scrollY.current == null) return;
+    const y = scrollY.current;
+    scrollY.current = null;
+    window.scrollTo(0, y);
+  });
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as HTMLElement | null)?.closest("a");
+      if (!link) return;
+      scrollY.current = window.scrollY;
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
 
   function scrubDate(next: string) {
     setLiveDate(next);
@@ -235,6 +248,11 @@ function Home() {
     go({ date: next }, false);
   }
 
+  useEffect(() => {
+    if (!isDailyDate(activeDate) || !search.topic) return;
+    if (!data.reports.some((report) => report.slug === search.topic)) go({ topic: undefined }, true);
+  }, [activeDate, search.topic, data.reports]);
+
   function toggleCountry(iso3: string) {
     if (iso3 === "USA" && !search.region) {
       go({ region: "US", country: "USA" }, false);
@@ -246,7 +264,7 @@ function Home() {
     }
     const next = new Set(countries);
     if (next.has(iso3)) next.delete(iso3);
-    else if (next.size < 10) next.add(iso3);
+    else if (next.size < 5) next.add(iso3);
     go({ country: [...next].join(",") || undefined, region: undefined }, false);
   }
 
@@ -260,12 +278,12 @@ function Home() {
       <TopicBoard
         date={liveDate}
         marks={marks}
-        countryCode={primary ?? null}
-        reports={isDailyDate(liveDate) && liveDate === activeDate ? railReports : []}
+        countries={countries}
+        reports={isDailyDate(liveDate) && liveDate === activeDate ? topicPills : []}
         hrefSearch={{ ...search, date: liveDate }}
         onScrub={scrubDate}
         onCommit={commitDate}
-        onCountry={(iso) => go({ country: iso ?? undefined }, false)}
+        onCountries={(isos) => go({ country: isos.join(",") || undefined, region: undefined }, false)}
         brief={
           liveDate === activeDate
             ? (search.topic
@@ -279,27 +297,14 @@ function Home() {
             label: countryByCode(iso)?.name ?? iso,
             onRemove: () => go({ country: countries.filter((item) => item !== iso).join(",") || undefined }, false),
           })),
-          ...(search.region ? [{ key: "region", label: search.region, onRemove: () => go({ region: undefined }, false) }] : []),
+          ...(search.region ? [{ key: "region", label: search.region.startsWith("US-") ? stateFeatures.find((feature) => feature.properties.iso3 === search.region)?.properties.name ?? search.region : "United States states", onRemove: () => go({ region: undefined }, false) }] : []),
           ...(search.topic ? [{ key: "topic", label: search.topic, onRemove: () => go({ topic: undefined }, false) }] : []),
           ...(search.series ? [{ key: "series", label: search.series, onRemove: () => go({ series: undefined }, false) }] : []),
           ...(search.chart ? [{ key: "chart", label: search.chart, onRemove: () => go({ chart: undefined }, false) }] : []),
           ...(search.sort ? [{ key: "sort", label: search.sort, onRemove: () => go({ sort: undefined }, false) }] : []),
           ...(search.q ? [{ key: "q", label: search.q, onRemove: () => go({ q: undefined }, false) }] : []),
           ...(search.date ? [{ key: "date", label: search.date, onRemove: () => go({ date: undefined }, false) }] : []),
-          ...(search.map ? [{ key: "map", label: search.map === "states" ? "States" : "Preview", onRemove: () => go({ map: undefined }, false) }] : []),
         ]}
-        flags={(countries.length
-          ? countries
-          : [
-              ...new Set(
-                (search.topic ? railReports.filter((report) => report.slug === search.topic) : railReports).flatMap((report) => {
-                  const card = data.deck.find((item) => item.slug === report.slug);
-                  const named = card?.countries.map((item) => item.iso3) ?? [];
-                  return named.length ? named : report.focusIso ? [report.focusIso] : [];
-                }),
-              ),
-            ]
-        ).map((iso) => ({ iso3: iso, name: countryByCode(iso)?.name ?? iso }))}
         afterRail={
           <>
             {daily && liveDate === activeDate && (
@@ -330,25 +335,15 @@ function Home() {
       />
       <MapView
         wide
-        code={!search.topic && seriesCode && !states ? seriesCode : ""}
+        code={seriesCode && !states ? seriesCode : ""}
         year={dateYear(liveDate) ?? 2024}
-        focus={primary ?? ""}
+        focus={states && search.region?.startsWith("US-") ? search.region : primary ?? ""}
         selected={states && search.region?.startsWith("US-") ? [search.region] : countries}
-        fitTo={search.topic || countries.length ? (countries.length ? countries : filteredReports.flatMap((report) => (report.focusIso ? [report.focusIso] : []))) : []}
+        fitTo={states ? (search.region?.startsWith("US-") ? [search.region] : stateFeatures.map((feature) => feature.properties.iso3)) : countries}
         activity={
-          search.topic || seriesCode || states || liveDate !== activeDate
-            ? search.topic
-              ? data.deck
-                  .filter((card) => card.slug === search.topic)
-                  .flatMap((card) =>
-                    (card.countries.length ? card.countries : []).map((place) => ({
-                      iso3: place.iso3,
-                      count: place.mentions,
-                      score: card.rankScore,
-                    })),
-                  )
-              : undefined
-            : filteredReports.flatMap((report) => {
+          seriesCode || states || liveDate !== activeDate
+            ? undefined
+            : (countries.length ? filteredReports : railReports).flatMap((report) => {
                 const card = data.deck.find((item) => item.slug === report.slug);
                 const places = card?.countries.length
                   ? card.countries
@@ -360,9 +355,7 @@ function Home() {
         }
         asOf={daily ? liveDate : null}
         features={states ? stateFeatures : undefined}
-        clickMode={search.map === "states" ? "states" : "preview"}
-        onMode={(mode) => go({ map: mode }, false)}
-        places={filteredReports.reduce<Record<string, { name: string; summary: string; topics: { slug: string; title: string; href: string }[] }>>((bucket, report) => {
+        places={(countries.length ? filteredReports : railReports).reduce<Record<string, { name: string; summary: string; topics: { slug: string; title: string; href: string }[] }>>((bucket, report) => {
           const card = data.deck.find((item) => item.slug === report.slug);
           const named = card?.countries.map((item) => item.iso3) ?? [];
           const isos = named.length ? named : report.focusIso ? [report.focusIso] : [];
@@ -381,23 +374,6 @@ function Home() {
           return bucket;
         }, {})}
         onSelect={toggleCountry}
-      />
-      {states && (
-        <label className="series-index">
-          State or territory
-          <select value={search.region ?? "US"} onChange={(event) => go({ region: event.target.value }, false)}>
-            <option value="US">All states</option>
-            {stateFeatures.map((feature) => (
-              <option key={feature.properties.iso3} value={feature.properties.iso3}>{feature.properties.name}</option>
-            ))}
-          </select>
-        </label>
-      )}
-      <TopicDeck
-        cards={deckCards}
-        search={{ ...search, date: liveDate }}
-        countries={data.deck.flatMap((card) => card.countries).filter((country, index, list) => list.findIndex((item) => item.iso3 === country.iso3) === index).map((country) => ({ iso3: country.iso3, name: countryByCode(country.iso3)?.name ?? country.iso3 }))}
-        onSearch={(next) => go(next, true)}
       />
       {!search.topic && daily && liveDate === activeDate && (
         <DayStories
@@ -418,7 +394,9 @@ function Home() {
       <Dashboard
         pinnedYear={dateYear(liveDate)}
         pinnedFocus={primary}
+        pinnedCountries={countries}
         pinnedCode={seriesCode}
+        onCountry={(iso) => go({ country: iso, region: iso === "USA" ? "US" : undefined }, false)}
         pinnedMode={(search.chart as ChartMode | undefined) ?? null}
         onMode={(mode) => go({ chart: mode }, true)}
         onSeries={(code) => go({ series: code }, true)}

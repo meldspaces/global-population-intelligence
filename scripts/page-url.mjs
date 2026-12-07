@@ -93,7 +93,7 @@ export function canonicalSeries(raw) {
 export function publicSeries(code) {
   return SERIES_SHORT[code] || code;
 }
-export const COUNTRY_LIMIT = 10;
+export const COUNTRY_LIMIT = 5;
 
 export function countryList(raw) {
   const text = asText(raw);
@@ -116,14 +116,18 @@ export function normalizeRegion(raw) {
 
 export function parsePageSearch(search) {
   const date = normalizeDate(asText(search?.date) ?? asText(search?.day));
-  const countries = countryList(search?.country);
+  let countries = countryList(search?.country);
   const topic = normalizeTopic(asText(search?.topic));
-  const region = normalizeRegion(search?.region);
+  let region = normalizeRegion(search?.region);
+  const map = MAPS.includes(search?.map) ? search.map : null;
+  if (!region && map === "states") region = "US";
+  if (region?.startsWith("US") && !countries.includes("USA")) {
+    countries = ["USA", ...countries].slice(0, COUNTRY_LIMIT);
+  }
   const sort = SORTS.includes(search?.sort) ? search.sort : null;
   const chart = CHARTS.includes(search?.chart) ? search.chart : null;
   const q = asText(search?.q)?.trim().slice(0, 80) || null;
   const series = canonicalSeries(search?.series);
-  const map = MAPS.includes(search?.map) ? search.map : null;
   return {
     ...(countries.length ? { country: countries.join(",") } : {}),
     ...(date ? { date } : {}),
@@ -133,7 +137,6 @@ export function parsePageSearch(search) {
     ...(chart ? { chart } : {}),
     ...(series ? { series } : {}),
     ...(q ? { q } : {}),
-    ...(map ? { map } : {}),
   };
 }
 

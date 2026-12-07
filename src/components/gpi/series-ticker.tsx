@@ -1,6 +1,6 @@
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import {
-  contextReading,
+  contextAggregate,
   countryByCode,
   coverage,
   formatValue,
@@ -23,8 +23,10 @@ export function SeriesTicker() {
   const search = parsePageSearch(Object.fromEntries(new URLSearchParams(href.split("?")[1] ?? "")));
   const year = dateYear(search.date) ?? new Date().getUTCFullYear();
   const daily = !search.date || isDailyDate(search.date);
-  const focus = countryList(search.country)[0] ?? "";
+  const countries = countryList(search.country);
+  const focus = countries[0] ?? "";
   const country = focus ? countryByCode(focus) : undefined;
+  const placeLabel = countries.length > 1 ? `${countries.length} countries` : country ? country.name : "World";
 
   function choose(code: string) {
     void navigate({ to: "/", search: { ...search, series: code } });
@@ -35,7 +37,7 @@ export function SeriesTicker() {
       {coverage().map((row) => {
         const indicator = indicatorByCode(row.code);
         const carryForward = daily || year > row.maxYear;
-        const reading = contextReading(row.code, focus || null, year, carryForward);
+        const reading = contextAggregate(row.code, countries, year, carryForward);
         const pressed = search.series === row.code;
         const kind = reading?.kind === "projection" ? " projection" : reading?.kind === "preliminary" ? " preliminary" : "";
         const valueText = reading
@@ -51,7 +53,7 @@ export function SeriesTicker() {
           >
             <span className="ticker-name">{indicator.short}</span>
             <span className="ticker-value">{valueText}</span>
-            <span className="ticker-meta">{country ? country.name : "World"}</span>
+            <span className="ticker-meta">{placeLabel}</span>
           </button>
         );
       })}

@@ -9,6 +9,7 @@ import {
   parsePageSearch as parsePageSearchValue,
   timelineMarks as timelineMarksValue,
   countryList as pageUrlCountryList,
+  COUNTRY_LIMIT as COUNTRY_LIMIT_VALUE,
   DAILY_START as DAILY_START_VALUE,
   YEAR_MAX as YEAR_MAX_VALUE,
   YEAR_MIN as YEAR_MIN_VALUE,
@@ -17,6 +18,7 @@ import {
 export const DAILY_START: string = DAILY_START_VALUE;
 export const YEAR_MIN: number = YEAR_MIN_VALUE;
 export const YEAR_MAX: number = YEAR_MAX_VALUE;
+export const COUNTRY_LIMIT: number = COUNTRY_LIMIT_VALUE;
 
 export type PageSearch = {
   country?: string;

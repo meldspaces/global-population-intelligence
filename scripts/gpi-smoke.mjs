@@ -25,7 +25,7 @@ function homeReady(body) {
 }
 
 const home = await get("/");
-if (home.status !== 200 || !home.text.includes("Preview topics") || !home.text.includes("All topics")) fail(`home ${home.status}`);
+if (home.status !== 200 || !home.text.includes("Filter timeline") || !home.text.includes("Global Population Intelligence")) fail(`home ${home.status}`);
 
 const sitemap = await get("/sitemap.xml");
 if (sitemap.status !== 200 || !sitemap.text.includes("country=")) fail("sitemap has no topic address");

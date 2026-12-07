@@ -29,14 +29,18 @@ const START = "homicide_rate_per_100k";
 export function Dashboard({
   pinnedYear,
   pinnedFocus,
+  pinnedCountries = [],
   pinnedCode,
+  onCountry,
   pinnedMode,
   onMode,
   onSeries,
 }: {
   pinnedYear?: number | null;
   pinnedFocus?: string | null;
+  pinnedCountries?: string[];
   pinnedCode?: string | null;
+  onCountry?: (iso3: string) => void;
   pinnedMode?: ChartMode | null;
   onMode?: (mode: ChartMode) => void;
   onSeries?: (code: string) => void;
@@ -57,10 +61,11 @@ export function Dashboard({
   const rows = useMemo(() => ranking(code, year), [code, year]);
   const focusRank = rows.findIndex((row) => row.iso3 === focus);
   const tableRows = useMemo(() => {
+    if (pinnedCountries.length) return rows.filter((row) => pinnedCountries.includes(row.iso3));
     const top = rows.slice(0, 8);
-    if (focusRank >= 8) top.unshift(rows[focusRank]);
+    if (focusRank >= 8 && rows[focusRank]) top.unshift(rows[focusRank]);
     return top;
-  }, [rows, focusRank]);
+  }, [rows, focusRank, pinnedCountries]);
   const reporting = countriesInYear(code, year);
   const sparse = reporting < peakCountries(code) * 0.4;
   const broadYear = defaultYear(code);
@@ -83,6 +88,10 @@ export function Dashboard({
   useEffect(() => {
     if (pinnedFocus) setFocus(pinnedFocus);
   }, [pinnedFocus]);
+
+  useEffect(() => {
+    if (pinnedCountries.length) setPins(pinnedCountries.filter((iso) => iso !== focus).slice(0, 4));
+  }, [pinnedCountries, focus]);
 
   useEffect(() => {
     let live = true;
@@ -110,6 +119,7 @@ export function Dashboard({
 
   function selectCountry(iso3: string) {
     setFocus(iso3);
+    onCountry?.(iso3);
   }
 
   function pinFocus() {
