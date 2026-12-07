@@ -2,68 +2,84 @@
   "date": "2026-11-14",
   "articles": [
     {
-      "slug": "iranian-military-attacks-american-military",
-      "url": "https://www.thenationalnews.com/news/gulf/2026/11/15/bahrain-issues-first-nationwide-alert-in-months-as-iran-claims-attack-on-base-hosting-us-helicopters/",
-      "title": "The Iranian military attacks an American military facility in Bahrain with drones and missiles in one of the largest attacks on the country in months.",
-      "summary": "The Iranian military attacks an American military facility in Bahrain with drones and missiles in one of the largest attacks on the country in months.",
-      "publishedOn": "2026-11-14",
-      "create": true
-    },
-    {
-      "slug": "ahmed-abdallah-bishr-general-chief",
-      "url": "https://sudantribune.com/article/321241",
-      "title": "Ahmed Abdallah Bishr, the general chief of staff for the Gathering of Sudan Liberation Forces (GSLF), dies from wounds suffered a month ago during an assassination attack by drone ",
-      "summary": "Ahmed Abdallah Bishr, the general chief of staff for the Gathering of Sudan Liberation Forces (GSLF), dies from wounds suffered a month ago during an assassination attack by drone strike against his home in Nyala, South Darfur, Sudan.",
-      "publishedOn": "2026-11-14",
-      "create": true
-    },
-    {
-      "slug": "overturns-garz-neiva-highway-colombia",
-      "url": "https://apnews.com/article/colombia-bus-crash-caqueta-driver-sleep-083df4d921603bc7566ce9299174b20d",
-      "title": "A bus overturns on the Garzón–Neiva highway in Colombia, killing six people and wounding eleven more.",
-      "summary": "A bus overturns on the Garzón–Neiva highway in Colombia, killing six people and wounding eleven more.",
-      "publishedOn": "2026-11-14",
-      "create": true
-    },
-    {
-      "slug": "four-workers-killed-methane-explosion",
-      "url": "https://apnews.com/article/colombia-mine-explosion-chita-bodies-77de9fe1831a8c03696e617149bb92d9",
-      "title": "Four workers are killed after a methane gas explosion at a mine in Chita, Boyacá Department, Colombia.",
-      "summary": "Four workers are killed after a methane gas explosion at a mine in Chita, Boyacá Department, Colombia.",
-      "publishedOn": "2026-11-14",
-      "create": true
-    },
-    {
-      "slug": "eight-more-people-reported-died",
+      "slug": "bangladesh-dengue",
       "url": "https://www.bssnews.net/others/445684",
-      "title": "Eight more people are reported to have died from dengue fever in Bangladesh, bringing this year's outbreak's death toll to 491.",
+      "title": "Bangladesh dengue outbreak",
       "summary": "Eight more people are reported to have died from dengue fever in Bangladesh, bringing this year's outbreak's death toll to 491.",
       "publishedOn": "2026-11-14",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 94
     },
     {
-      "slug": "mexican-government-introduces-penalties-fines",
-      "url": "https://www.elfinanciero.com.mx/nacional/2026/11/14/publican-la-ley-antimemes-en-el-dof-estas-son-las-multas-y-penas-de-carcel/",
-      "title": "The Mexican government introduces penalties and fines for the fraudulent commercial use of government logos, official documents, and institutional identities to deceive the public.",
-      "summary": "The Mexican government introduces penalties and fines for the fraudulent commercial use of government logos, official documents, and institutional identities to deceive the public. Although the government stated that the reform targeted fraud and impersonation rather than satire, critics warned that its broad wording c",
+      "slug": "sudan-battle-deaths",
+      "url": "https://sudantribune.com/article/321241",
+      "title": "Sudan conflict",
+      "summary": "Ahmed Abdallah Bishr, the general chief of staff for the Gathering of Sudan Liberation Forces (GSLF), dies from wounds suffered a month ago during an assassination attack by drone strike against his home in Nyala, South Darfur, Sudan.",
       "publishedOn": "2026-11-14",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 84
     },
     {
-      "slug": "guatemalan-army-deploys-battalion-departments",
+      "slug": "chita-explosion",
+      "url": "https://apnews.com/article/colombia-mine-explosion-chita-bodies-77de9fe1831a8c03696e617149bb92d9",
+      "title": "Chita Explosion",
+      "summary": "Four workers are killed after a methane gas explosion at a mine in Chita, Boyacá Department, Colombia.",
+      "publishedOn": "2026-11-14",
+      "create": true,
+      "headline": true,
+      "priority": 83
+    },
+    {
+      "slug": "guatemalan-army-deaths",
       "url": "https://www.prensalibre.com/guatemala/justicia/ejercito-moviliza-hasta-600-soldados-tras-siete-asesinatos-en-zacapa-e-izabal-que-revelan-las-investigaciones-breaking/",
-      "title": "The Guatemalan Army deploys a battalion to the departments of Zacapa, Izabal, and Chiquimula following an attack in the Zacapa Department the previous day that killed five people.",
+      "title": "Guatemalan Army Deaths",
       "summary": "The Guatemalan Army deploys a battalion to the departments of Zacapa, Izabal, and Chiquimula following an attack in the Zacapa Department the previous day that killed five people.",
       "publishedOn": "2026-11-14",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 83
     },
     {
-      "slug": "arson-attack-home-journalist-rolando",
+      "slug": "iranian-airstrike",
+      "url": "https://www.thenationalnews.com/news/gulf/2026/11/15/bahrain-issues-first-nationwide-alert-in-months-as-iran-claims-attack-on-base-hosting-us-helicopters/",
+      "title": "Iranian Airstrike",
+      "summary": "The Iranian military attacks an American military facility in Bahrain with drones and missiles in one of the largest attacks on the country in months.",
+      "publishedOn": "2026-11-14",
+      "create": true,
+      "headline": true,
+      "priority": 82
+    },
+    {
+      "slug": "garz-deaths",
+      "url": "https://apnews.com/article/colombia-bus-crash-caqueta-driver-sleep-083df4d921603bc7566ce9299174b20d",
+      "title": "Garz Deaths report",
+      "summary": "A bus overturns on the Garzón–Neiva highway in Colombia, killing six people and wounding eleven more.",
+      "publishedOn": "2026-11-14",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "mexican-deaths",
+      "url": "https://www.elfinanciero.com.mx/nacional/2026/11/14/publican-la-ley-antimemes-en-el-dof-estas-son-las-multas-y-penas-de-carcel/",
+      "title": "Mexican Deaths",
+      "summary": "The Mexican government introduces penalties and fines for the fraudulent commercial use of government logos, official documents, and institutional identities to deceive the public. Although the government stated that the reform targeted fraud and impersonation rather than satire, critics warned that its broad wording c",
+      "publishedOn": "2026-11-14",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "rolando-rodr-deaths",
       "url": "https://oem.com.mx/elsoldemexico/mundo/lanzan-explosivo-contra-la-casa-de-rolando-rodriguez-periodista-de-la-prensa-panama-33130441",
-      "title": "An arson attack on the home of journalist Rolando Rodríguez, associate deputy editor of the Panamanian newspaper La Prensa, burns two cars and the entrance of the house.",
+      "title": "Rolando Rodr Deaths",
       "summary": "An arson attack on the home of journalist Rolando Rodríguez, associate deputy editor of the Panamanian newspaper La Prensa, burns two cars and the entrance of the house.",
       "publishedOn": "2026-11-14",
-      "create": true
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

@@ -2,20 +2,24 @@
   "date": "2026-11-09",
   "articles": [
     {
-      "slug": "year-responsible-drive-mass-shooting",
+      "slug": "main-square-deaths",
       "url": "https://www.aljazeera.com/news/2026/11/9/poland-mass-shooting-assailant-dies-in-hospital-police-say",
-      "title": "The 24-year-old man responsible for the drive-by mass shooting at the Main Square in Kraków, Poland, two days ago, which killed six people and injured 16 others, dies at a hospital",
+      "title": "Main Square Deaths",
       "summary": "The 24-year-old man responsible for the drive-by mass shooting at the Main Square in Kraków, Poland, two days ago, which killed six people and injured 16 others, dies at a hospital after being seriously wounded in a shootout with police.",
       "publishedOn": "2026-11-09",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 85
     },
     {
-      "slug": "seventeen-people-killed-twelve-others",
+      "slug": "alia-explosion",
       "url": "https://www.bbc.com/news/articles/cq2d6d5z9y5jo",
-      "title": "Seventeen people are killed and twelve others are injured in an explosion at a factory in Aliağa, Turkey.",
+      "title": "Alia Explosion",
       "summary": "Seventeen people are killed and twelve others are injured in an explosion at a factory in Aliağa, Turkey.",
       "publishedOn": "2026-11-09",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 83
     }
   ]
 }

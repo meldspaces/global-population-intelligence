@@ -2,68 +2,64 @@
   "date": "2026-11-19",
   "articles": [
     {
-      "slug": "israeli-force-strikes-hezbollah-underground",
-      "url": "https://www.timesofisrael.com/air-force-bombs-entrances-to-underground-hezbollah-missile-site-in-east-lebanon-idf/",
-      "title": "The Israeli Air Force strikes a Hezbollah underground facility in Lebanon's Bekaa valley.",
-      "summary": "The Israeli Air Force strikes a Hezbollah underground facility in Lebanon's Bekaa valley.",
-      "publishedOn": "2026-11-19",
-      "create": true
-    },
-    {
-      "slug": "yemeni-government-military-says-killed",
+      "slug": "yemen-battle-deaths",
       "url": "https://aje.news/r003u9?update=5168467",
-      "title": "The Yemeni government's military says it has killed or injured 144 Houthi fighters during recent operations in the Taiz, Marib, and Al-Jawf governorates, and to have repelled an at",
+      "title": "Yemen airstrikes",
       "summary": "The Yemeni government's military says it has killed or injured 144 Houthi fighters during recent operations in the Taiz, Marib, and Al-Jawf governorates, and to have repelled an attack in the Tur Al Bahah area.",
       "publishedOn": "2026-11-19",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 92
     },
     {
-      "slug": "houthis-saudi-coalition-airstrikes-killed",
-      "url": "https://aje.news/r003u9?update=5168933",
-      "title": "The Houthis say that Saudi-led coalition airstrikes have killed 10 people in Sanaa, Yemen, over the past two days.",
-      "summary": "The Houthis say that Saudi-led coalition airstrikes have killed 10 people in Sanaa, Yemen, over the past two days.",
-      "publishedOn": "2026-11-19",
-      "create": true
-    },
-    {
-      "slug": "gaza-health-ministry-reports-people",
+      "slug": "palestine-battle-deaths",
       "url": "https://aje.news/r003u9?update=5168071",
-      "title": "Gaza's health ministry reports that two people have been killed by recent Israeli attacks and two others died from their wounds over the past day.",
+      "title": "Gaza and Palestinian casualties",
       "summary": "Gaza's health ministry reports that two people have been killed by recent Israeli attacks and two others died from their wounds over the past day.",
       "publishedOn": "2026-11-19",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 87
     },
     {
-      "slug": "bangladesh-banned-awami-league-members",
-      "url": "https://www.bssnews.net/district/447791",
-      "title": "In Bangladesh, banned Awami League members loot and burn properties in Gopalganj District, including BNP MP Md. Selimuzzaman Mollah's ancestral home, a police station, and a Gramee",
-      "summary": "In Bangladesh, banned Awami League members loot and burn properties in Gopalganj District, including BNP MP Md. Selimuzzaman Mollah's ancestral home, a police station, and a Grameen Bank branch, and vandalise BNP and Jamaat-e-Islami properties. Separately, attackers burn the homes of former politicians Rahim Ullah in F",
-      "publishedOn": "2026-11-19",
-      "create": true
-    },
-    {
-      "slug": "border-guard-bangladesh-deploys-platoons",
-      "url": "https://www.theguardian.com/world/2026/nov/19/bangladesh-violent-protest-sheikh-hasina-planned-return",
-      "title": "Border Guard Bangladesh deploys 97 platoons across seven districts, with five more on standby, amid ongoing political violence and labour unrest.",
-      "summary": "Border Guard Bangladesh deploys 97 platoons across seven districts, with five more on standby, amid ongoing political violence and labour unrest.",
-      "publishedOn": "2026-11-19",
-      "create": true
-    },
-    {
-      "slug": "eighteen-people-killed-landmine-explosion",
+      "slug": "sudan-battle-deaths",
       "url": "https://www.radiotamazuj.org/en/news/article/landmine-kills-18-family-members-in-west-kordofan",
-      "title": "Eighteen people are killed in a landmine explosion in En Nuhud District, West Kordofan, Sudan.",
+      "title": "Sudan conflict",
       "summary": "Eighteen people are killed in a landmine explosion in En Nuhud District, West Kordofan, Sudan.",
       "publishedOn": "2026-11-19",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 87
     },
     {
-      "slug": "joint-organisations-data-initiative-reports",
-      "url": "https://aje.news/r003u9?update=5168385",
-      "title": "The Joint Organisations Data Initiative reports that Saudi Arabia's oil exports rose in September to their highest level since the outbreak of the war in February, despite Houthi a",
-      "summary": "The Joint Organisations Data Initiative reports that Saudi Arabia's oil exports rose in September to their highest level since the outbreak of the war in February, despite Houthi attacks on Red Sea ports and infrastructure.",
+      "slug": "bangladesh-political-clashes",
+      "url": "https://www.bssnews.net/district/447791",
+      "title": "Bangladesh political clashes",
+      "summary": "In Bangladesh, banned Awami League members loot and burn properties in Gopalganj District, including BNP MP Md. Selimuzzaman Mollah's ancestral home, a police station, and a Grameen Bank branch, and vandalise BNP and Jamaat-e-Islami properties. Separately, attackers burn the homes of former politicians Rahim Ullah in F",
       "publishedOn": "2026-11-19",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "border-guard-bangladesh-deaths",
+      "url": "https://www.theguardian.com/world/2026/nov/19/bangladesh-violent-protest-sheikh-hasina-planned-return",
+      "title": "Border Guard Bangladesh Deaths",
+      "summary": "Border Guard Bangladesh deploys 97 platoons across seven districts, with five more on standby, amid ongoing political violence and labour unrest.",
+      "publishedOn": "2026-11-19",
+      "create": true,
+      "headline": true,
+      "priority": 80
+    },
+    {
+      "slug": "israeli-air-deaths",
+      "url": "https://www.timesofisrael.com/air-force-bombs-entrances-to-underground-hezbollah-missile-site-in-east-lebanon-idf/",
+      "title": "Israeli Air Deaths",
+      "summary": "The Israeli Air Force strikes a Hezbollah underground facility in Lebanon's Bekaa valley.",
+      "publishedOn": "2026-11-19",
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

@@ -2,68 +2,84 @@
   "date": "2026-11-07",
   "articles": [
     {
-      "slug": "people-killed-more-injured-drive",
-      "url": "https://www.reuters.com/world/europe/two-kiled-least-10-injured-shooting-polish-city-krakow-tvn24-reports-2026-11-07/",
-      "title": "Six people are killed and 15 more injured in a drive-by mass shooting in the center of Kraków, Poland. The perpetrator, who also killed his parents and his sister at their home in ",
-      "summary": "Six people are killed and 15 more injured in a drive-by mass shooting in the center of Kraków, Poland. The perpetrator, who also killed his parents and his sister at their home in Ostrowiec Świętokrzyski, is wounded by police and arrested.",
-      "publishedOn": "2026-11-07",
-      "create": true
-    },
-    {
-      "slug": "saudi-airstrikes-homes-near-sanaa",
+      "slug": "yemen-battle-deaths",
       "url": "https://apnews.com/article/yemen-houthi-saudi-attacks-1b5aef5b86be2e96e1cd8a18165afaf6",
-      "title": "Saudi airstrikes hit homes near Sanaa, Yemen, killing at least 27 people and wounding 36 others.",
+      "title": "Yemen airstrikes",
       "summary": "Saudi airstrikes hit homes near Sanaa, Yemen, killing at least 27 people and wounding 36 others.",
       "publishedOn": "2026-11-07",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 86
     },
     {
-      "slug": "drone-strike-unknown-origin-launched",
-      "url": "https://apnews.com/article/colombia-drone-attack-military-base-7eb8bd82e98900f790b6d4e35eb702ec",
-      "title": "A drone strike of unknown origin is launched against a military base in Santa Rosa del Sur, Bolívar Department, Colombia, killing three soldiers and wounding 16 more.",
-      "summary": "A drone strike of unknown origin is launched against a military base in Santa Rosa del Sur, Bolívar Department, Colombia, killing three soldiers and wounding 16 more.",
-      "publishedOn": "2026-11-07",
-      "create": true
-    },
-    {
-      "slug": "family-twelve-killed-arson-attack",
-      "url": "https://www.nigeriainfo.fm/news/homepageabuja/bandits-kill-12-family-members-in-zamfara-abduct-residents/",
-      "title": "A family of twelve are killed in an arson attack during a bandit raid in Maradun, Zamfara State, Nigeria. Seven others are kidnapped.",
-      "summary": "A family of twelve are killed in an arson attack during a bandit raid in Maradun, Zamfara State, Nigeria. Seven others are kidnapped.",
-      "publishedOn": "2026-11-07",
-      "create": true
-    },
-    {
-      "slug": "least-people-injured-jamalganj-sunamganj",
+      "slug": "bangladesh-political-clashes",
       "url": "https://www.tbsnews.net/bangladesh/12-injured-bnp-factions-clash-over-7-november-programmes-sunamganj-1595606",
-      "title": "At least 12 people are injured in Jamalganj, Sunamganj, Bangladesh, during a clash between two factions of the Bangladesh Nationalist Party at a National Revolution and Solidarity ",
+      "title": "Bangladesh political clashes",
       "summary": "At least 12 people are injured in Jamalganj, Sunamganj, Bangladesh, during a clash between two factions of the Bangladesh Nationalist Party at a National Revolution and Solidarity Day program.",
       "publishedOn": "2026-11-07",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 84
     },
     {
-      "slug": "twenty-people-killed-person-rescued",
-      "url": "https://english.news.cn/20261108/b421ddd6df0c45a7aff62b629f9a3581/c.html",
-      "title": "Twenty-one people are killed and one person has been rescued after a migrant boat sinks off the coast of Kebemer, Louga region, Senegal.",
-      "summary": "Twenty-one people are killed and one person has been rescued after a migrant boat sinks off the coast of Kebemer, Louga region, Senegal.",
+      "slug": "krak-deaths",
+      "url": "https://www.reuters.com/world/europe/two-kiled-least-10-injured-shooting-polish-city-krakow-tvn24-reports-2026-11-07/",
+      "title": "Krak Deaths report",
+      "summary": "Six people are killed and 15 more injured in a drive-by mass shooting in the center of Kraków, Poland. The perpetrator, who also killed his parents and his sister at their home in Ostrowiec Świętokrzyski, is wounded by police and arrested.",
       "publishedOn": "2026-11-07",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 84
     },
     {
-      "slug": "least-people-mostly-passengers-killed",
+      "slug": "atalaya-deaths",
       "url": "https://thesun.my/news/12-killed-13-injured-in-three-vehicle-collision-in-chile/",
-      "title": "At least 12 people, mostly bus passengers, are killed and 13 others are injured in a multiple-vehicle collision near Atalaya, Valparaíso Region, Chile.",
+      "title": "Atalaya Deaths",
       "summary": "At least 12 people, mostly bus passengers, are killed and 13 others are injured in a multiple-vehicle collision near Atalaya, Valparaíso Region, Chile.",
       "publishedOn": "2026-11-07",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 84
     },
     {
-      "slug": "nine-people-killed-five-others",
+      "slug": "kebemer-deaths",
+      "url": "https://english.news.cn/20261108/b421ddd6df0c45a7aff62b629f9a3581/c.html",
+      "title": "Kebemer Deaths",
+      "summary": "Twenty-one people are killed and one person has been rescued after a migrant boat sinks off the coast of Kebemer, Louga region, Senegal.",
+      "publishedOn": "2026-11-07",
+      "create": true,
+      "headline": true,
+      "priority": 83
+    },
+    {
+      "slug": "maradun-deaths",
+      "url": "https://www.nigeriainfo.fm/news/homepageabuja/bandits-kill-12-family-members-in-zamfara-abduct-residents/",
+      "title": "Maradun Deaths",
+      "summary": "A family of twelve are killed in an arson attack during a bandit raid in Maradun, Zamfara State, Nigeria. Seven others are kidnapped.",
+      "publishedOn": "2026-11-07",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "van-province-deaths",
       "url": "https://www.dailysabah.com/turkiye/9-killed-5-injured-in-truck-minibus-collision-in-eastern-turkiye/news",
-      "title": "Nine people are killed and five others are injured when a truck collides with a minibus in Özalp, Van Province, Turkey.",
+      "title": "Van Province Deaths",
       "summary": "Nine people are killed and five others are injured when a truck collides with a minibus in Özalp, Van Province, Turkey.",
       "publishedOn": "2026-11-07",
-      "create": true
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "santa-rosa-deaths",
+      "url": "https://apnews.com/article/colombia-drone-attack-military-base-7eb8bd82e98900f790b6d4e35eb702ec",
+      "title": "Santa Rosa Deaths",
+      "summary": "A drone strike of unknown origin is launched against a military base in Santa Rosa del Sur, Bolívar Department, Colombia, killing three soldiers and wounding 16 more.",
+      "publishedOn": "2026-11-07",
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

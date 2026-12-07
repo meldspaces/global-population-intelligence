@@ -2,68 +2,64 @@
   "date": "2026-11-18",
   "articles": [
     {
-      "slug": "bangladesh-nationalist-party-members-killed",
+      "slug": "bangladesh-political-clashes",
       "url": "https://www.daily-sun.com/bangladesh/909934/two-killed-in-attack-on-bnp-procession-in-narail",
-      "title": "Two Bangladesh Nationalist Party members are killed when suspected members of the banned Awami League attack a motorcycle procession in Narail District, Bangladesh.",
+      "title": "Bangladesh political clashes",
       "summary": "Two Bangladesh Nationalist Party members are killed when suspected members of the banned Awami League attack a motorcycle procession in Narail District, Bangladesh.",
       "publishedOn": "2026-11-18",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 87
     },
     {
-      "slug": "crowd-chatra-members-storms-sets",
-      "url": "https://viewsbangladesh.com/shamim-osmans-house-set-on-fire-in-narayanganj/",
-      "title": "A crowd led by Chatra Dal members storms and sets fire to the residence of former Awami League Member of Parliament Shamim Osman in Narayanganj District, while unidentified attacke",
-      "summary": "A crowd led by Chatra Dal members storms and sets fire to the residence of former Awami League Member of Parliament Shamim Osman in Narayanganj District, while unidentified attackers loot and set fire to two houses belonging to former Minister of Fisheries and Livestock SM Rezaul Karim in Pirojpur District. Separately,",
-      "publishedOn": "2026-11-18",
-      "create": true
-    },
-    {
-      "slug": "gopalganj-district-armed-members-banned",
-      "url": "https://www.dhakatribune.com/bangladesh/nation/425065/another-gopalganj-mp%E2%80%99s-home-torched-patients-flee",
-      "title": "In Gopalganj District, armed members of the banned Awami League, Chhatra League, and Jubo League detonate crude bombs and set fire to a private clinic owned by BNP Member of Parlia",
-      "summary": "In Gopalganj District, armed members of the banned Awami League, Chhatra League, and Jubo League detonate crude bombs and set fire to a private clinic owned by BNP Member of Parliament K M Babar of Gopalganj-2, forcing patients to evacuate. Attackers also burn at least five BNP offices across Muksudpur and Kashiani and",
-      "publishedOn": "2026-11-18",
-      "create": true
-    },
-    {
-      "slug": "israeli-army-launches-first-operation",
-      "url": "https://www.bbc.com/news/articles/cw8r7510degno",
-      "title": "The Israeli army launches its first operation in central Gaza Strip amid the displacement of families from the area, for the first time since the ceasefire agreement signed in Octo",
-      "summary": "The Israeli army launches its first operation in central Gaza Strip amid the displacement of families from the area, for the first time since the ceasefire agreement signed in October 2025 came into effect.",
-      "publishedOn": "2026-11-18",
-      "create": true
-    },
-    {
-      "slug": "lashkar-taiba-commander-mohammed-lateef",
-      "url": "https://apnews.com/article/kashmir-india-pakistan-fighting-militant-4c8bb73e494d85b769d85a8c98ea1baf",
-      "title": "A Lashkar e Taiba commander Mohammed Lateef Bhat is killed by the Indian Armed Forces at a mosque in Kulgam district, Indian-administered Jammu and Kashmir, after escaping a shooto",
-      "summary": "A Lashkar e Taiba commander Mohammed Lateef Bhat is killed by the Indian Armed Forces at a mosque in Kulgam district, Indian-administered Jammu and Kashmir, after escaping a shootout with troops two days earlier in a neighboring village, where his associate Umar Nisar Dar was killed.",
-      "publishedOn": "2026-11-18",
-      "create": true
-    },
-    {
-      "slug": "operation-against-cartel-jalisco-nueva",
+      "slug": "mexico-security-operations",
       "url": "https://www.nmas.com.mx/jalisco/seguridad/foro-tv-video-operativo-en-zapopan-deja-3-presuntos-delincuentes-muertos-y-3-detenidos-entre-ellos-el-topo/",
-      "title": "An operation against cartel de Jalisco Nueva Generacion cells in Zapopan, Jalisco left three gunmen killed and three arrested, including a ringleader. Authorities concluded the ope",
+      "title": "Mexico security operations",
       "summary": "An operation against cartel de Jalisco Nueva Generacion cells in Zapopan, Jalisco left three gunmen killed and three arrested, including a ringleader. Authorities concluded the operation after seven hours of gunfight.",
       "publishedOn": "2026-11-18",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 87
     },
     {
-      "slug": "least-people-killed-during-separate",
-      "url": "https://www.reuters.com/world/americas/least-12-dead-organized-crime-attacks-honduras-police-spokesman-says-2026-11-18/",
-      "title": "At least 12 people are killed during separate attacks in the department of Yorito, Honduras, which the police attribute to organized crime groups.",
-      "summary": "At least 12 people are killed during separate attacks in the department of Yorito, Honduras, which the police attribute to organized crime groups.",
-      "publishedOn": "2026-11-18",
-      "create": true
-    },
-    {
-      "slug": "kafrul-dhaka-police-fire-around",
+      "slug": "bangladesh-garment-protests",
       "url": "https://www.tbsnews.net/bangladesh/police-garment-workers-clash-kafrul-over-alleged-harassment-female-workers-1606131",
-      "title": "In Kafrul, Dhaka, police fire around ten stun grenades against demonstrating garment workers following clashes with Bangladesh Nationalist Party activists who allegedly harassed fe",
+      "title": "Bangladesh garment wage protests",
       "summary": "In Kafrul, Dhaka, police fire around ten stun grenades against demonstrating garment workers following clashes with Bangladesh Nationalist Party activists who allegedly harassed female factory employees, causing workers to stage demonstrations and halt production at several nearby garment factories.",
       "publishedOn": "2026-11-18",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://www.bbc.com/news/articles/cw8r7510degno",
+      "title": "Gaza and Palestinian casualties",
+      "summary": "The Israeli army launches its first operation in central Gaza Strip amid the displacement of families from the area, for the first time since the ceasefire agreement signed in October 2025 came into effect.",
+      "publishedOn": "2026-11-18",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "yorito-deaths",
+      "url": "https://www.reuters.com/world/americas/least-12-dead-organized-crime-attacks-honduras-police-spokesman-says-2026-11-18/",
+      "title": "Yorito Deaths",
+      "summary": "At least 12 people are killed during separate attacks in the department of Yorito, Honduras, which the police attribute to organized crime groups.",
+      "publishedOn": "2026-11-18",
+      "create": true,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "lashkar-deaths",
+      "url": "https://apnews.com/article/kashmir-india-pakistan-fighting-militant-4c8bb73e494d85b769d85a8c98ea1baf",
+      "title": "Lashkar Deaths",
+      "summary": "A Lashkar e Taiba commander Mohammed Lateef Bhat is killed by the Indian Armed Forces at a mosque in Kulgam district, Indian-administered Jammu and Kashmir, after escaping a shootout with troops two days earlier in a neighboring village, where his associate Umar Nisar Dar was killed.",
+      "publishedOn": "2026-11-18",
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

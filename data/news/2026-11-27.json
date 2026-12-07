@@ -2,44 +2,54 @@
   "date": "2026-11-27",
   "articles": [
     {
-      "slug": "bangladesh-clash",
-      "url": "https://www.thedailystar.net/news/crime-justice/news/20-injured-fresh-clash-over-local-dominance-brick-kiln-business-narayanganj-4334601",
-      "title": "At least 20 people are injured, several with spear wounds, in an armed clash between the Bangladesh Nationalist Party and the Awami League over local dominance and control of brick",
-      "summary": "At least 20 people are injured, several with spear wounds, in an armed clash between the Bangladesh Nationalist Party and the Awami League over local dominance and control of brick kilns in Fatullah, Narayanganj District, Bangladesh, with police firing rubber bullets and tear gas to disperse them.",
-      "publishedOn": "2026-11-27",
-      "create": false
-    },
-    {
-      "slug": "sinaloa-shooting",
-      "url": "https://www.jornada.com.mx/noticia/2026/11/27/estados/enfrentamiento-en-mazatlan-sinaloa-dejo-a-cuatro-presuntos-sicarios-muertos",
-      "title": "Four gunmen are killed in a gunfight against authorities in Mazatlán, Sinaloa, Mexico.",
-      "summary": "Four gunmen are killed in a gunfight against authorities in Mazatlán, Sinaloa, Mexico.",
-      "publishedOn": "2026-11-27",
-      "create": false
-    },
-    {
       "slug": "bogor-mine-flood",
       "url": "https://www.afp.com/en/indonesia-calls-search-missing-miners",
-      "title": "Indonesia's National Search and Rescue Agency terminates the search for 14 missing miners after flooding at an unauthorized gold mine in Bogor Regency, West Java, killed 13 people,",
+      "title": "Bogor mine flood",
       "summary": "Indonesia's National Search and Rescue Agency terminates the search for 14 missing miners after flooding at an unauthorized gold mine in Bogor Regency, West Java, killed 13 people, citing risks of landslides and mine shaft collapses.",
       "publishedOn": "2026-11-27",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 91
     },
     {
-      "slug": "death-toll-collapse-under-construction",
+      "slug": "mexico-security-operations",
+      "url": "https://www.jornada.com.mx/noticia/2026/11/27/estados/enfrentamiento-en-mazatlan-sinaloa-dejo-a-cuatro-presuntos-sicarios-muertos",
+      "title": "Mexico security operations",
+      "summary": "Four gunmen are killed in a gunfight against authorities in Mazatlán, Sinaloa, Mexico.",
+      "publishedOn": "2026-11-27",
+      "create": false,
+      "headline": true,
+      "priority": 87
+    },
+    {
+      "slug": "bangladesh-political-clashes",
+      "url": "https://www.thedailystar.net/news/crime-justice/news/20-injured-fresh-clash-over-local-dominance-brick-kiln-business-narayanganj-4334601",
+      "title": "Bangladesh political clashes",
+      "summary": "At least 20 people are injured, several with spear wounds, in an armed clash between the Bangladesh Nationalist Party and the Awami League over local dominance and control of brick kilns in Fatullah, Narayanganj District, Bangladesh, with police firing rubber bullets and tear gas to disperse them.",
+      "publishedOn": "2026-11-27",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "karachi-deaths",
       "url": "https://apnews.com/article/pakistan-building-collapse-karachi-933e70b96f643eff9964b1001d6643e4",
-      "title": "The death toll from the collapse of an under-construction building in Karachi, Sindh, Pakistan, increases to eight, with at least ten others still missing.",
+      "title": "Karachi Deaths",
       "summary": "The death toll from the collapse of an under-construction building in Karachi, Sindh, Pakistan, increases to eight, with at least ten others still missing.",
       "publishedOn": "2026-11-27",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 83
     },
     {
-      "slug": "former-paraguayan-economic-minister-carlos",
+      "slug": "former-paraguayan-deaths",
       "url": "https://www.arabnews.com/world/paraguay-ex-minister-arrested-in-latest-bank-failure-fallout-3014318",
-      "title": "Former Paraguayan economic minister Carlos Fernández Valdovinos surrenders to police after an arrest warrant was issued alleging bribery, money laundering, and other offences linke",
+      "title": "Former Paraguayan Deaths",
       "summary": "Former Paraguayan economic minister Carlos Fernández Valdovinos surrenders to police after an arrest warrant was issued alleging bribery, money laundering, and other offences linked to the collapse of Ueno Bank.",
       "publishedOn": "2026-11-27",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 80
     }
   ]
 }

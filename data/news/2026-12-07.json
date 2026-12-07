@@ -2,36 +2,26 @@
   "date": "2026-12-07",
   "articles": [
     {
-      "slug": "aging-world-dependency",
-      "url": "https://www.magzter.com/stories/news/Time/THE-SILVER-LININGS-OF-AN-AGING-WORLD",
-      "title": "Aging world dependency",
-      "summary": "Aging world dependency",
+      "slug": "assam-delimitation-population",
+      "url": "https://www.thehindu.com/news/national/assam/assam-assembly-ratifies-delimitation-bills/article71786207.ece",
+      "title": "Assam delimitation debate",
+      "summary": "The Hindu reported that Assam's chief minister said population should not be the only criterion for delimitation.",
       "publishedOn": "2026-12-07",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 90,
+      "kind": "article"
     },
     {
-      "slug": "us-population-shrink-update",
-      "url": "https://www.brookings.edu/articles/macroeconomic-implications-of-immigration-flows-2025-2028-december-2026-update/",
-      "title": "Us population shrink update",
-      "summary": "Us population shrink update",
-      "publishedOn": "2026-12-07",
-      "create": false
-    },
-    {
-      "slug": "moldova-population-shrink",
-      "url": "https://www.birthrate.io/population",
-      "title": "Moldova population shrink",
-      "summary": "Moldova population shrink",
-      "publishedOn": "2026-12-07",
-      "create": false
-    },
-    {
-      "slug": "china-old-age-dependency",
-      "url": "https://www.magzter.com/stories/news/Time/THE-SILVER-LININGS-OF-AN-AGING-WORLD",
-      "title": "China old age dependency",
-      "summary": "China old age dependency",
-      "publishedOn": "2026-12-07",
-      "create": false
+      "slug": "greece-irregular-migrants",
+      "url": "https://www.dw.com/en/crete-protests-as-more-and-more-refugees-arrive-from-libya/a-80144661",
+      "title": "Greece migrant arrivals",
+      "summary": "Deutsche Welle reported UNHCR's count of 45,044 arrivals in Greece by 29 November 2026, most of them by sea to Crete.",
+      "publishedOn": "2026-12-04",
+      "create": false,
+      "headline": true,
+      "priority": 88,
+      "kind": "article"
     },
     {
       "slug": "fertility-treatment-limits",
@@ -39,7 +29,49 @@
       "title": "Fertility treatment limits",
       "summary": "Fertility treatment limits",
       "publishedOn": "2026-12-07",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 82
+    },
+    {
+      "slug": "moldova-population-shrink",
+      "url": "https://www.birthrate.io/population",
+      "title": "Moldova population shrink",
+      "summary": "Moldova population shrink",
+      "publishedOn": "2026-12-07",
+      "create": false,
+      "headline": true,
+      "priority": 82
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://www.brookings.edu/articles/macroeconomic-implications-of-immigration-flows-2025-2028-december-2026-update/",
+      "title": "Us population shrink update",
+      "summary": "Us population shrink update",
+      "publishedOn": "2026-12-07",
+      "create": false,
+      "headline": true,
+      "priority": 82
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://www.magzter.com/stories/news/Time/THE-SILVER-LININGS-OF-AN-AGING-WORLD",
+      "title": "Aging world dependency",
+      "summary": "Aging world dependency",
+      "publishedOn": "2026-12-07",
+      "create": false,
+      "headline": true,
+      "priority": 80
+    },
+    {
+      "slug": "china-old-age-dependency",
+      "url": "https://www.magzter.com/stories/news/Time/THE-SILVER-LININGS-OF-AN-AGING-WORLD",
+      "title": "China old age dependency",
+      "summary": "China old age dependency",
+      "publishedOn": "2026-12-07",
+      "create": false,
+      "headline": true,
+      "priority": 80
     }
   ]
 }

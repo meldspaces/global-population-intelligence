@@ -2,60 +2,74 @@
   "date": "2026-11-08",
   "articles": [
     {
-      "slug": "least-five-people-killed-including",
+      "slug": "palestine-battle-deaths",
       "url": "https://www.aljazeera.com/news/2026/11/8/floods-in-gaza-leave-tens-of-thousands-without-shelter",
-      "title": "At least five people are killed, including four children, and several injured people are rescued after heavy rain and flooding caused a sandbank to collapse in Deir el-Balah, Gaza.",
+      "title": "Gaza and Palestinian casualties",
       "summary": "At least five people are killed, including four children, and several injured people are rescued after heavy rain and flooding caused a sandbank to collapse in Deir el-Balah, Gaza.",
       "publishedOn": "2026-11-08",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 89
     },
     {
-      "slug": "several-floors-aramco-tower-skyscraper",
+      "slug": "yemen-battle-deaths",
       "url": "https://www.aljazeera.com/news/2026/11/8/saudi-arabia-intercepts-houthi-missiles-targeting-riyadh-eastern-province",
-      "title": "Several floors of Aramco Tower, a skyscraper owned by Saudi Aramco located in Riyadh, Saudi Arabia, are damaged after a Houthi ballistic missile is intercepted over the city by Sau",
+      "title": "Yemen airstrikes",
       "summary": "Several floors of Aramco Tower, a skyscraper owned by Saudi Aramco located in Riyadh, Saudi Arabia, are damaged after a Houthi ballistic missile is intercepted over the city by Saudi air defense systems. No casualties or injuries are reported.",
       "publishedOn": "2026-11-08",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 86
     },
     {
-      "slug": "production-temporarily-suspended-khor-field",
-      "url": "https://www.reuters.com/business/energy/production-suspended-iraqs-khor-mor-gas-field-after-drone-attack-sources-say-2026-11-08/",
-      "title": "Production is temporarily suspended at the Khor Mor gas field in Iraqi Kurdistan after a liquefied petroleum gas storage tank at the site is hit by a drone. No group claims respons",
-      "summary": "Production is temporarily suspended at the Khor Mor gas field in Iraqi Kurdistan after a liquefied petroleum gas storage tank at the site is hit by a drone. No group claims responsibility for the attack.",
-      "publishedOn": "2026-11-08",
-      "create": true
-    },
-    {
-      "slug": "mexican-navy-personnel-working-intelligence",
-      "url": "https://www.aljazeera.com/news/2026/11/9/mexico-arrests-major-leader-of-jalisco-cartel",
-      "title": "Mexican Navy personnel, working with intelligence from the National Intelligence Center and the United States Drug Enforcement Administration, arrest Rafael \u00c1lvarez Ayala, the alle",
-      "summary": "Mexican Navy personnel, working with intelligence from the National Intelligence Center and the United States Drug Enforcement Administration, arrest Rafael \u00c1lvarez Ayala, the alleged leader of the Jalisco New Generation Cartel cell \\\"Los Rs\\\", in Zapopan, Jalisco, Mexico. He is wounded in a shootout during the operati",
-      "publishedOn": "2026-11-08",
-      "create": true
-    },
-    {
-      "slug": "least-people-injured-araihazar-narayanganj",
+      "slug": "bangladesh-political-clashes",
       "url": "https://www.prothomalo.com/bangladesh/district/ihc0h3av1v",
-      "title": "At least 10 people are injured in Araihazar, Narayanganj, Bangladesh, during a clash between two factions of the Bangladesh Nationalist Party at a National Revolution and Solidarit",
+      "title": "Bangladesh political clashes",
       "summary": "At least 10 people are injured in Araihazar, Narayanganj, Bangladesh, during a clash between two factions of the Bangladesh Nationalist Party at a National Revolution and Solidarity Day program.",
       "publishedOn": "2026-11-08",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 84
     },
     {
-      "slug": "train-derails-near-ayyat-giza",
+      "slug": "mexico-security-operations",
+      "url": "https://www.aljazeera.com/news/2026/11/9/mexico-arrests-major-leader-of-jalisco-cartel",
+      "title": "Mexico security operations",
+      "summary": "Mexican Navy personnel, working with intelligence from the National Intelligence Center and the United States Drug Enforcement Administration, arrest Rafael Álvarez Ayala, the alleged leader of the Jalisco New Generation Cartel cell \\\"Los Rs\\\", in Zapopan, Jalisco, Mexico. He is wounded in a shootout during the operati",
+      "publishedOn": "2026-11-08",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "el-ayyat-crash",
       "url": "https://apnews.com/article/egypt-train-crash-giza-collision-cairo-injuries-4ad591268ce015d85ae302e22185b235",
-      "title": "A train derails near El Ayyat, Giza Governorate, Egypt, killing seven people and wounding 125 more.",
+      "title": "El Ayyat Crash",
       "summary": "A train derails near El Ayyat, Giza Governorate, Egypt, killing seven people and wounding 125 more.",
       "publishedOn": "2026-11-08",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 80
     },
     {
-      "slug": "super-puma-helicopter-crashes-south",
+      "slug": "production-deaths",
+      "url": "https://www.reuters.com/business/energy/production-suspended-iraqs-khor-mor-gas-field-after-drone-attack-sources-say-2026-11-08/",
+      "title": "Production Deaths",
+      "summary": "Production is temporarily suspended at the Khor Mor gas field in Iraqi Kurdistan after a liquefied petroleum gas storage tank at the site is hit by a drone. No group claims responsibility for the attack.",
+      "publishedOn": "2026-11-08",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "super-puma-crash",
       "url": "https://www.bbc.com/news/articles/cxnv0442ml6vo",
-      "title": "An Super Puma H-225 helicopter crashes in South Kalimantan during a forest firefighting mission, killing one person.",
+      "title": "Super Puma Crash",
       "summary": "An Super Puma H-225 helicopter crashes in South Kalimantan during a forest firefighting mission, killing one person.",
       "publishedOn": "2026-11-08",
-      "create": true
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

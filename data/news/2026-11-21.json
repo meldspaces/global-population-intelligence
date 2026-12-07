@@ -2,68 +2,84 @@
   "date": "2026-11-21",
   "articles": [
     {
-      "slug": "three-palestinians-killed-israeli-drone",
-      "url": "https://www.france24.com/en/live-news/20261121-gaza-civil-defence-says-israeli-fire-kills-four",
-      "title": "Three Palestinians are killed by an Israeli drone strike on a food-carrying vehicle in Gaza City, while another is killed by gunfire in Jabalia.",
-      "summary": "Three Palestinians are killed by an Israeli drone strike on a food-carrying vehicle in Gaza City, while another is killed by gunfire in Jabalia.",
-      "publishedOn": "2026-11-21",
-      "create": true
-    },
-    {
-      "slug": "bombing-against-farc-dissidents-camp",
-      "url": "https://cwmas.com.co/nacion/2026/11/21/operacion-ninfa-mapiripan-meta/",
-      "title": "A bombing against a FARC dissidents camp in a rural area of Mapiripán, Meta Department, kills five guerrilla fighters.",
-      "summary": "A bombing against a FARC dissidents camp in a rural area of Mapiripán, Meta Department, kills five guerrilla fighters.",
-      "publishedOn": "2026-11-21",
-      "create": true
-    },
-    {
-      "slug": "four-soldiers-gunmen-killed-shootout",
+      "slug": "mexico-security-operations",
       "url": "https://www.meganoticias.mx/cdmx/noticia/suman-20-muertos-por-enfrentamientos-en-guasave/791118",
-      "title": "Four soldiers and 16 gunmen are killed in a shootout amid a federal operation by the Mexican Army in Guasave, Sinaloa, leading to the arrest of a cartel leader.",
+      "title": "Mexico security operations",
       "summary": "Four soldiers and 16 gunmen are killed in a shootout amid a federal operation by the Mexican Army in Guasave, Sinaloa, leading to the arrest of a cartel leader.",
       "publishedOn": "2026-11-21",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 88
     },
     {
-      "slug": "clashes-between-bangladesh-nationalist-party",
-      "url": "https://unb.com.bd/category/Bangladesh/bnp-al-activists-clash-repeatedly-in-pabnas-bera-several-injured/200931",
-      "title": "Clashes between Bangladesh Nationalist Party supporters and banned Awami League activists in Bera Upazila, Pabna District, injure several people following an arson attack at the ab",
-      "summary": "Clashes between Bangladesh Nationalist Party supporters and banned Awami League activists in Bera Upazila, Pabna District, injure several people following an arson attack at the abandoned home of former Deputy Speaker Shamsul Hoque Tuku and retaliatory vandalism, with police firing rubber bullets and tear gas to disper",
-      "publishedOn": "2026-11-21",
-      "create": true
-    },
-    {
-      "slug": "between-five-eleven-people-including",
-      "url": "https://punchng.com/bandits-kill-niger-village-head-five-others/",
-      "title": "Between five and eleven people, including an infant, are killed, five others are injured and several others are abducted in a bandit attack in Borgu, Niger State, Nigeria.",
-      "summary": "Between five and eleven people, including an infant, are killed, five others are injured and several others are abducted in a bandit attack in Borgu, Niger State, Nigeria.",
-      "publishedOn": "2026-11-21",
-      "create": true
-    },
-    {
-      "slug": "between-fulani-herdsmen-killed-vigilante",
+      "slug": "fulani-deaths",
       "url": "https://www.riotimesonline.com/nigeria-niger-state-reprisals-fulani-killed-2026/",
-      "title": "Between 35 and 74 Fulani herdsmen are killed in a vigilante attack in two villages of Borgu in retaliation for the earlier bandit raid.",
+      "title": "Fulani Deaths",
       "summary": "Between 35 and 74 Fulani herdsmen are killed in a vigilante attack in two villages of Borgu in retaliation for the earlier bandit raid.",
       "publishedOn": "2026-11-21",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 88
     },
     {
-      "slug": "least-garment-factories-savar-ashulia",
+      "slug": "palestine-battle-deaths",
+      "url": "https://www.france24.com/en/live-news/20261121-gaza-civil-defence-says-israeli-fire-kills-four",
+      "title": "Gaza and Palestinian casualties",
+      "summary": "Three Palestinians are killed by an Israeli drone strike on a food-carrying vehicle in Gaza City, while another is killed by gunfire in Jabalia.",
+      "publishedOn": "2026-11-21",
+      "create": false,
+      "headline": true,
+      "priority": 87
+    },
+    {
+      "slug": "bangladesh-garment-protests",
       "url": "https://www.tbsnews.net/economy/rmg/labour-unrest-least-12-factories-declare-holiday-amid-work-abstention-savar-1609261",
-      "title": "At least 80 garment factories in Savar and Ashulia, Bangladesh, declare general holidays after workers stage sit-ins and work stoppages over minimum wage demands, while police anno",
+      "title": "Bangladesh garment wage protests",
       "summary": "At least 80 garment factories in Savar and Ashulia, Bangladesh, declare general holidays after workers stage sit-ins and work stoppages over minimum wage demands, while police announce that 96 people, including five labour leaders, have been arrested in connection with the 4 November clashes on the Dhaka–Aricha Highway",
       "publishedOn": "2026-11-21",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 84
     },
     {
-      "slug": "border-guard-bangladesh-deploys-platoons-2",
+      "slug": "bangladesh-political-clashes",
+      "url": "https://unb.com.bd/category/Bangladesh/bnp-al-activists-clash-repeatedly-in-pabnas-bera-several-injured/200931",
+      "title": "Bangladesh political clashes",
+      "summary": "Clashes between Bangladesh Nationalist Party supporters and banned Awami League activists in Bera Upazila, Pabna District, injure several people following an arson attack at the abandoned home of former Deputy Speaker Shamsul Hoque Tuku and retaliatory vandalism, with police firing rubber bullets and tear gas to disper",
+      "publishedOn": "2026-11-21",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "borgu-deaths",
+      "url": "https://punchng.com/bandits-kill-niger-village-head-five-others/",
+      "title": "Borgu Deaths",
+      "summary": "Between five and eleven people, including an infant, are killed, five others are injured and several others are abducted in a bandit attack in Borgu, Niger State, Nigeria.",
+      "publishedOn": "2026-11-21",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "border-guard-bangladesh-deaths-2",
       "url": "https://www.dhakatribune.com/bangladesh/425296/90-bgb-platoons-deployed-in-seven-districts",
-      "title": "Border Guard Bangladesh deploys 90 platoons across seven districts, with four more on standby, amid ongoing political violence and strike action.",
+      "title": "Border Guard Bangladesh Deaths 2",
       "summary": "Border Guard Bangladesh deploys 90 platoons across seven districts, with four more on standby, amid ongoing political violence and strike action.",
       "publishedOn": "2026-11-21",
-      "create": true
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "mapirip-deaths",
+      "url": "https://cwmas.com.co/nacion/2026/11/21/operacion-ninfa-mapiripan-meta/",
+      "title": "Mapirip Deaths",
+      "summary": "A bombing against a FARC dissidents camp in a rural area of Mapiripán, Meta Department, kills five guerrilla fighters.",
+      "publishedOn": "2026-11-21",
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

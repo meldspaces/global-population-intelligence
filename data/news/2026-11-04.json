@@ -2,52 +2,54 @@
   "date": "2026-11-04",
   "articles": [
     {
-      "slug": "over-people-injured-police-vehicles",
-      "url": "https://thefinancialexpress.com.bd/national/over-50-injured-as-garment-workers-clash-with-police-in-savar",
-      "title": "Over 50 people are injured and police vehicles are torched as garment workers clash with police in Savar.",
-      "summary": "Over 50 people are injured and police vehicles are torched as garment workers clash with police in Savar.",
-      "publishedOn": "2026-11-04",
-      "create": true
-    },
-    {
-      "slug": "women-killed-airstrike-sudan-army",
+      "slug": "sudan-battle-deaths",
       "url": "https://sudantribune.com/article/320888",
-      "title": "Two women are killed in a airstrike by Sudan's army on a water source in Umm Badr, North Kordofan.",
+      "title": "Sudan conflict",
       "summary": "Two women are killed in a airstrike by Sudan's army on a water source in Umm Badr, North Kordofan.",
       "publishedOn": "2026-11-04",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 89
     },
     {
-      "slug": "bangladeshi-garment-industry-wage-board",
+      "slug": "bangladesh-garment-protests",
       "url": "https://www.afp.com/en/bangladesh-increase-garment-sector-pay-after-protests",
-      "title": "The Bangladeshi garment industry wage board agrees to increase minimum wages following five days of worker protests and clashes with police. Workers demand ৳30,000 (US$240) monthly",
+      "title": "Bangladesh garment wage protests",
       "summary": "The Bangladeshi garment industry wage board agrees to increase minimum wages following five days of worker protests and clashes with police. Workers demand ৳30,000 (US$240) monthly, up from ৳12,500 (US$100), while the board has not specified the increase.",
       "publishedOn": "2026-11-04",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 86
     },
     {
-      "slug": "five-people-killed-while-others",
+      "slug": "malasiqui-explosion",
       "url": "https://www.philstar.com/nation/2026/11/06/2568219/5-killed-pangasinan-firecracker-factory-explosion/",
-      "title": "Five people are killed while two others are injured in an explosion at a suspected illegal fireworks factory in Malasiqui, Pangasinan, Philippines.",
+      "title": "Malasiqui Explosion",
       "summary": "Five people are killed while two others are injured in an explosion at a suspected illegal fireworks factory in Malasiqui, Pangasinan, Philippines.",
       "publishedOn": "2026-11-04",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 83
     },
     {
-      "slug": "fire-explosion-panasonic-subsidiary-factory",
-      "url": "https://www.reuters.com/world/asia-pacific/two-confirmed-dead-after-taiwan-panasonic-factory-fire-2026-11-05/",
-      "title": "A fire and explosion at a Panasonic subsidiary's factory in Hsinchu County, Taiwan, kills two employees and injures five others.",
-      "summary": "A fire and explosion at a Panasonic subsidiary's factory in Hsinchu County, Taiwan, kills two employees and injures five others.",
-      "publishedOn": "2026-11-04",
-      "create": true
-    },
-    {
-      "slug": "united-kingdom-office-national-statistics",
+      "slug": "united-kingdom-deaths",
       "url": "https://www.bbc.co.uk/news/articles/cmdxw051np9jo",
-      "title": "The United Kingdom's Office for National Statistics reports that deaths linked to cocaine use have overtaken deaths from heroin in England and Wales for the first time on record. T",
+      "title": "United Kingdom Deaths",
       "summary": "The United Kingdom's Office for National Statistics reports that deaths linked to cocaine use have overtaken deaths from heroin in England and Wales for the first time on record. The increase in deaths from cocaine use is blamed on increased purity of the drug and its widespread availability across the UK in recent yea",
       "publishedOn": "2026-11-04",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 83
+    },
+    {
+      "slug": "panasonic-explosion",
+      "url": "https://www.reuters.com/world/asia-pacific/two-confirmed-dead-after-taiwan-panasonic-factory-fire-2026-11-05/",
+      "title": "Panasonic Explosion",
+      "summary": "A fire and explosion at a Panasonic subsidiary's factory in Hsinchu County, Taiwan, kills two employees and injures five others.",
+      "publishedOn": "2026-11-04",
+      "create": true,
+      "headline": true,
+      "priority": 80
     }
   ]
 }

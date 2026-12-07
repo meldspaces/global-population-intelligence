@@ -2,20 +2,54 @@
   "date": "2026-12-03",
   "articles": [
     {
-      "slug": "nepal-flood-deaths",
+      "slug": "nepal-flood",
+      "url": "https://www.itv.com/news/2026-12-03/thousands-missing-in-nepals-august-inundation-declared-dead-by-authorities",
+      "title": "Nepal Flood report",
+      "summary": "The government of Nepal officially declares 3,915 people who went missing during the floods in August (consisting of 3,292 Nepalis and 623 foreigners) as deceased, allowing their families to seek compensation for their deaths.",
+      "publishedOn": "2026-12-03",
+      "create": true,
+      "headline": true,
+      "priority": 90
+    },
+    {
+      "slug": "yemen-battle-deaths",
       "url": "https://apnews.com/article/saudi-arabia-syrians-killed-houthi-f7861e3c2e78eb3b8a1dabe79d6b2937",
-      "title": "Four senior officers of the Syrian Armed Forces, including the commander of the Syrian Navy, are killed and seven others are injured in a Houthi attack at a naval base in Saudi Ara",
+      "title": "Yemen airstrikes",
       "summary": "Four senior officers of the Syrian Armed Forces, including the commander of the Syrian Navy, are killed and seven others are injured in a Houthi attack at a naval base in Saudi Arabia. The Syrian defense ministry's acknowledgement of the deaths is the first official confirmation that Syrian soldiers were stationed in S",
       "publishedOn": "2026-12-03",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 87
     },
     {
       "slug": "ukraine-battle-deaths",
-      "url": "https://apnews.com/article/saudi-arabia-syrians-killed-houthi-f7861e3c2e78eb3b8a1dabe79d6b2937",
-      "title": "Four senior officers of the Syrian Armed Forces, including the commander of the Syrian Navy, are killed and seven others are injured in a Houthi attack at a naval base in Saudi Ara",
-      "summary": "Four senior officers of the Syrian Armed Forces, including the commander of the Syrian Navy, are killed and seven others are injured in a Houthi attack at a naval base in Saudi Arabia. The Syrian defense ministry's acknowledgement of the deaths is the first official confirmation that Syrian soldiers were stationed in S",
+      "url": "https://apnews.com/article/russia-ukraine-war-daylight-attacks-c46876006df0b3579938a48d934652c6",
+      "title": "Ukraine war report",
+      "summary": "A Russian ballistic missile strikes a shopping center in Kyiv, Ukraine, killing four people and wounding 26 others.",
       "publishedOn": "2026-12-03",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 86
+    },
+    {
+      "slug": "sylhet-deaths",
+      "url": "https://www.tbsnews.net/bangladesh/fire-breaks-out-al-hamra-shopping-city-sylhets-zindabazar-11-firefighting-units-deployed",
+      "title": "Sylhet Deaths",
+      "summary": "At least 3 people are killed and 15 other are injured, including several who jumped from windows to escape, after a fire breaks out in a shopping mall in Sylhet, Bangladesh.",
+      "publishedOn": "2026-12-03",
+      "create": true,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "german-deaths",
+      "url": "https://www.reuters.com/world/germany-summon-russian-ambassador-after-drone-incident-kyiv-2026-12-03/",
+      "title": "German Deaths",
+      "summary": "The German government summons the Russian ambassador Sergey Nechayev in response to a Russian drone strike in Kyiv which damaged the German embassy the day before. German defence minister Boris Pistorius says the incident is part of a wider hybrid warfare campaign being waged against Europe by Vladimir Putin.",
+      "publishedOn": "2026-12-03",
+      "create": true,
+      "headline": true,
+      "priority": 80
     },
     {
       "slug": "hormuz-mines",
@@ -23,7 +57,9 @@
       "title": "Hormuz mines",
       "summary": "Hormuz mines",
       "publishedOn": "2026-12-03",
-      "create": false
+      "create": false,
+      "headline": false,
+      "priority": 8
     },
     {
       "slug": "israel-coalition-talks",
@@ -31,7 +67,9 @@
       "title": "Israel coalition talks",
       "summary": "Israel coalition talks",
       "publishedOn": "2026-12-03",
-      "create": false
+      "create": false,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

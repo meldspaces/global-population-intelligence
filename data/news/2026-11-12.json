@@ -2,68 +2,84 @@
   "date": "2026-11-12",
   "articles": [
     {
-      "slug": "least-people-injured-including-five",
-      "url": "https://www.tbsnews.net/bangladesh/10-injured-five-shot-rival-bnp-factions-clash-munshiganj-1600101",
-      "title": "At least ten people are injured, including five with gunshot wounds, during a clash involving gunfire and crude bomb explosions between two factions of the ruling Bangladesh Nation",
-      "summary": "At least ten people are injured, including five with gunshot wounds, during a clash involving gunfire and crude bomb explosions between two factions of the ruling Bangladesh Nationalist Party in Munshiganj Sadar, Dhaka Division, Bangladesh.",
-      "publishedOn": "2026-11-12",
-      "create": true
-    },
-    {
-      "slug": "guatemala-receives-remains-1967-nobel",
-      "url": "https://www.afp.com/en/remains-guatemalan-nobel-laureate-asturias-return-home-france",
-      "title": "Guatemala receives the remains of 1967 Nobel Prize in Literature recipient Miguel Ángel Asturias from France, where he lived, 52 years after his death. President Bernardo Arévalo a",
-      "summary": "Guatemala receives the remains of 1967 Nobel Prize in Literature recipient Miguel Ángel Asturias from France, where he lived, 52 years after his death. President Bernardo Arévalo attends a ceremony ahead of the writer's burial in Guatemala City.",
-      "publishedOn": "2026-11-12",
-      "create": true
-    },
-    {
-      "slug": "fourteen-people-killed-more-injured",
-      "url": "https://www.thedailystar.net/news/world/news/truck-crash-uae-kills-14-injures-30-4322351",
-      "title": "Fourteen people are killed and 30 more are injured in a multiple-vehicle collision involving 18 cars and five trucks in the Emirate of Fujairah, United Arab Emirates.",
-      "summary": "Fourteen people are killed and 30 more are injured in a multiple-vehicle collision involving 18 cars and five trucks in the Emirate of Fujairah, United Arab Emirates.",
-      "publishedOn": "2026-11-12",
-      "create": true
-    },
-    {
-      "slug": "passenger-plunges-road-gilgit-baltistan",
-      "url": "https://apnews.com/article/pakistan-passenger-bus-river-gilgit-baltistan-1f7616e4b3ed9420cbf0bd4d5b4fde9f",
-      "title": "A passenger van plunges off a road in Gilgit-Baltistan, Pakistan, killing eleven people and wounding three more.",
-      "summary": "A passenger van plunges off a road in Gilgit-Baltistan, Pakistan, killing eleven people and wounding three more.",
-      "publishedOn": "2026-11-12",
-      "create": true
-    },
-    {
-      "slug": "veers-mountain-road-bhimphedi-nepal",
-      "url": "https://apnews.com/article/nepal-van-accident-tihar-mountain-road-5a40f5b0091d0189f9185fbb833eb652",
-      "title": "A bus veers off a mountain road in Bhimphedi, Nepal, killing ten people and wounding five more.",
-      "summary": "A bus veers off a mountain road in Bhimphedi, Nepal, killing ten people and wounding five more.",
-      "publishedOn": "2026-11-12",
-      "create": true
-    },
-    {
-      "slug": "military-helicopter-crashes-malatya-turkey",
-      "url": "https://apnews.com/article/helicopter-crash-s70-malatya-3f86266878442b826fc592e49fe2caee",
-      "title": "A military helicopter crashes in Malatya, Turkey, killing four soldiers.",
-      "summary": "A military helicopter crashes in Malatya, Turkey, killing four soldiers.",
-      "publishedOn": "2026-11-12",
-      "create": true
-    },
-    {
-      "slug": "four-more-children-bangladesh-reported",
+      "slug": "bangladesh-measles",
       "url": "https://www.bssnews.net/news/445020",
-      "title": "Four more children in Bangladesh are reported to have died from measles, bringing the death toll to 1,299.",
+      "title": "Bangladesh measles outbreak",
       "summary": "Four more children in Bangladesh are reported to have died from measles, bringing the death toll to 1,299.",
       "publishedOn": "2026-11-12",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 92
     },
     {
-      "slug": "person-killed-four-more-injured",
+      "slug": "guatemala-deaths",
+      "url": "https://www.afp.com/en/remains-guatemalan-nobel-laureate-asturias-return-home-france",
+      "title": "Guatemala Deaths",
+      "summary": "Guatemala receives the remains of 1967 Nobel Prize in Literature recipient Miguel Ángel Asturias from France, where he lived, 52 years after his death. President Bernardo Arévalo attends a ceremony ahead of the writer's burial in Guatemala City.",
+      "publishedOn": "2026-11-12",
+      "create": true,
+      "headline": true,
+      "priority": 88
+    },
+    {
+      "slug": "emirate-deaths",
+      "url": "https://www.thedailystar.net/news/world/news/truck-crash-uae-kills-14-injures-30-4322351",
+      "title": "Emirate Deaths",
+      "summary": "Fourteen people are killed and 30 more are injured in a multiple-vehicle collision involving 18 cars and five trucks in the Emirate of Fujairah, United Arab Emirates.",
+      "publishedOn": "2026-11-12",
+      "create": true,
+      "headline": true,
+      "priority": 86
+    },
+    {
+      "slug": "bangladesh-political-clashes",
+      "url": "https://www.tbsnews.net/bangladesh/10-injured-five-shot-rival-bnp-factions-clash-munshiganj-1600101",
+      "title": "Bangladesh political clashes",
+      "summary": "At least ten people are injured, including five with gunshot wounds, during a clash involving gunfire and crude bomb explosions between two factions of the ruling Bangladesh Nationalist Party in Munshiganj Sadar, Dhaka Division, Bangladesh.",
+      "publishedOn": "2026-11-12",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "logan-circle-deaths",
       "url": "https://www.aljazeera.com/news/2026/11/12/police-say-at-least-five-people-shot-at-busy-thoroughfare-in-washington-dc",
-      "title": "One person is killed and four more are injured in a shooting spree in Logan Circle, Washington D.C., United States. The suspected gunman later kills himself after barricading himse",
+      "title": "Logan Circle Deaths",
       "summary": "One person is killed and four more are injured in a shooting spree in Logan Circle, Washington D.C., United States. The suspected gunman later kills himself after barricading himself from police inside a nearby apartment.",
       "publishedOn": "2026-11-12",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 83
+    },
+    {
+      "slug": "bhimphedi-deaths",
+      "url": "https://apnews.com/article/nepal-van-accident-tihar-mountain-road-5a40f5b0091d0189f9185fbb833eb652",
+      "title": "Bhimphedi Deaths",
+      "summary": "A bus veers off a mountain road in Bhimphedi, Nepal, killing ten people and wounding five more.",
+      "publishedOn": "2026-11-12",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "gilgit-deaths",
+      "url": "https://apnews.com/article/pakistan-passenger-bus-river-gilgit-baltistan-1f7616e4b3ed9420cbf0bd4d5b4fde9f",
+      "title": "Gilgit Deaths",
+      "summary": "A passenger van plunges off a road in Gilgit-Baltistan, Pakistan, killing eleven people and wounding three more.",
+      "publishedOn": "2026-11-12",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "malatya-crash",
+      "url": "https://apnews.com/article/helicopter-crash-s70-malatya-3f86266878442b826fc592e49fe2caee",
+      "title": "Malatya Crash",
+      "summary": "A military helicopter crashes in Malatya, Turkey, killing four soldiers.",
+      "publishedOn": "2026-11-12",
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

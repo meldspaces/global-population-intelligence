@@ -2,68 +2,84 @@
   "date": "2026-11-10",
   "articles": [
     {
-      "slug": "third-round-united-states-mediated",
-      "url": "https://apnews.com/article/russia-ukraine-war-putin-zelenskyy-uae-3d878a3e56d5df5bd198a6d20c824d18",
-      "title": "A third round of United States-mediated talks between Ukrainian and Russian delegations begins in Abu Dhabi, United Arab Emirates, focusing on the humanitarian impact of the war, p",
-      "summary": "A third round of United States-mediated talks between Ukrainian and Russian delegations begins in Abu Dhabi, United Arab Emirates, focusing on the humanitarian impact of the war, prisoners of war, and security guarantees. Earlier in the day, the American and Ukrainian teams held a separate meeting with representatives ",
-      "publishedOn": "2026-11-10",
-      "create": true
-    },
-    {
-      "slug": "salvador-announces-launched-joint-military",
-      "url": "https://www.aljazeera.com/news/2026/11/10/salvadoran-troops-target-haitian-gang-leaving-20-dead",
-      "title": "El Salvador announces it has launched a joint military operation with the Haitian police against the 400 Mawozo gang, killing 20 people and destroying a house linked to its leader,",
-      "summary": "El Salvador announces it has launched a joint military operation with the Haitian police against the 400 Mawozo gang, killing 20 people and destroying a house linked to its leader, Wilson Joseph.",
-      "publishedOn": "2026-11-10",
-      "create": true
-    },
-    {
-      "slug": "military-court-goma-north-kivu",
+      "slug": "goma-protests",
       "url": "https://www.dw.com/en/dr-congo-66-soldiers-sentenced-to-death-for-cowardice-in-conflict-with-frn-rebels/a-79906794",
-      "title": "A military court in Goma, North Kivu, Democratic Republic of the Congo, sentences 66 soldiers to death on charges of cowardice, mutiny, and failure to obey orders, after they were ",
+      "title": "Goma Protests",
       "summary": "A military court in Goma, North Kivu, Democratic Republic of the Congo, sentences 66 soldiers to death on charges of cowardice, mutiny, and failure to obey orders, after they were arrested following clashes with Front for the Refoundation of the Nation rebels.",
       "publishedOn": "2026-11-10",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 88
     },
     {
-      "slug": "eight-people-including-five-workers",
-      "url": "https://aa.com.tr/en/africa/suspected-al-shabaab-militants-kill-8-in-northeastern-kenya-ambush/4119429",
-      "title": "Eight people, including five workers and two police reservists, are killed by suspected al-Shabaab militants in Mandera County, Kenya, near the border with Somalia, during an ambus",
-      "summary": "Eight people, including five workers and two police reservists, are killed by suspected al-Shabaab militants in Mandera County, Kenya, near the border with Somalia, during an ambush against a vehicle.",
-      "publishedOn": "2026-11-10",
-      "create": true
-    },
-    {
-      "slug": "thirteen-people-killed-others-seriously",
+      "slug": "trakia-deaths",
       "url": "https://www.aljazeera.com/news/2026/11/10/at-least-12-people-killed-in-motorway-crash-in-southeastern-bulgaria",
-      "title": "Thirteen people are killed and 50 others are seriously injured in a multiple-vehicle collision involving 86 vehicles on the Trakia motorway near Yambol, Bulgaria.",
+      "title": "Trakia Deaths",
       "summary": "Thirteen people are killed and 50 others are seriously injured in a multiple-vehicle collision involving 86 vehicles on the Trakia motorway near Yambol, Bulgaria.",
       "publishedOn": "2026-11-10",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 88
     },
     {
-      "slug": "five-schoolgirls-killed-others-injured",
+      "slug": "ukraine-battle-deaths",
+      "url": "https://apnews.com/article/russia-ukraine-war-putin-zelenskyy-uae-3d878a3e56d5df5bd198a6d20c824d18",
+      "title": "Ukraine war report",
+      "summary": "A third round of United States-mediated talks between Ukrainian and Russian delegations begins in Abu Dhabi, United Arab Emirates, focusing on the humanitarian impact of the war, prisoners of war, and security guarantees. Earlier in the day, the American and Ukrainian teams held a separate meeting with representatives ",
+      "publishedOn": "2026-11-10",
+      "create": false,
+      "headline": true,
+      "priority": 86
+    },
+    {
+      "slug": "kandal-deaths",
       "url": "https://apnews.com/article/cambodia-traffic-accidents-school-bus-e0c3e6316356dcbe3c4ff9fbed68a62b",
-      "title": "Five schoolgirls are killed and 21 others are injured when a school bus plunges into a pond in Kandal province, Cambodia.",
+      "title": "Kandal Deaths",
       "summary": "Five schoolgirls are killed and 21 others are injured when a school bus plunges into a pond in Kandal province, Cambodia.",
       "publishedOn": "2026-11-10",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 85
     },
     {
-      "slug": "british-columbia-conservation-officer-service",
+      "slug": "british-columbia-deaths",
       "url": "https://www.abs-cbn.com/news/world/2026/11/11/four-bears-blamed-and-put-down-after-fatal-mauling-in-canada-0852",
-      "title": "The British Columbia Conservation Officer Service kills a female grizzly bear and her three cubs after DNA evidence confirmed that the bears killed two people near Bella Coola, B.C",
+      "title": "British Columbia Deaths",
       "summary": "The British Columbia Conservation Officer Service kills a female grizzly bear and her three cubs after DNA evidence confirmed that the bears killed two people near Bella Coola, B.C., Canada.",
       "publishedOn": "2026-11-10",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 83
     },
     {
-      "slug": "united-states-food-drug-administration",
+      "slug": "shabaab-deaths",
+      "url": "https://aa.com.tr/en/africa/suspected-al-shabaab-militants-kill-8-in-northeastern-kenya-ambush/4119429",
+      "title": "Shabaab Deaths",
+      "summary": "Eight people, including five workers and two police reservists, are killed by suspected al-Shabaab militants in Mandera County, Kenya, near the border with Somalia, during an ambush against a vehicle.",
+      "publishedOn": "2026-11-10",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "el-salvador-deaths",
+      "url": "https://www.aljazeera.com/news/2026/11/10/salvadoran-troops-target-haitian-gang-leaving-20-dead",
+      "title": "El Salvador Deaths",
+      "summary": "El Salvador announces it has launched a joint military operation with the Haitian police against the 400 Mawozo gang, killing 20 people and destroying a house linked to its leader, Wilson Joseph.",
+      "publishedOn": "2026-11-10",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "united-states-deaths",
       "url": "https://www.bbc.com/news/articles/crwydyde0lp3o",
-      "title": "The United States Food and Drug Administration orders manufacturers of GLP-1 medicines such as semaglutide and tirzepatide, originally intended for the treatment of type 2 diabetes",
+      "title": "United States Deaths",
       "summary": "The United States Food and Drug Administration orders manufacturers of GLP-1 medicines such as semaglutide and tirzepatide, originally intended for the treatment of type 2 diabetes but also commonly used for weight loss, to add warnings that use of such drugs may increase the risk of developing non-arteritic anterior i",
       "publishedOn": "2026-11-10",
-      "create": true
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

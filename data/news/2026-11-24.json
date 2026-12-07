@@ -2,60 +2,74 @@
   "date": "2026-11-24",
   "articles": [
     {
-      "slug": "riyadh-tower-strike",
-      "url": "https://www.reuters.com/world/middle-east/saudi-led-coalition-says-tower-riyadh-finance-district-targeted-by-terrorist-2026-11-24/",
-      "title": "The Saudi Civil Defense announces that 11 people are injured in a strike on the Public Investment Fund Tower in Riyadh.",
-      "summary": "The Saudi Civil Defense announces that 11 people are injured in a strike on the Public Investment Fund Tower in Riyadh.",
-      "publishedOn": "2026-11-24",
-      "create": false
-    },
-    {
-      "slug": "libyan-naval-officers-wounds-sustained",
-      "url": "https://apnews.com/article/russia-ukraine-war-libya-drone-attack-warship-officers-5719d6750c0619695c7f23a373cecd7b",
-      "title": "Two Libyan naval officers die of their wounds sustained in the Ukrainian naval drone attack against the Russian corvette Merkury in the Port of Benghazi, two days ago. Libya announ",
-      "summary": "Two Libyan naval officers die of their wounds sustained in the Ukrainian naval drone attack against the Russian corvette Merkury in the Port of Benghazi, two days ago. Libya announces it will respond.",
-      "publishedOn": "2026-11-24",
-      "create": true
-    },
-    {
-      "slug": "thirteen-people-killed-fourteen-others",
-      "url": "https://gulfnews.com/uae/emergencies/ras-al-khaimah-bus-truck-crash-death-toll-rises-to-13-14-injured-what-we-know-so-far-1.500752440",
-      "title": "Thirteen people are killed and fourteen others are injured when a bus collides with a stationary truck in Ras Al Khaimah, United Arab Emirates.",
-      "summary": "Thirteen people are killed and fourteen others are injured when a bus collides with a stationary truck in Ras Al Khaimah, United Arab Emirates.",
-      "publishedOn": "2026-11-24",
-      "create": true
-    },
-    {
-      "slug": "seven-people-killed-nine-others",
-      "url": "https://e.vnexpress.net/news/news/death-toll-from-hanoi-eatery-blast-rises-to-7-5148312.html",
-      "title": "Seven people are killed and nine others are injured in a cooking gas explosion at a hot pot restaurant in Hanoi, Vietnam.",
-      "summary": "Seven people are killed and nine others are injured in a cooking gas explosion at a hot pot restaurant in Hanoi, Vietnam.",
-      "publishedOn": "2026-11-24",
-      "create": true
-    },
-    {
-      "slug": "turkish-force-helicopter-crashes-during",
-      "url": "https://apnews.com/article/turkey-military-helicopter-crash-eskisehir-d807011ff565dcfbce78fcf44d338994",
-      "title": "A Turkish Air Force helicopter crashes during a training flight in Eskişehir, Turkey, killing five crew members.",
-      "summary": "A Turkish Air Force helicopter crashes during a training flight in Eskişehir, Turkey, killing five crew members.",
-      "publishedOn": "2026-11-24",
-      "create": true
-    },
-    {
       "slug": "palestine-battle-deaths",
       "url": "https://www.reuters.com/business/environment/uk-records-highest-number-heat-related-deaths-2026-2026-11-24/",
       "title": "The UK Health Security Agency says it recorded the highest number of heat-related deaths in the United Kingdom on record in 2026 at 5,258, surpassing the previous record in 2022.",
       "summary": "The UK Health Security Agency says it recorded the highest number of heat-related deaths in the United Kingdom on record in 2026 at 5,258, surpassing the previous record in 2022.",
       "publishedOn": "2026-11-24",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 88
     },
     {
-      "slug": "twenty-people-rescued-hostage-taking",
+      "slug": "ukraine-battle-deaths",
+      "url": "https://apnews.com/article/russia-ukraine-war-libya-drone-attack-warship-officers-5719d6750c0619695c7f23a373cecd7b",
+      "title": "Ukraine war report",
+      "summary": "Two Libyan naval officers die of their wounds sustained in the Ukrainian naval drone attack against the Russian corvette Merkury in the Port of Benghazi, two days ago. Libya announces it will respond.",
+      "publishedOn": "2026-11-24",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "cartagena-deaths",
       "url": "https://www.aljazeera.com/amp/news/2026/11/24/hostage-situation-reported-in-colombia-as-armed-men-flee-into-supermarket",
-      "title": "Twenty people are rescued after a hostage-taking at a supermarket by armed men in Cartagena, Colombia, after a failed armored-car robbery. One assailant is killed by security force",
+      "title": "Cartagena Deaths",
       "summary": "Twenty people are rescued after a hostage-taking at a supermarket by armed men in Cartagena, Colombia, after a failed armored-car robbery. One assailant is killed by security forces, while the others are arrested.",
       "publishedOn": "2026-11-24",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 83
+    },
+    {
+      "slug": "hanoi-explosion",
+      "url": "https://e.vnexpress.net/news/news/death-toll-from-hanoi-eatery-blast-rises-to-7-5148312.html",
+      "title": "Hanoi Explosion",
+      "summary": "Seven people are killed and nine others are injured in a cooking gas explosion at a hot pot restaurant in Hanoi, Vietnam.",
+      "publishedOn": "2026-11-24",
+      "create": true,
+      "headline": true,
+      "priority": 83
+    },
+    {
+      "slug": "ras-al-khaimah-deaths",
+      "url": "https://gulfnews.com/uae/emergencies/ras-al-khaimah-bus-truck-crash-death-toll-rises-to-13-14-injured-what-we-know-so-far-1.500752440",
+      "title": "Ras Al Khaimah Deaths",
+      "summary": "Thirteen people are killed and fourteen others are injured when a bus collides with a stationary truck in Ras Al Khaimah, United Arab Emirates.",
+      "publishedOn": "2026-11-24",
+      "create": true,
+      "headline": true,
+      "priority": 83
+    },
+    {
+      "slug": "riyadh-tower-strike",
+      "url": "https://www.reuters.com/world/middle-east/saudi-led-coalition-says-tower-riyadh-finance-district-targeted-by-terrorist-2026-11-24/",
+      "title": "The Saudi Civil Defense announces that 11 people are injured in a strike on the Public Investment Fund Tower in Riyadh.",
+      "summary": "The Saudi Civil Defense announces that 11 people are injured in a strike on the Public Investment Fund Tower in Riyadh.",
+      "publishedOn": "2026-11-24",
+      "create": false,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "turkish-air-force-crash",
+      "url": "https://apnews.com/article/turkey-military-helicopter-crash-eskisehir-d807011ff565dcfbce78fcf44d338994",
+      "title": "Turkish Air Force Crash",
+      "summary": "A Turkish Air Force helicopter crashes during a training flight in Eskişehir, Turkey, killing five crew members.",
+      "publishedOn": "2026-11-24",
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

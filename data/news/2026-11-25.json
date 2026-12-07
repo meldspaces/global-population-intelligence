@@ -2,20 +2,54 @@
   "date": "2026-11-25",
   "articles": [
     {
-      "slug": "ras-tanura",
-      "url": "https://www.nbcnews.com/world/saudi-arabia/yemen-houthi-rebels-attack-saudi-arabia-largest-oil-refinery-rcna611319",
-      "title": "The Ras Tanura oil refinery in Saudi Arabia's Eastern Province is damaged in an attack by the Houthis.",
-      "summary": "The Ras Tanura oil refinery in Saudi Arabia's Eastern Province is damaged in an attack by the Houthis.",
-      "publishedOn": "2026-11-25",
-      "create": false
-    },
-    {
-      "slug": "hamas-security-official-wife-daughters",
+      "slug": "palestine-battle-deaths",
       "url": "https://www.aljazeera.com/news/2026/11/25/israeli-strike-kills-hamas-official-his-wife-and-children",
-      "title": "A Hamas security official, his wife, and two daughters, are killed in an Israeli airstrike on the Al-Shati refugee camp near Gaza City. Seven more Palestinians are also killed and ",
+      "title": "Gaza and Palestinian casualties",
       "summary": "A Hamas security official, his wife, and two daughters, are killed in an Israeli airstrike on the Al-Shati refugee camp near Gaza City. Seven more Palestinians are also killed and several injured in other Israeli airstrikes.",
       "publishedOn": "2026-11-25",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 89
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://www.proceso.com.mx/nacional/estados/2026/11/25/operativo-en-jilotlan-jalisco-deja-siete-muertos-y-cuatro-detenidos-384350.html",
+      "title": "Mexico security operations",
+      "summary": "An operation against a Jalisco New Generation Cartel ringleader leaves seven gunmen killed and four detained in Jilotlán de los Dolores, Jalisco, México.",
+      "publishedOn": "2026-11-25",
+      "create": false,
+      "headline": true,
+      "priority": 87
+    },
+    {
+      "slug": "ring-road-explosion",
+      "url": "https://apnews.com/article/cairo-highway-fire-ring-road-89e4cd3d3d53016c9c35440b57c5ea1e",
+      "title": "Ring Road Explosion",
+      "summary": "Thirty-one people are killed and 21 more injured after the overturn and explosion of a fuel tanker on Ring Road in Cairo, Egypt.",
+      "publishedOn": "2026-11-25",
+      "create": true,
+      "headline": true,
+      "priority": 86
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://www.afp.com/en/bangladesh-garment-workers-win-wage-rise-after-weeks-protests",
+      "title": "Bangladesh garment wage protests",
+      "summary": "Bangladesh's Minimum Wage Board raises the monthly minimum wage for garment workers from ৳12,500 to ৳17,000 following a 4–2 vote, a decision rejected by labour unions demanding at least ৳18,000 amid nearly a month of labour unrest and hundreds of factory closures.",
+      "publishedOn": "2026-11-25",
+      "create": false,
+      "headline": true,
+      "priority": 86
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://www.nbcnews.com/world/saudi-arabia/yemen-houthi-rebels-attack-saudi-arabia-largest-oil-refinery-rcna611319",
+      "title": "Yemen airstrikes",
+      "summary": "The Ras Tanura oil refinery in Saudi Arabia's Eastern Province is damaged in an attack by the Houthis.",
+      "publishedOn": "2026-11-25",
+      "create": false,
+      "headline": true,
+      "priority": 84
     },
     {
       "slug": "hasakah-bombing",
@@ -23,63 +57,29 @@
       "title": "An Islamic State suicide bomber blows himself up on a motorcycle at a checkpoint in Hasakah, Syria, killing two security forces and wounding five more.",
       "summary": "An Islamic State suicide bomber blows himself up on a motorcycle at a checkpoint in Hasakah, Syria, killing two security forces and wounding five more.",
       "publishedOn": "2026-11-25",
-      "create": false
+      "create": false,
+      "headline": false,
+      "priority": 8
     },
     {
-      "slug": "operation-against-jalisco-generation-cartel",
-      "url": "https://www.proceso.com.mx/nacional/estados/2026/11/25/operativo-en-jilotlan-jalisco-deja-siete-muertos-y-cuatro-detenidos-384350.html",
-      "title": "An operation against a Jalisco New Generation Cartel ringleader leaves seven gunmen killed and four detained in Jilotlán de los Dolores, Jalisco, México.",
-      "summary": "An operation against a Jalisco New Generation Cartel ringleader leaves seven gunmen killed and four detained in Jilotlán de los Dolores, Jalisco, México.",
-      "publishedOn": "2026-11-25",
-      "create": true
-    },
-    {
-      "slug": "macys-parade-storm",
-      "url": "https://www.axios.com/2026/11/25/macys-thanksgiving-parade-2026-balloons-weather",
-      "title": "The 100th Macy's Thanksgiving Day Parade in New York City, New York, United States, is postponed to November 28 due to a severe coastal storm bringing heavy rain, coastal flooding,",
-      "summary": "The 100th Macy's Thanksgiving Day Parade in New York City, New York, United States, is postponed to November 28 due to a severe coastal storm bringing heavy rain, coastal flooding, and wind gusts of up to \",{\"template\":{\"target\":{\"wt\":\"cvt\",\"href\":\"./Template:Cvt\"},\"params\":{\"1\":{\"wt\":\"60\"},\"2\":{\"wt\":\"mph\"},\"3\":{\"wt\":\"",
-      "publishedOn": "2026-11-25",
-      "create": false
-    },
-    {
-      "slug": "bangladesh-minimum-wage-board-raises",
-      "url": "https://www.afp.com/en/bangladesh-garment-workers-win-wage-rise-after-weeks-protests",
-      "title": "Bangladesh's Minimum Wage Board raises the monthly minimum wage for garment workers from ৳12,500 to ৳17,000 following a 4–2 vote, a decision rejected by labour unions demanding at ",
-      "summary": "Bangladesh's Minimum Wage Board raises the monthly minimum wage for garment workers from ৳12,500 to ৳17,000 following a 4–2 vote, a decision rejected by labour unions demanding at least ৳18,000 amid nearly a month of labour unrest and hundreds of factory closures.",
-      "publishedOn": "2026-11-25",
-      "create": true
-    },
-    {
-      "slug": "least-garment-factories-close-across",
-      "url": "https://www.tbsnews.net/economy/rmg/police-fire-tear-gas-sound-grenades-garment-workers-block-dhaka-tangail-highway-1613231",
-      "title": "At least 140 garment factories close across Gazipur, Savar, and Ashulia, after workers reject the newly announced minimum wage as insufficient, blocking the Dhaka–Mymensingh and Dh",
-      "summary": "At least 140 garment factories close across Gazipur, Savar, and Ashulia, after workers reject the newly announced minimum wage as insufficient, blocking the Dhaka–Mymensingh and Dhaka–Tangail highways and clashing with police firing tear gas and stun grenades.",
-      "publishedOn": "2026-11-25",
-      "create": true
-    },
-    {
-      "slug": "thousands-workers-across-greece-stage",
-      "url": "https://www.france24.com/en/live-news/20261125-greece-cost-of-living-strike-hits-trains-and-planes",
-      "title": "Thousands of workers across Greece stage a strike demanding higher wages, restored public-sector bonuses, and increased funding for education and healthcare, disrupting ferry, metr",
-      "summary": "Thousands of workers across Greece stage a strike demanding higher wages, restored public-sector bonuses, and increased funding for education and healthcare, disrupting ferry, metro, and air services. Police report approximately 15,000 demonstrators in Athens.",
-      "publishedOn": "2026-11-25",
-      "create": true
-    },
-    {
-      "slug": "american-chipmaker-nvidia-directs-manufacturing",
+      "slug": "nvidia-deaths",
       "url": "https://www.ft.com/content/7838a715-07d4-4605-aa60-21f5af2b2370?syn-25a6b1a6=1",
-      "title": "American chipmaker Nvidia directs its manufacturing partners to pause shipments of servers containing its chips to Indonesia, Malaysia, Singapore, and Thailand, following increased",
+      "title": "Nvidia Deaths",
       "summary": "American chipmaker Nvidia directs its manufacturing partners to pause shipments of servers containing its chips to Indonesia, Malaysia, Singapore, and Thailand, following increased U.S. export control aimed at preventing China from accessing advanced AI hardware.",
       "publishedOn": "2026-11-25",
-      "create": true
+      "create": true,
+      "headline": false,
+      "priority": 8
     },
     {
-      "slug": "thirty-people-killed-more-injured",
-      "url": "https://apnews.com/article/cairo-highway-fire-ring-road-89e4cd3d3d53016c9c35440b57c5ea1e",
-      "title": "Thirty-one people are killed and 21 more injured after the overturn and explosion of a fuel tanker on Ring Road in Cairo, Egypt.",
-      "summary": "Thirty-one people are killed and 21 more injured after the overturn and explosion of a fuel tanker on Ring Road in Cairo, Egypt.",
+      "slug": "thousands-deaths",
+      "url": "https://www.france24.com/en/live-news/20261125-greece-cost-of-living-strike-hits-trains-and-planes",
+      "title": "Thousands Deaths",
+      "summary": "Thousands of workers across Greece stage a strike demanding higher wages, restored public-sector bonuses, and increased funding for education and healthcare, disrupting ferry, metro, and air services. Police report approximately 15,000 demonstrators in Athens.",
       "publishedOn": "2026-11-25",
-      "create": true
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

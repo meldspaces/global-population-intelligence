@@ -2,12 +2,14 @@
   "date": "2026-11-29",
   "articles": [
     {
-      "slug": "global-conflict-2025",
-      "url": "https://www.bbc.co.uk/news/articles/ckp80jyz6dl8o",
-      "title": "Global conflict 2025",
-      "summary": "Global conflict 2025",
+      "slug": "bangladesh-political-clashes",
+      "url": "https://www.aa.com.tr/en/asia-pacific/2-killed-several-injured-as-supporters-of-ousted-leader-hasina-clash-with-ruling-party-activists-in-bangladesh/4141933",
+      "title": "Bangladesh political clashes",
+      "summary": "At least two people are killed and several others are injured in clashes between the Awami League and the Bangladesh Nationalist Party near the Padma Bridge in Zajira Upazila, Bangladesh, with MP Sayeed Ahmed Aslam present at the scene. Hundreds of crude bombs are detonated and a restaurant and up to 25 motorcycles are",
       "publishedOn": "2026-11-29",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 89
     },
     {
       "slug": "myanmar-airstrikes",
@@ -15,7 +17,49 @@
       "title": "Myanmar airstrikes",
       "summary": "Myanmar airstrikes",
       "publishedOn": "2026-11-29",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 86
+    },
+    {
+      "slug": "baloch-colony-deaths",
+      "url": "https://apnews.com/article/pakistan-karachi-building-collapse-death-toll-rises-0b6870d2da0b352655c3703afee02aab",
+      "title": "Baloch Colony Deaths",
+      "summary": "The death toll from the collapse of a six-storey building under construction in Baloch Colony, Karachi, Pakistan, rises to 16.",
+      "publishedOn": "2026-11-29",
+      "create": true,
+      "headline": true,
+      "priority": 85
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis",
+      "title": "Yemen airstrikes",
+      "summary": "Pakistan announces that it is deploying 100 troops from the Pakistan Army's Lahore Corps to Saudi Arabia under existing agreements amid attacks on the country from the Houthis.",
+      "publishedOn": "2026-11-29",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "authorities-deaths",
+      "url": "https://www.tvazteca.com/aztecanoticias/podria-ser-el-maniaco-william-fernando-alvarez-del-cartel-de-los-reyes-investigan-identidad-de-hombre-ejecutado-en-los-reyes-michoacan/",
+      "title": "Authorities Deaths",
+      "summary": "Authorities find the body of William Fernando Álvarez, the leader of the Los Reyes Cártel and confirm that his death was the result of an operation earlier this week in Los Reyes, Michoacán, Mexico, that killed seven cartel members and had ten others detained.",
+      "publishedOn": "2026-11-29",
+      "create": true,
+      "headline": true,
+      "priority": 83
+    },
+    {
+      "slug": "ramgarh-deaths",
+      "url": "https://english.news.cn/20261129/a3b12c3b98464219ad8c49a6529cb08c/c.html",
+      "title": "Ramgarh Deaths",
+      "summary": "Thirteen people are killed and one other person is injured after a road accident in Ramgarh district, Jharkhand, India.",
+      "publishedOn": "2026-11-29",
+      "create": true,
+      "headline": false,
+      "priority": 8
     },
     {
       "slug": "southern-california-earthquake",
@@ -23,7 +67,19 @@
       "title": "Southern california earthquake",
       "summary": "Southern california earthquake",
       "publishedOn": "2026-11-29",
-      "create": false
+      "create": false,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "global-conflict-2025",
+      "url": "https://www.bbc.co.uk/news/articles/ckp80jyz6dl8o",
+      "title": "Global conflict 2025",
+      "summary": "Global conflict 2025",
+      "publishedOn": "2026-11-29",
+      "create": false,
+      "headline": false,
+      "priority": 8
     },
     {
       "slug": "israel-coalition-talks",
@@ -31,55 +87,9 @@
       "title": "Israel coalition talks",
       "summary": "Israel coalition talks",
       "publishedOn": "2026-11-29",
-      "create": false
-    },
-    {
-      "slug": "pakistan-announces-deploying-troops-pakistan",
-      "url": "https://www.aljazeera.com/news/2026/11/29/pakistan-sends-troops-to-saudi-arabia-to-boost-defences-against-houthis",
-      "title": "Pakistan announces that it is deploying 100 troops from the Pakistan Army's Lahore Corps to Saudi Arabia under existing agreements amid attacks on the country from the Houthis.",
-      "summary": "Pakistan announces that it is deploying 100 troops from the Pakistan Army's Lahore Corps to Saudi Arabia under existing agreements amid attacks on the country from the Houthis.",
-      "publishedOn": "2026-11-29",
-      "create": true
-    },
-    {
-      "slug": "least-people-killed-several-others",
-      "url": "https://www.aa.com.tr/en/asia-pacific/2-killed-several-injured-as-supporters-of-ousted-leader-hasina-clash-with-ruling-party-activists-in-bangladesh/4141933",
-      "title": "At least two people are killed and several others are injured in clashes between the Awami League and the Bangladesh Nationalist Party near the Padma Bridge in Zajira Upazila, Bang",
-      "summary": "At least two people are killed and several others are injured in clashes between the Awami League and the Bangladesh Nationalist Party near the Padma Bridge in Zajira Upazila, Bangladesh, with MP Sayeed Ahmed Aslam present at the scene. Hundreds of crude bombs are detonated and a restaurant and up to 25 motorcycles are",
-      "publishedOn": "2026-11-29",
-      "create": true
-    },
-    {
-      "slug": "awami-league-supporters-attack-police",
-      "url": "https://en.prothomalo.com/bangladesh/id8vrv8i7x",
-      "title": "Awami League supporters attack a police station in Bera, Pabna District, with spears and crude bombs, setting a police motorcycle on fire before police disperse them with tear gas ",
-      "summary": "Awami League supporters attack a police station in Bera, Pabna District, with spears and crude bombs, setting a police motorcycle on fire before police disperse them with tear gas and rubber bullets.",
-      "publishedOn": "2026-11-29",
-      "create": true
-    },
-    {
-      "slug": "authorities-find-body-william-fernando",
-      "url": "https://www.tvazteca.com/aztecanoticias/podria-ser-el-maniaco-william-fernando-alvarez-del-cartel-de-los-reyes-investigan-identidad-de-hombre-ejecutado-en-los-reyes-michoacan/",
-      "title": "Authorities find the body of William Fernando Álvarez, the leader of the Los Reyes Cártel and confirm that his death was the result of an operation earlier this week in Los Reyes, ",
-      "summary": "Authorities find the body of William Fernando Álvarez, the leader of the Los Reyes Cártel and confirm that his death was the result of an operation earlier this week in Los Reyes, Michoacán, Mexico, that killed seven cartel members and had ten others detained.",
-      "publishedOn": "2026-11-29",
-      "create": true
-    },
-    {
-      "slug": "thirteen-people-killed-other-person",
-      "url": "https://english.news.cn/20261129/a3b12c3b98464219ad8c49a6529cb08c/c.html",
-      "title": "Thirteen people are killed and one other person is injured after a road accident in Ramgarh district, Jharkhand, India.",
-      "summary": "Thirteen people are killed and one other person is injured after a road accident in Ramgarh district, Jharkhand, India.",
-      "publishedOn": "2026-11-29",
-      "create": true
-    },
-    {
-      "slug": "death-toll-collapse-storey-building",
-      "url": "https://apnews.com/article/pakistan-karachi-building-collapse-death-toll-rises-0b6870d2da0b352655c3703afee02aab",
-      "title": "The death toll from the collapse of a six-storey building under construction in Baloch Colony, Karachi, Pakistan, rises to 16.",
-      "summary": "The death toll from the collapse of a six-storey building under construction in Baloch Colony, Karachi, Pakistan, rises to 16.",
-      "publishedOn": "2026-11-29",
-      "create": true
+      "create": false,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

@@ -2,20 +2,74 @@
   "date": "2026-11-23",
   "articles": [
     {
-      "slug": "israeli-airstrike-kills-unrwa-employee",
+      "slug": "bogor-mine-flood",
+      "url": "https://www.scmp.com/news/asia/southeast-asia/article/3375778/3-dead-23-trapped-indonesia-after-illegal-gold-mine-floods",
+      "title": "Bogor mine flood",
+      "summary": "Nine people are killed and 17 more are missing as a river overflows in Bogor, West Java, Indonesia, hitting an illegal gold mine with floods.",
+      "publishedOn": "2026-11-23",
+      "create": false,
+      "headline": true,
+      "priority": 90
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://www.voiceofemirates.com/en/news/2026/11/23/mexico-announces-the-killing-of-16-suspected-drug-cartel-members-during-the-arrest-of-el-chapo-isidro/",
+      "title": "Mexico security operations",
+      "summary": "Mexican authorities announce that they have killed 16 suspected members of the Beltrán-Leyva cartel during an operation yesterday to capture former high-ranking leader Fausto Isidro Meza Flores, who was on the FBI Ten Most Wanted Fugitives list, in Guasave, Sinaloa, Mexico.",
+      "publishedOn": "2026-11-23",
+      "create": false,
+      "headline": true,
+      "priority": 88
+    },
+    {
+      "slug": "palestine-battle-deaths",
       "url": "https://www.latintimes.com/unrwa-worker-killed-israeli-strike-gaza-water-well-601786",
-      "title": "An Israeli airstrike kills a UNRWA employee and injures three other people in the Jabalia refugee camp in the Gaza Strip.",
+      "title": "Gaza and Palestinian casualties",
       "summary": "An Israeli airstrike kills a UNRWA employee and injures three other people in the Jabalia refugee camp in the Gaza Strip.",
       "publishedOn": "2026-11-23",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 86
+    },
+    {
+      "slug": "pan-crash",
+      "url": "https://www.ktsm.com/news/juarez/5-people-dead-after-bus-crash-outside-of-juarez-driver-arrested/",
+      "title": "Pan Crash report",
+      "summary": "Five people are killed and 25 others are injured when a bus crashes on the Pan-American Highway outside of Ciudad Juárez, Mexico.",
+      "publishedOn": "2026-11-23",
+      "create": true,
+      "headline": true,
+      "priority": 86
+    },
+    {
+      "slug": "bangladesh-political-clashes",
+      "url": "https://www.thedailystar.net/news/crime-justice/news/15-injured-bnp-factions-clash-jhenaidah-4331446",
+      "title": "Bangladesh political clashes",
+      "summary": "At least 15 people are injured and 28 houses and shops are vandalised during clashes between rival Bangladesh Nationalist Party factions in Shailkupa Upazila, Jhenaidah District, Bangladesh.",
+      "publishedOn": "2026-11-23",
+      "create": false,
+      "headline": true,
+      "priority": 84
     },
     {
       "slug": "ukraine-battle-deaths",
       "url": "https://kyivindependent.com/novoshakhtinsk-oil-refinery-reportedly-burning-after-ukrainian-drone-attack/",
-      "title": "Ukraine launches a large-scale drone attack across western Russia, striking the Perm refinery in Perm Krai and Novoshakhtinsk refinery in Rostov Oblast.",
+      "title": "Ukraine war report",
       "summary": "Ukraine launches a large-scale drone attack across western Russia, striking the Perm refinery in Perm Krai and Novoshakhtinsk refinery in Rostov Oblast.",
       "publishedOn": "2026-11-23",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "bahawalpur-district-deaths",
+      "url": "https://english.news.cn/20261123/00ed81bb7e0043e5a18f3db0c2170696/c.html",
+      "title": "Bahawalpur District Deaths",
+      "summary": "Seven people are killed and two others are injured after a truck loaded with stones overturns onto a minitruck in Bahawalpur District, Punjab, Pakistan.",
+      "publishedOn": "2026-11-23",
+      "create": true,
+      "headline": false,
+      "priority": 8
     },
     {
       "slug": "colombia-villavicencio",
@@ -23,63 +77,19 @@
       "title": "At least 21 people are injured after a car bomb explodes next to the Meta Department government building in downtown Villavicencio, Colombia.",
       "summary": "At least 21 people are injured after a car bomb explodes next to the Meta Department government building in downtown Villavicencio, Colombia.",
       "publishedOn": "2026-11-23",
-      "create": false
+      "create": false,
+      "headline": false,
+      "priority": 8
     },
     {
-      "slug": "least-people-injured-eight-seriously",
-      "url": "https://www.thedailystar.net/news/politics/news/clashes-over-awami-league-processions-gopalganj-leave-least-30-injured-4331701",
-      "title": "At least 30 people are injured, eight seriously, and 12 shops are vandalised as rival factions of the banned Awami League clash in two separate incidents and detonate four crude bo",
-      "summary": "At least 30 people are injured, eight seriously, and 12 shops are vandalised as rival factions of the banned Awami League clash in two separate incidents and detonate four crude bombs in Gopalganj District, Bangladesh.",
-      "publishedOn": "2026-11-23",
-      "create": true
-    },
-    {
-      "slug": "darfur-farmer-clashes",
-      "url": "https://www.thedailystar.net/news/crime-justice/news/15-injured-bnp-factions-clash-jhenaidah-4331446",
-      "title": "At least 15 people are injured and 28 houses and shops are vandalised during clashes between rival Bangladesh Nationalist Party factions in Shailkupa Upazila, Jhenaidah District, B",
-      "summary": "At least 15 people are injured and 28 houses and shops are vandalised during clashes between rival Bangladesh Nationalist Party factions in Shailkupa Upazila, Jhenaidah District, Bangladesh.",
-      "publishedOn": "2026-11-23",
-      "create": false
-    },
-    {
-      "slug": "mexican-authorities-announce-they-killed",
-      "url": "https://www.voiceofemirates.com/en/news/2026/11/23/mexico-announces-the-killing-of-16-suspected-drug-cartel-members-during-the-arrest-of-el-chapo-isidro/",
-      "title": "Mexican authorities announce that they have killed 16 suspected members of the Beltrán-Leyva cartel during an operation yesterday to capture former high-ranking leader Fausto Isidr",
-      "summary": "Mexican authorities announce that they have killed 16 suspected members of the Beltrán-Leyva cartel during an operation yesterday to capture former high-ranking leader Fausto Isidro Meza Flores, who was on the FBI Ten Most Wanted Fugitives list, in Guasave, Sinaloa, Mexico.",
-      "publishedOn": "2026-11-23",
-      "create": true
-    },
-    {
-      "slug": "bogor-mine-flood",
-      "url": "https://www.scmp.com/news/asia/southeast-asia/article/3375778/3-dead-23-trapped-indonesia-after-illegal-gold-mine-floods",
-      "title": "Nine people are killed and 17 more are missing as a river overflows in Bogor, West Java, Indonesia, hitting an illegal gold mine with floods.",
-      "summary": "Nine people are killed and 17 more are missing as a river overflows in Bogor, West Java, Indonesia, hitting an illegal gold mine with floods.",
-      "publishedOn": "2026-11-23",
-      "create": false
-    },
-    {
-      "slug": "seven-people-killed-others-injured",
-      "url": "https://english.news.cn/20261123/00ed81bb7e0043e5a18f3db0c2170696/c.html",
-      "title": "Seven people are killed and two others are injured after a truck loaded with stones overturns onto a minitruck in Bahawalpur District, Punjab, Pakistan.",
-      "summary": "Seven people are killed and two others are injured after a truck loaded with stones overturns onto a minitruck in Bahawalpur District, Punjab, Pakistan.",
-      "publishedOn": "2026-11-23",
-      "create": true
-    },
-    {
-      "slug": "five-people-killed-others-injured",
-      "url": "https://www.ktsm.com/news/juarez/5-people-dead-after-bus-crash-outside-of-juarez-driver-arrested/",
-      "title": "Five people are killed and 25 others are injured when a bus crashes on the Pan-American Highway outside of Ciudad Juárez, Mexico.",
-      "summary": "Five people are killed and 25 others are injured when a bus crashes on the Pan-American Highway outside of Ciudad Juárez, Mexico.",
-      "publishedOn": "2026-11-23",
-      "create": true
-    },
-    {
-      "slug": "year-student-dies-sapienza-university",
+      "slug": "sapienza-university-protests",
       "url": "https://www.fanpage.it/roma/studente-muore-in-tenda-alla-sapienza-cardiopatico-era-in-attesa-di-un-alloggio-nello-studentato/",
-      "title": "A 58-year-old student dies at Sapienza University in Rome, Italy, while being on a hunger strike protesting the fact that he had not been assigned a place to stay.",
+      "title": "Sapienza University Protests",
       "summary": "A 58-year-old student dies at Sapienza University in Rome, Italy, while being on a hunger strike protesting the fact that he had not been assigned a place to stay.",
       "publishedOn": "2026-11-23",
-      "create": true
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

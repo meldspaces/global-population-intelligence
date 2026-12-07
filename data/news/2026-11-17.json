@@ -2,68 +2,64 @@
   "date": "2026-11-17",
   "articles": [
     {
-      "slug": "five-palestinians-killed-including-child",
-      "url": "https://www.aa.com.tr/en/middle-east/israeli-army-kills-palestinian-blows-up-homes-in-gaza-despite-ceasefire/4127526",
-      "title": "Five Palestinians are killed, including a child, and others are injured in a series of Israeli airstrikes on various areas of the Gaza Strip, Palestine.",
-      "summary": "Five Palestinians are killed, including a child, and others are injured in a series of Israeli airstrikes on various areas of the Gaza Strip, Palestine.",
-      "publishedOn": "2026-11-17",
-      "create": true
-    },
-    {
-      "slug": "year-palestinian-woman-killed-others",
-      "url": "https://www.aljazeera.com/news/2026/11/17/israeli-settler-pogrom-kills-palestinian-woman-wounds-10-people",
-      "title": "A 72-year-old Palestinian woman is killed and ten others are injured in an attack by Israeli settlers on Palestinian homes in the village of Ein ad-Duyuk at-Tahta west of Jericho i",
-      "summary": "A 72-year-old Palestinian woman is killed and ten others are injured in an attack by Israeli settlers on Palestinian homes in the village of Ein ad-Duyuk at-Tahta west of Jericho in the occupied West Bank.",
-      "publishedOn": "2026-11-17",
-      "create": true
-    },
-    {
-      "slug": "united-states-force-conducts-series",
-      "url": "https://www.reuters.com/world/middle-east/us-strikes-iranian-missile-launch-site-qeshm-island-us-official-says-2026-11-17/",
-      "title": "The United States Air Force conducts a series of at least six strikes on Qeshm Island. The IRGC says it shot down a General Atomics MQ-9 Reaper drone south of the island.",
-      "summary": "The United States Air Force conducts a series of at least six strikes on Qeshm Island. The IRGC says it shot down a General Atomics MQ-9 Reaper drone south of the island.",
-      "publishedOn": "2026-11-17",
-      "create": true
-    },
-    {
-      "slug": "crimean-bridge-struck-ukrainian-drones",
-      "url": "https://www.reuters.com/world/europe/ukraine-strikes-crimean-bridge-second-day-russia-pounds-kyiv-bridges-2026-11-17/",
-      "title": "The Crimean Bridge is struck by Ukrainian drones for the second day in a row, killing two people and prompting Russian authorities to close vehicle traffic again. Open-source intel",
-      "summary": "The Crimean Bridge is struck by Ukrainian drones for the second day in a row, killing two people and prompting Russian authorities to close vehicle traffic again. Open-source intelligence report that a section of the road bridge damaged yesterday has collapsed into the Kerch Strait.",
-      "publishedOn": "2026-11-17",
-      "create": true
-    },
-    {
-      "slug": "following-arrest-party-leaders-banned",
-      "url": "https://www.thedailystar.net/news/crime-justice/news/gopalganjs-tungipara-police-station-set-fire-following-arrests-awami-league-activists-4326406",
-      "title": "Following the arrest of party leaders, banned Awami League and Chhatra League activists mobilize via mosque loudspeakers to storm and burn a police station in Tungipara, Gopalganj ",
-      "summary": "Following the arrest of party leaders, banned Awami League and Chhatra League activists mobilize via mosque loudspeakers to storm and burn a police station in Tungipara, Gopalganj District, Bangladesh. Amid police tear gas and rubber bullet fire, the attackers free detainees, loot firearms, burn Bangladesh Nationalist ",
-      "publishedOn": "2026-11-17",
-      "create": true
-    },
-    {
-      "slug": "comilla-bangladesh-swechhasebak-members-burn",
-      "url": "https://www.tbsnews.net/bangladesh/awami-league-office-former-mp-bahars-house-set-fire-cumilla-1606191",
-      "title": "In Comilla, Bangladesh, Swechhasebak Dal members burn the local Awami League office and former MP AKM Bahauddin Bahar's residence in retaliation for the attack on BNP leader S M Ji",
-      "summary": "In Comilla, Bangladesh, Swechhasebak Dal members burn the local Awami League office and former MP AKM Bahauddin Bahar's residence in retaliation for the attack on BNP leader S M Jilani's home.",
-      "publishedOn": "2026-11-17",
-      "create": true
-    },
-    {
-      "slug": "russian-force-antonov-crashes-near",
-      "url": "https://apnews.com/article/russia-military-air-crash-siberia-an12-bb68e35e985a5e72786d813cf0ce598d",
-      "title": "A Russian Air Force Antonov An-12 crashes near Kemerovo, Russia, killing all 19 people on board.",
-      "summary": "A Russian Air Force Antonov An-12 crashes near Kemerovo, Russia, killing all 19 people on board.",
-      "publishedOn": "2026-11-17",
-      "create": true
-    },
-    {
-      "slug": "american-health-organization-revokes-measles",
+      "slug": "bangladesh-measles",
       "url": "https://www.france24.com/en/live-news/20261117-us-loses-measles-free-status-as-cases-deaths-mount",
-      "title": "The Pan American Health Organization revokes the measles elimination statuses of Bolivia, Mexico, and the United States. For the U.S., the organization cited continuous domestic tr",
+      "title": "Bangladesh measles outbreak",
       "summary": "The Pan American Health Organization revokes the measles elimination statuses of Bolivia, Mexico, and the United States. For the U.S., the organization cited continuous domestic transmission for over 12 months amid more than 5,700 reported infections and multiple deaths in 2026.",
       "publishedOn": "2026-11-17",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 92
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://www.aljazeera.com/news/2026/11/17/israeli-settler-pogrom-kills-palestinian-woman-wounds-10-people",
+      "title": "Gaza and Palestinian casualties",
+      "summary": "A 72-year-old Palestinian woman is killed and ten others are injured in an attack by Israeli settlers on Palestinian homes in the village of Ein ad-Duyuk at-Tahta west of Jericho in the occupied West Bank.",
+      "publishedOn": "2026-11-17",
+      "create": false,
+      "headline": true,
+      "priority": 92
+    },
+    {
+      "slug": "bangladesh-political-clashes",
+      "url": "https://www.tbsnews.net/bangladesh/awami-league-office-former-mp-bahars-house-set-fire-cumilla-1606191",
+      "title": "Bangladesh political clashes",
+      "summary": "In Comilla, Bangladesh, Swechhasebak Dal members burn the local Awami League office and former MP AKM Bahauddin Bahar's residence in retaliation for the attack on BNP leader S M Jilani's home.",
+      "publishedOn": "2026-11-17",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://www.reuters.com/world/europe/ukraine-strikes-crimean-bridge-second-day-russia-pounds-kyiv-bridges-2026-11-17/",
+      "title": "Ukraine war report",
+      "summary": "The Crimean Bridge is struck by Ukrainian drones for the second day in a row, killing two people and prompting Russian authorities to close vehicle traffic again. Open-source intelligence report that a section of the road bridge damaged yesterday has collapsed into the Kerch Strait.",
+      "publishedOn": "2026-11-17",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "russian-air-force-crash",
+      "url": "https://apnews.com/article/russia-military-air-crash-siberia-an12-bb68e35e985a5e72786d813cf0ce598d",
+      "title": "Russian Air Force Crash",
+      "summary": "A Russian Air Force Antonov An-12 crashes near Kemerovo, Russia, killing all 19 people on board.",
+      "publishedOn": "2026-11-17",
+      "create": true,
+      "headline": true,
+      "priority": 80
+    },
+    {
+      "slug": "united-states-deaths-2",
+      "url": "https://www.reuters.com/world/middle-east/us-strikes-iranian-missile-launch-site-qeshm-island-us-official-says-2026-11-17/",
+      "title": "United States Deaths 2",
+      "summary": "The United States Air Force conducts a series of at least six strikes on Qeshm Island. The IRGC says it shot down a General Atomics MQ-9 Reaper drone south of the island.",
+      "publishedOn": "2026-11-17",
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

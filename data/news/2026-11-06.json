@@ -2,60 +2,74 @@
   "date": "2026-11-06",
   "articles": [
     {
-      "slug": "death-toll-armed-attack-yesterday",
-      "url": "https://www.aa.com.tr/en/africa/death-toll-from-adf-attack-in-dr-congo-rises-to-33/4114820",
-      "title": "The death toll from an armed attack yesterday by suspected Allied Democratic Forces militants on several villages in North Kivu, eastern Democratic Republic of Congo, rises to 33.",
-      "summary": "The death toll from an armed attack yesterday by suspected Allied Democratic Forces militants on several villages in North Kivu, eastern Democratic Republic of Congo, rises to 33.",
-      "publishedOn": "2026-11-06",
-      "create": true
-    },
-    {
-      "slug": "saudi-arabia-launches-airstrike-against",
-      "url": "https://apnews.com/article/yemen-airstrikes-market-houthis-bcc2409ada0398125173d84261bd1fff",
-      "title": "Saudi Arabia launches an airstrike against a market in Taiz Governorate, Yemen, killing 30 people and wounding eight more.",
-      "summary": "Saudi Arabia launches an airstrike against a market in Taiz Governorate, Yemen, killing 30 people and wounding eight more.",
-      "publishedOn": "2026-11-06",
-      "create": true
-    },
-    {
-      "slug": "politician-julio-portillo-three-police",
-      "url": "https://www.aljazeera.com/news/2026/11/7/guatemalan-lawmaker-and-three-police-officers-killed-in-armed-attack",
-      "title": "Politician Julio Portillo and three police officers are killed in an assassination shooting in Río Hondo, Zacapa Department, Guatemala, by unknown gunmen.",
-      "summary": "Politician Julio Portillo and three police officers are killed in an assassination shooting in Río Hondo, Zacapa Department, Guatemala, by unknown gunmen.",
-      "publishedOn": "2026-11-06",
-      "create": true
-    },
-    {
-      "slug": "three-gunmen-were-killed-encounter",
-      "url": "https://www.eluniversal.com.mx/estados/enfrentamiento-deja-tres-civiles-armados-muertos-en-navolato-sinaloa-aseguran-un-vehiculo-armas-cargadores-y-equipo-tactico/",
-      "title": "Three gunmen were killed after an encounter against authorities in the ejido Las Trancas, Navolato, Sinaloa, México.",
-      "summary": "Three gunmen were killed after an encounter against authorities in the ejido Las Trancas, Navolato, Sinaloa, México.",
-      "publishedOn": "2026-11-06",
-      "create": true
-    },
-    {
-      "slug": "edgar-zquez-founder-leader-nuevo",
-      "url": "https://www.excelsior.com.mx/nacional/abaten-lider-cartel-nuevo-imperio-eu-acuso-proteger-capo-exatleta",
-      "title": "Edgar Aarón Vázquez, founder and leader of the Nuevo Imperio cartel, is killed in an operation in Naucalpan, State of Mexico. He was implicated in the murder of a federal agent, as",
-      "summary": "Edgar Aarón Vázquez, founder and leader of the Nuevo Imperio cartel, is killed in an operation in Naucalpan, State of Mexico. He was implicated in the murder of a federal agent, as well as kidnapping, extortion, homicide, dispossession of property, money laundering, fuel theft, and drug trafficking to the United States",
-      "publishedOn": "2026-11-06",
-      "create": true
-    },
-    {
-      "slug": "people-killed-injured-crash-lent",
-      "url": "https://apnews.com/article/france-bus-crash-e024a5428966dd6c3415c881bc503811",
-      "title": "Two people are killed and 16 injured in a bus crash in Lent, Ain, France.",
-      "summary": "Two people are killed and 16 injured in a bus crash in Lent, Ain, France.",
-      "publishedOn": "2026-11-06",
-      "create": true
-    },
-    {
-      "slug": "united-states-centers-disease-control",
+      "slug": "bangladesh-measles",
       "url": "https://www.france24.com/en/live-news/20261106-us-reports-highest-number-of-measles-cases-in-35-years",
-      "title": "The United States Centers for Disease Control and Prevention reports 5,182 measles cases in 2026, the country's highest annual total since 1991. State health agencies report at lea",
+      "title": "Bangladesh measles outbreak",
       "summary": "The United States Centers for Disease Control and Prevention reports 5,182 measles cases in 2026, the country's highest annual total since 1991. State health agencies report at least eight measles-related deaths.",
       "publishedOn": "2026-11-06",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 92
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://www.eluniversal.com.mx/estados/enfrentamiento-deja-tres-civiles-armados-muertos-en-navolato-sinaloa-aseguran-un-vehiculo-armas-cargadores-y-equipo-tactico/",
+      "title": "Mexico security operations",
+      "summary": "Three gunmen were killed after an encounter against authorities in the ejido Las Trancas, Navolato, Sinaloa, México.",
+      "publishedOn": "2026-11-06",
+      "create": false,
+      "headline": true,
+      "priority": 87
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://apnews.com/article/yemen-airstrikes-market-houthis-bcc2409ada0398125173d84261bd1fff",
+      "title": "Yemen airstrikes",
+      "summary": "Saudi Arabia launches an airstrike against a market in Taiz Governorate, Yemen, killing 30 people and wounding eight more.",
+      "publishedOn": "2026-11-06",
+      "create": false,
+      "headline": true,
+      "priority": 86
+    },
+    {
+      "slug": "allied-democratic-forces-deaths",
+      "url": "https://www.aa.com.tr/en/africa/death-toll-from-adf-attack-in-dr-congo-rises-to-33/4114820",
+      "title": "Allied Democratic Forces Deaths",
+      "summary": "The death toll from an armed attack yesterday by suspected Allied Democratic Forces militants on several villages in North Kivu, eastern Democratic Republic of Congo, rises to 33.",
+      "publishedOn": "2026-11-06",
+      "create": true,
+      "headline": true,
+      "priority": 86
+    },
+    {
+      "slug": "lent-crash",
+      "url": "https://apnews.com/article/france-bus-crash-e024a5428966dd6c3415c881bc503811",
+      "title": "Lent Crash report",
+      "summary": "Two people are killed and 16 injured in a bus crash in Lent, Ain, France.",
+      "publishedOn": "2026-11-06",
+      "create": true,
+      "headline": true,
+      "priority": 85
+    },
+    {
+      "slug": "edgar-aar-deaths",
+      "url": "https://www.excelsior.com.mx/nacional/abaten-lider-cartel-nuevo-imperio-eu-acuso-proteger-capo-exatleta",
+      "title": "Edgar Aar Deaths",
+      "summary": "Edgar Aarón Vázquez, founder and leader of the Nuevo Imperio cartel, is killed in an operation in Naucalpan, State of Mexico. He was implicated in the murder of a federal agent, as well as kidnapping, extortion, homicide, dispossession of property, money laundering, fuel theft, and drug trafficking to the United States",
+      "publishedOn": "2026-11-06",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "politician-julio-portillo-deaths",
+      "url": "https://www.aljazeera.com/news/2026/11/7/guatemalan-lawmaker-and-three-police-officers-killed-in-armed-attack",
+      "title": "Politician Julio Portillo Deaths",
+      "summary": "Politician Julio Portillo and three police officers are killed in an assassination shooting in Río Hondo, Zacapa Department, Guatemala, by unknown gunmen.",
+      "publishedOn": "2026-11-06",
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

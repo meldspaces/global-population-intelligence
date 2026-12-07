@@ -2,12 +2,24 @@
   "date": "2026-11-26",
   "articles": [
     {
-      "slug": "kuwait-drone-strike",
-      "url": "https://www.bbc.com/news/articles/c39w9y5dx4k5o",
-      "title": "Two Italian technicians working for Rheinmetall are killed and two other people are injured in a drone strike against a location in Kuwait. Iran has been blamed for the attack but ",
-      "summary": "Two Italian technicians working for Rheinmetall are killed and two other people are injured in a drone strike against a location in Kuwait. Iran has been blamed for the attack but denies responsibility.",
+      "slug": "bangladesh-political-clashes",
+      "url": "https://www.thedailystar.net/news/politics/news/one-killed-five-injured-bnp-factional-clash-munshiganj-4333826",
+      "title": "Bangladesh political clashes",
+      "summary": "A clash between rival Bangladesh Nationalist Party factions in Munshiganj Sadar Upazila, Bangladesh, leaves one person dead and five injured by gunfire ahead of upcoming union parishad elections.",
       "publishedOn": "2026-11-26",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 87
+    },
+    {
+      "slug": "egyptian-deaths",
+      "url": "https://www.afp.com/en/egypt-prosecutors-announce-arrest-man-over-deadly-truck-disaster",
+      "title": "Egyptian Deaths",
+      "summary": "Egyptian prosecutors arrest a driver whose speeding car allegedly collided with a tank truck on Cairo's Ring Road yesterday, causing a fire that killed 31 people and injured 21 others.",
+      "publishedOn": "2026-11-26",
+      "create": true,
+      "headline": true,
+      "priority": 86
     },
     {
       "slug": "niger-attacks",
@@ -15,63 +27,69 @@
       "title": "Thirteen members of the National Guard of Niger are killed and 20 more injured during an armed attack by unknown assailants against their compound in Sanam, Niger. Several gunmen a",
       "summary": "Thirteen members of the National Guard of Niger are killed and 20 more injured during an armed attack by unknown assailants against their compound in Sanam, Niger. Several gunmen are also killed in the ensuing shootout.",
       "publishedOn": "2026-11-26",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 85
     },
     {
-      "slug": "clash-between-rival-bangladesh-nationalist",
-      "url": "https://www.thedailystar.net/news/politics/news/one-killed-five-injured-bnp-factional-clash-munshiganj-4333826",
-      "title": "A clash between rival Bangladesh Nationalist Party factions in Munshiganj Sadar Upazila, Bangladesh, leaves one person dead and five injured by gunfire ahead of upcoming union pari",
-      "summary": "A clash between rival Bangladesh Nationalist Party factions in Munshiganj Sadar Upazila, Bangladesh, leaves one person dead and five injured by gunfire ahead of upcoming union parishad elections.",
-      "publishedOn": "2026-11-26",
-      "create": true
-    },
-    {
-      "slug": "around-garment-factories-remain-closed",
-      "url": "https://www.tbsnews.net/economy/rmg/rmg-workers-clash-police-despite-wage-announcement-400-factories-suspend-production",
-      "title": "Around 400 garment factories remain closed across Savar and Gazipur, Bangladesh, as workers rejected a newly announced ৳&nbsp;17,000 monthly minimum wage as insufficient block the ",
-      "summary": "Around 400 garment factories remain closed across Savar and Gazipur, Bangladesh, as workers rejected a newly announced ৳&nbsp;17,000 monthly minimum wage as insufficient block the Dhaka–Mymensingh and Dhaka–Tangail highways and clash with police firing tear gas and stun grenades.",
-      "publishedOn": "2026-11-26",
-      "create": true
-    },
-    {
-      "slug": "eleven-members-family-including-children",
-      "url": "https://english.news.cn/20261127/1c05a7727e44439083998fe1c325ab91/c.html",
-      "title": "Eleven members of a family, including six children, are killed after a car collided with a tractor-trolley in Toba Tek Singh District, Pakistan.",
-      "summary": "Eleven members of a family, including six children, are killed after a car collided with a tractor-trolley in Toba Tek Singh District, Pakistan.",
-      "publishedOn": "2026-11-26",
-      "create": true
-    },
-    {
-      "slug": "crew-member-killed-more-rescued",
+      "slug": "malta-deaths",
       "url": "https://www.reuters.com/business/energy/crew-member-dies-after-diesel-tanker-sinks-off-ibiza-spain-launches-pollution-2026-11-26/",
-      "title": "One crew member is killed and 16 more are rescued after the sinking of a Malta-flagged tanker off the coast of Ibiza, Spain.",
+      "title": "Malta Deaths",
       "summary": "One crew member is killed and 16 more are rescued after the sinking of a Malta-flagged tanker off the coast of Ibiza, Spain.",
       "publishedOn": "2026-11-26",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 84
     },
     {
-      "slug": "egyptian-prosecutors-arrest-driver-whose",
-      "url": "https://www.afp.com/en/egypt-prosecutors-announce-arrest-man-over-deadly-truck-disaster",
-      "title": "Egyptian prosecutors arrest a driver whose speeding car allegedly collided with a tank truck on Cairo's Ring Road yesterday, causing a fire that killed 31 people and injured 21 oth",
-      "summary": "Egyptian prosecutors arrest a driver whose speeding car allegedly collided with a tank truck on Cairo's Ring Road yesterday, causing a fire that killed 31 people and injured 21 others.",
+      "slug": "bangladesh-garment-protests",
+      "url": "https://www.tbsnews.net/economy/rmg/rmg-workers-clash-police-despite-wage-announcement-400-factories-suspend-production",
+      "title": "Bangladesh garment wage protests",
+      "summary": "Around 400 garment factories remain closed across Savar and Gazipur, Bangladesh, as workers rejected a newly announced ৳&nbsp;17,000 monthly minimum wage as insufficient block the Dhaka–Mymensingh and Dhaka–Tangail highways and clash with police firing tear gas and stun grenades.",
       "publishedOn": "2026-11-26",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 84
     },
     {
-      "slug": "shootout-between-minibus-drivers-quarrel",
+      "slug": "kuwait-drone-strike",
+      "url": "https://www.bbc.com/news/articles/c39w9y5dx4k5o",
+      "title": "Two Italian technicians working for Rheinmetall are killed and two other people are injured in a drone strike against a location in Kuwait. Iran has been blamed for the attack but ",
+      "summary": "Two Italian technicians working for Rheinmetall are killed and two other people are injured in a drone strike against a location in Kuwait. Iran has been blamed for the attack but denies responsibility.",
+      "publishedOn": "2026-11-26",
+      "create": false,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "toba-tek-singh-deaths",
+      "url": "https://english.news.cn/20261127/1c05a7727e44439083998fe1c325ab91/c.html",
+      "title": "Toba Tek Singh Deaths",
+      "summary": "Eleven members of a family, including six children, are killed after a car collided with a tractor-trolley in Toba Tek Singh District, Pakistan.",
+      "publishedOn": "2026-11-26",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "beirut-deaths",
       "url": "https://today.lorientlejour.com/article/1555723/minibus-drivers-exchange-gunfire-in-broad-daylight-on-a-south-beirut-street.html",
-      "title": "A shootout between minibus drivers after a quarrel on a street in Beirut, Lebanon, kills two people and injures three more.",
+      "title": "Beirut Deaths",
       "summary": "A shootout between minibus drivers after a quarrel on a street in Beirut, Lebanon, kills two people and injures three more.",
       "publishedOn": "2026-11-26",
-      "create": true
+      "create": true,
+      "headline": false,
+      "priority": 8
     },
     {
-      "slug": "cyberattack-british-government-department-work",
+      "slug": "british-deaths",
       "url": "https://www.itv.com/news/2026-11-28/dwp-confirms-it-was-targeted-by-cyber-attack",
-      "title": "A cyberattack on the British government's Department for Work and Pensions (DWP) brings services related to benefits and pensions offline. The National Cyber Security Centre says i",
+      "title": "British Deaths",
       "summary": "A cyberattack on the British government's Department for Work and Pensions (DWP) brings services related to benefits and pensions offline. The National Cyber Security Centre says it is investigating who was behind the attack and how they gained unauthorised access to the DWP's systems.",
       "publishedOn": "2026-11-26",
-      "create": true
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

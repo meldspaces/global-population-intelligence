@@ -2,68 +2,74 @@
   "date": "2026-11-20",
   "articles": [
     {
-      "slug": "saudi-coalition-launches-airstrikes-hodeidah",
-      "url": "https://apnews.com/article/saudi-yemen-war-iran-iraq-november-20-2026-16c39c487a23b53b73c5eabb7f0fd57a",
-      "title": "The Saudi-led coalition launches airstrikes on Hodeidah, Yemen, targeting weapons smuggling used by the Houthis, and on targets in the Sanaa, Saada, and Taiz governorates.",
-      "summary": "The Saudi-led coalition launches airstrikes on Hodeidah, Yemen, targeting weapons smuggling used by the Houthis, and on targets in the Sanaa, Saada, and Taiz governorates.",
-      "publishedOn": "2026-11-20",
-      "create": true
-    },
-    {
-      "slug": "yemeni-government-forces-they-conducted",
+      "slug": "yemen-battle-deaths",
       "url": "https://www.arabnews.com/middle-east/yemeni-army-reports-854-operations-against-houthi-forces-claims-193-killed-or-wounded-3013178",
-      "title": "Yemeni government forces say they have conducted operations in the Al-Jawf, Marib, and Taiz governorates that have killed or injured 193 Houthi fighters.",
+      "title": "Yemen airstrikes",
       "summary": "Yemeni government forces say they have conducted operations in the Al-Jawf, Marib, and Taiz governorates that have killed or injured 193 Houthi fighters.",
       "publishedOn": "2026-11-20",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 92
     },
     {
-      "slug": "russian-cruise-missile-strikes-field",
-      "url": "https://www.aol.co.uk/articles/suspected-russian-projectile-lands-poland-095529000.html",
-      "title": "A Russian Kh-101 cruise missile strikes a field near the village of Nowy Lipowiec in Lublin Voivodeship, Poland, around 60 miles from a Coalition of the Willing training excercise.",
-      "summary": "A Russian Kh-101 cruise missile strikes a field near the village of Nowy Lipowiec in Lublin Voivodeship, Poland, around 60 miles from a Coalition of the Willing training excercise. Air raid alerts are issued in Lublin and Podkarpackie Voivodeship.",
-      "publishedOn": "2026-11-20",
-      "create": true
-    },
-    {
-      "slug": "three-salvadoran-soldiers-killed-another",
-      "url": "https://www.laprensagrafica.com/elsalvador/dos-soldados-salvadorenos-muertos-en-haiti-tras-explosion-en-campamento-20261120-0033.html",
-      "title": "Three Salvadoran soldiers are killed and another is injured when explosives they are handling detonate.",
-      "summary": "Three Salvadoran soldiers are killed and another is injured when explosives they are handling detonate.",
-      "publishedOn": "2026-11-20",
-      "create": true
-    },
-    {
-      "slug": "bangladesh-attackers-vandalize-loot-burn",
-      "url": "https://www.newagebd.net/post/country/323452/over-50-houses-business-establishments-vandalised-torched-in-narail",
-      "title": "In Bangladesh, attackers vandalize, loot, and burn over fifty houses and several businesses belonging to banned Awami League members in Kalia Upazila, Narail District, including th",
-      "summary": "In Bangladesh, attackers vandalize, loot, and burn over fifty houses and several businesses belonging to banned Awami League members in Kalia Upazila, Narail District, including the residence of former MP Kabirul Haque Mukti, following the killings of two Bangladesh Nationalist Party leaders.",
-      "publishedOn": "2026-11-20",
-      "create": true
-    },
-    {
-      "slug": "mexican-special-forces-arrest-fausto",
-      "url": "https://www.france24.com/en/live-news/20261121-mexico-captures-drug-kingpin-on-fbi-s-most-wanted-list",
-      "title": "Mexican special forces arrest Fausto Isidro Meza Flores, leader of the drug cartel Los Mazatlecos and one of the United States Federal Bureau of Investigation's ten most-wanted fug",
-      "summary": "Mexican special forces arrest Fausto Isidro Meza Flores, leader of the drug cartel Los Mazatlecos and one of the United States Federal Bureau of Investigation's ten most-wanted fugitives, and two associates during an operation in Guasave, Sinaloa, triggering armed clashes with suspected cartel members.",
-      "publishedOn": "2026-11-20",
-      "create": true
-    },
-    {
-      "slug": "twenty-four-people-killed-more",
+      "slug": "bayelsa-state-deaths",
       "url": "https://www.arabnews.com/world/24-dead-in-nigeria-when-boat-capsizes-while-carrying-people-to-a-funeral-3013419",
-      "title": "Twenty-four people are killed and 24 more are rescued after a ship carrying funeral goers capsizes in Bayelsa State, Nigeria.",
+      "title": "Bayelsa State Deaths",
       "summary": "Twenty-four people are killed and 24 more are rescued after a ship carrying funeral goers capsizes in Bayelsa State, Nigeria.",
       "publishedOn": "2026-11-20",
-      "create": true
+      "create": true,
+      "headline": true,
+      "priority": 85
     },
     {
-      "slug": "general-strike-held-italy-protests",
+      "slug": "bangladesh-political-clashes",
+      "url": "https://www.newagebd.net/post/country/323452/over-50-houses-business-establishments-vandalised-torched-in-narail",
+      "title": "Bangladesh political clashes",
+      "summary": "In Bangladesh, attackers vandalize, loot, and burn over fifty houses and several businesses belonging to banned Awami League members in Kalia Upazila, Narail District, including the residence of former MP Kabirul Haque Mukti, following the killings of two Bangladesh Nationalist Party leaders.",
+      "publishedOn": "2026-11-20",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "italy-general-strike",
       "url": "https://www.rainews.it/maratona/2026/11/sciopero-generale-sara-un-venerdi-difficile-stop-a-trasporti-scuola-e-sanita-9326c802-86d1-4e5e-9b05-46d7e34466f4.html",
-      "title": "A general strike is held in Italy, with protests in multiple cities across the country.",
+      "title": "Italy general strike",
       "summary": "A general strike is held in Italy, with protests in multiple cities across the country.",
       "publishedOn": "2026-11-20",
-      "create": true
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://www.france24.com/en/live-news/20261121-mexico-captures-drug-kingpin-on-fbi-s-most-wanted-list",
+      "title": "Mexico security operations",
+      "summary": "Mexican special forces arrest Fausto Isidro Meza Flores, leader of the drug cartel Los Mazatlecos and one of the United States Federal Bureau of Investigation's ten most-wanted fugitives, and two associates during an operation in Guasave, Sinaloa, triggering armed clashes with suspected cartel members.",
+      "publishedOn": "2026-11-20",
+      "create": false,
+      "headline": true,
+      "priority": 84
+    },
+    {
+      "slug": "three-salvadoran-deaths",
+      "url": "https://www.laprensagrafica.com/elsalvador/dos-soldados-salvadorenos-muertos-en-haiti-tras-explosion-en-campamento-20261120-0033.html",
+      "title": "Three Salvadoran Deaths",
+      "summary": "Three Salvadoran soldiers are killed and another is injured when explosives they are handling detonate.",
+      "publishedOn": "2026-11-20",
+      "create": true,
+      "headline": false,
+      "priority": 8
+    },
+    {
+      "slug": "russian-kh-airstrike",
+      "url": "https://www.aol.co.uk/articles/suspected-russian-projectile-lands-poland-095529000.html",
+      "title": "Russian Kh Airstrike",
+      "summary": "A Russian Kh-101 cruise missile strikes a field near the village of Nowy Lipowiec in Lublin Voivodeship, Poland, around 60 miles from a Coalition of the Willing training excercise. Air raid alerts are issued in Lublin and Podkarpackie Voivodeship.",
+      "publishedOn": "2026-11-20",
+      "create": true,
+      "headline": false,
+      "priority": 8
     }
   ]
 }

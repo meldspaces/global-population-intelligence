@@ -4,18 +4,12 @@
     {
       "slug": "ukraine-battle-deaths",
       "url": "https://apnews.com/article/russia-ukraine-zelenskyy-kyiv-missile-drones-moscow-d5fbe5175ca3b5deb4baa7a6e61319d5",
-      "title": "An overnight Russian missile and drone attack on Kyiv, Ukraine, kills at least six people and wounds around 27. A Russian airstrike also destroys a bridge in Cherkasy.",
+      "title": "Ukraine war report",
       "summary": "An overnight Russian missile and drone attack on Kyiv, Ukraine, kills at least six people and wounds around 27. A Russian airstrike also destroys a bridge in Cherkasy.",
       "publishedOn": "2026-12-01",
-      "create": false
-    },
-    {
-      "slug": "estonia-russia-border",
-      "url": "https://apnews.com/article/russia-ukraine-zelenskyy-kyiv-missile-drones-moscow-d5fbe5175ca3b5deb4baa7a6e61319d5",
-      "title": "An overnight Russian missile and drone attack on Kyiv, Ukraine, kills at least six people and wounds around 27. A Russian airstrike also destroys a bridge in Cherkasy.",
-      "summary": "An overnight Russian missile and drone attack on Kyiv, Ukraine, kills at least six people and wounds around 27. A Russian airstrike also destroys a bridge in Cherkasy.",
-      "publishedOn": "2026-12-01",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 86
     },
     {
       "slug": "palestine-battle-deaths",
@@ -23,7 +17,39 @@
       "title": "Palestine battle deaths",
       "summary": "Palestine battle deaths",
       "publishedOn": "2026-12-01",
-      "create": false
+      "create": false,
+      "headline": true,
+      "priority": 83
+    },
+    {
+      "slug": "united-nations-deaths",
+      "url": "https://edition.cnn.com/2026/12/01/middleeast/israel-committed-war-crimes-un-investigation-intl",
+      "title": "United Nations Deaths",
+      "summary": "A United Nations investigation concludes that Israel likely committed war crimes in Lebanon, including murder and forcible transfer of civilians.",
+      "publishedOn": "2026-12-01",
+      "create": true,
+      "headline": true,
+      "priority": 82
+    },
+    {
+      "slug": "libyan-air-force-crash",
+      "url": "https://english.news.cn/20261202/5676daec45e54ec89a62b6d73b355867/c.html",
+      "title": "Libyan Air Force Crash",
+      "summary": "A Libyan Air Force Antonov An-26 crashes near Al-Abraq Air Base in Derna District, Libya, killing multiple crew members.",
+      "publishedOn": "2026-12-01",
+      "create": true,
+      "headline": true,
+      "priority": 80
+    },
+    {
+      "slug": "villanueva-explosion",
+      "url": "https://www.dw.com/es/estallan-coches-bomba-en-zacatecas-una-regi%C3%B3n-clave-para-el-narcotr%C3%A1fico-en-m%C3%A9xico/a-80112182",
+      "title": "Villanueva Explosion",
+      "summary": "A car bomb explodes in the municipality of Villanueva, Zacatecas. A second explosion occurred shortly after noon in the municipality of Tabasco, about 65 kilometers away, damaging two vehicles and injuring one person.",
+      "publishedOn": "2026-12-01",
+      "create": true,
+      "headline": true,
+      "priority": 80
     }
   ]
 }
