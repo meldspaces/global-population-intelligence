@@ -121,6 +121,31 @@ if (database && migrate.code === 0) {
       const parsed = parseBriefFile(file.text, file.name.replace(/\.json$/, ""));
       await storeAssistantBriefs(client, parsed);
     }
+    for (const file of remote.cycles ?? []) {
+      const parsed = JSON.parse(file.text);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(parsed?.date ?? "")) continue;
+      await client.query(
+        `insert into run_reports (observed_on, sources_added, changes, bugfixes, gaps, ui_adjustments, cycle_report)
+         values ($1::date, $2, $3, $4, '', $5, $6::jsonb)
+         on conflict (observed_on) do update set
+           ui_adjustments = excluded.ui_adjustments,
+           cycle_report = excluded.cycle_report`,
+        [
+          parsed.date,
+          (parsed.sources ?? []).join(" "),
+          (parsed.dbChanges ?? []).join(" "),
+          (parsed.bugfixes ?? []).join(" "),
+          (parsed.uiAdjustments ?? []).join(" "),
+          JSON.stringify({
+            dbChanges: parsed.dbChanges ?? [],
+            bugfixes: parsed.bugfixes ?? [],
+            uiAdjustments: parsed.uiAdjustments ?? [],
+            sources: parsed.sources ?? [],
+            refreshed: parsed.refreshed ?? [],
+          }),
+        ],
+      );
+    }
     const interest = await loadInterest(client, day);
     reportInterest = { ...interest, remoteFiles: remote.interest.length, remotePosts };
     briefs = await writeDayCopy(client, day, root);

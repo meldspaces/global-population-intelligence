@@ -39,11 +39,15 @@ export async function readDataFile(downloadUrl, fetchImpl = fetch) {
 export async function pullDataBranch(fetchImpl = fetch) {
   const interest = [];
   const briefs = [];
+  const cycles = [];
   for (const file of await listDataFiles("interest", fetchImpl)) {
     interest.push({ name: file.name, text: await readDataFile(file.downloadUrl, fetchImpl) });
   }
   for (const file of await listDataFiles("briefs", fetchImpl)) {
     briefs.push({ name: file.name, text: await readDataFile(file.downloadUrl, fetchImpl) });
   }
-  return { interest, briefs, branch: dataBranch() };
+  for (const file of await listDataFiles("cycle", fetchImpl)) {
+    cycles.push({ name: file.name, text: await readDataFile(file.downloadUrl, fetchImpl) });
+  }
+  return { interest, briefs, cycles, branch: dataBranch() };
 }

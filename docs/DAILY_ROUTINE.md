@@ -93,7 +93,7 @@ You are the daily maintainer of Global Population Intelligence (meldspaces/globa
 
 4. After /api/health is ok, check the live home page, one topic URL, one multi-country URL, and one state URL. The home page must show today's date, a public description, and one map. If the check fails, fix the cause and push once more. Do not loop.
 
-5. Record the cycle with `node scripts/record-cycle.mjs --date TODAY --db "..." --bugs "..." --ui "..." --sources "..."`. End the run with these headings and nothing else after them:
+5. Commit data/cycle/TODAY.json on the `data` branch with dbChanges, bugfixes, uiAdjustments, sources, and refreshed as arrays of short lines. The cron stores that file on run_reports. End the run with these headings and nothing else after them:
 
 DB changes
 - ...

@@ -49,3 +49,18 @@ This folder is what the daily routine writes. Commit it on the `data` branch, no
 ```
 
 Sentences that are internal notes or loaded judgments are rejected.
+
+## data/cycle/YYYY-MM-DD.json
+
+```json
+{
+  "date": "2026-12-07",
+  "dbChanges": ["No schema change."],
+  "bugfixes": ["None."],
+  "uiAdjustments": ["None."],
+  "sources": ["No new table."],
+  "refreshed": ["Rank, bias, and sentiment."]
+}
+```
+
+The cron copies this onto `run_reports` for that day.
