@@ -41,6 +41,7 @@ test("the shipped warehouse has no invalid cells", async () => {
   assert.equal(population.yearsCovered, 97);
   assert.equal(population.projectionYears, 3);
   assert.equal(population.latestYear, 2026);
+  assert.equal(population.gaps.some((gap) => gap.iso === "USA"), false);
   const life = report.series.find((row) => row.code === "life_expectancy");
   assert.equal(life.yearsCovered, 94);
   assert.equal(life.latestYear, 2023);

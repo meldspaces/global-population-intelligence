@@ -70,13 +70,21 @@ export function auditSeries(code, byCountry, rules) {
       }
     }
     let missingInside = 0;
+    const missing = [];
     const last = have.size ? Math.max(...have) : rule.modernStart - 1;
     const from = Math.max(YEAR_MIN, rule.modernStart);
     const to = Math.min(YEAR_MAX, last);
-    for (let year = from; year <= to; year += 1) {
-      if (!have.has(year)) missingInside += 1;
+    for (let year = YEAR_MIN; year <= YEAR_MAX; year += 1) {
+      if (have.has(year)) continue;
+      missing.push(year);
+      if (year >= from && year <= to) missingInside += 1;
     }
-    countries[iso] = { years: have.size, missingInside, latest: have.size ? Math.max(...have) : null };
+    countries[iso] = {
+      years: have.size,
+      missingInside,
+      latest: have.size ? Math.max(...have) : null,
+      missing: yearRanges(missing),
+    };
   }
   const covered = [];
   const missingYears = [];
@@ -101,7 +109,27 @@ export function auditSeries(code, byCountry, rules) {
     latestYear: yearsPresent.size ? Math.max(...yearsPresent) : null,
     projectionYears: projectionYears.size,
     countriesWithInternalGaps: Object.values(countries).filter((row) => row.missingInside > 0).length,
+    gaps: Object.entries(countries)
+      .filter(([, row]) => row.missing.length)
+      .map(([iso, row]) => ({ iso, latest: row.latest, missing: row.missing })),
   };
+}
+
+function yearRanges(years) {
+  if (!years.length) return [];
+  const ranges = [];
+  let start = years[0];
+  let previous = years[0];
+  for (const year of years.slice(1)) {
+    if (year === previous + 1) {
+      previous = year;
+      continue;
+    }
+    ranges.push(start === previous ? String(start) : `${start}-${previous}`);
+    start = previous = year;
+  }
+  ranges.push(start === previous ? String(start) : `${start}-${previous}`);
+  return ranges;
 }
 
 export function auditWarehouse(warehouse, rules = SERIES_RULES) {
