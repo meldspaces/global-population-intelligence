@@ -210,6 +210,7 @@ async function browserUx(base) {
     assertUx(mobileReport, "mobile");
     console.log(`ux browser ok header ${desktopReport.headerH}/${mobileReport.headerH}px`);
     await pinCountries(browser, base);
+    await chartCheck(browser, base);
   } finally {
     await browser.close();
   }
@@ -272,6 +273,67 @@ async function pinCountries(browser, base) {
   if (zoom) fail("map zoom buttons returned");
   console.log(`pin ok ${first.name} + ${second.name}`);
   await page.close();
+}
+
+async function chartCheck(browser, base) {
+  const target = `${base}/?country=UKR,RUS&date=2019&series=gdp&compare=alcohol&chart=trend`;
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(target, { waitUntil: "networkidle0", timeout: 60000 });
+  await page.waitForSelector(".chart-panel .recharts-wrapper", { timeout: 20000 });
+  await page.waitForFunction(() => {
+    const text = document.querySelector(".chart-panel")?.textContent ?? "";
+    return text.includes("Alcohol") && text.includes("GDP");
+  }, { timeout: 15000 });
+  const desktop = await page.evaluate(() => {
+    const shell = document.querySelector(".shell");
+    const panel = document.querySelector(".chart-panel");
+    const style = getComputedStyle(shell);
+    const content = shell.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+    const select = getComputedStyle(document.querySelector(".chart-tools .compare select"));
+    return {
+      href: location.href,
+      gap: Math.abs(panel.getBoundingClientRect().width - content),
+      radius: select.borderRadius,
+      cites: document.querySelectorAll(".citation-list li").length,
+      axes: document.querySelectorAll(".chart-panel .recharts-yAxis").length,
+      pills: [...document.querySelectorAll(".param-chips li span")].map((el) => el.textContent),
+    };
+  });
+  if (!desktop.href.includes("compare=alcohol") || !desktop.href.includes("series=gdp") || !desktop.href.includes("chart=trend")) {
+    fail(`chart address ${desktop.href}`);
+  }
+  if (desktop.gap > 8) fail(`chart is not the content width (${desktop.gap}px off)`);
+  if (desktop.radius !== "999px") fail(`compare menu radius ${desktop.radius}`);
+  if (desktop.cites < 2) fail("chart sources are not separate lines");
+  if (desktop.axes < 2) fail("compare series has no second axis");
+  for (const name of ["Ukraine", "Russian Federation", "GDP / person", "Alcohol", "Trend"]) {
+    if (!desktop.pills.includes(name)) fail(`chart pill missing ${name}: ${desktop.pills.join("|")}`);
+  }
+  await page.evaluate(() => {
+    const button = document.querySelector('.chart-pins button[data-iso="RUS"]');
+    button?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+    button?.click();
+  });
+  await page.waitForFunction(() => !(new URLSearchParams(location.search).get("country") || "").split(",").includes("RUS"), { timeout: 8000 });
+
+  const mobile = await browser.newPage();
+  await mobile.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
+  await mobile.goto(target, { waitUntil: "networkidle0", timeout: 60000 });
+  await mobile.waitForSelector(".chart-expand", { timeout: 20000 });
+  const widths = await mobile.evaluate(() => ({
+    panel: document.querySelector(".chart-panel").getBoundingClientRect().width,
+    view: document.documentElement.clientWidth,
+    expand: getComputedStyle(document.querySelector(".chart-expand")).display,
+  }));
+  if (Math.abs(widths.panel - widths.view) > 4) fail(`mobile chart is not edge to edge (${widths.panel} vs ${widths.view})`);
+  if (widths.expand === "none") fail("mobile chart has no full screen control");
+  await mobile.click(".chart-expand");
+  const expanded = await mobile.evaluate(() => document.querySelector(".chart-panel").classList.contains("is-expanded"));
+  if (!expanded) fail("full screen did not open");
+  console.log("chart ok Ukraine + Russia, alcohol on a second axis");
+  await page.close();
+  await mobile.close();
 }
 
 function assertUx(report, label) {

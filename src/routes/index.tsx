@@ -312,6 +312,8 @@ function Home() {
           ...(search.topic ? [{ key: "topic", label: data.reports.find((report) => report.slug === search.topic)?.tabLabel ?? data.deck.find((card) => card.slug === search.topic)?.title ?? data.detail?.report.title ?? search.topic, onRemove: () => go({ topic: undefined }, false) }] : []),
           ...(seriesCode ? [{ key: "series", label: indicatorByCode(seriesCode).short, onRemove: () => go({ series: undefined }, false) }] : []),
           ...(search.chart ? [{ key: "chart", label: { trend: "Trend", area: "Area", overlay: "Overlay", scatter: "Scatter", bars: "Rank" }[search.chart] ?? search.chart, onRemove: () => go({ chart: undefined }, false) }] : []),
+          ...(search.compare ? [{ key: "compare", label: indicatorByCode(search.compare).short, onRemove: () => go({ compare: undefined }, false) }] : []),
+          ...(search.log === "1" ? [{ key: "log", label: "Log scale", onRemove: () => go({ log: undefined }, false) }] : []),
           ...(search.sort ? [{ key: "sort", label: { interest: "Interest", recency: "Recency", coverage: "Coverage" }[search.sort] ?? search.sort, onRemove: () => go({ sort: undefined }, false) }] : []),
           ...(search.q ? [{ key: "q", label: search.q, onRemove: () => go({ q: undefined }, false) }] : []),
           ...(search.date ? [{ key: "date", label: search.date, onRemove: () => go({ date: undefined }, false) }] : []),
@@ -333,6 +335,12 @@ function Home() {
                 iso={primary}
                 countries={countries}
                 onToggleCountry={toggleCountry}
+                chartMode={(search.chart as ChartMode | undefined) ?? null}
+                compareCode={search.compare ?? null}
+                logOn={search.log === "1"}
+                onChartMode={(mode) => go({ chart: mode }, true)}
+                onCompare={(code) => go({ compare: code || undefined }, true)}
+                onLog={(on) => go({ log: on ? "1" : undefined }, true)}
                 search={{ ...search, date: liveDate }}
                 pinnedYear={dateYear(liveDate)}
               />
@@ -344,6 +352,12 @@ function Home() {
                 pinnedYear={dateYear(liveDate)}
                 countries={countries}
                 onToggleCountry={toggleCountry}
+                chartMode={(search.chart as ChartMode | undefined) ?? null}
+                compareCode={search.compare ?? null}
+                logOn={search.log === "1"}
+                onChartMode={(mode) => go({ chart: mode }, true)}
+                onCompare={(code) => go({ compare: code || undefined }, true)}
+                onLog={(on) => go({ log: on ? "1" : undefined }, true)}
               />
             )}
             {search.topic && daily && liveDate === activeDate && !data.detail && !seriesCode && (
@@ -417,8 +431,12 @@ function Home() {
         pinnedCode={seriesCode}
         onToggleCountry={toggleCountry}
         pinnedMode={(search.chart as ChartMode | undefined) ?? null}
+        pinnedCompare={search.compare ?? null}
+        pinnedLog={search.log === "1"}
         onMode={(mode) => go({ chart: mode }, true)}
-        onSeries={(code) => go({ series: code }, true)}
+        onCompare={(code) => go({ compare: code && code !== seriesCode ? code : undefined }, true)}
+        onLog={(on) => go({ log: on ? "1" : undefined }, true)}
+        onSeries={(code) => go({ series: code, compare: search.compare === code ? undefined : search.compare }, true)}
       />
     </>
   );

@@ -18,6 +18,9 @@ import {
 } from "recharts";
 import {
   countryByCode,
+  dualSeriesRows,
+  formatAxis,
+  formatWithUnit,
   indicatorByCode,
   overlayRows,
   pairedYears,
@@ -27,6 +30,7 @@ import {
   SERIES,
   trendRows,
   type ChartMode,
+  type Indicator,
 } from "@/lib/gpi/model";
 
 export type TrendChartProps = {
@@ -64,6 +68,47 @@ function useInk(): Ink {
   return ink;
 }
 
+function SeriesTip({
+  active,
+  payload,
+  label,
+  code,
+}: {
+  active?: boolean;
+  payload?: { dataKey?: string | number; name?: string; value?: number | string | null }[];
+  label?: string | number;
+  code?: string;
+}) {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="chart-tip">
+      <p>{label}</p>
+      {payload.map((item) => {
+        const key = String(item.dataKey ?? "");
+        const seriesCode = key.includes("|") ? key.split("|")[1] : code ?? "";
+        const value = typeof item.value === "number" ? item.value : null;
+        let text = "No available data";
+        if (value !== null) {
+          try {
+            text = seriesCode ? formatWithUnit(value, indicatorByCode(seriesCode)) : String(value);
+          } catch {
+            text = String(value);
+          }
+        }
+        return (
+          <p key={key}>
+            {item.name}: {text}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
+function axisTick(indicator: Indicator) {
+  return (value: number) => formatAxis(Number(value), indicator);
+}
+
 function isoFromClick(entry: unknown): string | null {
   if (!entry || typeof entry !== "object") return null;
   const record = entry as { iso3?: string; payload?: { iso3?: string } };
@@ -81,6 +126,11 @@ export function TrendChart(props: TrendChartProps) {
   }, [props.focus, props.pins]);
 
   const trend = useMemo(() => trendRows(props.code, isos), [props.code, isos]);
+  const dual = useMemo(
+    () => (compare ? dualSeriesRows(props.code, compare.code, isos) : []),
+    [compare, props.code, isos],
+  );
+  const paired = Boolean(compare) && (props.mode === "trend" || props.mode === "area" || props.mode === "overlay");
   const overlay = useMemo(
     () => (compare ? overlayRows(props.focus, props.code, compare.code) : []),
     [compare, props.code, props.focus],
@@ -111,7 +161,56 @@ export function TrendChart(props: TrendChartProps) {
 
   let body = <p className="chart-empty">No observations for this selection.</p>;
 
-  if ((props.mode === "trend" || props.mode === "area") && trend.length) {
+  if (paired && compare && dual.length) {
+    body = (
+      <ResponsiveContainer width="100%" height="100%">
+        <ComposedChart data={dual} margin={{ top: 12, right: 8, left: 0, bottom: 0 }}>
+          <CartesianGrid stroke={ink.line} vertical={false} />
+          <XAxis dataKey="year" tick={tick} minTickGap={28} />
+          <YAxis yAxisId="left" tick={tick} width={72} tickFormatter={axisTick(indicator)} scale={props.log ? "log" : "auto"} domain={props.log ? ["auto", "auto"] : [0, "auto"]} />
+          <YAxis yAxisId="right" orientation="right" tick={tick} width={64} tickFormatter={axisTick(compare)} scale={props.log ? "log" : "auto"} domain={["auto", "auto"]} />
+          <Tooltip content={<SeriesTip />} />
+          <Legend />
+          <ReferenceLine x={props.year} yAxisId="left" stroke={ink.copper} strokeDasharray="3 3" />
+          {isos.map((iso, index) => {
+            const color = SERIES[index % SERIES.length];
+            const place = countryByCode(iso)?.name ?? iso;
+            return (
+              <Line
+                key={`${iso}-left`}
+                yAxisId="left"
+                type="monotone"
+                dataKey={`${iso}|${indicator.code}`}
+                name={`${place} · ${indicator.short}`}
+                stroke={color}
+                strokeWidth={iso === props.focus ? 2.4 : 1.6}
+                dot={false}
+                connectNulls={false}
+              />
+            );
+          })}
+          {isos.map((iso, index) => {
+            const color = SERIES[index % SERIES.length];
+            const place = countryByCode(iso)?.name ?? iso;
+            return (
+              <Line
+                key={`${iso}-right`}
+                yAxisId="right"
+                type="monotone"
+                dataKey={`${iso}|${compare.code}`}
+                name={`${place} · ${compare.short}`}
+                stroke={color}
+                strokeDasharray="5 4"
+                strokeWidth={iso === props.focus ? 2.2 : 1.5}
+                dot={false}
+                connectNulls={false}
+              />
+            );
+          })}
+        </ComposedChart>
+      </ResponsiveContainer>
+    );
+  } else if ((props.mode === "trend" || props.mode === "area") && trend.length) {
     body = (
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={trend} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
@@ -119,11 +218,12 @@ export function TrendChart(props: TrendChartProps) {
           <XAxis dataKey="year" tick={tick} minTickGap={28} />
           <YAxis
             tick={tick}
-            width={56}
+            width={72}
+            tickFormatter={axisTick(indicator)}
             scale={props.log ? "log" : "auto"}
             domain={props.log || indicator.scale === "diverging" ? ["auto", "auto"] : [0, "auto"]}
           />
-          <Tooltip contentStyle={tooltipStyle} />
+          <Tooltip content={<SeriesTip code={props.code} />} />
           <Legend />
           <ReferenceLine x={props.year} stroke={ink.copper} strokeDasharray="3 3" />
           {isos.map((iso, index) =>
@@ -132,7 +232,7 @@ export function TrendChart(props: TrendChartProps) {
                 key={iso}
                 type="monotone"
                 dataKey={iso}
-                name={countryByCode(iso)?.name ?? iso}
+                name={`${countryByCode(iso)?.name ?? iso} · ${indicator.short}`}
                 stroke={SERIES[index % SERIES.length]}
                 fill={SERIES[index % SERIES.length]}
                 fillOpacity={0.18}
@@ -144,7 +244,7 @@ export function TrendChart(props: TrendChartProps) {
                 key={iso}
                 type="monotone"
                 dataKey={iso}
-                name={countryByCode(iso)?.name ?? iso}
+                name={`${countryByCode(iso)?.name ?? iso} · ${indicator.short}`}
                 stroke={SERIES[index % SERIES.length]}
                 strokeWidth={iso === props.focus ? 2.4 : 1.6}
                 dot={false}
@@ -161,9 +261,9 @@ export function TrendChart(props: TrendChartProps) {
         <ComposedChart data={overlay} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
           <CartesianGrid stroke={ink.line} vertical={false} />
           <XAxis dataKey="year" tick={tick} minTickGap={28} />
-          <YAxis yAxisId="left" tick={tick} width={56} />
-          <YAxis yAxisId="right" orientation="right" tick={tick} width={56} />
-          <Tooltip contentStyle={tooltipStyle} />
+          <YAxis yAxisId="left" tick={tick} width={72} tickFormatter={axisTick(indicator)} />
+          <YAxis yAxisId="right" orientation="right" tick={tick} width={64} tickFormatter={compare ? axisTick(compare) : undefined} />
+          <Tooltip content={<SeriesTip code={props.code} />} />
           <Legend />
           <ReferenceLine x={props.year} yAxisId="left" stroke={ink.copper} strokeDasharray="3 3" />
           <Line yAxisId="left" type="monotone" dataKey="left" name={indicator.short} stroke={ink.ink} dot={false} strokeWidth={2.2} connectNulls={false} />
@@ -205,9 +305,9 @@ export function TrendChart(props: TrendChartProps) {
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={bars} layout="vertical" margin={{ top: 8, right: 16, left: 8, bottom: 0 }}>
           <CartesianGrid stroke={ink.line} horizontal={false} />
-          <XAxis type="number" tick={tick} scale={props.log ? "log" : "auto"} domain={props.log ? ["auto", "auto"] : [0, "auto"]} />
+          <XAxis type="number" tick={tick} tickFormatter={axisTick(indicator)} scale={props.log ? "log" : "auto"} domain={props.log ? ["auto", "auto"] : [0, "auto"]} />
           <YAxis type="category" dataKey="name" width={128} tick={tick} />
-          <Tooltip contentStyle={tooltipStyle} />
+          <Tooltip content={<SeriesTip code={props.code} />} />
           <Bar
             dataKey="value"
             radius={[0, 4, 4, 0]}
@@ -244,24 +344,33 @@ export function TrendChart(props: TrendChartProps) {
     <div className="chart-stack">
       <div className="chart-frame">{body}</div>
       {correlation && <p className="fine">{correlation}</p>}
-      {isos.length > 1 && (props.mode === "trend" || props.mode === "area" || props.mode === "bars") && (
-        <p className="fine">One scale for every pinned country.</p>
-      )}
-      <p className="citation">
-        {indicator.name}: {indicator.citation}{" "}
-        <a href={indicator.sourceUrl} target="_blank" rel="noreferrer">
-          {indicator.source}
-        </a>
+      {paired && compare ? (
+        <p className="fine">
+          Left axis: {indicator.short} ({indicator.unit}). Right axis: {compare.short} ({compare.unit}). Dashed lines are the compared series.
+        </p>
+      ) : isos.length > 1 && (props.mode === "trend" || props.mode === "area" || props.mode === "bars") ? (
+        <p className="fine">One scale for every pinned country. Ticks show {indicator.unit}.</p>
+      ) : null}
+      <ul className="citation-list">
+        <li>
+          <a href={indicator.sourceUrl} target="_blank" rel="noreferrer">
+            {indicator.source}
+          </a>
+          <span>
+            {indicator.name}. {indicator.citation}
+          </span>
+        </li>
         {compare ? (
-          <>
-            {" "}
-            Compared with {compare.name}. {compare.citation}{" "}
+          <li>
             <a href={compare.sourceUrl} target="_blank" rel="noreferrer">
               {compare.source}
             </a>
-          </>
+            <span>
+              {compare.name}. {compare.citation}
+            </span>
+          </li>
         ) : null}
-      </p>
+      </ul>
     </div>
   );
 }

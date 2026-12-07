@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ComponentType } from "react";
 import { Analysis } from "@/components/gpi/analysis";
+import { ChartSection } from "@/components/gpi/chart-section";
 import { CountryRank } from "@/components/gpi/country-rank";
 import { TopicIcon } from "@/components/gpi/topic-icon";
 import type { TrendChartProps } from "@/components/gpi/trend-chart";
@@ -21,26 +22,30 @@ import {
 } from "@/lib/gpi/model";
 import type { ReportDetail } from "@/lib/gpi/reports";
 
-const MODES: { id: ChartMode; label: string }[] = [
-  { id: "trend", label: "Trend" },
-  { id: "area", label: "Area" },
-  { id: "overlay", label: "Overlay" },
-  { id: "scatter", label: "Scatter" },
-  { id: "bars", label: "Rank" },
-];
-
 export function ReportView({
   report,
   embedded = false,
   pinnedYear,
   countries = [],
   onToggleCountry,
+  chartMode = null,
+  compareCode,
+  logOn = false,
+  onChartMode,
+  onCompare,
+  onLog,
 }: {
   report: ReportDetail;
   embedded?: boolean;
   pinnedYear?: number | null;
   countries?: string[];
   onToggleCountry?: (iso3: string) => void;
+  chartMode?: ChartMode | null;
+  compareCode?: string | null;
+  logOn?: boolean;
+  onChartMode?: (mode: ChartMode) => void;
+  onCompare?: (code: string | null) => void;
+  onLog?: (on: boolean) => void;
 }) {
   const seriesList = report.seriesCodes;
   const openingFocus = report.focusIso ?? "";
@@ -51,9 +56,9 @@ export function ReportView({
   const [code, setCode] = useState(openingCode);
   const [year, setYear] = useState(pinnedYear ?? openingYear);
   const [focus, setFocus] = useState(openingFocus);
-  const [mode, setMode] = useState<ChartMode>(openingOverlay ? "overlay" : "trend");
-  const [compare, setCompare] = useState<string | null>(openingOverlay);
-  const [log, setLog] = useState(false);
+  const [mode, setMode] = useState<ChartMode>(chartMode ?? (openingOverlay ? "overlay" : "trend"));
+  const [compare, setCompare] = useState<string | null>(compareCode === undefined ? openingOverlay : compareCode);
+  const [log, setLog] = useState(logOn);
   const [Chart, setChart] = useState<ComponentType<TrendChartProps> | null>(null);
 
   useEffect(() => {
@@ -69,6 +74,18 @@ export function ReportView({
   useEffect(() => {
     if (pinnedYear) setYear(pinnedYear);
   }, [pinnedYear]);
+
+  useEffect(() => {
+    if (chartMode) setMode(chartMode);
+  }, [chartMode]);
+
+  useEffect(() => {
+    if (compareCode !== undefined) setCompare(compareCode);
+  }, [compareCode]);
+
+  useEffect(() => {
+    setLog(logOn);
+  }, [logOn]);
 
   const bounds = coverageFor(code);
   const clampedYear = Math.min(bounds.maxYear, Math.max(bounds.minYear, year));
@@ -158,61 +175,35 @@ export function ReportView({
       />
 
       <div className="stage">
-        <section className="panel" aria-label="Chart">
-          <div className="panel-head">
-            <h2>Chart</h2>
-            <p>
-              {selected.length > 1
-                ? `${compared} on one scale.`
-                : reading?.latestYear
-                  ? `${focusCountry?.name ?? focus}: ${formatWithUnit(reading.latestValue ?? 0, indicator)} in ${reading.latestYear}${
-                      reading.priorYear != null && reading.priorValue != null
-                        ? `. Prior ${reading.priorYear}: ${formatWithUnit(reading.priorValue, indicator)}`
-                        : ""
-                    }.`
-                  : "No available data"}
-            </p>
-            {mode === "overlay" && compare && (
-              <p className="fine">
-                {indicator.short} and {indicatorByCode(compare).short} for {focusCountry?.name ?? "this country"} in the same year. Cross-section.
-              </p>
-            )}
-          </div>
-          <div className="chart-tools">
-            <div className="chip-row" role="group" aria-label="Chart type">
-              {MODES.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="chip"
-                  aria-pressed={mode === item.id}
-                  onClick={() => setMode(item.id)}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <label className="compare">
-              Compare
-              <select value={compare ?? ""} onChange={(event) => setCompare(event.target.value || null)}>
-                <option value="">None</option>
-                {countrySources.filter((item) => item.code !== code).map((item) => (
-                  <option key={item.code} value={item.code}>
-                    {item.short}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="button"
-              className="text-button"
-              aria-pressed={log}
-              disabled={!logAllowed}
-              onClick={() => setLog((current) => !current)}
-            >
-              Log scale
-            </button>
-          </div>
+        <ChartSection
+          note={
+            selected.length > 1
+              ? compared
+              : reading?.latestYear
+                ? `${focusCountry?.name ?? focus}: ${formatWithUnit(reading.latestValue ?? 0, indicator)} in ${reading.latestYear}`
+                : "No available data"
+          }
+          mode={mode}
+          onMode={(next) => {
+            setMode(next);
+            onChartMode?.(next);
+          }}
+          compare={compare}
+          onCompare={(next) => {
+            setCompare(next);
+            onCompare?.(next);
+          }}
+          options={countrySources.filter((item) => item.code !== code).map((item) => ({ code: item.code, name: indicatorByCode(item.code).name }))}
+          log={log}
+          onLog={(next) => {
+            setLog(next);
+            onLog?.(next);
+          }}
+          logAllowed={logAllowed}
+          countries={selected}
+          focusIso={chartFocus}
+          onToggle={onToggleCountry}
+        >
           {Chart ? (
             <Chart
               mode={mode}
@@ -229,7 +220,7 @@ export function ReportView({
               <p className="chart-empty">Preparing the chart…</p>
             </div>
           )}
-        </section>
+        </ChartSection>
       </div>
 
       <section className="panel rank-panel" aria-label="Ranking">

@@ -12,6 +12,7 @@ const rank = await readFile(new URL("../src/components/gpi/country-rank.tsx", im
 const dashboard = await readFile(new URL("../src/components/gpi/dashboard.tsx", import.meta.url), "utf8");
 const report = await readFile(new URL("../src/components/gpi/report-view.tsx", import.meta.url), "utf8");
 const home = await readFile(new URL("../src/routes/index.tsx", import.meta.url), "utf8");
+const chart = await readFile(new URL("../src/components/gpi/trend-chart.tsx", import.meta.url), "utf8");
 
 test("scrollable strips hide the scrollbar and stay scrollable", () => {
   const hidden = css.slice(css.indexOf(".scroll-quiet,"), css.indexOf(".site-header"));
@@ -54,6 +55,16 @@ test("ribbon, search, and calendar keep the page from jumping", () => {
   assert.match(ticker, /resetScroll:\s*false/);
   assert.match(board, /focus\(\{\s*preventScroll:\s*true\s*\}\)/);
   assert.match(slider, /window\.scrollTo\(0,\s*y\)/);
+});
+
+test("the chart is full width and a compare series has its own axis", () => {
+  assert.match(chart, /dualSeriesRows/);
+  assert.match(chart, /yAxisId="right"/);
+  assert.match(chart, /citation-list/);
+  assert.match(chart, /formatAxis/);
+  assert.match(css, /\.chart-panel\.is-expanded/);
+  assert.match(css, /\.chart-tools \.compare select[\s\S]*border-radius:\s*999px/);
+  assert.match(css, /grid-template-columns:\s*1fr/);
 });
 
 test("a pin in the report is the country selection", () => {

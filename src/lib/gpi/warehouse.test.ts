@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { compareCountries, contextReading } from "./model.ts";
+import { compareCountries, contextReading, dualSeriesRows, formatAxis, indicatorByCode } from "./model.ts";
 
 type Point = [number, number, ...number[]];
 type Warehouse = {
@@ -98,4 +98,20 @@ test("pinned countries share a year and mark the higher and lower figure", () =>
   const empty = compareCountries(["USA", "ITA"], 1800, ["population"]);
   assert.equal(empty[0].spread, null);
   assert.ok(empty[0].cells.every((cell) => cell.value === null));
+});
+
+test("a compared series keeps its own values and the axis shows units", () => {
+  const rows = dualSeriesRows("gdp_per_capita", "alcohol_per_capita", ["UKR", "RUS"]);
+  const both = rows.find(
+    (row) =>
+      row["UKR|gdp_per_capita"] != null &&
+      row["RUS|gdp_per_capita"] != null &&
+      row["UKR|alcohol_per_capita"] != null &&
+      row["RUS|alcohol_per_capita"] != null,
+  );
+  assert.ok(both);
+  assert.ok((both["UKR|gdp_per_capita"] ?? 0) > 1000);
+  assert.ok((both["UKR|alcohol_per_capita"] ?? 0) < 40);
+  assert.equal(formatAxis(45000, indicatorByCode("gdp_per_capita")), "$45k");
+  assert.equal(formatAxis(8.7, indicatorByCode("alcohol_per_capita")), "8.7 L");
 });

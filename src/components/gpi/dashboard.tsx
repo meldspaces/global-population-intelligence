@@ -1,4 +1,5 @@
 import { useEffect, useState, type ComponentType } from "react";
+import { ChartSection } from "@/components/gpi/chart-section";
 import { CountryRank } from "@/components/gpi/country-rank";
 import type { TrendChartProps } from "@/components/gpi/trend-chart";
 import {
@@ -13,14 +14,6 @@ import {
   type ChartMode,
 } from "@/lib/gpi/model";
 
-const MODES: { id: ChartMode; label: string }[] = [
-  { id: "trend", label: "Trend" },
-  { id: "area", label: "Area" },
-  { id: "overlay", label: "Overlay" },
-  { id: "scatter", label: "Scatter" },
-  { id: "bars", label: "Rank" },
-];
-
 const START = "homicide_rate_per_100k";
 
 export function Dashboard({
@@ -30,7 +23,11 @@ export function Dashboard({
   pinnedCode,
   onToggleCountry,
   pinnedMode,
+  pinnedCompare = null,
+  pinnedLog = false,
   onMode,
+  onCompare,
+  onLog,
   onSeries,
 }: {
   pinnedYear?: number | null;
@@ -39,15 +36,19 @@ export function Dashboard({
   pinnedCode?: string | null;
   onToggleCountry?: (iso3: string) => void;
   pinnedMode?: ChartMode | null;
+  pinnedCompare?: string | null;
+  pinnedLog?: boolean;
   onMode?: (mode: ChartMode) => void;
+  onCompare?: (code: string | null) => void;
+  onLog?: (on: boolean) => void;
   onSeries?: (code: string) => void;
 }) {
   const [code, setCode] = useState(pinnedCode || START);
   const [year, setYear] = useState(() => pinnedYear ?? defaultYear(pinnedCode || START));
   const [focus, setFocus] = useState(pinnedFocus || "USA");
-  const [compare, setCompare] = useState<string | null>("alcohol_per_capita");
+  const [compare, setCompare] = useState<string | null>(pinnedCompare);
   const [mode, setMode] = useState<ChartMode>(pinnedMode || "trend");
-  const [log, setLog] = useState(false);
+  const [log, setLog] = useState(pinnedLog);
   const [Chart, setChart] = useState<ComponentType<TrendChartProps> | null>(null);
   const [viewError, setViewError] = useState<string | null>(null);
 
@@ -66,6 +67,14 @@ export function Dashboard({
   useEffect(() => {
     if (pinnedMode) setMode(pinnedMode);
   }, [pinnedMode]);
+
+  useEffect(() => {
+    setCompare(pinnedCompare ?? null);
+  }, [pinnedCompare]);
+
+  useEffect(() => {
+    setLog(pinnedLog);
+  }, [pinnedLog]);
 
   useEffect(() => {
     if (pinnedCode) setCode(pinnedCode);
@@ -150,49 +159,29 @@ export function Dashboard({
       </section>
 
       <div className="stage">
-        <section className="panel" aria-label="Chart">
-          <div className="panel-head">
-            <h2>Chart</h2>
-            <p>{focusCountry?.name ?? focus}</p>
-          </div>
-          <div className="chart-tools">
-            <div className="chip-row" role="group" aria-label="Chart type">
-              {MODES.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  className="chip"
-                  aria-pressed={mode === item.id}
-                  onClick={() => {
-                setMode(item.id);
-                onMode?.(item.id);
-              }}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-            <label className="compare">
-              Compare
-              <select value={compare ?? ""} onChange={(event) => setCompare(event.target.value || null)}>
-                <option value="">None</option>
-                {INDICATORS.filter((item) => item.code !== code).map((item) => (
-                  <option key={item.code} value={item.code}>
-                    {item.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <button
-              type="button"
-              className="text-button"
-              aria-pressed={log}
-              disabled={!logAllowed}
-              onClick={() => setLog((current) => !current)}
-            >
-              Log scale
-            </button>
-          </div>
+        <ChartSection
+          note={selected.length > 1 ? selected.map((iso) => countryByCode(iso)?.name ?? iso).join(", ") : focusCountry?.name}
+          mode={mode}
+          onMode={(next) => {
+            setMode(next);
+            onMode?.(next);
+          }}
+          compare={compare}
+          onCompare={(next) => {
+            setCompare(next);
+            onCompare?.(next);
+          }}
+          options={INDICATORS.filter((item) => item.code !== code).map((item) => ({ code: item.code, name: item.name }))}
+          log={log}
+          onLog={(next) => {
+            setLog(next);
+            onLog?.(next);
+          }}
+          logAllowed={logAllowed}
+          countries={selected}
+          focusIso={chartFocus}
+          onToggle={onToggleCountry}
+        >
           {viewError && !Chart ? (
             <div className="chart-frame">
               <p className="chart-empty">{viewError}</p>
@@ -213,7 +202,7 @@ export function Dashboard({
               <p className="chart-empty">Preparing the chart…</p>
             </div>
           )}
-        </section>
+        </ChartSection>
       </div>
 
       <section className="panel rank-panel" aria-label="Ranking">

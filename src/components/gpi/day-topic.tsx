@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { ReportView } from "@/components/gpi/report-view";
 import { TopicDay } from "@/components/gpi/topic-day";
-import { countryByCode } from "@/lib/gpi/model";
+import { countryByCode, type ChartMode } from "@/lib/gpi/model";
 import type { ReportDetail, TopicDayPage } from "@/lib/gpi/reports";
 import { pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
@@ -11,6 +11,12 @@ export function DayTopic({
   iso,
   countries = [],
   onToggleCountry,
+  chartMode = null,
+  compareCode,
+  logOn = false,
+  onChartMode,
+  onCompare,
+  onLog,
   search,
   pinnedYear,
 }: {
@@ -19,6 +25,12 @@ export function DayTopic({
   iso?: string | null;
   countries?: string[];
   onToggleCountry?: (iso3: string) => void;
+  chartMode?: ChartMode | null;
+  compareCode?: string | null;
+  logOn?: boolean;
+  onChartMode?: (mode: ChartMode) => void;
+  onCompare?: (code: string | null) => void;
+  onLog?: (on: boolean) => void;
   search: PageSearch;
   pinnedYear?: number | null;
 }) {
@@ -47,7 +59,19 @@ export function DayTopic({
         </p>
       )}
       <TopicDay topic={topic} iso={country?.iso3 ?? null} onDay={openDay} />
-      <ReportView report={focused} embedded pinnedYear={pinnedYear} countries={countries} onToggleCountry={onToggleCountry} />
+      <ReportView
+        report={focused}
+        embedded
+        pinnedYear={pinnedYear}
+        countries={countries}
+        onToggleCountry={onToggleCountry}
+        chartMode={chartMode}
+        compareCode={compareCode}
+        logOn={logOn}
+        onChartMode={onChartMode}
+        onCompare={onCompare}
+        onLog={onLog}
+      />
     </>
   );
 }

@@ -400,6 +400,45 @@ export function formatValue(value: number, indicator: Indicator): string {
   return body;
 }
 
+function compactAxis(abs: number): string {
+  let amount = abs;
+  let suffix = "";
+  if (abs >= 1_000_000_000) {
+    amount = abs / 1_000_000_000;
+    suffix = "B";
+  } else if (abs >= 1_000_000) {
+    amount = abs / 1_000_000;
+    suffix = "M";
+  } else if (abs >= 10_000) {
+    amount = abs / 1_000;
+    suffix = "k";
+  } else {
+    return abs.toLocaleString("en-US", { maximumFractionDigits: 1 });
+  }
+  const digits = amount >= 100 ? 0 : 1;
+  return `${amount.toFixed(digits).replace(/\.0$/, "")}${suffix}`;
+}
+
+function axisUnit(indicator: Indicator): string {
+  if (indicator.unit.startsWith("liter")) return "L";
+  if (indicator.unit.startsWith("kcal")) return "kcal";
+  if (indicator.unit.startsWith("°")) return "°C";
+  if (indicator.unit === "percent") return "%";
+  if (indicator.unit === "years") return "yr";
+  if (indicator.unit === "per 100,000") return "/100k";
+  return "";
+}
+
+/** Compact axis tick with the series unit, such as $45k or 8.7 L. */
+export function formatAxis(value: number, indicator: Indicator): string {
+  if (!Number.isFinite(value)) return "";
+  const sign = value < 0 ? "−" : "";
+  const body = compactAxis(Math.abs(value));
+  if (indicator.code === "gdp_per_capita") return `${sign}$${body}`;
+  const unit = axisUnit(indicator);
+  return unit ? `${sign}${body} ${unit}` : `${sign}${body}`;
+}
+
 export function formatWithUnit(value: number, indicator: Indicator): string {
   const formatted = formatValue(value, indicator);
   if (indicator.code === "gdp_per_capita") return formatted;
@@ -460,6 +499,24 @@ export function overlayFor(iso3: string, primary: string, assigned: string[] = [
     if (shares) return code;
   }
   return null;
+}
+
+/** Primary series and a compare series for the same countries, so a chart can use two axes. */
+export function dualSeriesRows(primary: string, compare: string, isos: string[]): Array<Record<string, number | null> & { year: number }> {
+  const years = new Set<number>();
+  for (const code of [primary, compare]) {
+    for (const iso of isos) {
+      for (const [year] of indexes[code]?.ordered.get(iso) ?? []) years.add(year);
+    }
+  }
+  return [...years].sort((a, b) => a - b).map((year) => {
+    const row: Record<string, number | null> & { year: number } = { year };
+    for (const iso of isos) {
+      row[`${iso}|${primary}`] = valueAt(primary, iso, year);
+      row[`${iso}|${compare}`] = valueAt(compare, iso, year);
+    }
+    return row;
+  });
 }
 
 export function overlayRows(iso3: string, left: string, right: string) {

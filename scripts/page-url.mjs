@@ -140,6 +140,8 @@ export function parsePageSearch(search) {
   const chart = CHARTS.includes(search?.chart) ? search.chart : null;
   const q = asText(search?.q)?.trim().slice(0, 80) || null;
   const series = canonicalSeries(search?.series);
+  const compare = canonicalSeries(search?.compare);
+  const log = search?.log === "1" || search?.log === "true" || search?.log === true ? "1" : null;
   return {
     ...(countries.length ? { country: countries.join(",") } : {}),
     ...(date ? { date } : {}),
@@ -148,6 +150,8 @@ export function parsePageSearch(search) {
     ...(sort ? { sort } : {}),
     ...(chart ? { chart } : {}),
     ...(series ? { series } : {}),
+    ...(compare && compare !== series ? { compare } : {}),
+    ...(log ? { log } : {}),
     ...(q ? { q } : {}),
   };
 }
@@ -163,6 +167,8 @@ export function pageHref(search) {
   if (search?.chart) params.set("chart", search.chart);
   if (search?.q) params.set("q", search.q);
   if (search?.series) params.set("series", publicSeries(search.series));
+  if (search?.compare) params.set("compare", publicSeries(search.compare));
+  if (search?.log === "1") params.set("log", "1");
   if (search?.map) params.set("map", search.map);
   const query = params.toString();
   return query ? `/?${query}` : "/";

@@ -15,7 +15,7 @@ function stringifySearch(search: Record<string, unknown>): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(search)) {
     if (value == null || value === "") continue;
-    params.set(key, key === "series" ? publicSeries(String(value)) : String(value));
+    params.set(key, key === "series" || key === "compare" ? publicSeries(String(value)) : String(value));
   }
   const query = params.toString();
   return query ? `?${query}` : "";

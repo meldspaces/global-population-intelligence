@@ -70,6 +70,16 @@ test("search params and old paths share one address", () => {
   assert.equal(legacyPathToSearch("/nope"), null);
 });
 
+test("chart compare and log scale stay in the address", () => {
+  assert.equal(parsePageSearch({ series: "gdp", compare: "alcohol", chart: "trend", log: "1" }).compare, "alcohol_per_capita");
+  assert.equal(parsePageSearch({ series: "gdp", compare: "alcohol", log: "true" }).log, "1");
+  assert.equal(parsePageSearch({ series: "gdp", compare: "gdp" }).compare, undefined);
+  assert.equal(
+    pageHref({ series: "gdp_per_capita", compare: "alcohol_per_capita", chart: "trend", log: "1" }),
+    "/?chart=trend&series=gdp&compare=alcohol&log=1",
+  );
+});
+
 test("pinning a country uses the same list and stops at five", () => {
   assert.deepEqual(toggleCountryList(["UKR"], "ROU"), ["UKR", "ROU"]);
   assert.deepEqual(toggleCountryList(["UKR", "ROU"], "UKR"), ["ROU"]);
