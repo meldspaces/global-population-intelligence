@@ -13,7 +13,7 @@ The cron is the mechanical half. It migrates, copies missing snapshots, checks i
 
 The assistant is the judgment half. It reads X, chooses whether a stored story needs a clearer public sentence, and reviews the page. Descriptions it writes go in `data/briefs/YYYY-MM-DD.json`. Interest and post URLs go in `data/interest/YYYY-MM-DD.json`. The pipeline stores both. The assistant does not put an X API key in the app.
 
-Every new ETL table uses the conformed keys: `date_key` on `dim_date`, `country_code` on `dim_country`, and `topic_slug` on `dim_topic`. A year is `Y:YYYY`. A day from 2026-11-01 is `D:YYYY-MM-DD`. A region is `US-FL` with parent `USA`. `npm test` fails if a new warehouse table is missing those columns.
+Every new ETL table uses the conformed keys: `date_key` on `dim_date`, `country_code` on `dim_country`, and `topic_slug` on `dim_topic`. A year is `Y:YYYY`. A day from 2026-11-01 is `D:YYYY-MM-DD`. A region is `US-FL` with parent `USA`. The daily cron and the ingest path run `npm run gpi:keys`, which fills those columns from a date, a country name or ISO code, a map point, or a topic slug already stored on the row. A row that cannot be keyed without a guess is written to `key_gaps` and left empty. `npm test` fails if a new warehouse table is missing those columns.
 
 ## Commands
 

@@ -133,6 +133,16 @@ export function buildRunReport({
   };
 }
 
+export function parseKeys(text) {
+  const match = String(text).match(/--- keys ---\n([\s\S]*?)\n--- end keys ---/);
+  if (!match) return null;
+  try {
+    return JSON.parse(match[1]);
+  } catch {
+    return null;
+  }
+}
+
 export function parseBackfill(text) {
   const match = String(text).match(/--- backfill ---\n([\s\S]*?)\n--- end backfill ---/);
   if (!match) return null;

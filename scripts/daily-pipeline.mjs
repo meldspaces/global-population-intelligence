@@ -27,6 +27,7 @@ import {
   parseMaintain,
   parseCoverage,
   parseBackfill,
+  parseKeys,
   selectTopics,
   suggestImprovements,
 } from "./daily-plan.mjs";
@@ -91,7 +92,7 @@ const backfillRun = await step("backfill", "scripts/backfill-published.mjs");
 
 const fileCheck = parseIntegrity(`${integrity.stdout}\n${integrity.stderr}`);
 const coverage = parseCoverage(`${coverageRun.stdout}\n${coverageRun.stderr}`);
-const backfill = parseBackfill(`${backfillRun.stdout}\n${backfillRun.stderr}`);
+const sourceBackfill = parseBackfill(`${backfillRun.stdout}\n${backfillRun.stderr}`);
 const maintainAdded = parseMaintain(`${maintain.stdout}\n${maintain.stderr}`);
 const validationFailures = [...fileCheck.conflicts];
 if (fileCheck.corrupt > 0 && validationFailures.length === 0) {
@@ -108,6 +109,7 @@ let gaps = [];
 let reportInterest = { stored: 0, unmatched: [] };
 let briefs = null;
 let duplicates = { topicDays: null, slugs: null };
+let reportKeys = null;
 const database = Boolean(process.env.DATABASE_URL);
 
 if (database && migrate.code === 0) {
@@ -226,6 +228,8 @@ if (database && migrate.code === 0) {
   } finally {
     await client.end().catch(() => undefined);
   }
+  const keyRun = await step("keys", "scripts/generate-keys.mjs");
+  reportKeys = parseKeys(`${keyRun.stdout}\n${keyRun.stderr}`);
 }
 
 const suggestions = suggestImprovements({
@@ -244,10 +248,10 @@ if (coverage?.interest?.decemberMissing?.length) {
     `December interest files still missing: ${coverage.interest.decemberMissing.join(", ")}. Do not invent a day's topics.`,
   );
 }
-if (backfill?.ahead?.length) {
-  const cells = backfill.ahead.reduce((sum, row) => sum + row.cells, 0);
+if (sourceBackfill?.ahead?.length) {
+  const cells = sourceBackfill.ahead.reduce((sum, row) => sum + row.cells, 0);
   suggestions.unshift(
-    `Published files have ${cells} country-years that are not in the snapshot. The database insert count is ${backfill.inserted}. Do not interpolate the rest.`,
+    `Published files have ${cells} country-years that are not in the snapshot. The database insert count is ${sourceBackfill.inserted}. Do not interpolate the rest.`,
   );
 }
 if (coverage?.annual?.series) {
@@ -311,8 +315,9 @@ if (database && migrate.code === 0 && !validationFailures.some((line) => line.st
 report.interest = reportInterest;
 report.briefs = briefs;
 report.duplicates = duplicates;
-report.backfill = backfill
-  ? { inserted: backfill.inserted, ahead: backfill.ahead, unfilled: backfill.unfilled, errors: backfill.errors }
+report.keys = reportKeys;
+report.backfill = sourceBackfill
+  ? { inserted: sourceBackfill.inserted, ahead: sourceBackfill.ahead, unfilled: sourceBackfill.unfilled, errors: sourceBackfill.errors }
   : null;
 report.coverage = coverage
   ? {

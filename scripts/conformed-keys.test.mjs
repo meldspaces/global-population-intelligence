@@ -20,6 +20,8 @@ const EXEMPT = new Set([
   "public.conflicts",
   "public.topic_date",
   "public.topic_country",
+  "public.key_gaps",
+  "public.country_alias",
 ]);
 
 test("every warehouse table carries the conformed date, country, and topic keys", async () => {
