@@ -131,10 +131,11 @@ try {
 
   await client.query(
     `insert into dim_country (code, name, level, kind, iso3)
-     select iso3, name, 'country', 'country', iso3
+     select distinct on (iso3) iso3, name, 'country', 'country', iso3
      from locations
      where iso3 ~ '^[A-Z]{3}$'
-     on conflict (code) do update set name = excluded.name`,
+     order by iso3, id
+     on conflict (code) do nothing`,
   ).catch((error) => {
     console.log(`[observations] dim_country left as it is: ${error.message}`);
   });
