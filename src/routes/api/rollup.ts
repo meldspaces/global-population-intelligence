@@ -45,7 +45,8 @@ export const Route = createFileRoute("/api/rollup")({
   server: {
     handlers: {
       GET: async ({ request }) => {
-        const requested = new URL(request.url).searchParams.get("day");
+        const params = new URL(request.url).searchParams;
+        const requested = params.get("date") || params.get("day");
         if (requested && !/^\d{4}-\d{2}-\d{2}$/.test(requested)) {
           return Response.json({ error: "bad_day" }, { status: 400 });
         }

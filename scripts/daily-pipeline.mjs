@@ -30,6 +30,7 @@ import {
 } from "./daily-plan.mjs";
 import { markInterest, storeAssistantBriefs, writeDayCopy } from "./write-briefs.mjs";
 import { parseBriefFile } from "./brief-file.mjs";
+import { assignRanks, rankScore } from "./rank-formula.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -100,6 +101,7 @@ let unaligned = 0;
 let gaps = [];
 let reportInterest = { stored: 0, unmatched: [] };
 let briefs = null;
+let duplicates = { topicDays: null, slugs: null };
 const database = Boolean(process.env.DATABASE_URL);
 
 if (database && migrate.code === 0) {
@@ -111,11 +113,15 @@ if (database && migrate.code === 0) {
       return { interest: [], briefs: [] };
     });
     let remotePosts = 0;
+    const ingestedDays = new Set();
     for (const file of remote.interest) {
       const parsed = parseInterestFile(file.text, file.name.replace(/\.json$/, ""));
       const saved = await storeParsedInterest(client, parsed);
       remotePosts += saved.posts;
-      if (saved.stored || saved.posts) await markInterest(client, parsed.date, true);
+      if (saved.stored || saved.posts) {
+        ingestedDays.add(parsed.date);
+        await markInterest(client, parsed.date, true);
+      }
     }
     for (const file of remote.briefs) {
       const parsed = parseBriefFile(file.text, file.name.replace(/\.json$/, ""));
@@ -147,9 +153,17 @@ if (database && migrate.code === 0) {
       );
     }
     const interest = await loadInterest(client, day);
-    reportInterest = { ...interest, remoteFiles: remote.interest.length, remotePosts };
-    briefs = await writeDayCopy(client, day, root);
-    await markInterest(client, day, interest.stored > 0);
+    reportInterest = { ...interest, remoteFiles: remote.interest.length, remotePosts, days: [...ingestedDays].sort() };
+    ingestedDays.add(day);
+    const briefDays = [];
+    for (const date of [...ingestedDays].sort()) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+      const ranked = await rerankDay(client, date);
+      const copy = await writeDayCopy(client, date, root);
+      briefDays.push({ date, ranked, topics: copy.topics, day: copy.day });
+    }
+    briefs = { days: briefDays };
+    await markInterest(client, day, interest.stored > 0 || ingestedDays.has(day));
     const findings = await client.query(
       `select f.report_slug as slug,
               coalesce(i.score, f.priority) as priority,
@@ -185,6 +199,19 @@ if (database && migrate.code === 0) {
     missingFocus = focus.rows[0]?.n ?? 0;
     unaligned = context.rows[0]?.n ?? 0;
     gaps = openGaps.rows.map((row) => row.label);
+    const dupes = await client.query(
+      `select
+         (select count(*)::int from (
+           select 1 from interest_findings
+           where report_slug is not null
+           group by observed_on, report_slug
+           having count(*) > 1
+         ) topic_days) as topic_days,
+         (select count(*)::int from (
+           select 1 from reports group by slug having count(*) > 1
+         ) slugs) as slugs`,
+    );
+    duplicates = { topicDays: dupes.rows[0]?.topic_days ?? 0, slugs: dupes.rows[0]?.slugs ?? 0 };
   } catch (error) {
     validationFailures.push(
       `Warehouse read failed: ${error instanceof Error ? error.message : String(error)}`,
@@ -256,6 +283,7 @@ if (database && migrate.code === 0 && !validationFailures.some((line) => line.st
 
 report.interest = reportInterest;
 report.briefs = briefs;
+report.duplicates = duplicates;
 report.steps = steps;
 report.ok = !failed && fileCheck.corrupt === 0;
 
@@ -277,6 +305,43 @@ function interestFile(day) {
   if (process.env.GPI_INTEREST_FILE) return process.env.GPI_INTEREST_FILE;
   const guessed = join(root, "data", "interest", `${day}.json`);
   return existsSync(guessed) ? guessed : null;
+}
+
+async function rerankDay(client, day) {
+  const rows = await client.query(
+    `select i.report_slug as slug,
+            coalesce(i.score, 0) as interest,
+            (select count(*)::int
+             from report_links l
+             join reports r on r.id = l.report_id
+             where r.slug = i.report_slug
+               and l.relevance >= 60
+               and coalesce(l.link_status, 'live') <> 'dead') as coverage
+     from topic_interest i
+     where i.observed_on = $1::date`,
+    [day],
+  );
+  const ranked = assignRanks(
+    rows.rows.map((row) => ({
+      slug: row.slug,
+      interest: Number(row.interest) || 0,
+      coverageCount: Number(row.coverage) || 0,
+      rankScore: rankScore({
+        interest: Number(row.interest) || 0,
+        coverageCount: Number(row.coverage) || 0,
+        daysSince: 0,
+      }),
+    })),
+  );
+  for (const row of ranked) {
+    await client.query(
+      `update topic_interest
+       set rank_score = $3, rank_index = $4, coverage_count = $5, recency = 100
+       where observed_on = $1::date and report_slug = $2`,
+      [day, row.slug, row.rankScore, row.rankIndex, row.coverageCount],
+    );
+  }
+  return ranked.length;
 }
 
 async function loadInterest(client, day) {
