@@ -4,6 +4,12 @@ import pg from "pg";
 import { biasShares, sentimentScores } from "./lexicon.mjs";
 import { assignRanks, rankScore } from "./rank-formula.mjs";
 
+function isoDay(value) {
+  if (value instanceof Date && !Number.isNaN(value.getTime())) return value.toISOString().slice(0, 10);
+  const match = String(value ?? "").match(/\d{4}-\d{2}-\d{2}/);
+  return match ? match[0] : String(value ?? "").slice(0, 10);
+}
+
 if (!process.env.DATABASE_URL) {
   console.log("[derive] DATABASE_URL not set — skipping.");
   process.exit(0);
@@ -38,7 +44,7 @@ try {
   const ranked = assignRanks(
     reports.rows.map((row) => ({
       slug: row.slug,
-      observedOn: row.observed_on,
+      observedOn: isoDay(row.observed_on),
       interest: Number(row.interest) || 0,
       coverageCount: coverageBySlug.get(row.slug) ?? 0,
       daysSince: Number(row.days_since) || 0,
@@ -103,7 +109,7 @@ try {
   `);
   const grouped = new Map();
   for (const row of marks.rows) {
-    const key = `${row.slug}|${row.observed_on}`;
+    const key = `${row.slug}|${isoDay(row.observed_on)}`;
     const list = grouped.get(key) ?? [];
     if (row.bias_post) list.push({ value: row.bias_post, rater: row.bias_rater });
     grouped.set(key, list);
