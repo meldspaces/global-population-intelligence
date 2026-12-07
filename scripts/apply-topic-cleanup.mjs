@@ -23,6 +23,15 @@ export async function applyTopicCleanup(client, cleanup) {
       [row.from, row.to],
     );
     await client.query(
+      `delete from report_links
+       where report_id = (select id from reports where slug = $1)
+         and url in (
+           select url from report_links
+           where report_id = (select id from reports where slug = $2)
+         )`,
+      [row.from, row.to],
+    );
+    await client.query(
       `update report_links
        set report_id = (select id from reports where slug = $2)
        where report_id = (select id from reports where slug = $1)
