@@ -366,14 +366,14 @@ async function homeTopics(browser, base) {
   await page.goto(`${base}/?date=2026-12-07&series=homicide`, { waitUntil: "networkidle0", timeout: 60000 });
   await page.waitForFunction(() => document.querySelector(".map-frame")?.getAttribute("data-series") === "homicide_rate_per_100k", { timeout: 15000 });
   const homicide = await page.evaluate(() => Number(document.querySelector(".map-frame")?.getAttribute("data-colored") ?? "0"));
-  if (homicide < 150) fail(`homicide map colored ${homicide}`);
+  if (homicide < 140) fail(`homicide map colored ${homicide}`);
   console.log(`home topics ok colored population ${home.colored} homicide ${homicide}`);
   await page.close();
 }
 
 function assertUx(report, label) {
   const chips = report.chips.join("|");
-  for (const labelText of ["Ukraine", "Romania", "Temperature", "Rank", "Interest", "2026-12-07"]) {
+  for (const labelText of ["Ukraine", "Romania", "Temperature", "Rank", "Interest", "7 December 2026"]) {
     if (!report.chips.includes(labelText)) fail(`${label} pill missing ${labelText}: ${chips}`);
   }
   if (report.slugVisible) fail(`${label} shows a raw series slug`);

@@ -317,7 +317,7 @@ function Home() {
           ...(search.log === "1" ? [{ key: "log", label: "Log scale", onRemove: () => go({ log: undefined }, false) }] : []),
           ...(search.sort ? [{ key: "sort", label: { interest: "Interest", recency: "Recency", coverage: "Coverage" }[search.sort] ?? search.sort, onRemove: () => go({ sort: undefined }, false) }] : []),
           ...(search.q ? [{ key: "q", label: search.q, onRemove: () => go({ q: undefined }, false) }] : []),
-          ...(search.date ? [{ key: "date", label: search.date, onRemove: () => go({ date: undefined }, false) }] : []),
+          ...(search.date ? [{ key: "date", label: humanDate(search.date), onRemove: () => go({ date: undefined }, false) }] : []),
         ]}
         afterRail={
           <>
