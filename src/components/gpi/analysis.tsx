@@ -87,12 +87,14 @@ export function Analysis({
   blocks,
   year,
   iso,
+  isos,
   asOf,
   finding,
 }: {
   blocks: AnalysisBlock[];
   year?: number;
   iso?: string;
+  isos?: string[];
   asOf?: string | null;
   finding?: string | null;
 }) {
@@ -109,7 +111,10 @@ export function Analysis({
         if (block.type === "heading") return <h3 key={index}>{block.text}</h3>;
         if (block.type === "paragraph") return <p key={index}>{block.text}</p>;
         if (block.type === "stat_focus") {
-          return <Stat key={index} block={{ ...block, year: year ?? block.year, iso: iso ?? block.iso }} />;
+          const targets = isos?.length ? isos : [iso ?? block.iso];
+          return targets.map((target) => (
+            <Stat key={`${index}-${target}`} block={{ ...block, year: year ?? block.year, iso: target }} />
+          ));
         }
         return <Stat key={index} block={{ ...block, year: year ?? block.year }} />;
       })}

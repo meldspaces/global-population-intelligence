@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { contextReading } from "./model.ts";
+import { compareCountries, contextReading } from "./model.ts";
 
 type Point = [number, number, ...number[]];
 type Warehouse = {
@@ -85,4 +85,17 @@ test("a news year uses the latest row at or before that year", () => {
   assert.equal(history?.year, 2023);
   assert.equal(history?.kind, undefined);
   assert.equal(history?.value, 343477330);
+});
+
+test("pinned countries share a year and mark the higher and lower figure", () => {
+  const [population] = compareCountries(["USA", "ITA"], 2023, ["population"]);
+  assert.equal(population.cells.find((cell) => cell.iso3 === "USA")?.value, 343477330);
+  const italy = population.cells.find((cell) => cell.iso3 === "ITA")?.value;
+  assert.ok(italy && italy > 0 && italy < 343477330);
+  assert.equal(population.high, "USA");
+  assert.equal(population.low, "ITA");
+  assert.equal(population.spread, 343477330 - italy);
+  const empty = compareCountries(["USA", "ITA"], 1800, ["population"]);
+  assert.equal(empty[0].spread, null);
+  assert.ok(empty[0].cells.every((cell) => cell.value === null));
 });

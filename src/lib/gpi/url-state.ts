@@ -9,6 +9,7 @@ import {
   parsePageSearch as parsePageSearchValue,
   timelineMarks as timelineMarksValue,
   countryList as pageUrlCountryList,
+  toggleCountryList as toggleCountryListValue,
   COUNTRY_LIMIT as COUNTRY_LIMIT_VALUE,
   DAILY_START as DAILY_START_VALUE,
   YEAR_MAX as YEAR_MAX_VALUE,
@@ -34,6 +35,10 @@ export type PageSearch = {
 
 export function countryList(raw: string | null | undefined): string[] {
   return pageUrlCountryList(raw);
+}
+
+export function toggleCountryList(current: string[], iso: string, limit = COUNTRY_LIMIT): string[] {
+  return toggleCountryListValue(current, iso, limit);
 }
 
 export function normalizeTopic(raw: string | null | undefined): string | null {

@@ -319,6 +319,39 @@ export type RankRow = {
   yoy: number | null;
 };
 
+export type CompareCell = { iso3: string; value: number | null };
+export type CompareRow = {
+  code: string;
+  cells: CompareCell[];
+  high: string | null;
+  low: string | null;
+  spread: number | null;
+};
+
+/** One row per series for the same year, so pinned countries share a scale. */
+export function compareCountries(isos: string[], year: number, codes: string[] = INDICATORS.map((item) => item.code)): CompareRow[] {
+  return codes.map((code) => {
+    const cells = isos.map((iso3) => ({ iso3, value: valueAt(code, iso3, year) }));
+    const present = cells.filter((cell): cell is { iso3: string; value: number } => cell.value !== null);
+    if (present.length < 2) {
+      return { code, cells, high: present[0]?.iso3 ?? null, low: present[0]?.iso3 ?? null, spread: null };
+    }
+    let high = present[0];
+    let low = present[0];
+    for (const cell of present) {
+      if (cell.value > high.value) high = cell;
+      if (cell.value < low.value) low = cell;
+    }
+    return {
+      code,
+      cells,
+      high: high.iso3,
+      low: low.iso3,
+      spread: high.iso3 === low.iso3 ? 0 : high.value - low.value,
+    };
+  });
+}
+
 export function ranking(code: string, year: number): RankRow[] {
   const index = indexes[code];
   if (!index) return [];

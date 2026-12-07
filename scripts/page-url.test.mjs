@@ -8,6 +8,7 @@ import {
   pageHref,
   parsePageSearch,
   timelineMarks,
+  toggleCountryList,
 } from "./page-url.mjs";
 
 test("years stay annual and news days stay daily", () => {
@@ -67,6 +68,14 @@ test("search params and old paths share one address", () => {
     topic: "population",
   });
   assert.equal(legacyPathToSearch("/nope"), null);
+});
+
+test("pinning a country uses the same list and stops at five", () => {
+  assert.deepEqual(toggleCountryList(["UKR"], "ROU"), ["UKR", "ROU"]);
+  assert.deepEqual(toggleCountryList(["UKR", "ROU"], "UKR"), ["ROU"]);
+  assert.deepEqual(toggleCountryList(["UKR", "UKR"], "ITA"), ["UKR", "ITA"]);
+  assert.deepEqual(toggleCountryList(["USA", "ITA", "FRA", "DEU", "GBR"], "CAN"), ["USA", "ITA", "FRA", "DEU", "GBR"]);
+  assert.deepEqual(toggleCountryList(["USA", "ITA", "FRA", "DEU", "GBR"], "USA"), ["ITA", "FRA", "DEU", "GBR"]);
 });
 
 test("the slider places years before November 2026 days", () => {

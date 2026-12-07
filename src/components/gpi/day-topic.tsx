@@ -9,12 +9,16 @@ export function DayTopic({
   topic,
   report,
   iso,
+  countries = [],
+  onToggleCountry,
   search,
   pinnedYear,
 }: {
   topic: TopicDayPage;
   report: ReportDetail;
   iso?: string | null;
+  countries?: string[];
+  onToggleCountry?: (iso3: string) => void;
   search: PageSearch;
   pinnedYear?: number | null;
 }) {
@@ -43,7 +47,7 @@ export function DayTopic({
         </p>
       )}
       <TopicDay topic={topic} iso={country?.iso3 ?? null} onDay={openDay} />
-      <ReportView report={focused} embedded pinnedYear={pinnedYear} />
+      <ReportView report={focused} embedded pinnedYear={pinnedYear} countries={countries} onToggleCountry={onToggleCountry} />
     </>
   );
 }

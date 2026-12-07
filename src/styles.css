@@ -374,8 +374,78 @@ th {
   text-transform: uppercase;
 }
 
-tr.is-focus {
+tr.is-focus,
+tr.is-pinned,
+tr.is-current {
   background: #f6efe4;
+}
+
+button.pin-toggle {
+  min-height: 2rem;
+  min-width: 4.2rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, white 62%, var(--color-line));
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  color: var(--color-ink);
+  padding: 0 0.75rem;
+  font-weight: 600;
+}
+
+button.pin-toggle[aria-pressed="true"] {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+button.pin-toggle:disabled {
+  opacity: 0.45;
+}
+
+.country-compare {
+  margin-top: 0.9rem;
+}
+
+.country-compare h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 560;
+  margin: 0 0 0.25rem;
+}
+
+td.cmp-high {
+  background: #f3e2d4;
+  font-weight: 700;
+}
+
+td.cmp-low {
+  background: #e4edf2;
+}
+
+.cmp-track {
+  display: block;
+  width: 6rem;
+  height: 0.28rem;
+  margin-top: 0.25rem;
+  border-radius: 999px;
+  background: #efe8dc;
+  overflow: hidden;
+}
+
+.cmp-meter {
+  display: block;
+  height: 100%;
+  background: var(--color-copper);
+}
+
+.cmp-tag {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--color-muted);
 }
 
 table button {

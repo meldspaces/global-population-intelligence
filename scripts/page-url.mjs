@@ -107,6 +107,18 @@ export function countryList(raw) {
   return codes;
 }
 
+/** Add or remove one country. The list stays unique and never grows past the limit. */
+export function toggleCountryList(current, iso, limit = COUNTRY_LIMIT) {
+  const next = [];
+  for (const code of current ?? []) {
+    if (code && !next.includes(code)) next.push(code);
+  }
+  const index = next.indexOf(iso);
+  if (index >= 0) next.splice(index, 1);
+  else if (next.length < limit) next.push(iso);
+  return next;
+}
+
 export function normalizeRegion(raw) {
   const text = asText(raw)?.toUpperCase();
   if (!text) return null;

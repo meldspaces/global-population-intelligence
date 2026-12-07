@@ -1,18 +1,15 @@
-import { useEffect, useMemo, useState, type ComponentType } from "react";
+import { useEffect, useState, type ComponentType } from "react";
+import { CountryRank } from "@/components/gpi/country-rank";
 import type { TrendChartProps } from "@/components/gpi/trend-chart";
 import {
   coverageFor,
   countryByCode,
   countriesInYear,
   defaultYear,
-  formatDelta,
-  formatWithUnit,
-  indicatorByCode,
   INDICATORS,
   isPreliminary,
   isProjection,
   peakCountries,
-  ranking,
   type ChartMode,
 } from "@/lib/gpi/model";
 
@@ -31,7 +28,7 @@ export function Dashboard({
   pinnedFocus,
   pinnedCountries = [],
   pinnedCode,
-  onCountry,
+  onToggleCountry,
   pinnedMode,
   onMode,
   onSeries,
@@ -40,7 +37,7 @@ export function Dashboard({
   pinnedFocus?: string | null;
   pinnedCountries?: string[];
   pinnedCode?: string | null;
-  onCountry?: (iso3: string) => void;
+  onToggleCountry?: (iso3: string) => void;
   pinnedMode?: ChartMode | null;
   onMode?: (mode: ChartMode) => void;
   onSeries?: (code: string) => void;
@@ -48,24 +45,17 @@ export function Dashboard({
   const [code, setCode] = useState(pinnedCode || START);
   const [year, setYear] = useState(() => pinnedYear ?? defaultYear(pinnedCode || START));
   const [focus, setFocus] = useState(pinnedFocus || "USA");
-  const [pins, setPins] = useState<string[]>([]);
   const [compare, setCompare] = useState<string | null>("alcohol_per_capita");
   const [mode, setMode] = useState<ChartMode>(pinnedMode || "trend");
   const [log, setLog] = useState(false);
   const [Chart, setChart] = useState<ComponentType<TrendChartProps> | null>(null);
   const [viewError, setViewError] = useState<string | null>(null);
 
-  const indicator = indicatorByCode(code);
   const yearBounds = coverageFor(code);
-  const focusCountry = countryByCode(focus);
-  const rows = useMemo(() => ranking(code, year), [code, year]);
-  const focusRank = rows.findIndex((row) => row.iso3 === focus);
-  const tableRows = useMemo(() => {
-    if (pinnedCountries.length) return rows.filter((row) => pinnedCountries.includes(row.iso3));
-    const top = rows.slice(0, 8);
-    if (focusRank >= 8 && rows[focusRank]) top.unshift(rows[focusRank]);
-    return top;
-  }, [rows, focusRank, pinnedCountries]);
+  const selected = pinnedCountries.slice(0, 5);
+  const chartFocus = selected[0] || focus;
+  const chartPins = selected.filter((iso) => iso !== chartFocus);
+  const focusCountry = countryByCode(chartFocus);
   const reporting = countriesInYear(code, year);
   const sparse = reporting < peakCountries(code) * 0.4;
   const broadYear = defaultYear(code);
@@ -90,10 +80,6 @@ export function Dashboard({
   }, [pinnedFocus]);
 
   useEffect(() => {
-    if (pinnedCountries.length) setPins(pinnedCountries.filter((iso) => iso !== focus).slice(0, 4));
-  }, [pinnedCountries, focus]);
-
-  useEffect(() => {
     let live = true;
     void import("@/components/gpi/trend-chart")
       .then((mod) => {
@@ -115,15 +101,6 @@ export function Dashboard({
     if (compare === next) {
       setCompare(INDICATORS.find((item) => item.code !== next)?.code ?? null);
     }
-  }
-
-  function selectCountry(iso3: string) {
-    setFocus(iso3);
-    onCountry?.(iso3);
-  }
-
-  function pinFocus() {
-    setPins((current) => (current.includes(focus) ? current : [...current, focus].slice(-4)));
   }
 
   return (
@@ -206,9 +183,6 @@ export function Dashboard({
                 ))}
               </select>
             </label>
-            <button type="button" className="text-button" onClick={pinFocus} disabled={pins.includes(focus)}>
-              Pin {focusCountry?.name ?? "country"}
-            </button>
             <button
               type="button"
               className="text-button"
@@ -219,17 +193,6 @@ export function Dashboard({
               Log scale
             </button>
           </div>
-          {pins.length > 0 && (
-            <ul className="pins">
-              {pins.map((iso) => (
-                <li key={iso}>
-                  <button type="button" onClick={() => setPins((current) => current.filter((item) => item !== iso))}>
-                    {countryByCode(iso)?.name ?? iso} ×
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
           {viewError && !Chart ? (
             <div className="chart-frame">
               <p className="chart-empty">{viewError}</p>
@@ -240,10 +203,10 @@ export function Dashboard({
               code={code}
               compare={compare}
               year={viewYear}
-              focus={focus}
-              pins={pins}
+              focus={chartFocus}
+              pins={chartPins}
               log={log && logAllowed}
-              onSelect={selectCountry}
+              onSelect={(iso) => onToggleCountry?.(iso)}
             />
           ) : (
             <div className="chart-frame">
@@ -254,49 +217,7 @@ export function Dashboard({
       </div>
 
       <section className="panel rank-panel" aria-label="Ranking">
-        <div className="panel-head">
-          <h2>Highest in {viewYear}</h2>
-          <p>
-            {indicator.unit} · {reporting} countries
-          </p>
-        </div>
-        <div className="table-wrap">
-          <table>
-            <caption className="sr-only">
-              Countries ranked by {indicator.name} in {viewYear}
-            </caption>
-            <thead>
-              <tr>
-                <th>Rank</th>
-                <th>Country</th>
-                <th>Value</th>
-                <th>Change</th>
-              </tr>
-            </thead>
-            <tbody>
-              {tableRows.map((row) => {
-                const rank = rows.findIndex((item) => item.iso3 === row.iso3) + 1;
-                return (
-                  <tr key={row.iso3} className={row.iso3 === focus ? "is-focus" : undefined}>
-                    <td>{rank}</td>
-                    <td>
-                      <button type="button" onClick={() => selectCountry(row.iso3)}>
-                        {row.name}
-                      </button>
-                    </td>
-                    <td>{formatWithUnit(row.value, indicator)}</td>
-                    <td>{formatDelta(row.value, row.previous) ?? "—"}</td>
-                  </tr>
-                );
-              })}
-              {tableRows.length === 0 && (
-                <tr>
-                  <td colSpan={4}><span className="empty-data">No available data</span></td>
-                </tr>
-              )}
-            </tbody>
-          </table>
-        </div>
+        <CountryRank code={code} year={viewYear} countries={selected} onToggle={onToggleCountry} />
       </section>
 
     </div>

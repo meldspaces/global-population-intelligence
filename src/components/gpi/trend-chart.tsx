@@ -89,7 +89,11 @@ export function TrendChart(props: TrendChartProps) {
     () => (compare ? scatterPoints(props.code, compare.code, props.year) : []),
     [compare, props.code, props.year],
   );
-  const bars = useMemo(() => ranking(props.code, props.year).slice(0, 12), [props.code, props.year]);
+  const bars = useMemo(() => {
+    const ranked = ranking(props.code, props.year);
+    if (isos.length > 1) return ranked.filter((row) => isos.includes(row.iso3));
+    return ranked.slice(0, 12);
+  }, [props.code, props.year, isos]);
   const cross = useMemo(() => (compare ? pearson(scatter) : null), [compare, scatter]);
   const within = useMemo(
     () => (compare ? pearson(pairedYears(props.focus, props.code, compare.code)) : null),
@@ -175,10 +179,24 @@ export function TrendChart(props: TrendChartProps) {
           <XAxis type="number" dataKey="x" name={indicator.short} tick={tick} />
           <YAxis type="number" dataKey="y" name={compare.short} tick={tick} width={56} />
           <Tooltip cursor={{ strokeDasharray: "3 3" }} contentStyle={tooltipStyle} />
-          <Scatter data={scatter} fill={ink.copper} onClick={(entry) => {
-            const iso = isoFromClick(entry);
-            if (iso) props.onSelect(iso);
-          }} />
+          <Scatter
+            data={isos.length > 1 ? scatter.filter((point) => !isos.includes(point.iso3)) : scatter}
+            fill={isos.length > 1 ? ink.muted : ink.copper}
+            onClick={(entry) => {
+              const iso = isoFromClick(entry);
+              if (iso) props.onSelect(iso);
+            }}
+          />
+          {isos.length > 1 && (
+            <Scatter
+              data={scatter.filter((point) => isos.includes(point.iso3))}
+              fill={ink.copper}
+              onClick={(entry) => {
+                const iso = isoFromClick(entry);
+                if (iso) props.onSelect(iso);
+              }}
+            />
+          )}
         </ScatterChart>
       </ResponsiveContainer>
     );
@@ -198,9 +216,13 @@ export function TrendChart(props: TrendChartProps) {
               if (iso) props.onSelect(iso);
             }}
           >
-            {bars.map((row) => (
-              <Cell key={row.iso3} fill={row.iso3 === props.focus ? ink.copper : ink.ink} cursor="pointer" />
-            ))}
+            {bars.map((row) => {
+              const high = Math.max(...bars.map((item) => item.value));
+              const low = Math.min(...bars.map((item) => item.value));
+              const comparing = isos.length > 1 && high !== low;
+              const fill = comparing && row.value === high ? ink.copper : comparing && row.value === low ? "#3e5c73" : row.iso3 === props.focus ? ink.copper : ink.ink;
+              return <Cell key={row.iso3} fill={fill} cursor="pointer" />;
+            })}
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -222,6 +244,9 @@ export function TrendChart(props: TrendChartProps) {
     <div className="chart-stack">
       <div className="chart-frame">{body}</div>
       {correlation && <p className="fine">{correlation}</p>}
+      {isos.length > 1 && (props.mode === "trend" || props.mode === "area" || props.mode === "bars") && (
+        <p className="fine">One scale for every pinned country.</p>
+      )}
       <p className="citation">
         {indicator.name}: {indicator.citation}{" "}
         <a href={indicator.sourceUrl} target="_blank" rel="noreferrer">

@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ComponentType } from "react";
 import { Analysis } from "@/components/gpi/analysis";
+import { CountryRank } from "@/components/gpi/country-rank";
 import { TopicIcon } from "@/components/gpi/topic-icon";
 import type { TrendChartProps } from "@/components/gpi/trend-chart";
 import { publicSentence } from "@/lib/gpi/public-copy";
@@ -32,10 +33,14 @@ export function ReportView({
   report,
   embedded = false,
   pinnedYear,
+  countries = [],
+  onToggleCountry,
 }: {
   report: ReportDetail;
   embedded?: boolean;
   pinnedYear?: number | null;
+  countries?: string[];
+  onToggleCountry?: (iso3: string) => void;
 }) {
   const seriesList = report.seriesCodes;
   const openingFocus = report.focusIso ?? "";
@@ -77,6 +82,10 @@ export function ReportView({
   const sources = report.links.filter((link) => link.kind === "data");
   const countrySources = sourcesForCountry(focus, seriesList, report.category);
   const reading = countrySources.find((item) => item.code === code);
+  const selected = countries.slice(0, 5);
+  const chartFocus = selected[0] || focus;
+  const chartPins = selected.filter((iso) => iso !== chartFocus);
+  const compared = selected.length > 1 ? selected.map((iso) => countryByCode(iso)?.name ?? iso).join(", ") : focusCountry?.name ?? focus;
 
   function selectSeries(nextCode: string) {
     const nextBounds = coverageFor(nextCode);
@@ -125,7 +134,7 @@ export function ReportView({
             {viewYear === clampedYear && isPreliminary(code, viewYear) ? " · preliminary" : ""}
             {viewYear !== clampedYear ? " · No available data" : ""}
             {" · "}
-            {focusCountry?.name ?? focus}
+            {compared}
           </span>
           {viewYear === clampedYear && (
             <input
@@ -142,7 +151,8 @@ export function ReportView({
       <Analysis
         blocks={report.analysis}
         year={viewYear}
-        iso={focus || undefined}
+        iso={chartFocus || undefined}
+        isos={selected}
         asOf={report.observedDay}
         finding={report.finding}
       />
@@ -152,13 +162,15 @@ export function ReportView({
           <div className="panel-head">
             <h2>Chart</h2>
             <p>
-              {reading?.latestYear
-                ? `${focusCountry?.name ?? focus}: ${formatWithUnit(reading.latestValue ?? 0, indicator)} in ${reading.latestYear}${
-                    reading.priorYear != null && reading.priorValue != null
-                      ? `. Prior ${reading.priorYear}: ${formatWithUnit(reading.priorValue, indicator)}`
-                      : ""
-                  }.`
-                : "No available data"}
+              {selected.length > 1
+                ? `${compared} on one scale.`
+                : reading?.latestYear
+                  ? `${focusCountry?.name ?? focus}: ${formatWithUnit(reading.latestValue ?? 0, indicator)} in ${reading.latestYear}${
+                      reading.priorYear != null && reading.priorValue != null
+                        ? `. Prior ${reading.priorYear}: ${formatWithUnit(reading.priorValue, indicator)}`
+                        : ""
+                    }.`
+                  : "No available data"}
             </p>
             {mode === "overlay" && compare && (
               <p className="fine">
@@ -207,10 +219,10 @@ export function ReportView({
               code={code}
               compare={compare}
               year={viewYear}
-              focus={focus}
-              pins={[]}
+              focus={chartFocus}
+              pins={chartPins}
               log={log && logAllowed}
-              onSelect={setFocus}
+              onSelect={(iso) => (onToggleCountry ? onToggleCountry(iso) : setFocus(iso))}
             />
           ) : (
             <div className="chart-frame">
@@ -219,6 +231,10 @@ export function ReportView({
           )}
         </section>
       </div>
+
+      <section className="panel rank-panel" aria-label="Ranking">
+        <CountryRank code={code} year={viewYear} countries={selected} onToggle={onToggleCountry} />
+      </section>
 
       <section className="panel">
         <h2>Data sources</h2>

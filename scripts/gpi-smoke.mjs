@@ -209,9 +209,65 @@ async function browserUx(base) {
     const mobileReport = await mobile.evaluate(measure);
     assertUx(mobileReport, "mobile");
     console.log(`ux browser ok header ${desktopReport.headerH}/${mobileReport.headerH}px`);
+    await pinCountries(browser, base);
   } finally {
     await browser.close();
   }
+}
+
+async function pinCountries(browser, base) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1440, height: 900 });
+  await page.goto(`${base}/?date=2023&series=population`, { waitUntil: "networkidle0", timeout: 60000 });
+  await page.waitForSelector(".rank-panel button.pin-toggle", { timeout: 20000 });
+  await page.evaluate(() => window.scrollTo(0, 520));
+  const startY = await page.evaluate(() => window.scrollY);
+
+  async function pinAt(index) {
+    return page.evaluate((position) => {
+      const button = document.querySelectorAll(".rank-panel button.pin-toggle")[position];
+      const iso = button?.getAttribute("data-iso") ?? "";
+      const name = button?.closest("tr")?.children[1]?.textContent ?? "";
+      button?.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true }));
+      button?.click();
+      return { iso, name };
+    }, index);
+  }
+
+  const first = await pinAt(0);
+  await page.waitForFunction((iso) => (new URLSearchParams(location.search).get("country") || "").split(",").includes(iso), { timeout: 8000 }, first.iso);
+  const afterFirst = await page.evaluate(() => window.scrollY);
+  if (Math.abs(afterFirst - startY) > 2) fail(`pin moved the page ${startY} -> ${afterFirst}`);
+  const pills = await page.evaluate(() => [...document.querySelectorAll(".param-chips li span")].map((el) => el.textContent));
+  if (!pills.includes(first.name)) fail(`pin did not add a header pill for ${first.name}: ${pills.join("|")}`);
+
+  const second = await pinAt(1);
+  await page.waitForFunction(() => (new URLSearchParams(location.search).get("country") || "").split(",").filter(Boolean).length >= 2, { timeout: 8000 });
+  const compared = await page.evaluate(() => {
+    const table = document.querySelector(".country-compare");
+    const heads = [...(table?.querySelectorAll("th") ?? [])].map((el) => el.textContent);
+    return {
+      heads,
+      high: table?.querySelectorAll(".cmp-high").length ?? 0,
+      low: table?.querySelectorAll(".cmp-low").length ?? 0,
+    };
+  });
+  if (!compared.heads.includes(first.name) || !compared.heads.includes(second.name)) {
+    fail(`comparison columns ${compared.heads.join("|")}`);
+  }
+  if (compared.high < 1 || compared.low < 1) fail("comparison does not mark a higher and lower figure");
+
+  await page.evaluate((iso) => {
+    const button = document.querySelector(`.rank-panel button.pin-toggle[data-iso="${iso}"]`);
+    button?.click();
+  }, first.iso);
+  await page.waitForFunction((iso) => !(new URLSearchParams(location.search).get("country") || "").split(",").includes(iso), { timeout: 8000 }, first.iso);
+  const pillsAfter = await page.evaluate(() => [...document.querySelectorAll(".param-chips li span")].map((el) => el.textContent));
+  if (pillsAfter.includes(first.name)) fail(`unpin left ${first.name} in the header`);
+  const zoom = await page.evaluate(() => document.querySelectorAll(".maplibregl-ctrl-zoom").length);
+  if (zoom) fail("map zoom buttons returned");
+  console.log(`pin ok ${first.name} + ${second.name}`);
+  await page.close();
 }
 
 function assertUx(report, label) {

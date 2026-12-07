@@ -8,6 +8,10 @@ const page = await readFile(new URL("../src/routes/index.tsx", import.meta.url),
 const board = await readFile(new URL("../src/components/gpi/topic-board.tsx", import.meta.url), "utf8");
 const ticker = await readFile(new URL("../src/components/gpi/series-ticker.tsx", import.meta.url), "utf8");
 const slider = await readFile(new URL("../src/components/gpi/date-slider.tsx", import.meta.url), "utf8");
+const rank = await readFile(new URL("../src/components/gpi/country-rank.tsx", import.meta.url), "utf8");
+const dashboard = await readFile(new URL("../src/components/gpi/dashboard.tsx", import.meta.url), "utf8");
+const report = await readFile(new URL("../src/components/gpi/report-view.tsx", import.meta.url), "utf8");
+const home = await readFile(new URL("../src/routes/index.tsx", import.meta.url), "utf8");
 
 test("scrollable strips hide the scrollbar and stay scrollable", () => {
   const hidden = css.slice(css.indexOf(".scroll-quiet,"), css.indexOf(".site-header"));
@@ -50,6 +54,18 @@ test("ribbon, search, and calendar keep the page from jumping", () => {
   assert.match(ticker, /resetScroll:\s*false/);
   assert.match(board, /focus\(\{\s*preventScroll:\s*true\s*\}\)/);
   assert.match(slider, /window\.scrollTo\(0,\s*y\)/);
+});
+
+test("a pin in the report is the country selection", () => {
+  assert.match(rank, /className="pin-toggle"/);
+  assert.match(rank, /country-compare/);
+  assert.match(rank, /cmp-high/);
+  assert.match(rank, /cmp-low/);
+  assert.match(dashboard, /onToggleCountry/);
+  assert.match(report, /onToggle=\{onToggleCountry\}/);
+  assert.doesNotMatch(dashboard, /setPins/);
+  assert.match(home, /onToggleCountry=\{toggleCountry\}/);
+  assert.match(home, /toggleCountryList\(countries, iso3\)/);
 });
 
 test("the header is a sticky row of date, calendar, and country", () => {

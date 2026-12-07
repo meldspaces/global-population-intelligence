@@ -28,6 +28,7 @@ import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 import {
   dateYear,
   countryList,
+  toggleCountryList,
   isDailyDate,
   pageHref,
   parsePageSearch,
@@ -267,18 +268,15 @@ function Home() {
   }, [activeDate, search.topic, data.reports]);
 
   function toggleCountry(iso3: string) {
-    if (iso3 === "USA" && !search.region) {
-      go({ region: "US", country: "USA" }, false);
-      return;
-    }
     if (iso3.startsWith("US-")) {
       go({ region: iso3, country: "USA" }, false);
       return;
     }
-    const next = new Set(countries);
-    if (next.has(iso3)) next.delete(iso3);
-    else if (next.size < 5) next.add(iso3);
-    go({ country: [...next].join(",") || undefined, region: undefined }, false);
+    const next = toggleCountryList(countries, iso3);
+    go({
+      country: next.join(",") || undefined,
+      region: next.includes("USA") ? (search.region?.startsWith("US") ? search.region : "US") : undefined,
+    }, false);
   }
 
   return (
@@ -333,12 +331,20 @@ function Home() {
                 topic={data.detail.topic}
                 report={data.detail.report}
                 iso={primary}
+                countries={countries}
+                onToggleCountry={toggleCountry}
                 search={{ ...search, date: liveDate }}
                 pinnedYear={dateYear(liveDate)}
               />
             )}
             {data.detail?.report && !data.detail.topic && (
-              <ReportView report={data.detail.report} embedded pinnedYear={dateYear(liveDate)} />
+              <ReportView
+                report={data.detail.report}
+                embedded
+                pinnedYear={dateYear(liveDate)}
+                countries={countries}
+                onToggleCountry={toggleCountry}
+              />
             )}
             {search.topic && daily && liveDate === activeDate && !data.detail && !seriesCode && (
               <p className="fine">No stored page for {search.topic} on {liveDate}.</p>
@@ -409,7 +415,7 @@ function Home() {
         pinnedFocus={primary}
         pinnedCountries={countries}
         pinnedCode={seriesCode}
-        onCountry={(iso) => go({ country: iso, region: iso === "USA" ? "US" : undefined }, false)}
+        onToggleCountry={toggleCountry}
         pinnedMode={(search.chart as ChartMode | undefined) ?? null}
         onMode={(mode) => go({ chart: mode }, true)}
         onSeries={(code) => go({ series: code }, true)}
