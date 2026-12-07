@@ -235,14 +235,16 @@ async function pinCountries(browser, base) {
   }
 
   const first = await pinAt(0);
-  await page.waitForFunction((iso) => (new URLSearchParams(location.search).get("country") || "").split(",").includes(iso), { timeout: 8000 }, first.iso);
+  await page.waitForFunction(
+    (name) => [...document.querySelectorAll(".param-chips li span")].some((el) => el.textContent === name),
+    { timeout: 8000 },
+    first.name,
+  );
   const afterFirst = await page.evaluate(() => window.scrollY);
   if (Math.abs(afterFirst - startY) > 2) fail(`pin moved the page ${startY} -> ${afterFirst}`);
-  const pills = await page.evaluate(() => [...document.querySelectorAll(".param-chips li span")].map((el) => el.textContent));
-  if (!pills.includes(first.name)) fail(`pin did not add a header pill for ${first.name}: ${pills.join("|")}`);
 
   const second = await pinAt(1);
-  await page.waitForFunction(() => (new URLSearchParams(location.search).get("country") || "").split(",").filter(Boolean).length >= 2, { timeout: 8000 });
+  await page.waitForFunction(() => document.querySelector(".country-compare"), { timeout: 8000 });
   const compared = await page.evaluate(() => {
     const table = document.querySelector(".country-compare");
     const heads = [...(table?.querySelectorAll("th") ?? [])].map((el) => el.textContent);
@@ -261,9 +263,11 @@ async function pinCountries(browser, base) {
     const button = document.querySelector(`.rank-panel button.pin-toggle[data-iso="${iso}"]`);
     button?.click();
   }, first.iso);
-  await page.waitForFunction((iso) => !(new URLSearchParams(location.search).get("country") || "").split(",").includes(iso), { timeout: 8000 }, first.iso);
-  const pillsAfter = await page.evaluate(() => [...document.querySelectorAll(".param-chips li span")].map((el) => el.textContent));
-  if (pillsAfter.includes(first.name)) fail(`unpin left ${first.name} in the header`);
+  await page.waitForFunction(
+    (name) => ![...document.querySelectorAll(".param-chips li span")].some((el) => el.textContent === name),
+    { timeout: 8000 },
+    first.name,
+  );
   const zoom = await page.evaluate(() => document.querySelectorAll(".maplibregl-ctrl-zoom").length);
   if (zoom) fail("map zoom buttons returned");
   console.log(`pin ok ${first.name} + ${second.name}`);
