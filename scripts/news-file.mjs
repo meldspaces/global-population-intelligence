@@ -9,7 +9,7 @@ export function parseNewsFile(raw, fileDay) {
   const date = typeof data.date === "string" ? data.date : fileDay;
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date ?? "")) throw new Error("News file needs date YYYY-MM-DD");
   if (!Array.isArray(data.articles)) throw new Error("News file needs an articles array");
-  const articles = data.articles.slice(0, 10).map((row, index) => parseArticle(row, index, date));
+  const articles = data.articles.slice(0, 12).map((row, index) => parseArticle(row, index, date));
   return { date, articles };
 }
 
@@ -31,6 +31,8 @@ function parseArticle(row, index, date) {
     publishedOn,
     kind: row.kind === "data" ? "data" : "article",
     create: row.create === true,
+    headline: row.headline !== false,
+    priority: Number.isFinite(Number(row.priority)) ? Number(row.priority) : row.headline === false ? 8 : 70,
   };
 }
 
@@ -46,6 +48,7 @@ export function citationFromWikiLine(line) {
   sentence = sentence.replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, "$1").replace(/\[\[([^\]]+)\]\]/g, "$1");
   sentence = sentence.replace(/'{2,}/g, "").replace(/^\*+\s*/, "").replace(/\s+/g, " ").trim();
   if (sentence.length < 20 || SKIP.test(sentence) || !KEEP.test(sentence)) return null;
+  if (/template|mediawiki|href=/i.test(sentence)) return null;
   return { url, source: match[2].replace(/\s+/g, " ").trim(), summary: sentence.slice(0, 320) };
 }
 

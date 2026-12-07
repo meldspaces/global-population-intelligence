@@ -5,7 +5,8 @@
  */
 import pg from "pg";
 
-const limit = Number(process.env.GPI_LINK_BATCH || 20);
+const limit = Number(process.env.GPI_LINK_BATCH || 40);
+const rounds = Number(process.env.GPI_LINK_ROUNDS || 12);
 if (!process.env.DATABASE_URL) {
   console.log("[links] DATABASE_URL not set — skipping.");
   process.exit(0);
@@ -20,6 +21,10 @@ function meta(html, name) {
 const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
 await client.connect();
 try {
+  let live = 0;
+  let dead = 0;
+  let checked = 0;
+  for (let round = 0; round < rounds; round += 1) {
   const rows = await client.query(
     `select id, url from report_links
      where checked_at is null and coalesce(link_status, 'unchecked') <> 'dead'
@@ -27,8 +32,7 @@ try {
      limit $1`,
     [limit],
   );
-  let live = 0;
-  let dead = 0;
+  if (!rows.rows.length) break;
   for (const row of rows.rows) {
     let status = "dead";
     let ogImage = null;
@@ -64,8 +68,11 @@ try {
        where id = $1`,
       [row.id, status, ogImage, favicon, summary],
     );
+    checked += 1;
   }
-  console.log(`[links] checked ${rows.rows.length}, live ${live}, dead ${dead}`);
+  console.log(`[links] round ${round + 1} checked ${rows.rows.length}`);
+  }
+  console.log(`[links] checked ${checked}, live ${live}, dead ${dead}`);
 } finally {
   await client.end();
 }

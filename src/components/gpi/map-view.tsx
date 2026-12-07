@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MlMap, Popup as MlPopup } from "maplibre-gl";
 import worldJson from "@/lib/gpi/world-110m.json";
+import citiesJson from "@/lib/gpi/cities.json";
 import maplibreWorkerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?url";
 import {
   colorStats,
@@ -16,6 +17,8 @@ import {
 import { heatColor, heatRows, humanDate } from "@/lib/gpi/public-copy";
 
 export const STATE_LAYERS: Record<string, string> = { USA: "US" };
+
+const CITIES = citiesJson as { name: string; iso3: string; lon: number; lat: number; pop: number }[];
 
 export type MapPlace = {
   name: string;
@@ -308,6 +311,30 @@ export function MapView({
             filter: ["==", ["get", "iso3"], focusRef.current],
             paint: { "line-color": "#1c1915", "line-width": 2 },
           });
+          current.addSource("cities", {
+            type: "geojson",
+            data: {
+              type: "FeatureCollection",
+              features: CITIES.map((city) => ({
+                type: "Feature" as const,
+                properties: { name: city.name, iso3: city.iso3, pop: city.pop },
+                geometry: { type: "Point" as const, coordinates: [city.lon, city.lat] },
+              })),
+            },
+          });
+          current.addLayer({
+            id: "cities",
+            type: "circle",
+            source: "cities",
+            minzoom: 4.2,
+            paint: {
+              "circle-radius": ["interpolate", ["linear"], ["zoom"], 4.2, 2.5, 7, 6],
+              "circle-color": "#9a3412",
+              "circle-stroke-width": 1,
+              "circle-stroke-color": "#fff7ed",
+              "circle-opacity": 0.9,
+            },
+          });
           const popup = new maplibregl.Popup({
             closeButton: false,
             closeOnClick: false,
@@ -335,6 +362,16 @@ export function MapView({
             popup
               .setLngLat(event.lngLat)
               .setHTML(`<strong>${escapeHtml(props.name)}</strong><div>${value}</div>${topics ? `<ul>${topics}</ul>` : ""}`)
+              .addTo(current);
+          });
+          current.on("mousemove", "cities", (event) => {
+            const props = event.features?.[0]?.properties as { name?: string; pop?: number } | undefined;
+            if (!props?.name) return;
+            current.getCanvas().style.cursor = "pointer";
+            const people = Number(props.pop || 0).toLocaleString("en-US");
+            popup
+              .setLngLat(event.lngLat)
+              .setHTML(`<strong>${escapeHtml(props.name)}</strong><div>${people} people</div><div>Natural Earth populated places, PopMax, public domain. This is not a census rate.</div>`)
               .addTo(current);
           });
           current.on("mouseleave", "fill", () => {
@@ -381,6 +418,10 @@ export function MapView({
     }
     if (map.getLayer("focus-line")) {
       map.setFilter("focus-line", marked.size ? ["in", ["get", "iso3"], ["literal", [...marked]]] : ["==", ["get", "iso3"], ""]);
+    }
+    if (map.getLayer("cities")) {
+      const iso = selected.length === 1 ? selected[0] : focus;
+      map.setFilter("cities", iso ? ["==", ["get", "iso3"], iso] : ["has", "iso3"]);
     }
   }, [painted, focus, ready, selected, features]);
 

@@ -18,6 +18,10 @@ if (!databaseUrl) {
 }
 
 const warehouse = JSON.parse(await readFile(join(root, "src/lib/gpi/warehouse.json"), "utf8"));
+const drugs = JSON.parse(await readFile(join(root, "src/lib/gpi/drugs.json"), "utf8"));
+const urban = JSON.parse(await readFile(join(root, "src/lib/gpi/urban.json"), "utf8"));
+const indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators];
+const series = { ...warehouse.series, ...drugs.series, ...urban.series };
 const map = JSON.parse(await readFile(join(root, "src/lib/gpi/world-110m.json"), "utf8"));
 const schema = await readFile(join(root, "schema/postgres_postgis.sql"), "utf8");
 
@@ -44,7 +48,7 @@ try {
   console.log(`[observations] before ${before.rows[0].n}`);
 
   const sourceIds = new Map();
-  for (const indicator of warehouse.indicators) {
+  for (const indicator of indicators) {
     const name = indicator.source || indicator.code;
     if (sourceIds.has(name)) continue;
     const row = await client.query(
@@ -58,7 +62,7 @@ try {
   }
 
   const indicatorIds = new Map();
-  for (const indicator of warehouse.indicators) {
+  for (const indicator of indicators) {
     const sourceId = sourceIds.get(indicator.source || indicator.code);
     const row = await client.query(
       `insert into indicators (code, name, category, unit, description)
@@ -110,7 +114,7 @@ try {
   const estimates = [];
   const sources = [];
   const isos = [];
-  for (const [code, byCountry] of Object.entries(warehouse.series)) {
+  for (const [code, byCountry] of Object.entries(series)) {
     const indicator = indicatorIds.get(code);
     if (!indicator) continue;
     for (const [iso3, points] of Object.entries(byCountry)) {

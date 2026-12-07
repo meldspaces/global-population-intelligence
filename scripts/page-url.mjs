@@ -78,6 +78,11 @@ const SERIES_ALIAS = {
   "refugees-origin": "refugee_origin",
   population: "population",
   "life-expectancy": "life_expectancy",
+  cannabis: "cannabis_prevalence",
+  opioids: "opioid_prevalence",
+  cocaine: "cocaine_prevalence",
+  amphetamines: "amphetamine_prevalence",
+  urban: "urban_population_share",
 };
 const SERIES_SHORT = Object.fromEntries(Object.entries(SERIES_ALIAS).map(([short, code]) => [code, short]));
 const SERIES_CODES = new Set(Object.values(SERIES_ALIAS));

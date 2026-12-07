@@ -255,6 +255,15 @@ export function ReportView({
         </ul>
       </section>
       <section className="panel">
+        <h2>Outlet bias</h2>
+        <p className="bias-note">
+          Unrated. AllSides Media Bias Ratings are published under CC BY-NC 4.0 and are not offered as a public file. Commercial use needs a written licence from AllSides, so this page does not assign Left, Lean left, Center, Lean right, or Right to an outlet.
+        </p>
+        <div className="bias-bar" aria-label="Topic bias, entirely unrated">
+          <span className="bias-unrated">Unrated</span>
+        </div>
+      </section>
+      <section className="panel">
         <h2>Posts</h2>
         <ul className="link-list">
           {posts.map((link) => (
@@ -264,7 +273,7 @@ export function ReportView({
               </a>
               <span>
                 {link.account ? `@${link.account}` : link.author ?? "Unsigned"}
-                {link.publishedOn ? ` · ${link.publishedOn}` : ""}. Relevance {link.relevance}. Bias {link.biasAuthor}, {link.biasAccount}, {link.biasPost}.
+                {link.publishedOn ? ` · ${link.publishedOn}` : ""}. Relevance {link.relevance}. Outlet bias: unrated.
               </span>
               {link.excerpt && <span>{link.excerpt}</span>}
             </li>

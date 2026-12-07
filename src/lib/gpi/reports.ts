@@ -169,6 +169,7 @@ export const listTopicDay = createServerFn({ method: "GET" })
         order by f.report_slug, coalesce(i.score, f.priority) desc
       ) f on f.report_slug = r.slug
       left join topic_context c on c.report_slug = r.slug and c.observed_on = f.observed_on
+      where coalesce(r.span, 'regular') not in ('minor', 'redirect')
       order by f.priority desc
       limit 10
     `;
@@ -305,6 +306,7 @@ export const listDayStories = createServerFn({ method: "GET" })
         where l.kind <> 'social' and l.kind <> 'data'
           and l.relevance >= 60
           and coalesce(l.link_status, 'live') <> 'dead'
+          and coalesce(r.span, 'regular') not in ('minor', 'redirect')
         order by l.published_on desc nulls last, l.relevance desc, l.title
         limit 10
       `;
@@ -470,6 +472,14 @@ export const getReport = createServerFn({ method: "GET" })
   .handler(async ({ data }): Promise<ReportDetail | null> => {
     const { getSql } = await import("@/lib/db");
     const sql = await getSql();
+    let slug = data.slug;
+    try {
+      const redirected = await sql<{ new_slug: string }>`select new_slug from topic_redirects where old_slug = ${data.slug} limit 1`;
+      const next = redirected[0]?.new_slug;
+      if (next && /^[a-z0-9-]{1,80}$/.test(next)) slug = next;
+    } catch {
+      slug = data.slug;
+    }
     const rows = await sql<Record<string, unknown>>`
       select r.slug, r.title, r.dek, r.tab_label, r.category, r.icon_key, r.priority, r.evidence,
              r.as_of, r.span, r.series_codes, r.focus_iso, r.focus_year, r.analysis,
@@ -486,7 +496,7 @@ export const getReport = createServerFn({ method: "GET" })
         order by c.observed_on desc
         limit 1
       ) c on true
-      where r.slug = ${data.slug}
+      where r.slug = ${slug}
     `;
     const row = rows[0];
     if (!row) return null;
@@ -498,12 +508,12 @@ export const getReport = createServerFn({ method: "GET" })
              l.link_status, l.post_id, l.engagements, l.posted_at
       from report_links l
       join reports r on r.id = l.report_id
-      where r.slug = ${data.slug}
+      where r.slug = ${slug}
       order by l.published_on desc nulls last, l.relevance desc, l.title
     `;
     const cited = await sql<{ source_url: string }>`
       select source_url from interest_findings
-      where report_slug = ${data.slug}
+      where report_slug = ${slug}
         and source_url is not null
         and (${observedDay}::text is null or observed_on = cast(${observedDay} as date))
     `;
@@ -513,12 +523,12 @@ export const getReport = createServerFn({ method: "GET" })
       select p.name, p.role, p.source_title, p.source_url, p.photo_url, p.wiki_url
       from report_people p
       join reports r on r.id = p.report_id
-      where r.slug = ${data.slug}
+      where r.slug = ${slug}
       order by p.name
     `;
     const findings = await sql<{ summary: string }>`
       select summary from interest_findings
-      where report_slug = ${data.slug}
+      where report_slug = ${slug}
         and (${observedDay}::text is null or observed_on = cast(${observedDay} as date))
       order by priority desc
       limit 1

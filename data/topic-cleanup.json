@@ -1,0 +1,990 @@
+{
+  "redirects": [
+    {
+      "from": "five-civil-police-officers-killed",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "nine-people-killed-learjet-business",
+      "to": "florida-learjet-crash"
+    },
+    {
+      "from": "four-workers-killed-entering-food",
+      "to": "ujjain-deaths"
+    },
+    {
+      "from": "least-people-including-police-personnel",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "israeli-forces-withdraw-areas-around",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "united-states-military-carries-airstrikes",
+      "to": "united-states-airstrike"
+    },
+    {
+      "from": "russian-forces-drop-least-nine",
+      "to": "ukraine-battle-deaths"
+    },
+    {
+      "from": "salvadoran-haitian-gang-suppression-force",
+      "to": "salvadoran-deaths"
+    },
+    {
+      "from": "three-people-killed-five-more",
+      "to": "mexico-security-operations"
+    },
+    {
+      "from": "rapid-support-forces-launches-drone",
+      "to": "sudan-battle-deaths"
+    },
+    {
+      "from": "truck-bomb-explodes-near-military",
+      "to": "planadas-deaths"
+    },
+    {
+      "from": "unidentified-person-throws-bomb-home",
+      "to": "villa-el-salvador-deaths"
+    },
+    {
+      "from": "commercial-vessel-unidentified-object-waters",
+      "to": "musandam-governorate-deaths"
+    },
+    {
+      "from": "year-garment-worker-dies-injuries",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "police-officers-injured-clashes-between",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "unidentified-attackers-ambush-police-convoy",
+      "to": "unidentified-deaths"
+    },
+    {
+      "from": "spanish-author-cristina-fern-ndez",
+      "to": "spanish-deaths"
+    },
+    {
+      "from": "helicopters-operated-dynasty-fishtail-collide",
+      "to": "air-dynasty-deaths"
+    },
+    {
+      "from": "five-suspected-robbers-including-former",
+      "to": "bacoor-deaths"
+    },
+    {
+      "from": "bomb-hoaxes-target-seven-flights",
+      "to": "bomb-deaths"
+    },
+    {
+      "from": "over-people-injured-police-vehicles",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "women-killed-airstrike-sudan-army",
+      "to": "sudan-battle-deaths"
+    },
+    {
+      "from": "bangladeshi-garment-industry-wage-board",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "five-people-killed-while-others",
+      "to": "malasiqui-explosion"
+    },
+    {
+      "from": "fire-explosion-panasonic-subsidiary-factory",
+      "to": "panasonic-explosion"
+    },
+    {
+      "from": "united-kingdom-office-national-statistics",
+      "to": "united-kingdom-deaths"
+    },
+    {
+      "from": "police-officer-killed-another-injured",
+      "to": "sri-lankan-deaths"
+    },
+    {
+      "from": "eleven-people-killed-more-injured",
+      "to": "pakpattan-district-deaths"
+    },
+    {
+      "from": "people-killed-nine-more-injured",
+      "to": "brooklyn-deaths"
+    },
+    {
+      "from": "more-people-found-dead-under",
+      "to": "nairobi-deaths"
+    },
+    {
+      "from": "eight-people-killed-another-injured",
+      "to": "afyonkarahisar-province-deaths"
+    },
+    {
+      "from": "syndicate-unions-organizes-general-strike",
+      "to": "france-protests"
+    },
+    {
+      "from": "belarus-sentences-roman-catholic-priest",
+      "to": "ukraine-battle-deaths"
+    },
+    {
+      "from": "death-toll-armed-attack-yesterday",
+      "to": "allied-democratic-forces-deaths"
+    },
+    {
+      "from": "saudi-arabia-launches-airstrike-against",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "politician-julio-portillo-three-police",
+      "to": "politician-julio-portillo-deaths"
+    },
+    {
+      "from": "three-gunmen-were-killed-encounter",
+      "to": "mexico-security-operations"
+    },
+    {
+      "from": "edgar-zquez-founder-leader-nuevo",
+      "to": "edgar-aar-deaths"
+    },
+    {
+      "from": "people-killed-injured-crash-lent",
+      "to": "lent-crash"
+    },
+    {
+      "from": "united-states-centers-disease-control",
+      "to": "bangladesh-measles"
+    },
+    {
+      "from": "people-killed-more-injured-drive",
+      "to": "krak-deaths"
+    },
+    {
+      "from": "saudi-airstrikes-homes-near-sanaa",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "drone-strike-unknown-origin-launched",
+      "to": "santa-rosa-deaths"
+    },
+    {
+      "from": "family-twelve-killed-arson-attack",
+      "to": "maradun-deaths"
+    },
+    {
+      "from": "least-people-injured-jamalganj-sunamganj",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "twenty-people-killed-person-rescued",
+      "to": "kebemer-deaths"
+    },
+    {
+      "from": "least-people-mostly-passengers-killed",
+      "to": "atalaya-deaths"
+    },
+    {
+      "from": "nine-people-killed-five-others",
+      "to": "van-province-deaths"
+    },
+    {
+      "from": "least-five-people-killed-including",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "several-floors-aramco-tower-skyscraper",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "production-temporarily-suspended-khor-field",
+      "to": "production-deaths"
+    },
+    {
+      "from": "mexican-navy-personnel-working-intelligence",
+      "to": "mexico-security-operations"
+    },
+    {
+      "from": "least-people-injured-araihazar-narayanganj",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "train-derails-near-ayyat-giza",
+      "to": "el-ayyat-crash"
+    },
+    {
+      "from": "super-puma-helicopter-crashes-south",
+      "to": "super-puma-crash"
+    },
+    {
+      "from": "year-responsible-drive-mass-shooting",
+      "to": "main-square-deaths"
+    },
+    {
+      "from": "seventeen-people-killed-twelve-others",
+      "to": "alia-explosion"
+    },
+    {
+      "from": "third-round-united-states-mediated",
+      "to": "ukraine-battle-deaths"
+    },
+    {
+      "from": "salvador-announces-launched-joint-military",
+      "to": "el-salvador-deaths"
+    },
+    {
+      "from": "military-court-goma-north-kivu",
+      "to": "goma-protests"
+    },
+    {
+      "from": "eight-people-including-five-workers",
+      "to": "shabaab-deaths"
+    },
+    {
+      "from": "thirteen-people-killed-others-seriously",
+      "to": "trakia-deaths"
+    },
+    {
+      "from": "five-schoolgirls-killed-others-injured",
+      "to": "kandal-deaths"
+    },
+    {
+      "from": "british-columbia-conservation-officer-service",
+      "to": "british-columbia-deaths"
+    },
+    {
+      "from": "united-states-food-drug-administration",
+      "to": "united-states-deaths"
+    },
+    {
+      "from": "iran-attacks-ship-navigation-systems",
+      "to": "iran-deaths"
+    },
+    {
+      "from": "israel-launches-airstrike-against-nasser",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "least-people-killed-islamic-state",
+      "to": "islamic-state-deaths"
+    },
+    {
+      "from": "three-central-reserve-police-force",
+      "to": "three-central-reserve-deaths"
+    },
+    {
+      "from": "pakistani-taliban-carries-ambush-against",
+      "to": "pakistani-taliban-deaths"
+    },
+    {
+      "from": "story-apartment-building-collapses-near",
+      "to": "brooklyn-deaths-2"
+    },
+    {
+      "from": "number-confirmed-ebola-cases-democratic",
+      "to": "ebola-drc"
+    },
+    {
+      "from": "more-than-schools-across-italy",
+      "to": "more-deaths"
+    },
+    {
+      "from": "least-people-injured-including-five",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "guatemala-receives-remains-1967-nobel",
+      "to": "guatemala-deaths"
+    },
+    {
+      "from": "fourteen-people-killed-more-injured",
+      "to": "emirate-deaths"
+    },
+    {
+      "from": "passenger-plunges-road-gilgit-baltistan",
+      "to": "gilgit-deaths"
+    },
+    {
+      "from": "veers-mountain-road-bhimphedi-nepal",
+      "to": "bhimphedi-deaths"
+    },
+    {
+      "from": "military-helicopter-crashes-malatya-turkey",
+      "to": "malatya-crash"
+    },
+    {
+      "from": "four-more-children-bangladesh-reported",
+      "to": "bangladesh-measles"
+    },
+    {
+      "from": "person-killed-four-more-injured",
+      "to": "logan-circle-deaths"
+    },
+    {
+      "from": "iran-says-destroyed-early-warning",
+      "to": "iran-deaths-2"
+    },
+    {
+      "from": "twenty-people-killed-eleven-more",
+      "to": "golaghat-deaths"
+    },
+    {
+      "from": "people-killed-five-more-injured",
+      "to": "nairobi-deaths-2"
+    },
+    {
+      "from": "iranian-military-attacks-american-military",
+      "to": "iranian-airstrike"
+    },
+    {
+      "from": "ahmed-abdallah-bishr-general-chief",
+      "to": "sudan-battle-deaths"
+    },
+    {
+      "from": "overturns-garz-neiva-highway-colombia",
+      "to": "garz-deaths"
+    },
+    {
+      "from": "four-workers-killed-methane-explosion",
+      "to": "chita-explosion"
+    },
+    {
+      "from": "eight-more-people-reported-died",
+      "to": "bangladesh-dengue"
+    },
+    {
+      "from": "mexican-government-introduces-penalties-fines",
+      "to": "mexican-deaths"
+    },
+    {
+      "from": "guatemalan-army-deploys-battalion-departments",
+      "to": "guatemalan-army-deaths"
+    },
+    {
+      "from": "arson-attack-home-journalist-rolando",
+      "to": "rolando-rodr-deaths"
+    },
+    {
+      "from": "israeli-military-says-qassam-brigades",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "three-palestinians-killed-others-injured",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "three-people-killed-several-others",
+      "to": "rabah-deaths"
+    },
+    {
+      "from": "nigerian-defence-headquarters-announces-nigerian",
+      "to": "nigerian-defence-deaths"
+    },
+    {
+      "from": "thirteen-people-killed-others-injured",
+      "to": "ilam-deaths"
+    },
+    {
+      "from": "eight-more-children-bangladesh-reported",
+      "to": "bangladesh-measles"
+    },
+    {
+      "from": "eight-more-people-bangladesh-reported",
+      "to": "bangladesh-dengue"
+    },
+    {
+      "from": "australia-philippines-sign-defence-cooperation",
+      "to": "australia-deaths"
+    },
+    {
+      "from": "ukraine-finishes-search-rescue-operations",
+      "to": "ukraine-battle-deaths"
+    },
+    {
+      "from": "five-gunmen-killed-shootout-between",
+      "to": "chignahuapan-deaths"
+    },
+    {
+      "from": "people-killed-three-more-injured",
+      "to": "mexico-security-operations"
+    },
+    {
+      "from": "around-people-injured-several-requiring",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "eleven-people-killed-others-injured",
+      "to": "patong-deaths"
+    },
+    {
+      "from": "three-people-killed-when-piper",
+      "to": "piper-comanche-crash"
+    },
+    {
+      "from": "nine-people-killed-mass-shooting",
+      "to": "pretoria-deaths"
+    },
+    {
+      "from": "eight-people-found-shot-killed",
+      "to": "msunduzi-local-municipality-deaths"
+    },
+    {
+      "from": "five-palestinians-killed-including-child",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "year-palestinian-woman-killed-others",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "united-states-force-conducts-series",
+      "to": "united-states-deaths-2"
+    },
+    {
+      "from": "crimean-bridge-struck-ukrainian-drones",
+      "to": "ukraine-battle-deaths"
+    },
+    {
+      "from": "following-arrest-party-leaders-banned",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "comilla-bangladesh-swechhasebak-members-burn",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "russian-force-antonov-crashes-near",
+      "to": "russian-air-force-crash"
+    },
+    {
+      "from": "american-health-organization-revokes-measles",
+      "to": "bangladesh-measles"
+    },
+    {
+      "from": "bangladesh-nationalist-party-members-killed",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "crowd-chatra-members-storms-sets",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "gopalganj-district-armed-members-banned",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "israeli-army-launches-first-operation",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "lashkar-taiba-commander-mohammed-lateef",
+      "to": "lashkar-deaths"
+    },
+    {
+      "from": "operation-against-cartel-jalisco-nueva",
+      "to": "mexico-security-operations"
+    },
+    {
+      "from": "least-people-killed-during-separate",
+      "to": "yorito-deaths"
+    },
+    {
+      "from": "kafrul-dhaka-police-fire-around",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "israeli-force-strikes-hezbollah-underground",
+      "to": "israeli-air-deaths"
+    },
+    {
+      "from": "yemeni-government-military-says-killed",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "houthis-saudi-coalition-airstrikes-killed",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "gaza-health-ministry-reports-people",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "bangladesh-banned-awami-league-members",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "border-guard-bangladesh-deploys-platoons",
+      "to": "border-guard-bangladesh-deaths"
+    },
+    {
+      "from": "eighteen-people-killed-landmine-explosion",
+      "to": "sudan-battle-deaths"
+    },
+    {
+      "from": "joint-organisations-data-initiative-reports",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "saudi-coalition-launches-airstrikes-hodeidah",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "yemeni-government-forces-they-conducted",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "russian-cruise-missile-strikes-field",
+      "to": "russian-kh-airstrike"
+    },
+    {
+      "from": "three-salvadoran-soldiers-killed-another",
+      "to": "three-salvadoran-deaths"
+    },
+    {
+      "from": "bangladesh-attackers-vandalize-loot-burn",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "mexican-special-forces-arrest-fausto",
+      "to": "mexico-security-operations"
+    },
+    {
+      "from": "twenty-four-people-killed-more",
+      "to": "bayelsa-state-deaths"
+    },
+    {
+      "from": "general-strike-held-italy-protests",
+      "to": "italy-general-strike"
+    },
+    {
+      "from": "three-palestinians-killed-israeli-drone",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "bombing-against-farc-dissidents-camp",
+      "to": "mapirip-deaths"
+    },
+    {
+      "from": "four-soldiers-gunmen-killed-shootout",
+      "to": "mexico-security-operations"
+    },
+    {
+      "from": "clashes-between-bangladesh-nationalist-party",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "between-five-eleven-people-including",
+      "to": "borgu-deaths"
+    },
+    {
+      "from": "between-fulani-herdsmen-killed-vigilante",
+      "to": "fulani-deaths"
+    },
+    {
+      "from": "least-garment-factories-savar-ashulia",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "border-guard-bangladesh-deploys-platoons-2",
+      "to": "border-guard-bangladesh-deaths-2"
+    },
+    {
+      "from": "people-injured-russian-corvette-merkury",
+      "to": "ukraine-battle-deaths"
+    },
+    {
+      "from": "catholic-world-report-notes-least",
+      "to": "catholic-world-deaths"
+    },
+    {
+      "from": "twenty-four-people-including-seven",
+      "to": "sudan-battle-deaths"
+    },
+    {
+      "from": "four-people-killed-nine-others",
+      "to": "sudan-battle-deaths"
+    },
+    {
+      "from": "people-killed-thirteen-others-abducted",
+      "to": "magaji-deaths"
+    },
+    {
+      "from": "five-children-killed-another-injured",
+      "to": "khan-shaykhun-explosion"
+    },
+    {
+      "from": "63rd-golden-horse-awards-take",
+      "to": "golden-horse-awards-deaths"
+    },
+    {
+      "from": "several-garment-factories-gazipur-bangladesh",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "israeli-airstrike-kills-unrwa-employee",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "least-people-injured-eight-seriously",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "darfur-farmer-clashes",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "mexican-authorities-announce-they-killed",
+      "to": "mexico-security-operations"
+    },
+    {
+      "from": "seven-people-killed-others-injured",
+      "to": "bahawalpur-district-deaths"
+    },
+    {
+      "from": "five-people-killed-others-injured",
+      "to": "pan-crash"
+    },
+    {
+      "from": "year-student-dies-sapienza-university",
+      "to": "sapienza-university-protests"
+    },
+    {
+      "from": "libyan-naval-officers-wounds-sustained",
+      "to": "ukraine-battle-deaths"
+    },
+    {
+      "from": "thirteen-people-killed-fourteen-others",
+      "to": "ras-al-khaimah-deaths"
+    },
+    {
+      "from": "seven-people-killed-nine-others",
+      "to": "hanoi-explosion"
+    },
+    {
+      "from": "turkish-force-helicopter-crashes-during",
+      "to": "turkish-air-force-crash"
+    },
+    {
+      "from": "twenty-people-rescued-hostage-taking",
+      "to": "cartagena-deaths"
+    },
+    {
+      "from": "ras-tanura",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "hamas-security-official-wife-daughters",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "operation-against-jalisco-generation-cartel",
+      "to": "mexico-security-operations"
+    },
+    {
+      "from": "bangladesh-minimum-wage-board-raises",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "least-garment-factories-close-across",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "thousands-workers-across-greece-stage",
+      "to": "thousands-deaths"
+    },
+    {
+      "from": "american-chipmaker-nvidia-directs-manufacturing",
+      "to": "nvidia-deaths"
+    },
+    {
+      "from": "thirty-people-killed-more-injured",
+      "to": "ring-road-explosion"
+    },
+    {
+      "from": "clash-between-rival-bangladesh-nationalist",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "around-garment-factories-remain-closed",
+      "to": "bangladesh-garment-protests"
+    },
+    {
+      "from": "eleven-members-family-including-children",
+      "to": "toba-tek-singh-deaths"
+    },
+    {
+      "from": "crew-member-killed-more-rescued",
+      "to": "malta-deaths"
+    },
+    {
+      "from": "egyptian-prosecutors-arrest-driver-whose",
+      "to": "egyptian-deaths"
+    },
+    {
+      "from": "shootout-between-minibus-drivers-quarrel",
+      "to": "beirut-deaths"
+    },
+    {
+      "from": "cyberattack-british-government-department-work",
+      "to": "british-deaths"
+    },
+    {
+      "from": "bangladesh-clash",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "sinaloa-shooting",
+      "to": "mexico-security-operations"
+    },
+    {
+      "from": "death-toll-collapse-under-construction",
+      "to": "karachi-deaths"
+    },
+    {
+      "from": "former-paraguayan-economic-minister-carlos",
+      "to": "former-paraguayan-deaths"
+    },
+    {
+      "from": "dozens-masked-israeli-settlers-attack",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "myanmar-military-carries-four-airstrikes",
+      "to": "myanmar-airstrikes"
+    },
+    {
+      "from": "awami-league-clashes-police-bangladesh",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "several-people-injured-clashes-between",
+      "to": "mollahat-upazila-protests"
+    },
+    {
+      "from": "unidentified-attackers-throw-petrol-bomb",
+      "to": "unidentified-deaths-2"
+    },
+    {
+      "from": "explosives-belonging-mining-companies-explode",
+      "to": "explosives-deaths"
+    },
+    {
+      "from": "nine-people-killed-more-injured",
+      "to": "siguatepeque-crash"
+    },
+    {
+      "from": "pakistan-announces-deploying-troops-pakistan",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "least-people-killed-several-others",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "awami-league-supporters-attack-police",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "authorities-find-body-william-fernando",
+      "to": "authorities-deaths"
+    },
+    {
+      "from": "thirteen-people-killed-other-person",
+      "to": "ramgarh-deaths"
+    },
+    {
+      "from": "death-toll-collapse-storey-building",
+      "to": "baloch-colony-deaths"
+    },
+    {
+      "from": "houthi-asir-attack",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "people-killed-american-airstrike-against",
+      "to": "caribbean-sea-airstrike"
+    },
+    {
+      "from": "between-houses-government-shelter-project",
+      "to": "bangladesh-political-clashes"
+    },
+    {
+      "from": "members-awami-league-hurl-petrol",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "twenty-people-killed-others-injured",
+      "to": "satna-deaths"
+    },
+    {
+      "from": "bolivia-orders-preventive-deployment-armed",
+      "to": "bolivia-protests"
+    },
+    {
+      "from": "estonia-russia-border",
+      "to": "ukraine-battle-deaths"
+    },
+    {
+      "from": "a-united-nations-investigation-concludes",
+      "to": "united-nations-deaths"
+    },
+    {
+      "from": "a-car-bomb-explodes-in-the-municipality-",
+      "to": "villanueva-explosion"
+    },
+    {
+      "from": "a-libyan-air-force-antonov-an-26-crashes",
+      "to": "libyan-air-force-crash"
+    },
+    {
+      "from": "uae-sudan-talks",
+      "to": "sudan-battle-deaths"
+    },
+    {
+      "from": "russian-forces-launch-a-drone-attack-on-",
+      "to": "kyiv-deaths"
+    },
+    {
+      "from": "a-bomb-detonates-in-the-headquarters-of-",
+      "to": "radio-caracol-deaths"
+    },
+    {
+      "from": "a-bomb-explodes-on-a-street-in-bannu-khy",
+      "to": "bannu-deaths"
+    },
+    {
+      "from": "ten-people-including-four-schoolchildren",
+      "to": "jharkhand-deaths"
+    },
+    {
+      "from": "four-people-are-killed-and-13-others-are",
+      "to": "sant-boi-deaths"
+    },
+    {
+      "from": "one-person-is-killed-and-nine-others-are",
+      "to": "anzali-deaths"
+    },
+    {
+      "from": "two-children-and-a-police-officer-are-ki",
+      "to": "stafford-deaths"
+    },
+    {
+      "from": "american-automaker-ford-issues-a-recall-",
+      "to": "ford-deaths"
+    },
+    {
+      "from": "nepal-flood-deaths",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "ukraine-battle-deaths",
+      "to": "yemen-battle-deaths"
+    },
+    {
+      "from": "a-russian-ballistic-missile-strikes-a-sh",
+      "to": "ukraine-battle-deaths"
+    },
+    {
+      "from": "the-government-of-nepal-officially-decla",
+      "to": "nepal-flood"
+    },
+    {
+      "from": "at-least-3-people-are-killed-and-15-othe",
+      "to": "sylhet-deaths"
+    },
+    {
+      "from": "the-german-government-summons-the-russia",
+      "to": "german-deaths"
+    },
+    {
+      "from": "myanmar-icj-protests",
+      "to": "myanmar-airstrikes"
+    },
+    {
+      "from": "gaza-floods-meningitis",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "israel-eisenkot-deadline",
+      "to": "palestine-battle-deaths"
+    },
+    {
+      "from": "myanmar-tps-fears",
+      "to": "myanmar-airstrikes"
+    },
+    {
+      "from": "hamas-commander-killed",
+      "to": "palestine-battle-deaths"
+    }
+  ],
+  "demote": [
+    "planadas-deaths",
+    "salvadoran-deaths",
+    "villa-el-salvador-deaths",
+    "spanish-deaths",
+    "unidentified-deaths",
+    "sri-lankan-deaths",
+    "france-protests",
+    "edgar-aar-deaths",
+    "politician-julio-portillo-deaths",
+    "maradun-deaths",
+    "van-province-deaths",
+    "santa-rosa-deaths",
+    "production-deaths",
+    "super-puma-crash",
+    "shabaab-deaths",
+    "el-salvador-deaths",
+    "united-states-deaths",
+    "iran-deaths",
+    "more-deaths",
+    "three-central-reserve-deaths",
+    "bhimphedi-deaths",
+    "gilgit-deaths",
+    "malatya-crash",
+    "garz-deaths",
+    "mexican-deaths",
+    "rolando-rodr-deaths",
+    "rabah-deaths",
+    "australia-deaths",
+    "msunduzi-local-municipality-deaths",
+    "piper-comanche-crash",
+    "pretoria-deaths",
+    "united-states-deaths-2",
+    "lashkar-deaths",
+    "israeli-air-deaths",
+    "three-salvadoran-deaths",
+    "russian-kh-airstrike",
+    "borgu-deaths",
+    "border-guard-bangladesh-deaths-2",
+    "mapirip-deaths",
+    "magaji-deaths",
+    "golden-horse-awards-deaths",
+    "bahawalpur-district-deaths",
+    "sapienza-university-protests",
+    "turkish-air-force-crash",
+    "nvidia-deaths",
+    "thousands-deaths",
+    "toba-tek-singh-deaths",
+    "beirut-deaths",
+    "british-deaths",
+    "explosives-deaths",
+    "mollahat-upazila-protests",
+    "unidentified-deaths-2",
+    "ramgarh-deaths",
+    "bolivia-protests",
+    "anzali-deaths",
+    "jharkhand-deaths",
+    "stafford-deaths",
+    "bannu-deaths",
+    "ford-deaths",
+    "kyiv-deaths",
+    "radio-caracol-deaths"
+  ],
+  "remove": [
+    "template-target-href-template-params"
+  ]
+}

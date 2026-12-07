@@ -1227,6 +1227,9 @@ a.stat-card {
 .stat-line { line-height: 1.5; }
 .stat-line { font-variant-numeric: tabular-nums; }
 .analysis h3 { font-size: 1.2rem; margin: 1rem 0 0.3rem; }
+.bias-note { margin: 0.4rem 0 0.8rem; max-width: 68ch; }
+.bias-bar { display: flex; height: 0.7rem; border-radius: 999px; overflow: hidden; background: var(--glass, rgba(255,255,255,0.4)); }
+.bias-unrated { flex: 1; background: #a8a29e; }
 .link-list { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 0.6rem; }
 .link-list a { color: var(--color-copper); font-weight: 600; }
 .link-list span,

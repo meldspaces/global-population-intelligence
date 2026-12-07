@@ -43,6 +43,17 @@ test("United States has a 2020 row for every indicator, including an explicit co
   assert.equal(conflict?.[1], 0);
 });
 
+test("drug prevalence and urban share cite the published file and do not invent a missing year", () => {
+  const cannabis = indicatorByCode("cannabis_prevalence");
+  assert.match(cannabis.citation, /UNODC/);
+  assert.equal(seriesReadings("cannabis_prevalence", 2022, false).find((row) => row.iso3 === "KEN")?.value, 2.1);
+  assert.equal(seriesReadings("cannabis_prevalence", 2021, false).find((row) => row.iso3 === "KEN"), undefined);
+  const urban = indicatorByCode("urban_population_share");
+  assert.match(urban.source, /World Bank/);
+  const usa = seriesReadings("urban_population_share", 2024, false).find((row) => row.iso3 === "USA");
+  assert.equal(usa?.value, 80.12);
+});
+
 test("population and life expectancy keep the published 2023 row and the 1930 file years", () => {
   for (const code of ["population", "life_expectancy"] as const) {
     const series = warehouse.series[code];

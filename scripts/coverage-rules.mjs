@@ -19,6 +19,11 @@ export const SERIES_RULES = {
   refugee_origin: { modernStart: 1960, unit: [0, 50_000_000], daily: false, publisher: "UNHCR via Our World in Data" },
   population: { modernStart: 1950, historicalFrom: 1930, unit: [1, 2_000_000_000], daily: false, publisher: "UN WPP via Our World in Data" },
   life_expectancy: { modernStart: 1950, historicalFrom: 1930, unit: [10, 100], daily: false, publisher: "UN WPP via Our World in Data" },
+  cannabis_prevalence: { modernStart: 1990, unit: [0, 80], daily: false, publisher: "UNODC World Drug Report 2026, table 1.2" },
+  cocaine_prevalence: { modernStart: 1990, unit: [0, 80], daily: false, publisher: "UNODC World Drug Report 2026, table 1.2" },
+  amphetamine_prevalence: { modernStart: 1990, unit: [0, 80], daily: false, publisher: "UNODC World Drug Report 2026, table 1.2" },
+  opioid_prevalence: { modernStart: 1990, unit: [0, 80], daily: false, publisher: "UNODC World Drug Report 2026, table 1.2" },
+  urban_population_share: { modernStart: 2018, unit: [0, 100], daily: false, publisher: "World Bank WDI SP.URB.TOTL.IN.ZS, United Nations World Urbanization Prospects" },
 };
 
 export function daySpan(start, end) {
