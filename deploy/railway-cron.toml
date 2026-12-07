@@ -6,7 +6,9 @@
 # Schedule: 12:00 UTC, which is 07:00 America/New_York in winter and 08:00
 # during daylight saving. The assistant routine still runs at 07:15
 # America/New_York and triggers this job when today's report is missing.
-# Variable: DATABASE_URL=${{PostGIS.DATABASE_URL}}
+# Variable: DATABASE_URL=${{PostGIS.DATABASE_PRIVATE_URL}}
+# The PostGIS plugin publishes DATABASE_PRIVATE_URL, not DATABASE_URL.
+# A reference to DATABASE_URL is empty and the pass writes nothing.
 
 [build]
 builder = "DOCKERFILE"

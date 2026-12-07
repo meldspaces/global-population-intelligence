@@ -38,7 +38,7 @@ The home page is one rollup for the selected day: the topics, the countries they
 
 `npm run gpi:daily` is the mechanical pass (`scripts/daily-pipeline.mjs`). It selects the topics already stored for the America/New_York date, copies missing snapshots, validates the warehouse, refreshes the rollups, and writes `run_reports.pipeline_note`. It does not search the news and it does not invent a number. A second run the same day writes the same note and inserts nothing that is already stored.
 
-Railway cron service `gpi-daily` runs that command at 12:00 UTC. The config for that service is [deploy/railway-cron.toml](deploy/railway-cron.toml). The public web service stays always on. A cron schedule on the web service would take the site down.
+Railway cron service `gpi-daily` runs that command at 12:00 UTC. The config for that service is [deploy/railway-cron.toml](deploy/railway-cron.toml). Its `DATABASE_URL` is `${{PostGIS.DATABASE_PRIVATE_URL}}`. The PostGIS plugin does not publish a variable named `DATABASE_URL`, and an empty reference makes the pass skip the warehouse. The public web service stays always on. A cron schedule on the web service would take the site down.
 
 The research half is an assistant routine at 07:15 America/New_York. The prompt is in [docs/DAILY_ROUTINE.md](docs/DAILY_ROUTINE.md). The rules for sources and pages are in [docs/MAINTENANCE.md](docs/MAINTENANCE.md). The picture of the pass is in [docs/DAILY_PROCESS.md](docs/DAILY_PROCESS.md).
 
