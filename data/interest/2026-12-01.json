@@ -1,0 +1,219 @@
+{
+  "date": "2026-12-01",
+  "signals": [
+    {
+      "slug": "estonia-russia-border",
+      "name": "Estonia closed its border with Russia.",
+      "posts": 25,
+      "engagements": 3447,
+      "score": 100,
+      "terms": [
+        "Russia",
+        "BORDER",
+        "Estonia",
+        "road",
+        "CROSSINGS",
+        "closed",
+        "Russian"
+      ],
+      "sampleUrls": [
+        "https://x.com/nexta_tv/status/2127633144782135391",
+        "https://x.com/visegrad24/status/2127719786129858861",
+        "https://x.com/JPLindsley/status/2127809960579101170",
+        "https://x.com/ContRiftShow/status/2127803021719417051",
+        "https://x.com/SlavicNetworks/status/2127674063493755086",
+        "https://x.com/SprinterReport/status/2127716971298898291",
+        "https://x.com/WW3finalboss/status/2127728895042392141",
+        "https://x.com/Eunoitheaa/status/2127611142851997905"
+      ]
+    },
+    {
+      "slug": "hormuz-mines",
+      "name": "Iran says three tankers hit mines in the Strait of Hormuz.",
+      "posts": 25,
+      "engagements": 707,
+      "score": 84,
+      "terms": [
+        "Hormuz",
+        "Strait",
+        "oil",
+        "MINES",
+        "TANKERS",
+        "irgc",
+        "NAVAL",
+        "TANKER"
+      ],
+      "sampleUrls": [
+        "https://x.com/ShaykhSulaiman/status/2127687288285253934",
+        "https://x.com/chigrl/status/2127721085751697639",
+        "https://x.com/DropSiteNews/status/2127872111582810602",
+        "https://x.com/TheCradleMedia/status/2127716020890554800",
+        "https://x.com/IranIntl_En/status/2127724077108367658",
+        "https://x.com/the_amargi/status/2127736148873167260",
+        "https://x.com/aprajitanefes/status/2127790664440320288",
+        "https://x.com/dana916/status/2127753877382365188"
+      ]
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "name": "Palestine remains among the highest battle-death tolls in 2025.",
+      "posts": 24,
+      "engagements": 234,
+      "score": 72,
+      "terms": [
+        "Gaza",
+        "Hamas",
+        "KILLED",
+        "Israeli",
+        "CHILDREN",
+        "War"
+      ],
+      "sampleUrls": [
+        "https://x.com/shameensuleman/status/2127849031409782791",
+        "https://x.com/TFastnedge/status/2127715334715048058",
+        "https://x.com/melius4cier/status/2127709367965196572",
+        "https://x.com/melius4cier/status/2127833557653700885",
+        "https://x.com/ME_Observer_/status/2127638196229992880",
+        "https://x.com/JustinSens47553/status/2127713438822445513",
+        "https://x.com/HonestRepCanada/status/2127856180852617725",
+        "https://x.com/agtprpnabsrdty/status/2127911208959304126"
+      ]
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "name": "Ukraine still holds the highest battle-death toll in the latest complete year.",
+      "posts": 25,
+      "engagements": 151,
+      "score": 68,
+      "terms": [
+        "Russian",
+        "Ukrainian",
+        "Russia",
+        "Kyiv",
+        "Strikes",
+        "Ukraine",
+        "Drone",
+        "Civilian"
+      ],
+      "sampleUrls": [
+        "https://x.com/WCLNews247/status/2127593845261004940",
+        "https://x.com/clintonutd7/status/2127899721150734807",
+        "https://x.com/WCLNews247/status/2127581514275700946",
+        "https://x.com/MrDfesy/status/2127723254081073621",
+        "https://x.com/GrumpyNews_/status/2127813377401721048",
+        "https://x.com/grok/status/2127835696358461881",
+        "https://x.com/TheRynheart/status/2127854457132097635",
+        "https://x.com/GrumpyNews_/status/2127813305981190279"
+      ]
+    },
+    {
+      "slug": "kim-beijing",
+      "name": "Kim Jong Un arrived in Beijing.",
+      "posts": 24,
+      "engagements": 147,
+      "score": 68,
+      "terms": [
+        "Kim",
+        "China",
+        "Beijing",
+        "Jong",
+        "Visit",
+        "North",
+        "STATE",
+        "Korean"
+      ],
+      "sampleUrls": [
+        "https://x.com/kimileyegenleri/status/2127907090136007071",
+        "https://x.com/Lailafatimeh/status/2127724733718544483",
+        "https://x.com/clintonutd7/status/2127714413121613977",
+        "https://x.com/sophiabennett07/status/2127833016768569764",
+        "https://x.com/TrendDesk_/status/2127657080148349170",
+        "https://x.com/eyeworldnews92/status/2127854481983627299",
+        "https://x.com/_morkie/status/2127696455079195002",
+        "https://x.com/JimmyJoe672521/status/2127754164985840104"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "estonia-russia-border",
+      "url": "https://x.com/nexta_tv/status/2127633144782135391",
+      "postId": "2127633144782135391",
+      "handle": "nexta_tv",
+      "engagements": 1784,
+      "postedAt": "2026-12-01T05:17:25Z"
+    },
+    {
+      "slug": "estonia-russia-border",
+      "url": "https://x.com/visegrad24/status/2127719786129858861",
+      "postId": "2127719786129858861",
+      "handle": "visegrad24",
+      "engagements": 1227,
+      "postedAt": "2026-12-01T11:01:42Z"
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://x.com/ShaykhSulaiman/status/2127687288285253934",
+      "postId": "2127687288285253934",
+      "handle": "ShaykhSulaiman",
+      "engagements": 423,
+      "postedAt": "2026-12-01T08:52:34Z"
+    },
+    {
+      "slug": "estonia-russia-border",
+      "url": "https://x.com/JPLindsley/status/2127809960579101170",
+      "postId": "2127809960579101170",
+      "handle": "JPLindsley",
+      "engagements": 209,
+      "postedAt": "2026-12-01T17:00:02Z"
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://x.com/chigrl/status/2127721085751697639",
+      "postId": "2127721085751697639",
+      "handle": "chigrl",
+      "engagements": 95,
+      "postedAt": "2026-12-01T11:06:52Z"
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://x.com/DropSiteNews/status/2127872111582810602",
+      "postId": "2127872111582810602",
+      "handle": "DropSiteNews",
+      "engagements": 93,
+      "postedAt": "2026-12-01T21:07:00Z"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/WCLNews247/status/2127593845261004940",
+      "postId": "2127593845261004940",
+      "handle": "WCLNews247",
+      "engagements": 74,
+      "postedAt": "2026-12-01T02:41:16Z"
+    },
+    {
+      "slug": "kim-beijing",
+      "url": "https://x.com/kimileyegenleri/status/2127907090136007071",
+      "postId": "2127907090136007071",
+      "handle": "kimileyegenleri",
+      "engagements": 63,
+      "postedAt": "2026-12-01T23:25:59Z"
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/shameensuleman/status/2127849031409782791",
+      "postId": "2127849031409782791",
+      "handle": "shameensuleman",
+      "engagements": 49,
+      "postedAt": "2026-12-01T19:35:17Z"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/clintonutd7/status/2127899721150734807",
+      "postId": "2127899721150734807",
+      "handle": "clintonutd7",
+      "engagements": 47,
+      "postedAt": "2026-12-01T22:56:42Z"
+    }
+  ]
+}
