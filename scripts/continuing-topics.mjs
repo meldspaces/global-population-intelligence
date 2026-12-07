@@ -14,6 +14,18 @@ export const CONTINUING = [
   { slug: "bogor-mine-flood", title: "Bogor mine flood", historyStart: null, test: /bogor/i, countries: ["IDN"], series: ["disaster_deaths"] },
 ];
 
+export function canonicalTopic(slug, redirects = {}) {
+  let current = String(slug ?? "");
+  for (let hop = 0; hop < 5; hop += 1) {
+    const stored = redirects?.[current];
+    const family = continuingFor(`${current} ${current.replace(/-/g, " ")}`);
+    const next = stored || (family && family.slug !== current ? family.slug : "");
+    if (!next || next === current) break;
+    current = next;
+  }
+  return current;
+}
+
 export function continuingFor(text) {
   const source = String(text ?? "");
   return CONTINUING.find((topic) => topic.test.test(source)) ?? null;

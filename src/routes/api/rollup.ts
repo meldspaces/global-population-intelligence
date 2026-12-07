@@ -70,12 +70,8 @@ export const Route = createFileRoute("/api/rollup")({
             topics: topics.reports.map((item) => ({
               slug: item.slug,
               title: item.title,
-              dek: item.dek,
               focusIso: item.focusIso ?? null,
-              aligned: item.contextAligned,
               seriesCodes: item.seriesCodes,
-              summary: item.findingSummary,
-              evidence: item.evidence,
             })),
             series: index.map((item) => ({
               code: item.code,
@@ -96,7 +92,10 @@ export const Route = createFileRoute("/api/rollup")({
                 }
               : null,
             duplicates: audit.duplicates,
-            migrationAudit: audit.rows,
+          }, {
+            headers: {
+              "cache-control": "public, max-age=300, stale-while-revalidate=86400",
+            },
           });
         } catch (error) {
           console.error("[rollup]", error);

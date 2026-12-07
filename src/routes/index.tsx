@@ -1,10 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { DayRollup } from "@/components/gpi/day-rollup";
 import { DayTopic } from "@/components/gpi/day-topic";
 import { ReportView } from "@/components/gpi/report-view";
 import { Dashboard } from "@/components/gpi/dashboard";
-import { MapView } from "@/components/gpi/map-view";
+const MapView = lazy(() => import("@/components/gpi/map-view").then((mod) => ({ default: mod.MapView })));
 import { SeriesIndex } from "@/components/gpi/series-index";
 import { TopicBoard } from "@/components/gpi/topic-board";
 import { DayStories, TopicFacts } from "@/components/gpi/topic-facts";
@@ -19,6 +19,7 @@ import {
   listSeriesIndex,
   listTopicDay,
   listTopicDeck,
+  listTopicRedirects,
   type TopicDeckCard,
   type ReportDetail,
   type TopicDayPage,
@@ -27,6 +28,8 @@ import { markScroll, restoreScroll } from "@/lib/gpi/keep-scroll";
 import { dayBrief, humanDate, humanizeCopy, publicSentence } from "@/lib/gpi/public-copy";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 import { relevantSeries } from "../../scripts/topic-series.mjs";
+import { canonicalTopic } from "../../scripts/continuing-topics.mjs";
+import { isVagueTitle } from "../../scripts/short-title.mjs";
 import {
   dateYear,
   countryList,
@@ -54,9 +57,12 @@ const emptyHome = {
   stories: [] as { slug: string; label: string; title: string; url: string; summary: string | null; image: string | null; icon: string | null; publishedOn: string | null }[],
   detail: null as { topic: TopicDayPage | null; report: ReportDetail } | null,
   deck: [] as TopicDeckCard[],
+  redirects: {} as Record<string, string>,
+  canonicalTopic: undefined as string | undefined,
 };
 
 const pageCache = new Map<string, { at: number; value: Record<string, unknown> }>();
+const inflight = new Map<string, Promise<unknown>>();
 
 function newYorkToday() {
   return new Intl.DateTimeFormat("en-CA", {
@@ -67,24 +73,19 @@ function newYorkToday() {
   }).format(new Date());
 }
 
-export const Route = createFileRoute("/")({
-  validateSearch: (search: Record<string, unknown>): PageSearch => parsePageSearch(search),
-  loaderDeps: ({ search }) => search,
-  loader: async ({ deps }) => {
-    const cacheKey = JSON.stringify(deps);
-    const cached = pageCache.get(cacheKey);
-    if (cached && Date.now() - cached.at < 60_000) return cached.value as never;
-    const today = newYorkToday();
-    const daily = !deps.date || isDailyDate(deps.date);
-    try {
+async function loadPage(deps: PageSearch, signal: AbortSignal) {
+  const cacheKey = JSON.stringify(deps);
+  const today = newYorkToday();
+  try {
       const topics = await listTopicDay({ data: isDailyDate(deps.date) ? deps.date : null });
       const activeDay = deps.date ?? topics.day;
-      const [index, runs, deck, copy, stories] = await Promise.all([
+      const [index, runs, deck, copy, stories, redirects] = await Promise.all([
         listSeriesIndex().catch(() => []),
         listRuns().catch(() => []),
         listTopicDeck().catch(() => []),
         isDailyDate(activeDay) ? listDayCopy({ data: activeDay }).catch(() => ({ day: null, topics: [] })) : Promise.resolve({ day: null, topics: [] }),
         isDailyDate(activeDay) ? listDayStories({ data: activeDay }).catch(() => []) : Promise.resolve([]),
+        listTopicRedirects().catch(() => ({})),
       ]);
       let detail: { topic: TopicDayPage | null; report: ReportDetail } | null = null;
       if (deps.topic && !INDICATORS.some((item) => item.code === deps.topic)) {
@@ -100,7 +101,9 @@ export const Route = createFileRoute("/")({
         ? null
         : "No recorded day is in the warehouse yet. The map and the tables stay empty until a day is stored.";
       const topicSummary = deps.topic ? copy.topics.find((item) => item.slug === deps.topic)?.summary ?? null : null;
-      const value = { ...topics, index, runs, warning, detail, today, deck, copy, stories, brief: topicSummary || copy.day };
+      const canonical = deps.topic ? canonicalTopic(deps.topic, redirects) : deps.topic;
+      const value = { ...topics, index, runs, warning, detail, today, deck, copy, stories, redirects, canonicalTopic: canonical, brief: topicSummary || copy.day };
+      if (signal.aborted) return value;
       if (pageCache.size > 48) {
         const oldest = [...pageCache.entries()].sort((a, b) => a[1].at - b[1].at)[0];
         if (oldest) pageCache.delete(oldest[0]);
@@ -115,15 +118,35 @@ export const Route = createFileRoute("/")({
         warning: "The warehouse did not answer. Reload the page once the database is reachable.",
       };
     }
+}
+
+export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>): PageSearch => parsePageSearch(search),
+  loaderDeps: ({ search }) => search,
+  staleTime: 60_000,
+  loader: async ({ deps, abortController }) => {
+    const cacheKey = JSON.stringify(deps);
+    const cached = pageCache.get(cacheKey);
+    if (cached && Date.now() - cached.at < 60_000) return cached.value as never;
+    const running = inflight.get(cacheKey);
+    if (running) return running as never;
+    const job = loadPage(deps, abortController.signal);
+    inflight.set(cacheKey, job);
+    try {
+      return await job;
+    } finally {
+      if (inflight.get(cacheKey) === job) inflight.delete(cacheKey);
+    }
   },
   pendingComponent: HomePending,
-  pendingMs: 800,
+  pendingMs: 20_000,
   head: ({ loaderData, match }) => {
     const search = match.search as PageSearch;
     const day = search.date ?? loaderData?.day;
+    const topic = loaderData?.canonicalTopic || search.topic;
     const label = loaderData?.detail?.report?.title || loaderData?.detail?.topic?.label;
     const blurb = loaderData?.brief || loaderData?.detail?.report?.title || loaderData?.detail?.topic?.label;
-    const url = `${SITE_URL}${pageHref(search)}`;
+    const url = `${SITE_URL}${pageHref({ ...search, topic })}`;
     const seriesLabel = search.series && INDICATORS.some((item) => item.code === search.series) ? indicatorByCode(search.series).short : "";
     const title = [label, seriesLabel, day ? humanDate(String(day)) : ""].filter(Boolean).join(" · ") || `${SITE_NAME} — country-year evidence for the day's news`;
     const titled = title.includes(SITE_NAME) ? title : `${title} · ${SITE_NAME}`;
@@ -199,27 +222,37 @@ function Home() {
     const named = card?.countries.map((place) => place.iso3) ?? [];
     return named.length ? named : report.focusIso ? [report.focusIso] : [];
   }
-  const topicPills = railReports;
+  const topicPills = railReports.filter((report) => !isVagueTitle(report.title));
   const filteredReports = topicPills.filter((report) => !search.topic || report.slug === search.topic);
-  const states = search.region === "US" || search.region?.startsWith("US-");
-  const stateFeatures = (statesJson as { features: { type: "Feature"; properties: { code: string; name: string }; geometry: { type: string; coordinates: unknown } }[] }).features.map((feature) => ({
-    type: "Feature" as const,
-    geometry: feature.geometry,
-    properties: {
-      iso3: feature.properties.code,
-      name: feature.properties.name,
-      color: search.region === feature.properties.code ? "#8a3b16" : "#d7c4ae",
-      valueLabel: feature.properties.name,
-    },
-  }));
+  const states = search.region === "US" || Boolean(search.region?.startsWith("US-"));
+  const draftRef = useRef<PageSearch | null>(null);
+  const goTimer = useRef<number | null>(null);
+  const stateFeatures = useMemo(() => {
+    if (!states) return [];
+    return (statesJson as { features: { type: "Feature"; properties: { code: string; name: string }; geometry: { type: string; coordinates: unknown } }[] }).features.map((feature) => ({
+      type: "Feature" as const,
+      geometry: feature.geometry,
+      properties: {
+        iso3: feature.properties.code,
+        name: feature.properties.name,
+        color: search.region === feature.properties.code ? "#8a3b16" : "#d7c4ae",
+        valueLabel: feature.properties.name,
+      },
+    }));
+  }, [states, search.region]);
 
   function go(next: PageSearch, replace: boolean) {
     markScroll();
-    void navigate({
-      search: parsePageSearch({ ...searchRef.current, ...next }),
-      replace,
-      resetScroll: false,
-    });
+    const base = draftRef.current ?? searchRef.current;
+    const parsed = parsePageSearch({ ...base, ...next });
+    draftRef.current = parsed;
+    if (goTimer.current) window.clearTimeout(goTimer.current);
+    goTimer.current = window.setTimeout(() => {
+      const value = draftRef.current;
+      draftRef.current = null;
+      if (!value) return;
+      void navigate({ search: value, replace, resetScroll: false });
+    }, 80);
   }
   useEffect(() => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
@@ -250,9 +283,17 @@ function Home() {
   }
 
   useEffect(() => {
-    if (!isDailyDate(activeDate) || !search.topic || data.reports.length === 0) return;
+    if (!search.topic) return;
+    const canonical = canonicalTopic(search.topic, data.redirects ?? {});
+    if (canonical && canonical !== search.topic) {
+      go({ topic: canonical }, true);
+      return;
+    }
+    if (data.detail?.report?.slug === search.topic || data.detail?.topic?.slug === search.topic) return;
+    if (data.detail?.topic?.days?.length || data.detail?.topic?.historyStart) return;
+    if (!isDailyDate(activeDate) || data.reports.length === 0) return;
     if (!data.reports.some((report) => report.slug === search.topic)) go({ topic: undefined }, true);
-  }, [activeDate, search.topic, data.reports]);
+  }, [activeDate, search.topic, data.reports, data.detail, data.redirects]);
 
   function openTopic(slug: string) {
     const report = data.reports.find((item) => item.slug === slug) ?? data.deck.find((item) => item.slug === slug);
@@ -277,14 +318,18 @@ function Home() {
   }
 
   function toggleCountry(iso3: string) {
+    const current = draftRef.current ?? searchRef.current;
+    const selected = countryList(current.country);
     if (iso3.startsWith("US-")) {
-      go({ region: iso3, country: "USA" }, false);
+      const withUsa = selected.includes("USA") ? selected : toggleCountryList(selected, "USA");
+      go({ region: iso3, country: withUsa.join(",") }, false);
       return;
     }
-    const next = toggleCountryList(countries, iso3);
+    const next = toggleCountryList(selected, iso3);
+    const region = current.region;
     go({
       country: next.join(",") || undefined,
-      region: next.includes("USA") ? (search.region?.startsWith("US") ? search.region : "US") : undefined,
+      region: next.includes("USA") && region?.startsWith("US") ? region : undefined,
     }, false);
   }
 
@@ -378,30 +423,35 @@ function Home() {
               />
             )}
             {search.topic && daily && liveDate === activeDate && !data.detail && !seriesCode && (
-              <p className="fine">No stored page for {search.topic} on {liveDate}.</p>
+              <p className="fine">No available data</p>
             )}
           </>
         }
       />
+      {countries.includes("USA") && (
+        <button type="button" className="drill-toggle" onClick={() => go({ region: states ? undefined : "US" }, false)}>
+          {states ? "Countries" : "States"}
+        </button>
+      )}
+      <Suspense fallback={<div className="map-card map-wide"><div className="map-frame"><p className="map-fallback">Drawing countries…</p></div></div>}>
       <MapView
         wide
-        code={states ? "" : seriesCode || "population"}
+        code={seriesCode || "population"}
         carryForward={daily}
         year={dateYear(liveDate) ?? 2024}
-        focus={states && search.region?.startsWith("US-") ? search.region : primary ?? ""}
+        focus={primary ?? ""}
+        stateFocus={search.region?.startsWith("US-") ? search.region : null}
         selected={
-          states && search.region?.startsWith("US-")
-            ? [search.region]
-            : countries.length
-              ? countries
-              : search.topic
-                ? mentions({ slug: search.topic, focusIso: data.detail?.report.focusIso })
-                : []
+          countries.length
+            ? countries
+            : search.topic
+              ? mentions({ slug: search.topic, focusIso: data.detail?.report.focusIso })
+              : []
         }
-        fitTo={states ? (search.region?.startsWith("US-") ? [search.region] : stateFeatures.map((feature) => feature.properties.iso3)) : countries}
+        fitTo={search.region?.startsWith("US-") ? [search.region] : countries}
         activity={undefined}
         asOf={daily ? liveDate : null}
-        features={states ? stateFeatures : undefined}
+        subnational={stateFeatures}
         places={(countries.length ? filteredReports : railReports).reduce<Record<string, { name: string; summary: string; topics: { slug: string; title: string; href: string }[] }>>((bucket, report) => {
           const card = data.deck.find((item) => item.slug === report.slug);
           const named = card?.countries.map((item) => item.iso3) ?? [];
@@ -422,6 +472,7 @@ function Home() {
         }, {})}
         onSelect={toggleCountry}
       />
+      </Suspense>
       {!search.topic && daily && liveDate === activeDate && (
         <DayStories
           day={liveDate}

@@ -2,7 +2,7 @@ import { useEffect } from "react";
 import { Link } from "@tanstack/react-router";
 import type { DayStory, ReportDetail } from "@/lib/gpi/reports";
 import { EmptyData } from "@/components/gpi/empty-data";
-import { humanDate, publicSentence } from "@/lib/gpi/public-copy";
+import { cleanSummary, humanDate, publicSentence } from "@/lib/gpi/public-copy";
 import { pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
 function postId(url: string, explicit: string | null): string | null {
@@ -80,7 +80,7 @@ export function TopicFacts({ report, search }: { report: ReportDetail; search: P
           ) : (
             <a key={post.url} href={post.url} className="news-card">
               <strong>{post.title}</strong>
-              <span className="fine">{post.account ? `@${post.account}` : "Post"} · {post.publishedOn ?? "undated"}</span>
+              <span className="fine">{post.account ? `@${post.account}` : "Post"} · {post.publishedOn ? humanDate(post.publishedOn) : "Undated"}</span>
             </a>
           );
         })}
@@ -94,10 +94,10 @@ export function TopicFacts({ report, search }: { report: ReportDetail; search: P
             {story.ogImage && <img src={story.ogImage} alt="" />}
             <span className="news-source">
               {story.faviconUrl && <img src={story.faviconUrl} alt="" />}
-              {story.publishedOn ?? "Undated"}
+              {story.publishedOn ? humanDate(story.publishedOn) : "Undated"}
             </span>
             <strong>{story.title}</strong>
-            <span>{story.summary || story.excerpt}</span>
+            <span>{cleanSummary(story.summary) || cleanSummary(story.excerpt) || story.title}</span>
             <span className="topic-chip">{report.tabLabel}</span>
           </a>
         ))}

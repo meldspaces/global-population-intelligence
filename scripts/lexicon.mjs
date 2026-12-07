@@ -1,3 +1,4 @@
+// @ts-nocheck
 /** Deterministic emotion lexicon. Counts are stored; the word list is the method. */
 export const EMOTIONS = {
   fear: ["fear", "crisis", "threat", "panic", "terror", "afraid"],

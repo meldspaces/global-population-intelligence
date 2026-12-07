@@ -7,6 +7,7 @@ import {
   countryByCode,
   countriesInYear,
   defaultYear,
+  latestCoveredYear,
   INDICATORS,
   isPreliminary,
   isProjection,
@@ -62,7 +63,8 @@ export function Dashboard({
   const broadYear = defaultYear(code);
   const logAllowed = mode === "trend" || mode === "bars";
   const clampedYear = Math.min(yearBounds.maxYear, Math.max(yearBounds.minYear, year));
-  const viewYear = year;
+  const shownYear = latestCoveredYear(code, year);
+  const viewYear = shownYear;
 
   useEffect(() => {
     if (pinnedMode) setMode(pinnedMode);
@@ -139,7 +141,7 @@ export function Dashboard({
             Year {viewYear}
             {viewYear === clampedYear && isProjection(code, viewYear) ? " · projection" : ""}
             {viewYear === clampedYear && isPreliminary(code, viewYear) ? " · preliminary" : ""}
-            {viewYear !== clampedYear ? " · No available data" : ""}
+            {shownYear === year && viewYear !== clampedYear ? " · No available data" : ""}
           </span>
           {pinnedYear == null && viewYear === clampedYear && (
             <input

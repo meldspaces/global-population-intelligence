@@ -409,6 +409,19 @@ export type SeriesIndexRow = {
   checkedOn: string;
 };
 
+export const listTopicRedirects = createServerFn({ method: "GET" }).handler(async (): Promise<Record<string, string>> => {
+  try {
+    const { getSql } = await import("@/lib/db");
+    const sql = await getSql();
+    const rows = await sql<{ old_slug: string; new_slug: string }>`select old_slug, new_slug from topic_redirects`;
+    const map: Record<string, string> = {};
+    for (const row of rows) map[row.old_slug] = row.new_slug;
+    return map;
+  } catch {
+    return {};
+  }
+});
+
 export const listSeriesIndex = createServerFn({ method: "GET" }).handler(async (): Promise<SeriesIndexRow[]> => {
   const { getSql } = await import("@/lib/db");
   const sql = await getSql();

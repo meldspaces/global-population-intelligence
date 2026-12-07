@@ -26,6 +26,7 @@ const EXEMPT = new Set([
   "country_alias",
   "topic_date",
   "topic_country",
+  "dim_outlet",
 ]);
 
 const DATE_COLUMNS = ["observed_on", "as_of", "published_on", "posted_at", "bias_checked_on", "checked_at", "created_at", "updated_at"];

@@ -108,6 +108,17 @@ const indexes: Record<string, SeriesIndex> = Object.fromEntries(
   INDICATORS.map((indicator) => [indicator.code, indexSeries(seriesByCode[indicator.code])]),
 );
 
+/** Latest year with published rows at or before the requested year. */
+export function latestCoveredYear(code: string, year: number): number {
+  const index = indexes[code];
+  if (!index) return year;
+  let best = 0;
+  for (const [covered, count] of index.yearCounts) {
+    if (covered <= year && count > 0 && covered > best) best = covered;
+  }
+  return best || year;
+}
+
 export type Coverage = {
   code: string;
   countries: number;

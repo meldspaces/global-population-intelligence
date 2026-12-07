@@ -24,6 +24,12 @@ Restore that backup to undo the volume. The SQL rollback below undoes only migra
 
 Rollback, run by hand and not on startup: `migrations/rollback/0029_topic_identity.sql`. It copies archived findings back, moves `topic_interest` into the `archive` schema, and drops only the key and trigger this migration added.
 
+## 0036 outlet bias
+
+Volume backup `pre-0036-outlet-bias`, id `5e7b46ae-8f89-49e4-8bbd-d3eeb12fde22`, taken 2026-12-07T22:42:46Z before this migration.
+
+`migrations/0036_outlet_bias.sql` adds `dim_outlet` and four columns on `topic_bias_mix` (`split`, `method`, `story_count`, `outlet_count`). Rollback, by hand: `migrations/rollback/0036_outlet_bias.sql`.
+
 ## Observations load
 
 `scripts/load-observations.mjs` copies the shipped country-year file into `observations` and fills a missing `locations.geom` from the map already in the app. It inserts only rows that are not stored. A second run inserts nothing. It skips itself when PostGIS is not installed, which is the embedded preview database. The web start runs it without blocking the site if it fails. The daily pipeline runs it and records a non-zero exit as a validation failure.
@@ -38,7 +44,7 @@ The atlas on the page still reads the shipped file, so a visitor sees every seri
 - coverage is `ln(1 + cited links) / ln(21)`, capped at 1. Cited links are those with relevance of at least 60 that are not marked dead.
 - recency is `exp(-days since the latest finding / 14)`.
 
-Rank 1 is the highest score. `scripts/derive-context.mjs` writes `topic_interest.rank_score` and `rank_index`, `topic_bias_mix`, and `topic_sentiment`. Bias counts only marks that name a published rater. Sentiment is a word list in `scripts/lexicon.mjs`, not a model call.
+Rank 1 is the highest score. `scripts/derive-context.mjs` writes `topic_interest.rank_score` and `rank_index`, `topic_bias_mix`, and `topic_sentiment`. Coverage bias counts stories and outlets by the leaning in `dim_outlet`. That leaning is Wikidata P1387, retrieved 7 December 2026. The method is in `docs/BIAS.md`. Sentiment is a word list in `scripts/lexicon.mjs`, not a model call.
 
 ## What the assistant still judges
 

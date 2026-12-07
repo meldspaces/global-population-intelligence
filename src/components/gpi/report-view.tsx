@@ -1,16 +1,18 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ComponentType } from "react";
 import { Analysis } from "@/components/gpi/analysis";
+import { CoverageBias, outletLeaning } from "@/components/gpi/coverage-bias";
 import { ChartSection } from "@/components/gpi/chart-section";
 import { CountryRank } from "@/components/gpi/country-rank";
 import { TopicIcon } from "@/components/gpi/topic-icon";
 import type { TrendChartProps } from "@/components/gpi/trend-chart";
-import { publicSentence } from "@/lib/gpi/public-copy";
+import { humanDate, publicSentence } from "@/lib/gpi/public-copy";
 import { pageHref } from "@/lib/gpi/url-state";
 import {
   coverageFor,
   countryByCode,
   defaultYear,
+  latestCoveredYear,
   formatWithUnit,
   indicatorByCode,
   isPreliminary,
@@ -97,7 +99,8 @@ export function ReportView({
 
   const bounds = coverageFor(code);
   const clampedYear = Math.min(bounds.maxYear, Math.max(bounds.minYear, year));
-  const viewYear = year;
+  const shownYear = latestCoveredYear(code, year);
+  const viewYear = shownYear;
   const focusCountry = countryByCode(focus);
   const indicator = indicatorByCode(code);
   const logAllowed = mode === "trend" || mode === "bars";
@@ -129,7 +132,7 @@ export function ReportView({
       {!embedded && (
         <>
           <p className="kicker">
-            <TopicIcon name={report.iconKey} /> {report.category} · {report.observedDay ?? report.asOf}
+            <TopicIcon name={report.iconKey} /> {report.category} · {humanDate(report.observedDay ?? report.asOf)}
           </p>
           <h1>{publicSentence(report.title) ?? report.title}</h1>
           {publicSentence(report.dek) && <p className="lede">{publicSentence(report.dek)}</p>}
@@ -160,7 +163,7 @@ export function ReportView({
             Year {viewYear}
             {viewYear === clampedYear && isProjection(code, viewYear) ? " · projection" : ""}
             {viewYear === clampedYear && isPreliminary(code, viewYear) ? " · preliminary" : ""}
-            {viewYear !== clampedYear ? " · No available data" : ""}
+            {shownYear === year && viewYear !== clampedYear ? " · No available data" : ""}
             {" · "}
             {compared}
           </span>
@@ -251,18 +254,10 @@ export function ReportView({
               </span>
             </li>
           ))}
-          {sources.length === 0 && <li>No data source cleared the relevance check.</li>}
+          {sources.length === 0 && <li>No available data</li>}
         </ul>
       </section>
-      <section className="panel">
-        <h2>Outlet bias</h2>
-        <p className="bias-note">
-          Unrated. AllSides Media Bias Ratings are published under CC BY-NC 4.0 and are not offered as a public file. Commercial use needs a written licence from AllSides, so this page does not assign Left, Lean left, Center, Lean right, or Right to an outlet.
-        </p>
-        <div className="bias-bar" aria-label="Topic bias, entirely unrated">
-          <span className="bias-unrated">Unrated</span>
-        </div>
-      </section>
+      <CoverageBias links={report.links} />
       <section className="panel">
         <h2>Posts</h2>
         <ul className="link-list">
@@ -273,7 +268,7 @@ export function ReportView({
               </a>
               <span>
                 {link.account ? `@${link.account}` : link.author ?? "Unsigned"}
-                {link.publishedOn ? ` · ${link.publishedOn}` : ""}. Relevance {link.relevance}. Outlet bias: unrated.
+                {link.publishedOn ? ` · ${humanDate(link.publishedOn)}` : ""}. Relevance {link.relevance}. Outlet leaning: {outletLeaning(link.url)}.
               </span>
               {link.excerpt && <span>{link.excerpt}</span>}
             </li>
@@ -282,14 +277,14 @@ export function ReportView({
         </ul>
       </section>
       <section className="panel">
-        <h2>Sources for {report.observedDay ?? "this page"}</h2>
+        <h2>Sources for {report.observedDay ? humanDate(report.observedDay) : "this page"}</h2>
         <ul className="link-list">
           {dayLinks.map((link) => (
             <li key={link.url}>
               <a href={link.url}>{link.title}</a>
               <span>
                 {link.author ?? link.account ?? "Unsigned"}
-                {link.publishedOn ? ` · ${link.publishedOn}` : ""}. {link.relevanceReason}
+                {link.publishedOn ? ` · ${humanDate(link.publishedOn)}` : ""}. {link.relevanceReason}
               </span>
               {link.excerpt && <span>{link.excerpt}</span>}
             </li>
@@ -306,7 +301,7 @@ export function ReportView({
                 <a href={link.url}>{link.title}</a>
                 <span>
                   {link.author ?? link.account ?? "Unsigned"}
-                  {link.publishedOn ? ` · ${link.publishedOn}` : ""}. {link.relevanceReason}
+                  {link.publishedOn ? ` · ${humanDate(link.publishedOn)}` : ""}. {link.relevanceReason}
                 </span>
               </li>
             ))}

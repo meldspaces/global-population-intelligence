@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /** Store rank, bias mix, and lexicon sentiment. Upserts only. Does not delete rows. */
 import pg from "pg";
-import { biasShares, sentimentScores } from "./lexicon.mjs";
+import { sentimentScores } from "./lexicon.mjs";
+import { coverageSplit, domainFromUrl, leaningForDomain, BIAS_METHOD } from "./outlet-bias.mjs";
 import { assignRanks, rankScore } from "./rank-formula.mjs";
 
 function isoDay(value) {
@@ -97,37 +98,59 @@ try {
   }
 
   const marks = await client.query(`
-    select r.slug, coalesce(f.observed_on, r.as_of) as observed_on,
-           l.bias_post, l.bias_rater
+    select r.slug, coalesce(f.observed_on, r.as_of) as observed_on, l.url
     from reports r
     left join lateral (
       select observed_on from interest_findings
       where report_slug = r.slug
       order by observed_on desc limit 1
     ) f on true
-    left join report_links l on l.report_id = r.id and l.relevance >= 60
+    left join report_links l on l.report_id = r.id
+      and l.relevance >= 60
+      and l.kind not in ('social', 'data')
+      and coalesce(l.link_status, 'live') <> 'dead'
   `);
   const grouped = new Map();
   for (const row of marks.rows) {
     const key = `${row.slug}|${isoDay(row.observed_on)}`;
     const list = grouped.get(key) ?? [];
-    if (row.bias_post) list.push({ value: row.bias_post, rater: row.bias_rater });
+    if (row.url) {
+      const domain = domainFromUrl(row.url);
+      list.push({ domain, leaning: leaningForDomain(domain) });
+    }
     grouped.set(key, list);
   }
   for (const [key, list] of grouped) {
     const [slug, observedOn] = key.split("|");
-    const shares = biasShares(list);
+    const shares = coverageSplit(list);
     await client.query(
       `insert into topic_bias_mix
-         (observed_on, report_slug, left_share, center_share, right_share, unrated_share, rated_count)
-       values ($1::date, $2, $3, $4, $5, $6, $7)
+         (observed_on, report_slug, left_share, center_share, right_share, unrated_share, rated_count,
+          split, method, story_count, outlet_count)
+       values ($1::date, $2, $3, $4, $5, $6, $7, $8::jsonb, $9, $10, $11)
        on conflict (observed_on, report_slug) do update set
          left_share = excluded.left_share,
          center_share = excluded.center_share,
          right_share = excluded.right_share,
          unrated_share = excluded.unrated_share,
-         rated_count = excluded.rated_count`,
-      [observedOn, slug, shares.left, shares.center, shares.right, shares.unrated, shares.rated],
+         rated_count = excluded.rated_count,
+         split = excluded.split,
+         method = excluded.method,
+         story_count = excluded.story_count,
+         outlet_count = excluded.outlet_count`,
+      [
+        observedOn,
+        slug,
+        shares.left,
+        shares.center,
+        shares.right,
+        shares.stories ? shares.unrated : 100,
+        shares.stories - Math.round((shares.unrated / 100) * shares.stories),
+        JSON.stringify({ story: shares.story, outlet: shares.outlet }),
+        BIAS_METHOD,
+        shares.stories,
+        shares.outlets,
+      ],
     );
   }
   console.log(`[derive] ranked ${ranked.length}, bias rows ${grouped.size}`);

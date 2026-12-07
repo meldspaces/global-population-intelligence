@@ -2,7 +2,10 @@
 /** User-facing sentences. Internal notes stay in run reports and context notes. */
 
 const INTERNAL =
-  /not imported|not written|were not (added|merged|averaged|combined|imported)|was not (added|imported|written)|headline count|suggested next|pipeline|validation failure|mechanical pass|snapshot|context only|nothing was invented|do not invent|\bETL\b|country-year cell|not a rate|not a country-year|linked to a table|tables on file|tables already on file|thin evidence|topics stored that day/i;
+  /not imported|not written|were not (added|merged|averaged|combined|imported)|was not (added|imported|written)|headline count|suggested next|pipeline|validation failure|mechanical pass|snapshot|context only|nothing was invented|do not invent|\bETL\b|country-year cell|not a rate|not a country-year|linked to a table|tables on file|tables already on file|thin evidence|topics stored that day|daily check|empty cells were left empty|allsides|no country has been stored|no post was stored|no data source cleared|news cycle/i;
+
+const BOILERPLATE =
+  /read this exciting story|curated weekday guide|major news,?\s*analysis|from the .{0,40}issue|subscribe now|sign up for|download the app/i;
 
 const VOICE =
   /\b(we believe|clearly (evil|heroic)|tragic failure|disaster of their own making|the right side|the wrong side)\b/i;
@@ -31,6 +34,16 @@ export function topicBrief({ title, source, day }) {
   const cited = source ? publicSentence(source) : null;
   if (cited) return `${lead} Source: ${cited}.`;
   return day ? `${lead} Recorded ${day}.` : lead;
+}
+
+export function cleanSummary(text) {
+  const value = String(text ?? "").replace(/\s+/g, " ").trim();
+  if (!value) return null;
+  const kept = value
+    .split(/(?<=[.!?])\s+/)
+    .map((part) => part.trim())
+    .filter((part) => part && !BOILERPLATE.test(part) && !isInternalCopy(part));
+  return publicSentence(kept.join(" "));
 }
 
 export function humanDate(day) {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { memo, useEffect, useMemo, useRef, useState } from "react";
 import type { GeoJSONSource, Map as MlMap, Popup as MlPopup } from "maplibre-gl";
 import worldJson from "@/lib/gpi/world-110m.json";
 import citiesJson from "@/lib/gpi/cities.json";
@@ -38,6 +38,12 @@ export type MapViewProps = {
   fitTo?: string[];
   wide?: boolean;
   places?: Record<string, MapPlace>;
+  subnational?: Array<{
+    type: "Feature";
+    properties: { iso3: string; name: string; color?: string; valueLabel?: string };
+    geometry: { type: string; coordinates: unknown };
+  }>;
+  stateFocus?: string | null;
   features?: Array<{
     type: "Feature";
     properties: { iso3: string; name: string; color?: string; valueLabel?: string };
@@ -214,7 +220,7 @@ function paintActivity(rows: { iso3: string; count: number; score?: number }[], 
   };
 }
 
-export function MapView({
+function MapViewInner({
   code,
   year,
   focus,
@@ -226,6 +232,8 @@ export function MapView({
   fitTo = [],
   wide = false,
   features,
+  subnational = [],
+  stateFocus = null,
   places = {},
 }: MapViewProps) {
   const container = useRef<HTMLDivElement>(null);
@@ -238,6 +246,8 @@ export function MapView({
   const [mapError, setMapError] = useState<string | null>(null);
   const placesRef = useRef(places);
   placesRef.current = places;
+  const subnationalRef = useRef(subnational);
+  subnationalRef.current = subnational;
   const painted = useMemo(
     () => (activity ? paintActivity(activity, asOf) : paintWorld(code, year, carryForward)),
     [activity, asOf, code, year, carryForward],
@@ -322,6 +332,23 @@ export function MapView({
               })),
             },
           });
+          current.addSource("states", {
+            type: "geojson",
+            data: { type: "FeatureCollection", features: [] },
+            promoteId: "iso3",
+          });
+          current.addLayer({
+            id: "state-fill",
+            type: "fill",
+            source: "states",
+            paint: { "fill-color": ["coalesce", ["get", "color"], "#d7c4ae"], "fill-opacity": 0.55 },
+          });
+          current.addLayer({
+            id: "state-line",
+            type: "line",
+            source: "states",
+            paint: { "line-color": "#1c1915", "line-width": 1.1 },
+          });
           current.addLayer({
             id: "cities",
             type: "circle",
@@ -347,7 +374,6 @@ export function MapView({
             const top = window.scrollY;
             requestAnimationFrame(() => window.scrollTo({ top, left: 0, behavior: "instant" }));
           };
-          canvas.addEventListener("mousedown", (event) => event.preventDefault());
           canvas.addEventListener("focus", keepPageScroll);
           current.fitBounds(WORLD_BOUNDS, { padding: 12, duration: 0 });
           current.setMinZoom(current.getZoom());
@@ -387,7 +413,14 @@ export function MapView({
             hovered.id = "";
             popup.remove();
           });
+          current.on("click", "state-fill", (event) => {
+            const iso3 = event.features?.[0]?.properties?.iso3;
+            if (typeof iso3 !== "string" || !iso3) return;
+            selectRef.current(iso3);
+          });
           current.on("click", "fill", (event) => {
+            const stateHit = current.queryRenderedFeatures(event.point, { layers: ["state-fill"] });
+            if (stateHit.length) return;
             const iso3 = event.features?.[0]?.properties?.iso3;
             if (typeof iso3 !== "string" || !iso3) return;
             selectRef.current(iso3);
@@ -430,7 +463,12 @@ export function MapView({
       const iso = selected.length === 1 ? selected[0] : focus;
       map.setFilter("cities", iso ? ["==", ["get", "iso3"], iso] : ["has", "iso3"]);
     }
-  }, [painted, focus, ready, selected, features]);
+    const states = map.getSource("states") as GeoJSONSource | undefined;
+    states?.setData({ type: "FeatureCollection", features: subnational } as never);
+    for (const feature of subnational) {
+      map.setFeatureState({ source: "states", id: feature.properties.iso3 }, { selected: feature.properties.iso3 === stateFocus });
+    }
+  }, [painted, focus, ready, selected, features, subnational, stateFocus]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -441,7 +479,7 @@ export function MapView({
       return;
     }
     const boxes = targets
-      .map((iso) => frameForFeature(iso, features) ?? frameFor(iso))
+      .map((iso) => frameForFeature(iso, subnational) ?? frameForFeature(iso, features) ?? frameFor(iso))
       .filter((frame): frame is NonNullable<ReturnType<typeof frameFor>> => Boolean(frame?.bounds));
     if (!boxes.length) return;
     const bounds = boxes.reduce(
@@ -455,7 +493,7 @@ export function MapView({
       boxes[0].bounds!,
     );
     map.fitBounds(bounds, { padding: 28, duration: 0, maxZoom: 6.8 });
-  }, [fitTo, focus, ready, features]);
+  }, [fitTo, focus, ready, features, subnational]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -496,3 +534,5 @@ export function MapView({
     </div>
   );
 }
+
+export const MapView = memo(MapViewInner);

@@ -12,6 +12,11 @@ import pg from "pg";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const warehouse = JSON.parse(await readFile(join(root, "src/lib/gpi/warehouse.json"), "utf8"));
+const drugs = JSON.parse(await readFile(join(root, "src/lib/gpi/drugs.json"), "utf8"));
+const urban = JSON.parse(await readFile(join(root, "src/lib/gpi/urban.json"), "utf8"));
+const demographics = JSON.parse(await readFile(join(root, "src/lib/gpi/demographics.json"), "utf8"));
+warehouse.indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators];
+warehouse.series = { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series };
 const indicators = new Map(warehouse.indicators.map((item) => [item.code, item]));
 const countries = new Set(warehouse.countries.map((item) => item.iso3));
 
@@ -194,8 +199,15 @@ try {
     await client.query(
       `insert into series_index
          (observed_on, series_code, min_year, max_year, countries, points, latest_countries, source_url, quality_note)
-       values ($1::date, $2, $3, $4, $5, $6, $7, $8, 'Daily check. Empty cells were left empty.')
-       on conflict (observed_on, series_code) do nothing`,
+       values ($1::date, $2, $3, $4, $5, $6, $7, $8, '')
+       on conflict (observed_on, series_code) do update set
+         min_year = excluded.min_year,
+         max_year = excluded.max_year,
+         countries = excluded.countries,
+         points = excluded.points,
+         latest_countries = excluded.latest_countries,
+         source_url = excluded.source_url,
+         quality_note = ''`,
       [day, item.code, item.minYear, item.maxYear, item.countries, item.points, item.latestCountries, source.sourceUrl],
     );
   }

@@ -76,7 +76,7 @@ test("a pin in the report is the country selection", () => {
   assert.match(report, /onToggle=\{onToggleCountry\}/);
   assert.doesNotMatch(dashboard, /setPins/);
   assert.match(home, /onToggleCountry=\{toggleCountry\}/);
-  assert.match(home, /toggleCountryList\(countries, iso3\)/);
+  assert.match(home, /toggleCountryList\(selected, iso3\)/);
 });
 
 test("the header is a sticky row of date, calendar, and country", () => {

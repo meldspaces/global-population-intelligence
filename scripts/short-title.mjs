@@ -52,9 +52,22 @@ function kindFrom(text) {
   if (/outbreak|dengue|measles|ebola/.test(source)) return "outbreak";
   if (/explosion|blast/.test(source)) return "explosion";
   if (/protest|unrest|clash/.test(source)) return "unrest";
-  if (/migrat|refugee/.test(source)) return "migration";
+  if (/migrant|migration|refugee/.test(source)) return "migration";
   if (/kill|death|dead|died/.test(source)) return "deaths";
-  return "event";
+  if (/attack|strike|bomb/.test(source)) return "attack";
+  return "";
+}
+
+const FILLER = new Set(["event", "attack", "another", "around", "reported"]);
+
+/** Names like "Denmark event" or "Attack attack" are not topics. */
+export function isVagueTitle(title) {
+  const words = clean(title).toLowerCase().split(/\s+/).filter(Boolean);
+  if (!words.length) return true;
+  if (words.at(-1) === "event") return true;
+  if (words.every((word) => FILLER.has(word))) return true;
+  if (words.includes("another") || words.includes("around")) return true;
+  return false;
 }
 
 /**
@@ -64,16 +77,14 @@ function kindFrom(text) {
  */
 export function shortTitle(title, summary = "") {
   const current = clean(title);
-  if (wordCount(current) >= 2 && wordCount(current) <= 5 && !FRAGMENT.test(current)) return current;
+  if (wordCount(current) >= 2 && wordCount(current) <= 5 && !FRAGMENT.test(current) && !isVagueTitle(current)) return current;
   const text = `${current} ${summary ?? ""}`;
   for (const [test, name] of RULES) {
     if (test.test(text)) return name;
   }
   const place = placeFrom(text);
   const kind = kindFrom(text);
-  const built = (place ? `${place} ${kind}` : kind === "event" ? "Reported event" : `Reported ${kind}`)
-    .split(/\s+/)
-    .slice(0, 5)
-    .join(" ");
-  return wordCount(built) >= 2 ? built : "Reported event";
+  if (!kind) return "";
+  const built = `${place ? `${place} ` : ""}${kind}`.split(/\s+/).filter(Boolean).slice(0, 5).join(" ");
+  return wordCount(built) >= 2 && !isVagueTitle(built) ? built : "";
 }

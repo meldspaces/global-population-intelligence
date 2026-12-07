@@ -59,6 +59,38 @@ async function exercise(page) {
     assert.equal(navigations, 1, `${control.name} reloaded the page`);
     assert.equal(loads.n, 0, `${control.name} triggered a full load`);
   }
+
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForTimeout(200);
+  const bottom = await page.evaluate(() => ({ y: window.scrollY, h: document.documentElement.scrollHeight }));
+  await page.evaluate(() => {
+    const cards = document.querySelectorAll(".ticker-card");
+    const el = cards[1] || cards[0];
+    if (!el) return;
+    const init = { bubbles: true, cancelable: true, view: window };
+    el.dispatchEvent(new PointerEvent("pointerdown", init));
+    el.dispatchEvent(new MouseEvent("click", init));
+  });
+  await page.waitForTimeout(600);
+  const afterRibbon = await page.evaluate(() => ({ y: window.scrollY, h: document.documentElement.scrollHeight }));
+  assert.ok(Math.abs(afterRibbon.y - bottom.y) < 10, `bottom ribbon moved scroll from ${bottom.y} to ${afterRibbon.y}`);
+  assert.ok(afterRibbon.h + 10 >= bottom.h, `page shrank from ${bottom.h} to ${afterRibbon.h}`);
+
+  for (const name of ["Urban", "Opioids"]) {
+    const before = await page.evaluate(() => window.scrollY);
+    const clicked = await page.evaluate((label) => {
+      const el = [...document.querySelectorAll("button.chip")].find((node) => node.textContent?.trim() === label);
+      if (!el) return false;
+      const init = { bubbles: true, cancelable: true, view: window };
+      el.dispatchEvent(new PointerEvent("pointerdown", init));
+      el.dispatchEvent(new MouseEvent("click", init));
+      return true;
+    }, name);
+    if (!clicked) continue;
+    await page.waitForTimeout(600);
+    const after = await page.evaluate(() => window.scrollY);
+    assert.ok(Math.abs(after - before) < 10, `${name} chip moved scroll from ${before} to ${after}`);
+  }
 }
 
 test("filter controls keep the scroll position on a phone and a desktop", async (t) => {

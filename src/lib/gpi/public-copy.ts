@@ -1,4 +1,5 @@
 export {
+  cleanSummary,
   dayBrief,
   heatColor,
   heatRows,

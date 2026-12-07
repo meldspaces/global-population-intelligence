@@ -1,8 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
 import warehouse from "@/lib/gpi/warehouse.json" with { type: "json" };
+import drugs from "@/lib/gpi/drugs.json" with { type: "json" };
+import urban from "@/lib/gpi/urban.json" with { type: "json" };
+import demographics from "@/lib/gpi/demographics.json" with { type: "json" };
 import { auditWarehouse } from "../../../scripts/coverage-rules.mjs";
 
-const coverage = auditWarehouse(warehouse).series.map((row) => ({
+const published = {
+  ...warehouse,
+  series: {
+    ...warehouse.series,
+    ...drugs.series,
+    ...urban.series,
+    ...demographics.series,
+  },
+};
+
+const coverage = auditWarehouse(published).series.map((row) => ({
   code: row.code,
   publisher: row.publisher,
   yearsCovered: row.yearsCovered,

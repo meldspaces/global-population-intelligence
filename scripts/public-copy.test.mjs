@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { dayBrief, heatScore, isInternalCopy, publicSentence, topicBrief } from "./public-copy.mjs";
+import { cleanSummary, dayBrief, heatScore, humanDate, isInternalCopy, publicSentence, topicBrief } from "./public-copy.mjs";
 import { parseBriefFile } from "./brief-file.mjs";
 
 test("internal notes never become public sentences", () => {
@@ -22,6 +22,16 @@ test("briefs stay factual and name a source when one is stored", () => {
   assert.equal(isInternalCopy("Figures for 2026-12-07 come from the topics stored that day and the tables already on file."), true);
   assert.equal(isInternalCopy("Linked to a table"), true);
   assert.equal(isInternalCopy("Thin evidence"), true);
+});
+
+test("dates in prose are written out and boilerplate is dropped", () => {
+  assert.equal(humanDate("2026-11-16"), "16 November 2026");
+  assert.equal(isInternalCopy("Daily check. Empty cells were left empty."), true);
+  assert.equal(
+    cleanSummary("Read this exciting story from Time December 07, 2026 issue. A ferry sank."),
+    "A ferry sank.",
+  );
+  assert.equal(cleanSummary("A curated weekday guide to major news, analysis and opinion. Denmark closed the strait."), "Denmark closed the strait.");
 });
 
 test("country heat uses the same 0-100 scale as topic rank", () => {
@@ -59,6 +69,13 @@ test("the interface does not render internal note fields", async () => {
     "Thin evidence",
     "topics stored that day",
     "tables already on file",
+    "No country has been stored",
+    "No post was stored",
+    "No data source cleared",
+    "Daily check. Empty cells were left empty.",
+    "AllSides",
+    "CC BY-NC",
+    "news cycle",
   ];
   const files = [...(await walk("src/components")), ...(await walk("src/routes"))];
   const hits = [];

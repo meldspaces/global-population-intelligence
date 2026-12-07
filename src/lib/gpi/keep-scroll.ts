@@ -1,10 +1,12 @@
 /**
- * The router scrolls to the top after a search change, one frame after React commits.
- * Hold the previous position across that frame without locking the page afterwards.
+ * Hold the page still across a filter change.
+ * The document keeps its height so the browser does not clamp scrollY.
+ * A few frames correct the router's scroll-to-top. Touch scrolling is not locked.
  */
 
 let holdUntil = 0;
 let held = 0;
+let releaseTimer = 0;
 
 function apply() {
   if (performance.now() > holdUntil) return;
@@ -13,28 +15,26 @@ function apply() {
 
 export function markScroll() {
   if (typeof window === "undefined") return;
-  if (performance.now() < holdUntil) return;
   held = window.scrollY;
-  holdUntil = performance.now() + 500;
+  const height = document.documentElement.scrollHeight;
+  document.documentElement.style.minHeight = `${height}px`;
+  holdUntil = performance.now() + 320;
   let frames = 0;
   const tick = () => {
     apply();
     frames += 1;
-    if (frames < 10 && performance.now() < holdUntil) requestAnimationFrame(tick);
+    if (frames < 3 && performance.now() < holdUntil) requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
+  if (releaseTimer) window.clearTimeout(releaseTimer);
+  releaseTimer = window.setTimeout(() => {
+    const y = window.scrollY;
+    document.documentElement.style.minHeight = "";
+    const natural = document.documentElement.scrollHeight;
+    if (y + 24 > natural) document.documentElement.style.minHeight = `${Math.ceil(y + window.innerHeight)}px`;
+  }, 1200);
 }
 
 export function restoreScroll() {
   apply();
-}
-
-if (typeof window !== "undefined") {
-  window.addEventListener(
-    "scroll",
-    () => {
-      if (performance.now() < holdUntil) apply();
-    },
-    { passive: true },
-  );
 }

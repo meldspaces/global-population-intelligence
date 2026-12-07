@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { canonicalTopic } from "./continuing-topics.mjs";
 import { matchTopic, normalizeKey } from "./topic-match.mjs";
 
 const topics = [
@@ -27,6 +28,15 @@ test("the same story on two days stays one topic", () => {
   const flood = matchTopic({ slug: "bogor-flood-deaths", summary: "Another body is found at the Bogor mine." }, catalog);
   assert.equal(flood.slug, "bogor-mine-flood");
   assert.equal(flood.created, false);
+});
+
+test("an old slug resolves to the continuing topic and stays one story", () => {
+  assert.equal(canonicalTopic("ukraine-battle-deaths"), "ukraine-war");
+  assert.equal(canonicalTopic("palestine-battle-deaths"), "gaza-conflict");
+  assert.equal(canonicalTopic("ukraine-war"), "ukraine-war");
+  assert.equal(canonicalTopic("bogor-mine-flood"), "bogor-mine-flood");
+  const viaTable = canonicalTopic("least-people-including-police", { "least-people-including-police": "ukraine-battle-deaths" });
+  assert.equal(viaTable, "ukraine-war");
 });
 
 test("a different subject is a new slug, not a copy", () => {

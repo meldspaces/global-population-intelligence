@@ -1,7 +1,7 @@
 import { useState } from "react";
 import type { TopicDayPage, TopicPlace } from "@/lib/gpi/reports";
 import { countryByCode } from "@/lib/gpi/model";
-import { publicSentence } from "@/lib/gpi/public-copy";
+import { cleanSummary, humanDate, publicSentence } from "@/lib/gpi/public-copy";
 import { SITE_URL } from "@/lib/gpi/site";
 
 export function TopicDay({
@@ -40,7 +40,7 @@ export function TopicDay({
   return (
     <article className="topic-day">
       <p className="kicker">
-        {topic.day} · news cycle
+        {humanDate(topic.day)}
       </p>
       <h1>{topic.label}</h1>
       {onDay && (
@@ -76,11 +76,11 @@ export function TopicDay({
           </label>
         </div>
       )}
-      {publicSentence(topic.summary) && <p className="lede">{publicSentence(topic.summary)}</p>}
+      {(cleanSummary(topic.summary) || publicSentence(topic.label)) && <p className="lede">{cleanSummary(topic.summary) || publicSentence(topic.label)}</p>}
       <section aria-label="Analysis">
         <h2>Analysis</h2>
         <p>
-          {topic.day}
+          {humanDate(topic.day)}
           {publicSentence(topic.factCheck) ? `. ${publicSentence(topic.factCheck)}` : ""}
         </p>
       </section>
@@ -91,7 +91,7 @@ export function TopicDay({
       <section aria-label="Top posts">
         <h2>Top posts</h2>
         {topic.posts.length === 0 ? (
-          <p className="fine">No post was stored for this topic on this day.</p>
+          <p className="fine">No available data</p>
         ) : (
           <ul className="link-list">
             {topic.posts.map((post) => (
@@ -99,7 +99,7 @@ export function TopicDay({
                 <a href={post.url}>{post.title}</a>
                 <span>
                   {post.account ? `@${post.account}` : "Report"}
-                  {post.publishedOn ? ` · ${post.publishedOn}` : ""}
+                  {post.publishedOn ? ` · ${humanDate(post.publishedOn)}` : ""}
                   {post.excerpt ? ` · ${post.excerpt}` : ""}
                 </span>
               </li>
@@ -128,7 +128,7 @@ function PlaceList({ places }: { places: TopicPlace[] }) {
     countries.set(place.iso3, list);
   }
   if (countries.size === 0) {
-    return <p className="fine">No country has been stored for this topic yet.</p>;
+    return <p className="fine">No available data</p>;
   }
   return (
     <ul className="link-list">

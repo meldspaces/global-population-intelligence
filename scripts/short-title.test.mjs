@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { shortTitle, wordCount } from "./short-title.mjs";
+import { isVagueTitle, shortTitle, wordCount } from "./short-title.mjs";
 import { relevantSeries } from "./topic-series.mjs";
 
 test("a topic title is two to five words", () => {
@@ -19,6 +19,11 @@ test("a topic title is two to five words", () => {
   assert.equal(shortTitle("Fertility treatment limits"), "Fertility treatment limits");
   assert.equal(shortTitle("Sudan conflict"), "Sudan conflict");
   assert.equal(shortTitle("Garment workers have been killed in protests over the wage", "Bangladesh garment"), "Bangladesh garment unrest");
+  assert.equal(shortTitle("Denmark event", "Twelve people were killed off Denmark."), "Denmark deaths");
+  assert.equal(shortTitle("Attack event"), "");
+  assert.equal(isVagueTitle("Around event"), true);
+  assert.equal(isVagueTitle("Hormuz Another event"), true);
+  assert.equal(isVagueTitle("Ukraine war"), false);
 });
 
 test("a topic picks the published series that match its subject", () => {

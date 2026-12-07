@@ -37,7 +37,7 @@ import { parseBriefFile } from "./brief-file.mjs";
 import { assignRanks, rankScore } from "./rank-formula.mjs";
 import { applyTopicCleanup } from "./apply-topic-cleanup.mjs";
 import { ensureContinuingTopics, refreshTopicSpan } from "./continuing-topics.mjs";
-import { shortTitle, wordCount } from "./short-title.mjs";
+import { isVagueTitle, shortTitle, wordCount } from "./short-title.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -88,6 +88,7 @@ if (migrate.code === 0) {
   maintain = await step("maintain", "scripts/server-maintain.mjs");
   integrity = await step("integrity", "scripts/warehouse-integrity.mjs");
   if (!backfill) await step("observations", "scripts/load-observations.mjs");
+  await step("outlets", "scripts/load-outlets.mjs");
   await step("derive", "scripts/derive-context.mjs");
   if (!backfill) await step("links", "scripts/enrich-links.mjs");
 }
@@ -438,7 +439,15 @@ async function shortenStoredTitles(client) {
   let updated = 0;
   for (const row of rows.rows) {
     const next = shortTitle(row.title, row.dek ?? "");
-    if (!next || next === row.title) continue;
+    if (!next || isVagueTitle(next)) {
+      await client.query(
+        `update reports set span = 'minor', priority = 8 where slug = $1 and coalesce(span, 'regular') <> 'redirect'`,
+        [row.slug],
+      );
+      updated += 1;
+      continue;
+    }
+    if (next === row.title) continue;
     const dek = wordCount(row.title) > 5 ? row.title : row.dek;
     await client.query(`update reports set title = $2, tab_label = $2, dek = $3 where slug = $1`, [row.slug, next, dek]);
     updated += 1;
