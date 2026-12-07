@@ -4,6 +4,7 @@ import { Analysis, sentimentFor } from "@/components/gpi/analysis";
 import type { MapViewProps } from "@/components/gpi/map-view";
 import { TopicIcon } from "@/components/gpi/topic-icon";
 import type { TrendChartProps } from "@/components/gpi/trend-chart";
+import { pageHref } from "@/lib/gpi/url-state";
 import {
   coverageFor,
   countryByCode,
@@ -392,7 +393,13 @@ export function ReportView({
         above and are calculated when the page loads.
       </p>
       <p>
-        <Link to="/" search={{ day: report.observedDay ?? undefined }} className="text-button">
+        <Link
+          to={pageHref({
+            ...(report.observedDay ? { date: report.observedDay } : {}),
+            topic: report.slug,
+          })}
+          className="text-button"
+        >
           Back to the atlas
         </Link>
       </p>

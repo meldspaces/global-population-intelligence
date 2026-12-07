@@ -8,17 +8,17 @@ The map opens on the country in the story. A darker country on the home page mea
 
 ## A page has two addresses
 
-The story for a date, with no country attached:
+One page. The address carries the country, the date, and the topic. Country codes are ISO 3166-1 alpha-3 (`USA`). An alpha-2 code is accepted and rewritten (`US` becomes `USA`).
 
-`/days/2026-12-03/ukraine-battle-deaths`
+A news day, opened on one country:
 
-The same story, opened on one country:
+`/?country=UKR&date=2026-12-03&topic=ukraine-battle-deaths`
 
-`/days/2026-12-03/ukraine-battle-deaths/UKR`
+A statistical year, from 1930 through 2026:
 
-Every published table for one country:
+`/?country=UKR&date=1975&topic=ukraine-battle-deaths`
 
-`/countries/UKR`
+News days are daily from 1 November 2026. A full date before that collapses to its year. Older paths such as `/days/2026-12-03/ukraine-battle-deaths/UKR` redirect to the query address. The same topic keeps its slug.
 
 The address without a country code is the whole story. Adding a country code does not create a second story. It only sets the map and the chart on that country. Choosing a country on the page updates the address.
 
@@ -30,7 +30,7 @@ The app does not keep an account, a name, or a precise location. If the network 
 
 The live site is [global-population-intelligence-production.up.railway.app](https://global-population-intelligence-production.up.railway.app).
 
-A push to `main` on [GitHub](https://github.com/meldspaces/global-population-intelligence) is the deploy. Railway builds the Dockerfile and starts `npm start`. The database is the PostGIS instance already on Railway. When the server starts it applies new tables, fills a snapshot it already has, and checks that the map and the chart still match the story. `DATABASE_URL` is the only required runtime variable. It is set on the Railway web service from the PostGIS plugin.
+A push to `main` on [GitHub](https://github.com/meldspaces/global-population-intelligence) is the deploy. Railway builds the Dockerfile and starts `npm start`. The database is the PostGIS instance already on Railway. When the server starts it applies new tables, fills a snapshot it already has, and checks that the map and the chart still match the story. `DATABASE_URL` is the only required runtime variable. It is set on the Railway web service from the PostGIS plugin. Schema changes and the volume snapshot are recorded in [docs/WAREHOUSE.md](docs/WAREHOUSE.md).
 
 The home page is one rollup for the selected day: the topics, the countries they name, which of those topics sit on a published table, and the tables on file. Older days stay on the slider.
 

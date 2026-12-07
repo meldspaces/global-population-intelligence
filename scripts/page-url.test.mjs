@@ -1,0 +1,68 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import {
+  isDailyDate,
+  legacyPathToSearch,
+  normalizeCountry,
+  normalizeDate,
+  pageHref,
+  parsePageSearch,
+  timelineMarks,
+} from "./page-url.mjs";
+
+test("years stay annual and news days stay daily", () => {
+  assert.equal(normalizeDate("1975"), "1975");
+  assert.equal(normalizeDate("1930"), "1930");
+  assert.equal(normalizeDate("2026"), "2026");
+  assert.equal(normalizeDate("1929"), null);
+  assert.equal(normalizeDate("2026-12-07"), "2026-12-07");
+  assert.equal(normalizeDate("2026-11-01"), "2026-11-01");
+  assert.equal(normalizeDate("2026-10-31"), "2026");
+  assert.equal(normalizeDate("1975-06-15"), "1975");
+  assert.equal(normalizeDate("2026-02-31"), null);
+  assert.equal(isDailyDate("2026-12-07"), true);
+  assert.equal(isDailyDate("1975"), false);
+});
+
+test("country codes become alpha-3", () => {
+  assert.equal(normalizeCountry("usa"), "USA");
+  assert.equal(normalizeCountry("US"), "USA");
+  assert.equal(normalizeCountry("it"), "ITA");
+  assert.equal(normalizeCountry("ZZ"), null);
+  assert.equal(normalizeCountry("XXX"), null);
+});
+
+test("search params and old paths share one address", () => {
+  assert.deepEqual(parsePageSearch({ country: "us", date: "1975-01-01", topic: "Life_Expectancy" }), {
+    country: "USA",
+    date: "1975",
+    topic: "life_expectancy",
+  });
+  assert.deepEqual(parsePageSearch({ day: "2026-12-07", topic: "aging-world-dependency", country: "ITA" }), {
+    country: "ITA",
+    date: "2026-12-07",
+    topic: "aging-world-dependency",
+  });
+  assert.equal(
+    pageHref({ country: "USA", date: "2026-12-07", topic: "aging-world-dependency" }),
+    "/?country=USA&date=2026-12-07&topic=aging-world-dependency",
+  );
+  assert.deepEqual(legacyPathToSearch("/days/2026-12-07/aging-world-dependency/ITA"), {
+    country: "ITA",
+    date: "2026-12-07",
+    topic: "aging-world-dependency",
+  });
+  assert.deepEqual(legacyPathToSearch("/countries/US/population"), {
+    country: "USA",
+    topic: "population",
+  });
+  assert.equal(legacyPathToSearch("/nope"), null);
+});
+
+test("the slider places years before November 2026 days", () => {
+  const marks = timelineMarks(["2026-11-23", "2026-12-07", "2026-11-29"], "2026-12-07");
+  assert.equal(marks[0], "1930");
+  assert.equal(marks[marks.indexOf("2026") + 1], "2026-11-23");
+  assert.ok(marks.includes("2026-12-07"));
+  assert.equal(marks.filter((mark) => mark.length === 4).length, 97);
+});

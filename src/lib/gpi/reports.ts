@@ -141,10 +141,13 @@ export const listTopicDay = createServerFn({ method: "GET" })
              f.summary as finding_summary
       from reports r
       join (
-        select distinct on (report_slug) report_slug, priority, observed_on, topic, summary
-        from interest_findings
-        where observed_on = cast(${day} as date)
-        order by report_slug, priority desc
+        select distinct on (f.report_slug)
+               f.report_slug, coalesce(i.score, f.priority) as priority, f.observed_on, f.topic, f.summary
+        from interest_findings f
+        left join topic_interest i
+          on i.report_slug = f.report_slug and i.observed_on = f.observed_on
+        where f.observed_on = cast(${day} as date)
+        order by f.report_slug, coalesce(i.score, f.priority) desc
       ) f on f.report_slug = r.slug
       left join topic_context c on c.report_slug = r.slug and c.observed_on = f.observed_on
       order by f.priority desc

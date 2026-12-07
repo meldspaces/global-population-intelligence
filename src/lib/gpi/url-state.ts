@@ -1,0 +1,60 @@
+import {
+  dateYear as dateYearValue,
+  isDailyDate as isDailyDateValue,
+  legacyPathToSearch as legacyPathToSearchValue,
+  normalizeCountry as normalizeCountryValue,
+  normalizeDate as normalizeDateValue,
+  normalizeTopic as normalizeTopicValue,
+  pageHref as pageHrefValue,
+  parsePageSearch as parsePageSearchValue,
+  timelineMarks as timelineMarksValue,
+  DAILY_START as DAILY_START_VALUE,
+  YEAR_MAX as YEAR_MAX_VALUE,
+  YEAR_MIN as YEAR_MIN_VALUE,
+} from "../../../scripts/page-url.mjs";
+
+export const DAILY_START: string = DAILY_START_VALUE;
+export const YEAR_MIN: number = YEAR_MIN_VALUE;
+export const YEAR_MAX: number = YEAR_MAX_VALUE;
+
+export type PageSearch = {
+  country?: string;
+  date?: string;
+  topic?: string;
+};
+
+export function normalizeTopic(raw: string | null | undefined): string | null {
+  return normalizeTopicValue(raw);
+}
+
+export function normalizeCountry(raw: string | null | undefined): string | null {
+  return normalizeCountryValue(raw);
+}
+
+export function normalizeDate(raw: string | null | undefined): string | null {
+  return normalizeDateValue(raw);
+}
+
+export function isDailyDate(date: string | null | undefined): date is string {
+  return Boolean(isDailyDateValue(date));
+}
+
+export function dateYear(date: string | null | undefined): number | null {
+  return dateYearValue(date);
+}
+
+export function parsePageSearch(search: Record<string, unknown>): PageSearch {
+  return parsePageSearchValue(search);
+}
+
+export function pageHref(search: PageSearch): string {
+  return pageHrefValue(search);
+}
+
+export function timelineMarks(recordedDays: string[], today: string): string[] {
+  return timelineMarksValue(recordedDays, today);
+}
+
+export function legacyPathToSearch(pathname: string): PageSearch | null {
+  return legacyPathToSearchValue(pathname);
+}

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { DayPost } from "@/lib/gpi/reports";
+import { pageHref } from "@/lib/gpi/url-state";
 
 export function DayPosts({ day, posts }: { day: string | null; posts: DayPost[] }) {
   const social = posts.filter((post) => post.kind === "social");
@@ -21,9 +22,7 @@ export function DayPosts({ day, posts }: { day: string | null; posts: DayPost[] 
               {post.excerpt ? ` · ${post.excerpt}` : ""}
             </span>
             {day && (
-              <Link to="/days/$day/$slug" params={{ day, slug: post.slug }}>
-                Topic
-              </Link>
+              <Link to={pageHref({ date: day, topic: post.slug })}>Topic</Link>
             )}
           </li>
         ))}

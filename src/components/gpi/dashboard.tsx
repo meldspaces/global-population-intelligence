@@ -28,10 +28,18 @@ const MODES: { id: ChartMode; label: string }[] = [
 
 const START = "homicide_rate_per_100k";
 
-export function Dashboard() {
-  const [code, setCode] = useState(START);
-  const [year, setYear] = useState(() => defaultYear(START));
-  const [focus, setFocus] = useState("USA");
+export function Dashboard({
+  pinnedYear,
+  pinnedFocus,
+  pinnedCode,
+}: {
+  pinnedYear?: number | null;
+  pinnedFocus?: string | null;
+  pinnedCode?: string | null;
+}) {
+  const [code, setCode] = useState(pinnedCode || START);
+  const [year, setYear] = useState(() => pinnedYear ?? defaultYear(pinnedCode || START));
+  const [focus, setFocus] = useState(pinnedFocus || "USA");
   const [pins, setPins] = useState<string[]>([]);
   const [compare, setCompare] = useState<string | null>("alcohol_per_capita");
   const [mode, setMode] = useState<ChartMode>("trend");
@@ -57,6 +65,18 @@ export function Dashboard() {
   const broadYear = defaultYear(code);
   const logAllowed = mode === "trend" || mode === "bars";
   const clampedYear = Math.min(yearBounds.maxYear, Math.max(yearBounds.minYear, year));
+
+  useEffect(() => {
+    if (pinnedCode) setCode(pinnedCode);
+  }, [pinnedCode]);
+
+  useEffect(() => {
+    if (pinnedYear) setYear(pinnedYear);
+  }, [pinnedYear]);
+
+  useEffect(() => {
+    if (pinnedFocus) setFocus(pinnedFocus);
+  }, [pinnedFocus]);
 
   useEffect(() => {
     let live = true;
@@ -111,7 +131,7 @@ export function Dashboard() {
         <p className="kicker">Country-year warehouse</p>
         <h2>Look up a table</h2>
         <p className="lede">
-          Population, life expectancy, homicide, diet, income, refugees, battle deaths, and temperature. A correlation here is not a cause.
+          Every series is on the status bar: homicide, calories, conflict deaths, GDP per person, alcohol, temperature, and the tables added since. Overlay and scatter are cross-sections. A correlation is not a cause.
         </p>
       </header>
 

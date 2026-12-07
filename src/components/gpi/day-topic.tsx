@@ -3,6 +3,7 @@ import { ReportView } from "@/components/gpi/report-view";
 import { TopicDay } from "@/components/gpi/topic-day";
 import { countryByCode } from "@/lib/gpi/model";
 import type { ReportDetail, TopicDayPage } from "@/lib/gpi/reports";
+import { pageHref, type PageSearch } from "@/lib/gpi/url-state";
 
 export function DayTopic({
   topic,
@@ -17,15 +18,12 @@ export function DayTopic({
   const country = iso ? countryByCode(iso) : null;
   const focused = country ? { ...report, focusIso: country.iso3 } : report;
 
+  function openSearch(next: PageSearch) {
+    void navigate({ href: pageHref(next) });
+  }
+
   function openDay(next: string) {
-    if (country) {
-      void navigate({
-        to: "/days/$day/$slug/$iso",
-        params: { day: next, slug: topic.slug, iso: country.iso3 },
-      });
-      return;
-    }
-    void navigate({ to: "/days/$day/$slug", params: { day: next, slug: topic.slug } });
+    openSearch({ date: next, topic: topic.slug, country: country?.iso3 });
   }
 
   return (
@@ -33,12 +31,10 @@ export function DayTopic({
       {country && (
         <p className="fine country-crumb">
           {country.name} ({country.iso3}).{" "}
-          <Link to="/days/$day/$slug" params={{ day: topic.day, slug: topic.slug }}>
-            Whole story for {topic.day}
-          </Link>
+          <Link to={pageHref({ date: topic.day, topic: topic.slug })}>Whole story for {topic.day}</Link>
           {" · "}
-          <Link to="/countries/$iso" params={{ iso: country.iso3 }}>
-            {country.name} statistics
+          <Link to={pageHref({ date: topic.day, topic: topic.slug, country: country.iso3 })}>
+            {country.name} ({country.iso3})
           </Link>
         </p>
       )}
@@ -48,10 +44,7 @@ export function DayTopic({
         embedded
         onCountry={(next) => {
           if (!countryByCode(next)) return;
-          void navigate({
-            to: "/days/$day/$slug/$iso",
-            params: { day: topic.day, slug: topic.slug, iso: next },
-          });
+          openSearch({ date: topic.day, topic: topic.slug, country: next });
         }}
       />
     </>

@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import type { ReportCard, RunReport } from "@/lib/gpi/reports";
+import { pageHref } from "@/lib/gpi/url-state";
 
 export function DayRollup({
   day,
@@ -54,9 +55,7 @@ export function DayRollup({
       </div>
       {lead && day ? (
         <p className="finding">
-          <Link to="/days/$day/$slug" params={{ day, slug: lead.slug }}>
-            {lead.title}
-          </Link>{" "}
+          <Link to={pageHref({ date: day, topic: lead.slug })}>{lead.title}</Link>{" "}
           {lead.findingSummary ?? lead.dek}
         </p>
       ) : (

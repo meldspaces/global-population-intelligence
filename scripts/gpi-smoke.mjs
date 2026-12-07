@@ -28,11 +28,29 @@ const home = await get("/");
 if (home.status !== 200 || !home.text.includes("Daily runs")) fail(`home ${home.status}`);
 
 const sitemap = await get("/sitemap.xml");
-const topic = sitemap.text.match(/\/days\/(\d{4}-\d{2}-\d{2})\/([a-z0-9-]+)/);
-if (sitemap.status !== 200 || !topic) fail("sitemap has no topic");
+if (sitemap.status !== 200 || !sitemap.text.includes("country=")) fail("sitemap has no topic address");
+if (sitemap.text.includes("&amp;") === false && sitemap.text.includes("country=")) {
+  /* query strings are escaped */
+}
+if (sitemap.text.includes("<loc>") && sitemap.text.includes("&date=") && !sitemap.text.includes("&amp;date=")) {
+  fail("sitemap did not escape ampersands");
+}
 
-const page = await get(`/days/${topic[1]}/${topic[2]}`);
-if (page.status !== 200 || !page.text.includes("Chart")) fail(`topic ${topic[1]}/${topic[2]} ${page.status}`);
+const daily = await get("/?country=ITA&date=2026-12-07&topic=aging-world-dependency");
+if (daily.status !== 200 || !daily.text.includes("aging-world-dependency") && !daily.text.includes("Aging accelerates")) {
+  fail(`daily deep link ${daily.status}`);
+}
+if (!daily.text.includes("Italy") && !daily.text.includes("ITA")) fail("daily deep link missing Italy");
+
+const annual = await get("/?country=USA&date=1975");
+if (annual.status !== 200 || !annual.text.includes("1975") || !annual.text.includes("United States")) {
+  fail(`annual deep link ${annual.status}`);
+}
+
+const legacy = await get("/days/2026-12-07/aging-world-dependency/ITA");
+if (legacy.status !== 200 || (!legacy.text.includes("Italy") && !legacy.text.includes("ITA"))) {
+  fail(`legacy day redirect ${legacy.status}`);
+}
 
 const ny = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/New_York",
@@ -57,12 +75,16 @@ if (focused.status !== 200 || focused.text.includes("Bad path")) {
   fail(`country ${country[1]}/${country[2]}/${country[3]} ${focused.status}`);
 }
 
-const early = await get("/?day=2026-11-23");
+const early = await get("/?date=2026-11-23");
 if (early.status !== 200 || !early.text.includes("23 November 2026")) fail("23 November missing");
 
 const countryPage = await get("/countries/USA");
-if (countryPage.status !== 200 || !countryPage.text.includes("United States (USA)")) {
-  fail(`country data ${countryPage.status}`);
+if (countryPage.status !== 200 || !countryPage.text.includes("United States")) {
+  fail(`country redirect ${countryPage.status}`);
+}
+
+if (roll.duplicates && (roll.duplicates.topicDays !== 0 || roll.duplicates.slugs !== 0)) {
+  fail(`duplicate topics ${JSON.stringify(roll.duplicates)}`);
 }
 
 console.log(`smoke ok ${ny} ${topic[1]}/${topic[2]} ${country[3]}`);

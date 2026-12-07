@@ -12,10 +12,13 @@
  *   npm run gpi:daily
  */
 import { spawn } from "node:child_process";
-import { mkdir, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
+import { parseInterestFile } from "./interest-file.mjs";
+import { matchTopic } from "./topic-match.mjs";
 import {
   buildRunReport,
   newYorkDay,
@@ -66,6 +69,7 @@ let integrity = { code: 0, stdout: "", stderr: "" };
 if (migrate.code === 0) {
   maintain = await step("maintain", "scripts/server-maintain.mjs");
   integrity = await step("integrity", "scripts/warehouse-integrity.mjs");
+  await step("observations", "scripts/load-observations.mjs");
 }
 
 const fileCheck = parseIntegrity(`${integrity.stdout}\n${integrity.stderr}`);
@@ -82,16 +86,25 @@ let selection = selectTopics([]);
 let missingFocus = 0;
 let unaligned = 0;
 let gaps = [];
+let reportInterest = { stored: 0, unmatched: [] };
 const database = Boolean(process.env.DATABASE_URL);
 
 if (database && migrate.code === 0) {
   const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
   try {
     await client.connect();
+    const interest = await loadInterest(client, day);
+    reportInterest = interest;
     const findings = await client.query(
-      `select report_slug as slug, priority, topic, channel
-       from interest_findings
-       where observed_on = $1::date`,
+      `select f.report_slug as slug,
+              coalesce(i.score, f.priority) as priority,
+              f.topic,
+              f.channel
+       from interest_findings f
+       left join topic_interest i
+         on i.report_slug = f.report_slug and i.observed_on = f.observed_on
+       where f.observed_on = $1::date
+         and f.report_slug is not null`,
       [day],
     );
     selection = selectTopics(findings.rows);
@@ -138,6 +151,11 @@ const suggestions = suggestImprovements({
 if (!database) {
   suggestions.unshift("DATABASE_URL is unset. The pass checked the shipped file and wrote nothing.");
 }
+if (reportInterest.unmatched.length) {
+  suggestions.unshift(
+    `Match these interest signals to an existing slug before creating a topic: ${reportInterest.unmatched.join(", ")}.`,
+  );
+}
 
 const report = buildRunReport({
   day,
@@ -176,6 +194,7 @@ if (database && migrate.code === 0 && !validationFailures.some((line) => line.st
   report.stored = false;
 }
 
+report.interest = reportInterest;
 report.steps = steps;
 report.ok = !failed && fileCheck.corrupt === 0;
 
@@ -190,3 +209,49 @@ console.log(JSON.stringify(report, null, 2));
 console.log("--- end daily report ---");
 
 process.exit(report.ok ? 0 : 1);
+
+function interestFile(day) {
+  const flag = process.argv.indexOf("--interest");
+  if (flag >= 0 && process.argv[flag + 1]) return process.argv[flag + 1];
+  if (process.env.GPI_INTEREST_FILE) return process.env.GPI_INTEREST_FILE;
+  const guessed = join(root, "data", "interest", `${day}.json`);
+  return existsSync(guessed) ? guessed : null;
+}
+
+async function loadInterest(client, day) {
+  const path = interestFile(day);
+  if (!path) return { stored: 0, unmatched: [], file: null };
+  const parsed = parseInterestFile(await readFile(path, "utf8"), day);
+  const catalog = await client.query(`select slug, normalized_key as "normalizedKey" from reports`);
+  const unmatched = [];
+  let stored = 0;
+  for (const signal of parsed.signals) {
+    const match = matchTopic({ slug: signal.slug, name: signal.name }, catalog.rows);
+    if (!match.matched || !match.slug) {
+      unmatched.push(signal.name || signal.slug || "unnamed");
+      continue;
+    }
+    await client.query(
+      `insert into topic_interest
+         (observed_on, report_slug, score, posts, engagements, terms, sample_urls)
+       values ($1::date, $2, $3, $4, $5, $6::text[], $7::text[])
+       on conflict (observed_on, report_slug) do update set
+         score = excluded.score,
+         posts = excluded.posts,
+         engagements = excluded.engagements,
+         terms = excluded.terms,
+         sample_urls = excluded.sample_urls`,
+      [
+        parsed.date,
+        match.slug,
+        signal.score,
+        signal.posts,
+        signal.engagements,
+        signal.terms,
+        signal.sampleUrls,
+      ],
+    );
+    stored += 1;
+  }
+  return { stored, unmatched, file: path };
+}

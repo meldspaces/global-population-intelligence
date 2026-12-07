@@ -4,6 +4,7 @@ import { viewerCountry } from "@/lib/gpi/page-count";
 import { countryByCode } from "@/lib/gpi/model";
 import type { ReportCard } from "@/lib/gpi/reports";
 import { TopicIcon } from "@/components/gpi/topic-icon";
+import { pageHref } from "@/lib/gpi/url-state";
 import codes from "@/lib/gpi/iso2.json";
 
 const HEADING: Record<string, string> = {
@@ -107,7 +108,13 @@ export function LocalNews({ reports }: { reports: ReportCard[] }) {
         <ul>
           {featured.map((report) => (
             <li key={report.slug}>
-              <Link to="/days/$day/$slug" params={{ day: report.pageDay ?? report.asOf, slug: report.slug }}>
+              <Link
+                to={pageHref({
+                  date: report.pageDay ?? report.asOf,
+                  topic: report.slug,
+                  ...(iso3 ? { country: iso3 } : {}),
+                })}
+              >
                 <TopicIcon name={report.iconKey} /> {report.tabLabel}
               </Link>
               <span>{report.asOf} · English</span>

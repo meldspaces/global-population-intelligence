@@ -52,6 +52,9 @@ async function main() {
     connectionTimeoutMillis: 15000,
   });
   const client = await pool.connect();
+  client.on("notice", (notice) => {
+    if (notice?.message) console.log(`[migrate] ${notice.message}`);
+  });
   try {
     await client.query(
       "CREATE TABLE IF NOT EXISTS _migrations (name TEXT PRIMARY KEY, applied_at TIMESTAMPTZ NOT NULL DEFAULT now())",
