@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-08",
+  "signals": [
+    {
+      "slug": "us-population-shrink-update",
+      "name": "US population still projected to shrink in 2026 under Brookings midpoint.",
+      "posts": 18,
+      "engagements": 842,
+      "score": 92,
+      "terms": ["US population", "shrink", "Brookings", "net migration", "decline"],
+      "sampleUrls": ["https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline", "https://theweek.com/business/economy/us-is-likely-to-reduce-in-population-for-the-first-time-in-a-century"]
+    },
+    {
+      "slug": "aging-world-dependency",
+      "name": "Census Bureau projects share of people 65+ nearly doubles by 2060.",
+      "posts": 12,
+      "engagements": 410,
+      "score": 75,
+      "terms": ["aging", "65+", "Census Bureau", "fertility", "dependency"],
+      "sampleUrls": ["https://populationconnection.org/article/in-the-news-december-2026/"]
+    },
+    {
+      "slug": "fertility-treatment-limits",
+      "name": "Fertility treatments alone will not reverse sub-replacement birth rates.",
+      "posts": 9,
+      "engagements": 320,
+      "score": 68,
+      "terms": ["fertility", "birth rates", "replacement", "treatment"],
+      "sampleUrls": ["https://www.earth.com/science/why-better-fertility-treatment-will-not-be-enough-to-reverse-the-worlds-falling-birth-rates/"]
+    },
+    {
+      "slug": "canada-immigration-levels",
+      "name": "Canada stabilizes PR targets and caps temporary residents to slow growth.",
+      "posts": 7,
+      "engagements": 185,
+      "score": 61,
+      "terms": ["Canada", "immigration", "levels plan", "population growth"],
+      "sampleUrls": ["https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html"]
+    },
+    {
+      "slug": "china-old-age-dependency",
+      "name": "China faces sharp rise in old-age dependency with low fertility.",
+      "posts": 5,
+      "engagements": 92,
+      "score": 54,
+      "terms": ["China", "aging", "dependency", "fertility"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "greece-irregular-migrants",
+      "name": "Greece continues to record high irregular arrivals in 2026.",
+      "posts": 4,
+      "engagements": 67,
+      "score": 48,
+      "terms": ["Greece", "migrants", "irregular", "arrivals"],
+      "sampleUrls": ["https://www.dw.com/en/crete-protests-as-more-and-more-refugees-arrive-from-libya/a-80144661"]
+    },
+    {
+      "slug": "moldova-population-shrink",
+      "name": "Moldova remains among the fastest-shrinking populations.",
+      "posts": 3,
+      "engagements": 28,
+      "score": 41,
+      "terms": ["Moldova", "population", "shrink"],
+      "sampleUrls": ["https://www.birthrate.io/population"]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/BrookingsInst/status/2129952335661023503",
+      "postId": "2129952335661023503",
+      "handle": "BrookingsInst",
+      "engagements": 37,
+      "postedAt": "2026-12-07T14:53:04Z"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/stats_feed/status/2129854509765566859",
+      "postId": "2129854509765566859",
+      "handle": "stats_feed",
+      "engagements": 712,
+      "postedAt": "2026-12-07T08:24:20Z"
+    }
+  ]
+}

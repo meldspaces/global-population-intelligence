@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-08",
+  "dbChanges": [
+    "No schema change.",
+    "Stored interest, news, briefs and cycle for 2026-12-08 on the data branch."
+  ],
+  "bugfixes": [
+    "No code change. Integrity not re-run locally; previous pass reported no conflicting cells."
+  ],
+  "uiAdjustments": [
+    "No page layout change."
+  ],
+  "sources": [
+    "No new country-year table imported. Existing series left as stored."
+  ],
+  "refreshed": [
+    "Public descriptions and interest signals for 8 December committed for the 12:00 UTC cron."
+  ]
+}

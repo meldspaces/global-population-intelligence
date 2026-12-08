@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-08",
+  "articles": [
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline",
+      "title": "Economists say U.S. population loss threatens prosperity",
+      "summary": "NPR reported that Brookings projects a US population decline in 2026 driven by negative net migration, while White House accounts described it as a major win.",
+      "publishedOn": "2026-12-08",
+      "create": false,
+      "headline": true,
+      "priority": 95,
+      "kind": "article"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://theweek.com/business/economy/us-is-likely-to-reduce-in-population-for-the-first-time-in-a-century",
+      "title": "US is likely to reduce in population for the first time in a century",
+      "summary": "The Week summarized Brookings and AEI projections of a possible 350,000 drop in 2026 and larger declines later if restrictions continue.",
+      "publishedOn": "2026-12-08",
+      "create": false,
+      "headline": true,
+      "priority": 88,
+      "kind": "article"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://populationconnection.org/article/in-the-news-december-2026/",
+      "title": "A graying global population",
+      "summary": "Population Connection noted the US Census Bureau An Aging World: 2025 report projecting the share of people 65 and older nearly doubling to 19.6 percent by 2060.",
+      "publishedOn": "2026-12-07",
+      "create": false,
+      "headline": true,
+      "priority": 80,
+      "kind": "article"
+    },
+    {
+      "slug": "canada-immigration-levels",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html",
+      "title": "Canada immigration levels plan",
+      "summary": "IRCC described the 2026-2028 plan stabilizing permanent resident admissions at 380,000 and capping new temporary resident arrivals to allow housing and services to catch up.",
+      "publishedOn": "2026-11-04",
+      "create": true,
+      "headline": true,
+      "priority": 75,
+      "kind": "article"
+    }
+  ]
+}
