@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-09",
+  "signals": [
+    {
+      "slug": "world-migration-report-2026",
+      "name": "IOM World Migration Report 2026: 304 million international migrants in mid-2024.",
+      "posts": 15,
+      "engagements": 520,
+      "score": 88,
+      "terms": ["World Migration Report", "IOM", "migrants", "304 million", "displacement"],
+      "sampleUrls": ["https://publications.iom.int/books/world-migration-report-2026", "https://worldmigrationreport.iom.int/"]
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "name": "Continuing coverage of projected US population decline in 2026 from negative net migration.",
+      "posts": 10,
+      "engagements": 310,
+      "score": 76,
+      "terms": ["US population", "decline", "Brookings", "net migration"],
+      "sampleUrls": ["https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline"]
+    },
+    {
+      "slug": "aging-world-dependency",
+      "name": "Global aging trends and old-age dependency continue in discussion.",
+      "posts": 8,
+      "engagements": 240,
+      "score": 70,
+      "terms": ["aging", "dependency", "Census Bureau", "65+"],
+      "sampleUrls": ["https://populationconnection.org/article/in-the-news-december-2026/"]
+    },
+    {
+      "slug": "fertility-treatment-limits",
+      "name": "Fertility rates below replacement persist despite treatments.",
+      "posts": 6,
+      "engagements": 180,
+      "score": 62,
+      "terms": ["fertility", "birth rate", "replacement", "IVF"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "india-diaspora-migration",
+      "name": "India has the largest diaspora with 18.5 million emigrants.",
+      "posts": 5,
+      "engagements": 150,
+      "score": 55,
+      "terms": ["India", "diaspora", "migrants", "18.5 million"],
+      "sampleUrls": ["https://www.mappr.co/emigration-by-country/"]
+    },
+    {
+      "slug": "ukraine-diaspora-growth",
+      "name": "Ukrainian diaspora nearly doubled since 2020 due to war.",
+      "posts": 4,
+      "engagements": 90,
+      "score": 48,
+      "terms": ["Ukraine", "diaspora", "migrants", "war"],
+      "sampleUrls": []
+    }
+  ],
+  "posts": [
+    {
+      "slug": "world-migration-report-2026",
+      "url": "https://x.com/migration/status/2130617389285040560",
+      "postId": "2130617389285040560",
+      "handle": "migration",
+      "engagements": 5,
+      "postedAt": "2026-12-09T10:55:45Z"
+    }
+  ]
+}
