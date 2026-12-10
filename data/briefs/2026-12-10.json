@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-10",
+  "day": "Press covered continuing Brookings projections of possible US population decline in 2026 from negative net migration, a UN $2 billion appeal for Myanmar with over 4 million displaced, doubled displacement from Sudan Blue Nile, and Canadian comments linking immigration targets to low birth rates. Source: Boston Globe, UN News, Western Standard.",
+  "topics": [
+    {"slug": "us-population-shrink-update", "summary": "Brookings and AEI continue to project that negative net migration of 340,000 to 890,000 could produce a US population decline in 2026, the first on record, with births exceeding deaths by roughly 500,000. Source: Brookings Institution, Boston Globe, NPR."},
+    {"slug": "myanmar-humanitarian-appeal", "summary": "The UN and partners launched a $2 billion appeal to assist 11.1 million people in Myanmar in 2027, where over 4 million are internally displaced amid ongoing conflict. Source: UN News."},
+    {"slug": "sudan-blue-nile-displacement", "summary": "IOM reported that more than 257,000 people have been displaced from Sudan's Blue Nile state since the start of 2026, more than double the mid-October figure. Source: IOM, UN News."},
+    {"slug": "canada-immigration-birth-rates", "summary": "Canada's immigration minister defended higher permanent resident targets by citing the country's declining birth rates and aging population. Source: Western Standard, Blacklock's Reporter."},
+    {"slug": "pope-migration-people", "summary": "Pope Leo XIV told the IOM Council that migration is about individuals and families, not statistics, and stressed protection for migrant children. Source: LiCAS News, Vatican."},
+    {"slug": "aging-world-dependency", "summary": "Global reports continue to note the rising share of people age 65 and older and associated dependency ratios. Source: Population Connection, Census Bureau."}
+  ]
+}

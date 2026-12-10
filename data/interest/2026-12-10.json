@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-10",
+  "signals": [
+    {
+      "slug": "us-population-shrink-update",
+      "name": "Boston Globe and others continue on Brookings projected US population decline costs from negative net migration.",
+      "posts": 14,
+      "engagements": 480,
+      "score": 90,
+      "terms": ["US population", "decline", "Brookings", "net migration", "immigration"],
+      "sampleUrls": ["https://www.bostonglobe.com/2026/12/10/metro/brookings-us-population-decline-costs/", "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline"]
+    },
+    {
+      "slug": "myanmar-humanitarian-appeal",
+      "name": "UN launches $2 billion appeal for Myanmar where over 4 million are displaced.",
+      "posts": 11,
+      "engagements": 360,
+      "score": 82,
+      "terms": ["Myanmar", "displacement", "humanitarian", "UN appeal", "4 million"],
+      "sampleUrls": ["https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355"]
+    },
+    {
+      "slug": "sudan-blue-nile-displacement",
+      "name": "IOM reports over 257,000 displaced from Sudan Blue Nile state this year.",
+      "posts": 9,
+      "engagements": 290,
+      "score": 74,
+      "terms": ["Sudan", "displacement", "Blue Nile", "IOM", "257000"],
+      "sampleUrls": ["https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355"]
+    },
+    {
+      "slug": "canada-immigration-birth-rates",
+      "name": "Canadian immigration minister cites declining birth rates to justify higher immigration levels.",
+      "posts": 8,
+      "engagements": 220,
+      "score": 67,
+      "terms": ["Canada", "immigration", "birth rate", "fertility", "levels"],
+      "sampleUrls": ["https://www.westernstandard.news/news/immigration-minister-says-declining-birth-rate-justifies-higher-immigration-levels/79421"]
+    },
+    {
+      "slug": "pope-migration-people",
+      "name": "Pope Leo XIV tells IOM that migration is about people, not statistics.",
+      "posts": 7,
+      "engagements": 190,
+      "score": 60,
+      "terms": ["Pope", "migration", "IOM", "migrants", "people"],
+      "sampleUrls": ["https://www.licas.news/2026/12/10/pope-to-iom-migration-is-about-people-not-statistics/"]
+    },
+    {
+      "slug": "aging-world-dependency",
+      "name": "Ongoing discussion of global aging and rising old-age dependency.",
+      "posts": 6,
+      "engagements": 150,
+      "score": 55,
+      "terms": ["aging", "dependency", "65+", "fertility"],
+      "sampleUrls": ["https://populationconnection.org/article/in-the-news-december-2026/"]
+    },
+    {
+      "slug": "world-migration-report-2026",
+      "name": "Continued reference to IOM World Migration Report figures on 304 million migrants.",
+      "posts": 5,
+      "engagements": 110,
+      "score": 49,
+      "terms": ["World Migration Report", "IOM", "migrants", "304 million"],
+      "sampleUrls": ["https://publications.iom.int/books/world-migration-report-2026"]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/BrookingsInst/status/2129952335661023503",
+      "postId": "2129952335661023503",
+      "handle": "BrookingsInst",
+      "engagements": 37,
+      "postedAt": "2026-12-07T14:53:04Z"
+    }
+  ]
+}
