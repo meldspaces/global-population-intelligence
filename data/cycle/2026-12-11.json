@@ -3,7 +3,8 @@
   "dbChanges": [
     "Rewrote migration 0037 so interest_findings uses topic, summary, and report_slug.",
     "December 11 stories use continuing slugs where one already exists.",
-    "Loaded UN DESA international migrant stock share, 1990-2024, as migrant_stock_share."
+    "Loaded UN DESA international migrant stock share, 1990-2024, as migrant_stock_share.",
+    "No new migration on the screenshot pass. Conformed keys regenerated. duplicates.topicDays and duplicates.slugs are 0."
   ],
   "bugfixes": [
     "Startup no longer crashes on column interest_findings.country.",
@@ -11,13 +12,18 @@
   ],
   "uiAdjustments": [
     "Choosing a topic clears countries, date, series, chart, compare, region, and search, then selects that topic's countries, date span, and series named in its articles.",
-    "Header filter pills share one height and the row height stays fixed."
+    "Header filter pills share one height and the row height stays fixed.",
+    "A chart compares up to five series, as raw values, an index, or change from the first year.",
+    "Share cards use /api/og for the address, including several series.",
+    "The day's rail spreads regions and themes. Region and theme are inferred, not stored columns."
   ],
   "sources": [
     "UN DESA international migrant stock via Our World in Data, https://ourworldindata.org/grapher/migrant-stock-share"
   ],
   "refreshed": [
-    "News and topics for 8-11 December re-ingested.",
+    "December 8-11 X posts stored and visible: 12, 10, 11, and 10.",
+    "December 8-11 news stories stored: 6, 5, 7, and 7.",
+    "Daily pass ok, coverage invalid 0, keys closed.",
     "Map filter clicks no longer rewrite the whole country geometry."
   ]
 }
