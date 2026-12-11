@@ -2,7 +2,7 @@ node_modules
 .vercel
 .output
 .nitro
-screenshots
+/screenshots
 artifacts
 *.log
 npm-debug.log*
