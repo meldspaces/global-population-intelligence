@@ -6,7 +6,7 @@
       "name": "US population decline",
       "posts": 18,
       "engagements": 842,
-      "score": 92,
+      "score": 100,
       "terms": [
         "US population",
         "shrink",
@@ -24,7 +24,7 @@
       "name": "Aging world dependency",
       "posts": 12,
       "engagements": 410,
-      "score": 75,
+      "score": 89,
       "terms": [
         "aging",
         "65+",
@@ -41,7 +41,7 @@
       "name": "Fertility treatment limits",
       "posts": 9,
       "engagements": 320,
-      "score": 68,
+      "score": 84,
       "terms": [
         "fertility",
         "birth rates",
@@ -57,7 +57,7 @@
       "name": "Canada immigration levels",
       "posts": 7,
       "engagements": 185,
-      "score": 61,
+      "score": 76,
       "terms": [
         "Canada",
         "immigration",
@@ -73,7 +73,7 @@
       "name": "China dependency rise",
       "posts": 5,
       "engagements": 92,
-      "score": 54,
+      "score": 66,
       "terms": [
         "China",
         "aging",
@@ -87,7 +87,7 @@
       "name": "Greece irregular arrivals",
       "posts": 4,
       "engagements": 67,
-      "score": 48,
+      "score": 61,
       "terms": [
         "Greece",
         "migrants",
@@ -103,7 +103,7 @@
       "name": "Moldova population decline",
       "posts": 3,
       "engagements": 28,
-      "score": 41,
+      "score": 49,
       "terms": [
         "Moldova",
         "population",
@@ -130,6 +130,86 @@
       "handle": "stats_feed",
       "engagements": 712,
       "postedAt": "2026-12-07T08:24:20Z"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/_travel__vibes/status/2130340427811389456",
+      "postId": "2130340427811389456",
+      "handle": "_travel__vibes",
+      "engagements": 28,
+      "postedAt": "2026-12-08T16:35:12Z"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/AmandaMarcotte/status/2130273238148091964",
+      "postId": "2130273238148091964",
+      "handle": "AmandaMarcotte",
+      "engagements": 42,
+      "postedAt": "2026-12-08T12:08:13Z"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/mstandaert/status/2130347077079122041",
+      "postId": "2130347077079122041",
+      "handle": "mstandaert",
+      "engagements": 0,
+      "postedAt": "2026-12-08T17:01:37Z"
+    },
+    {
+      "slug": "greece-irregular-migrants",
+      "url": "https://x.com/mariathena/status/2130349676821925949",
+      "postId": "2130349676821925949",
+      "handle": "mariathena",
+      "engagements": 86,
+      "postedAt": "2026-12-08T17:11:57Z"
+    },
+    {
+      "slug": "greece-irregular-migrants",
+      "url": "https://x.com/EleniKonstanto/status/2130351301980762556",
+      "postId": "2130351301980762556",
+      "handle": "EleniKonstanto",
+      "engagements": 19,
+      "postedAt": "2026-12-08T17:18:25Z"
+    },
+    {
+      "slug": "canada-immigration-levels",
+      "url": "https://x.com/NigeriaNewsdesk/status/2130400818440421638",
+      "postId": "2130400818440421638",
+      "handle": "NigeriaNewsdesk",
+      "engagements": 3,
+      "postedAt": "2026-12-08T20:35:10Z"
+    },
+    {
+      "slug": "canada-immigration-levels",
+      "url": "https://x.com/ByGeorgeJournal/status/2130289069695365187",
+      "postId": "2130289069695365187",
+      "handle": "ByGeorgeJournal",
+      "engagements": 15,
+      "postedAt": "2026-12-08T13:11:07Z"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://x.com/VISTAToday/status/2130099791061283265",
+      "postId": "2130099791061283265",
+      "handle": "VISTAToday",
+      "engagements": 0,
+      "postedAt": "2026-12-08T00:39:00Z"
+    },
+    {
+      "slug": "fertility-treatment-limits",
+      "url": "https://x.com/kekiustop/status/2130241555352920455",
+      "postId": "2130241555352920455",
+      "handle": "kekiustop",
+      "engagements": 65,
+      "postedAt": "2026-12-08T10:02:19Z"
+    },
+    {
+      "slug": "fertility-treatment-limits",
+      "url": "https://x.com/JohnBasham/status/2130420358847332519",
+      "postId": "2130420358847332519",
+      "handle": "JohnBasham",
+      "engagements": 3,
+      "postedAt": "2026-12-08T21:52:49Z"
     }
   ]
 }

@@ -6,7 +6,7 @@
       "name": "US population decline",
       "posts": 14,
       "engagements": 480,
-      "score": 90,
+      "score": 100,
       "terms": [
         "US population",
         "decline",
@@ -24,7 +24,7 @@
       "name": "Myanmar conflict",
       "posts": 11,
       "engagements": 360,
-      "score": 82,
+      "score": 95,
       "terms": [
         "Myanmar",
         "displacement",
@@ -41,7 +41,7 @@
       "name": "Sudan conflict",
       "posts": 9,
       "engagements": 290,
-      "score": 74,
+      "score": 91,
       "terms": [
         "Sudan",
         "displacement",
@@ -58,7 +58,7 @@
       "name": "Canada immigration levels",
       "posts": 8,
       "engagements": 220,
-      "score": 67,
+      "score": 86,
       "terms": [
         "Canada",
         "immigration",
@@ -75,7 +75,7 @@
       "name": "Pope on migration",
       "posts": 7,
       "engagements": 190,
-      "score": 60,
+      "score": 84,
       "terms": [
         "Pope",
         "migration",
@@ -92,7 +92,7 @@
       "name": "Aging world dependency",
       "posts": 6,
       "engagements": 150,
-      "score": 55,
+      "score": 80,
       "terms": [
         "aging",
         "dependency",
@@ -108,7 +108,7 @@
       "name": "World migration report",
       "posts": 5,
       "engagements": 110,
-      "score": 49,
+      "score": 74,
       "terms": [
         "World Migration Report",
         "IOM",
@@ -128,6 +128,86 @@
       "handle": "BrookingsInst",
       "engagements": 37,
       "postedAt": "2026-12-07T14:53:04Z"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/TheCalvinCooli1/status/2131106106772430935",
+      "postId": "2131106106772430935",
+      "handle": "TheCalvinCooli1",
+      "engagements": 154,
+      "postedAt": "2026-12-10T19:17:44Z"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/HowieCarrShow/status/2131103220235743475",
+      "postId": "2131103220235743475",
+      "handle": "HowieCarrShow",
+      "engagements": 65,
+      "postedAt": "2026-12-10T19:06:16Z"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/UNGeneva/status/2131116957059383546",
+      "postId": "2131116957059383546",
+      "handle": "UNGeneva",
+      "engagements": 50,
+      "postedAt": "2026-12-10T20:00:51Z"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/HumanOnlineNews/status/2131094234740486196",
+      "postId": "2131094234740486196",
+      "handle": "HumanOnlineNews",
+      "engagements": 0,
+      "postedAt": "2026-12-10T18:30:34Z"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/SudanTribune_EN/status/2131157284197745032",
+      "postId": "2131157284197745032",
+      "handle": "SudanTribune_EN",
+      "engagements": 134,
+      "postedAt": "2026-12-10T22:41:06Z"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/MSF_EastAfrica/status/2131022527627489394",
+      "postId": "2131022527627489394",
+      "handle": "MSF_EastAfrica",
+      "engagements": 4,
+      "postedAt": "2026-12-10T13:45:37Z"
+    },
+    {
+      "slug": "canada-immigration-levels",
+      "url": "https://x.com/YoungStreete/status/2130970522125300034",
+      "postId": "2130970522125300034",
+      "handle": "YoungStreete",
+      "engagements": 4528,
+      "postedAt": "2026-12-10T10:18:58Z"
+    },
+    {
+      "slug": "canada-immigration-levels",
+      "url": "https://x.com/Bret_Sears/status/2130826621393457493",
+      "postId": "2130826621393457493",
+      "handle": "Bret_Sears",
+      "engagements": 3949,
+      "postedAt": "2026-12-10T00:47:10Z"
+    },
+    {
+      "slug": "pope-migration-people",
+      "url": "https://x.com/heraldmalaysia/status/2130882202292584461",
+      "postId": "2130882202292584461",
+      "handle": "heraldmalaysia",
+      "engagements": 0,
+      "postedAt": "2026-12-10T04:28:01Z"
+    },
+    {
+      "slug": "pope-migration-people",
+      "url": "https://x.com/pinoyportalofcl/status/2130992530271395953",
+      "postId": "2130992530271395953",
+      "handle": "pinoyportalofcl",
+      "engagements": 0,
+      "postedAt": "2026-12-10T11:46:25Z"
     }
   ]
 }
