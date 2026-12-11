@@ -2,9 +2,21 @@
   "date": "2026-12-08",
   "day": "Coverage focused on Brookings and AEI projections that US population may shrink in 2026 for the first time on record because of negative net migration, alongside continuing reports on global aging and fertility. Source: NPR, The Week, Brookings.",
   "topics": [
-    {"slug": "us-population-shrink-update", "summary": "Brookings and AEI project possible US population decline of 115,000 to more than 350,000 in 2026 under their net-migration range of -340,000 to -890,000, with births still exceeding deaths by about 500,000. Source: Brookings Institution, NPR."},
-    {"slug": "aging-world-dependency", "summary": "US Census Bureau An Aging World: 2025 projects the global share of people age 65 and older rising from 10.5 percent to 19.6 percent by 2060. Source: Population Connection, Census Bureau."},
-    {"slug": "fertility-treatment-limits", "summary": "Analyses continue to note that better fertility treatments will not reverse the broader fall in birth rates below replacement in many countries. Source: Earth.com."},
-    {"slug": "canada-immigration-levels", "summary": "Canada's 2026-2028 Immigration Levels Plan stabilizes permanent resident admissions at 380,000 a year and reduces new temporary resident arrivals. Source: Immigration, Refugees and Citizenship Canada."}
+    {
+      "slug": "us-population-shrink-update",
+      "summary": "Brookings and AEI project possible US population decline of 115,000 to more than 350,000 in 2026 under their net-migration range of -340,000 to -890,000, with births still exceeding deaths by about 500,000. Source: Brookings Institution, NPR."
+    },
+    {
+      "slug": "aging-world-dependency",
+      "summary": "US Census Bureau An Aging World: 2025 projects the global share of people age 65 and older rising from 10.5 percent to 19.6 percent by 2060. Source: Population Connection, Census Bureau."
+    },
+    {
+      "slug": "fertility-treatment-limits",
+      "summary": "Analyses continue to note that better fertility treatments will not reverse the broader fall in birth rates below replacement in many countries. Source: Earth.com."
+    },
+    {
+      "slug": "canada-immigration-levels",
+      "summary": "Canada's 2026-2028 Immigration Levels Plan stabilizes permanent resident admissions at 380,000 a year and reduces new temporary resident arrivals. Source: Immigration, Refugees and Citizenship Canada."
+    }
   ]
 }

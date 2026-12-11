@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-11",
+  "articles": [
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://www.gzeromedia.com/news/by-ian-bremmer/the-us-population-is-now-shrinking-thats-a-problem",
+      "title": "US population decline",
+      "summary": "Brookings and other analyses continue to project that negative net migration of hundreds of thousands could produce the first annual US population decline on record in 2026, even as births still exceed deaths. Source: GZERO Media, NPR, Brookings.",
+      "publishedOn": "2026-12-11",
+      "create": false,
+      "headline": true,
+      "priority": 85,
+      "kind": "article"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.globalissues.org/news/2026/12/11/44828",
+      "title": "Ukraine armed conflict",
+      "summary": "A Yale Humanitarian Research Lab report and Inter Press Service coverage state that more than 38,000 Ukrainian children have been moved to Russia or occupied territory since 2022, with estimates that the true number may be higher. Source: Global Issues, Yale HRL.",
+      "publishedOn": "2026-12-11",
+      "create": false,
+      "headline": true,
+      "priority": 78,
+      "kind": "article"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://www.aljazeera.com/news/2026/12/10/who-calls-for-six-month-truce-to-contain-dr-congo-ebola-outbreak",
+      "title": "Congo Ebola truce",
+      "summary": "WHO Director-General Tedros asked the UN Security Council for a six-month humanitarian truce in eastern Democratic Republic of the Congo so responders can reach an Ebola outbreak that has recorded more than 12,700 cases and over 6,300 deaths. Source: Al Jazeera, ABC News.",
+      "publishedOn": "2026-12-11",
+      "create": true,
+      "headline": true,
+      "priority": 72,
+      "kind": "article"
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "url": "https://www.afp.com/en/eisenkot-ousts-netanyahu-pm-promising-new-chapter-israel",
+      "title": "Eisenkot government",
+      "summary": "Gadi Eisenkot was sworn in as Israel's prime minister after a 58-50 Knesset vote, ending Benjamin Netanyahu's tenure. Coverage noted the role of Arab parties and debates over demographics. Source: AFP, Channel News Asia.",
+      "publishedOn": "2026-12-11",
+      "create": false,
+      "headline": true,
+      "priority": 68,
+      "kind": "article"
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "url": "https://nationsgeo.com/population/",
+      "title": "World population",
+      "summary": "Multiple live population clocks and reference sites, drawing on UN World Population Prospects 2024, placed the world population near 8.33 billion on 11 December 2026, with daily births in the low hundreds of thousands. Source: nationsgeo.com, globalstatsx.com.",
+      "publishedOn": "2026-12-11",
+      "create": true,
+      "headline": true,
+      "priority": 62,
+      "kind": "article"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355",
+      "title": "Myanmar conflict",
+      "summary": "The UN continued a $2 billion humanitarian appeal for Myanmar, where more than 4 million people are internally displaced. Source: Manila Times / UN News.",
+      "publishedOn": "2026-12-11",
+      "create": false,
+      "headline": true,
+      "priority": 55,
+      "kind": "article"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://www.prb.org/resource/key-findings-for-reporters-2026-world-population-data-sheet/",
+      "title": "Aging world dependency",
+      "summary": "Reference materials including the PRB 2026 World Population Data Sheet continue to note the rising share of people aged 65 and older and associated dependency ratios. Source: Population Reference Bureau.",
+      "publishedOn": "2026-12-11",
+      "create": false,
+      "headline": true,
+      "priority": 50,
+      "kind": "article"
+    }
+  ]
+}

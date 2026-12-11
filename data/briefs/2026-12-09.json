@@ -2,9 +2,21 @@
   "date": "2026-12-09",
   "day": "IOM released or highlighted the World Migration Report 2026 noting 304 million international migrants in mid-2024 (3.7 percent of world population) and nearly 118 million displaced by end 2025, while US population projection discussions continued. Source: IOM, NPR.",
   "topics": [
-    {"slug": "world-migration-report-2026", "summary": "The IOM World Migration Report 2026 estimates around 304 million international migrants worldwide in mid-2024, or 3.7 percent of the global population, with nearly 118 million people displaced globally by the end of 2025. Source: IOM World Migration Report 2026."},
-    {"slug": "us-population-shrink-update", "summary": "Coverage continued on Brookings projections of possible US population decline in 2026 driven by negative net migration. Source: NPR, Brookings."},
-    {"slug": "aging-world-dependency", "summary": "Reports on global aging noted the rising share of people 65 and older. Source: Population Connection, Census Bureau."},
-    {"slug": "india-diaspora-migration", "summary": "Analyses of UN data show India with the largest diaspora at 18.5 million people born in India living abroad. Source: Mappr, UN DESA."}
+    {
+      "slug": "world-migration-report-2026",
+      "summary": "The IOM World Migration Report 2026 estimates around 304 million international migrants worldwide in mid-2024, or 3.7 percent of the global population, with nearly 118 million people displaced globally by the end of 2025. Source: IOM World Migration Report 2026."
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "summary": "Coverage continued on Brookings projections of possible US population decline in 2026 driven by negative net migration. Source: NPR, Brookings."
+    },
+    {
+      "slug": "aging-world-dependency",
+      "summary": "Reports on global aging noted the rising share of people 65 and older. Source: Population Connection, Census Bureau."
+    },
+    {
+      "slug": "india-diaspora-migration",
+      "summary": "Analyses of UN data show India with the largest diaspora at 18.5 million people born in India living abroad. Source: Mappr, UN DESA."
+    }
   ]
 }

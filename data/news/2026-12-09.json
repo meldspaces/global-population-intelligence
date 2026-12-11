@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-09",
+  "articles": [
+    {
+      "slug": "world-migration-report-2026",
+      "url": "https://publications.iom.int/books/world-migration-report-2026",
+      "title": "World migration report",
+      "summary": "The IOM World Migration Report 2026 estimates around 304 million international migrants worldwide in mid-2024, or 3.7 percent of the global population, with nearly 118 million people displaced globally by the end of 2025. Source: IOM World Migration Report 2026.",
+      "publishedOn": "2026-12-09",
+      "create": true,
+      "headline": true,
+      "priority": 88,
+      "kind": "article"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline",
+      "title": "US population decline",
+      "summary": "Coverage continued on Brookings projections of possible US population decline in 2026 driven by negative net migration. Source: NPR, Brookings.",
+      "publishedOn": "2026-12-09",
+      "create": false,
+      "headline": true,
+      "priority": 76,
+      "kind": "article"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://populationconnection.org/article/in-the-news-december-2026/",
+      "title": "Aging world dependency",
+      "summary": "Reports on global aging noted the rising share of people 65 and older. Source: Population Connection, Census Bureau.",
+      "publishedOn": "2026-12-09",
+      "create": false,
+      "headline": true,
+      "priority": 70,
+      "kind": "article"
+    },
+    {
+      "slug": "fertility-treatment-limits",
+      "url": "https://www.earth.com/science/why-better-fertility-treatment-will-not-be-enough-to-reverse-the-worlds-falling-birth-rates/",
+      "title": "Fertility treatment limits",
+      "summary": "Fertility treatment limits",
+      "publishedOn": "2026-12-09",
+      "create": false,
+      "headline": true,
+      "priority": 62,
+      "kind": "article"
+    },
+    {
+      "slug": "india-diaspora-migration",
+      "url": "https://www.mappr.co/emigration-by-country/",
+      "title": "India diaspora",
+      "summary": "Analyses of UN data show India with the largest diaspora at 18.5 million people born in India living abroad. Source: Mappr, UN DESA.",
+      "publishedOn": "2026-12-09",
+      "create": true,
+      "headline": true,
+      "priority": 55,
+      "kind": "article"
+    }
+  ]
+}

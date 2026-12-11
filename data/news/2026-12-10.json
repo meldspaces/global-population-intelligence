@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-10",
+  "articles": [
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://www.bostonglobe.com/2026/12/10/metro/brookings-us-population-decline-costs/",
+      "title": "US population decline",
+      "summary": "Brookings and AEI continue to project that negative net migration of 340,000 to 890,000 could produce a US population decline in 2026, the first on record, with births exceeding deaths by roughly 500,000. Source: Brookings Institution, Boston Globe, NPR.",
+      "publishedOn": "2026-12-10",
+      "create": false,
+      "headline": true,
+      "priority": 90,
+      "kind": "article"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355",
+      "title": "Sudan conflict",
+      "summary": "IOM reported that more than 257,000 people have been displaced from Sudan's Blue Nile state since the start of 2026, more than double the mid-October figure. Source: IOM, UN News.",
+      "publishedOn": "2026-12-10",
+      "create": false,
+      "headline": true,
+      "priority": 74,
+      "kind": "article"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355",
+      "title": "Myanmar conflict",
+      "summary": "The UN and partners launched a $2 billion appeal to assist 11.1 million people in Myanmar in 2027, where over 4 million are internally displaced amid ongoing conflict. Source: UN News.",
+      "publishedOn": "2026-12-10",
+      "create": false,
+      "headline": true,
+      "priority": 82,
+      "kind": "article"
+    },
+    {
+      "slug": "canada-immigration-levels",
+      "url": "https://www.westernstandard.news/news/immigration-minister-says-declining-birth-rate-justifies-higher-immigration-levels/79421",
+      "title": "Canada immigration levels",
+      "summary": "Canada's immigration minister defended higher permanent resident targets by citing the country's declining birth rates and aging population. Source: Western Standard, Blacklock's Reporter.",
+      "publishedOn": "2026-12-10",
+      "create": true,
+      "headline": true,
+      "priority": 67,
+      "kind": "article"
+    },
+    {
+      "slug": "pope-migration-people",
+      "url": "https://www.licas.news/2026/12/10/pope-to-iom-migration-is-about-people-not-statistics/",
+      "title": "Pope on migration",
+      "summary": "Pope Leo XIV told the IOM Council that migration is about individuals and families, not statistics, and stressed protection for migrant children. Source: LiCAS News, Vatican.",
+      "publishedOn": "2026-12-10",
+      "create": true,
+      "headline": true,
+      "priority": 60,
+      "kind": "article"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://populationconnection.org/article/in-the-news-december-2026/",
+      "title": "Aging world dependency",
+      "summary": "Global reports continue to note the rising share of people age 65 and older and associated dependency ratios. Source: Population Connection, Census Bureau.",
+      "publishedOn": "2026-12-10",
+      "create": false,
+      "headline": true,
+      "priority": 55,
+      "kind": "article"
+    },
+    {
+      "slug": "world-migration-report-2026",
+      "url": "https://publications.iom.int/books/world-migration-report-2026",
+      "title": "World migration report",
+      "summary": "World migration report",
+      "publishedOn": "2026-12-10",
+      "create": true,
+      "headline": true,
+      "priority": 49,
+      "kind": "article"
+    }
+  ]
+}

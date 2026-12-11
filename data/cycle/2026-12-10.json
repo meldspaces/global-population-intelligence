@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-10",
+  "dbChanges": ["No schema change for 10 December. Interest, briefs, and news were stored on the data branch."],
+  "bugfixes": ["News ingest counted only brand-new links, so a day whose articles were already stored logged news=0."],
+  "uiAdjustments": ["Selecting a topic resets page filters, then selects that topic's countries, span, and series."],
+  "sources": ["No new country-year table on 10 December. International migrant stock is recorded with 11 December."],
+  "refreshed": ["10 December topics matched to continuing slugs: Myanmar conflict, Sudan conflict, Canada immigration levels."]
+}

@@ -3,66 +3,115 @@
   "signals": [
     {
       "slug": "us-population-shrink-update",
-      "name": "US population still projected to shrink in 2026 under Brookings midpoint.",
+      "name": "US population decline",
       "posts": 18,
       "engagements": 842,
       "score": 92,
-      "terms": ["US population", "shrink", "Brookings", "net migration", "decline"],
-      "sampleUrls": ["https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline", "https://theweek.com/business/economy/us-is-likely-to-reduce-in-population-for-the-first-time-in-a-century"]
+      "terms": [
+        "US population",
+        "shrink",
+        "Brookings",
+        "net migration",
+        "decline"
+      ],
+      "sampleUrls": [
+        "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline",
+        "https://theweek.com/business/economy/us-is-likely-to-reduce-in-population-for-the-first-time-in-a-century"
+      ]
     },
     {
       "slug": "aging-world-dependency",
-      "name": "Census Bureau projects share of people 65+ nearly doubles by 2060.",
+      "name": "Aging world dependency",
       "posts": 12,
       "engagements": 410,
       "score": 75,
-      "terms": ["aging", "65+", "Census Bureau", "fertility", "dependency"],
-      "sampleUrls": ["https://populationconnection.org/article/in-the-news-december-2026/"]
+      "terms": [
+        "aging",
+        "65+",
+        "Census Bureau",
+        "fertility",
+        "dependency"
+      ],
+      "sampleUrls": [
+        "https://populationconnection.org/article/in-the-news-december-2026/"
+      ]
     },
     {
       "slug": "fertility-treatment-limits",
-      "name": "Fertility treatments alone will not reverse sub-replacement birth rates.",
+      "name": "Fertility treatment limits",
       "posts": 9,
       "engagements": 320,
       "score": 68,
-      "terms": ["fertility", "birth rates", "replacement", "treatment"],
-      "sampleUrls": ["https://www.earth.com/science/why-better-fertility-treatment-will-not-be-enough-to-reverse-the-worlds-falling-birth-rates/"]
+      "terms": [
+        "fertility",
+        "birth rates",
+        "replacement",
+        "treatment"
+      ],
+      "sampleUrls": [
+        "https://www.earth.com/science/why-better-fertility-treatment-will-not-be-enough-to-reverse-the-worlds-falling-birth-rates/"
+      ]
     },
     {
       "slug": "canada-immigration-levels",
-      "name": "Canada stabilizes PR targets and caps temporary residents to slow growth.",
+      "name": "Canada immigration levels",
       "posts": 7,
       "engagements": 185,
       "score": 61,
-      "terms": ["Canada", "immigration", "levels plan", "population growth"],
-      "sampleUrls": ["https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html"]
+      "terms": [
+        "Canada",
+        "immigration",
+        "levels plan",
+        "population growth"
+      ],
+      "sampleUrls": [
+        "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html"
+      ]
     },
     {
       "slug": "china-old-age-dependency",
-      "name": "China faces sharp rise in old-age dependency with low fertility.",
+      "name": "China dependency rise",
       "posts": 5,
       "engagements": 92,
       "score": 54,
-      "terms": ["China", "aging", "dependency", "fertility"],
+      "terms": [
+        "China",
+        "aging",
+        "dependency",
+        "fertility"
+      ],
       "sampleUrls": []
     },
     {
       "slug": "greece-irregular-migrants",
-      "name": "Greece continues to record high irregular arrivals in 2026.",
+      "name": "Greece irregular arrivals",
       "posts": 4,
       "engagements": 67,
       "score": 48,
-      "terms": ["Greece", "migrants", "irregular", "arrivals"],
-      "sampleUrls": ["https://www.dw.com/en/crete-protests-as-more-and-more-refugees-arrive-from-libya/a-80144661"]
+      "terms": [
+        "Greece",
+        "migrants",
+        "irregular",
+        "arrivals"
+      ],
+      "sampleUrls": [
+        "https://www.dw.com/en/crete-protests-as-more-and-more-refugees-arrive-from-libya/a-80144661"
+      ]
     },
     {
       "slug": "moldova-population-shrink",
-      "name": "Moldova remains among the fastest-shrinking populations.",
+      "name": "Moldova population decline",
       "posts": 3,
       "engagements": 28,
       "score": 41,
-      "terms": ["Moldova", "population", "shrink"],
-      "sampleUrls": ["https://www.birthrate.io/population"]
+      "terms": [
+        "Moldova",
+        "population",
+        "shrink"
+      ],
+      "sampleUrls": [
+        "https://www.birthrate.io/population"
+      ]
     }
   ],
   "posts": [

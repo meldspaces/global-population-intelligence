@@ -2,12 +2,33 @@
   "date": "2026-12-11",
   "day": "Press covered continuing US population decline projections from negative net migration, a Yale report on more than 38,000 Ukrainian children moved to Russia, WHO calls for a six-month truce in Congo to contain an Ebola outbreak exceeding 12,700 cases, the swearing-in of Gadi Eisenkot as Israeli prime minister, and live estimates placing the world population near 8.33 billion. Source: Global Issues, Al Jazeera, AFP, nationsgeo.com.",
   "topics": [
-    {"slug": "us-population-shrink-update", "summary": "Brookings and other analyses continue to project that negative net migration of hundreds of thousands could produce the first annual US population decline on record in 2026, even as births still exceed deaths. Source: GZERO Media, NPR, Brookings."},
-    {"slug": "ukraine-children-displacement", "summary": "A Yale Humanitarian Research Lab report and Inter Press Service coverage state that more than 38,000 Ukrainian children have been moved to Russia or occupied territory since 2022, with estimates that the true number may be higher. Source: Global Issues, Yale HRL."},
-    {"slug": "congo-ebola-ceasefire", "summary": "WHO Director-General Tedros asked the UN Security Council for a six-month humanitarian truce in eastern Democratic Republic of the Congo so responders can reach an Ebola outbreak that has recorded more than 12,700 cases and over 6,300 deaths. Source: Al Jazeera, ABC News."},
-    {"slug": "israel-eisenkot-government", "summary": "Gadi Eisenkot was sworn in as Israel's prime minister after a 58-50 Knesset vote, ending Benjamin Netanyahu's tenure. Coverage noted the role of Arab parties and debates over demographics. Source: AFP, Channel News Asia."},
-    {"slug": "world-population-estimate-dec11", "summary": "Multiple live population clocks and reference sites, drawing on UN World Population Prospects 2024, placed the world population near 8.33 billion on 11 December 2026, with daily births in the low hundreds of thousands. Source: nationsgeo.com, globalstatsx.com."},
-    {"slug": "myanmar-humanitarian-appeal", "summary": "The UN continued a $2 billion humanitarian appeal for Myanmar, where more than 4 million people are internally displaced. Source: Manila Times / UN News."},
-    {"slug": "aging-world-dependency", "summary": "Reference materials including the PRB 2026 World Population Data Sheet continue to note the rising share of people aged 65 and older and associated dependency ratios. Source: Population Reference Bureau."}
+    {
+      "slug": "us-population-shrink-update",
+      "summary": "Brookings and other analyses continue to project that negative net migration of hundreds of thousands could produce the first annual US population decline on record in 2026, even as births still exceed deaths. Source: GZERO Media, NPR, Brookings."
+    },
+    {
+      "slug": "ukraine-war",
+      "summary": "A Yale Humanitarian Research Lab report and Inter Press Service coverage state that more than 38,000 Ukrainian children have been moved to Russia or occupied territory since 2022, with estimates that the true number may be higher. Source: Global Issues, Yale HRL."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "WHO Director-General Tedros asked the UN Security Council for a six-month humanitarian truce in eastern Democratic Republic of the Congo so responders can reach an Ebola outbreak that has recorded more than 12,700 cases and over 6,300 deaths. Source: Al Jazeera, ABC News."
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "summary": "Gadi Eisenkot was sworn in as Israel's prime minister after a 58-50 Knesset vote, ending Benjamin Netanyahu's tenure. Coverage noted the role of Arab parties and debates over demographics. Source: AFP, Channel News Asia."
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "summary": "Multiple live population clocks and reference sites, drawing on UN World Population Prospects 2024, placed the world population near 8.33 billion on 11 December 2026, with daily births in the low hundreds of thousands. Source: nationsgeo.com, globalstatsx.com."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "summary": "The UN continued a $2 billion humanitarian appeal for Myanmar, where more than 4 million people are internally displaced. Source: Manila Times / UN News."
+    },
+    {
+      "slug": "aging-world-dependency",
+      "summary": "Reference materials including the PRB 2026 World Population Data Sheet continue to note the rising share of people aged 65 and older and associated dependency ratios. Source: Population Reference Bureau."
+    }
   ]
 }
