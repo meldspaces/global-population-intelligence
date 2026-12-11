@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-11",
+  "dbChanges": ["Interest and briefs files for 2026-12-11 committed to data branch."],
+  "bugfixes": ["No code changes this pass. Smoke pending after cron."],
+  "uiAdjustments": [],
+  "sources": ["Global Issues / Yale HRL on Ukraine children", "Al Jazeera / WHO on Congo Ebola", "AFP on Israel government", "nationsgeo.com and others on world population clocks", "GZERO / Brookings on US population"],
+  "refreshed": ["2026-12-11 interest and briefs"]
+}
