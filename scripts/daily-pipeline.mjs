@@ -21,7 +21,6 @@ import { parseInterestFile } from "./interest-file.mjs";
 import { parseNewsFile } from "./news-file.mjs";
 import { pullDataBranch } from "./fetch-data-branch.mjs";
 import { matchTopic } from "./topic-match.mjs";
-import { shortTitle } from "./short-title.mjs";
 import {
   buildRunReport,
   newYorkDay,
