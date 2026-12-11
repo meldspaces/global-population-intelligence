@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-11",
+  "signals": [
+    {
+      "slug": "us-population-shrink-update",
+      "name": "Continuing coverage of Brookings and other projections that negative net migration could lead to US population decline in 2026.",
+      "posts": 12,
+      "engagements": 410,
+      "score": 85,
+      "terms": ["US population", "decline", "Brookings", "net migration", "immigration"],
+      "sampleUrls": ["https://www.gzeromedia.com/news/by-ian-bremmer/the-us-population-is-now-shrinking-thats-a-problem", "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline"]
+    },
+    {
+      "slug": "ukraine-children-displacement",
+      "name": "Yale Humanitarian Research Lab report and IPS coverage of more than 38,000 Ukrainian children moved to Russia or occupied territory.",
+      "posts": 10,
+      "engagements": 340,
+      "score": 78,
+      "terms": ["Ukraine", "children", "displacement", "Russia", "Yale"],
+      "sampleUrls": ["https://www.globalissues.org/news/2026/12/11/44828", "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1923353"]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "WHO chief Tedros calls for six-month humanitarian truce in eastern DRC to contain Ebola outbreak with over 12,700 cases.",
+      "posts": 9,
+      "engagements": 280,
+      "score": 72,
+      "terms": ["Congo", "Ebola", "WHO", "ceasefire", "Tedros"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/10/who-calls-for-six-month-truce-to-contain-dr-congo-ebola-outbreak", "https://abcnews.com/Health/calls-council-demand-6-month-truce-drc-ebola/story?id=138813616"]
+    },
+    {
+      "slug": "israel-eisenkot-government",
+      "name": "Gadi Eisenkot sworn in as Israeli prime minister after Knesset vote, ousting Netanyahu; debates on Arab parties and demographics.",
+      "posts": 8,
+      "engagements": 250,
+      "score": 68,
+      "terms": ["Israel", "Eisenkot", "Netanyahu", "government", "Arab"],
+      "sampleUrls": ["https://www.afp.com/en/eisenkot-ousts-netanyahu-pm-promising-new-chapter-israel", "https://www.channelnewsasia.com/world/new-israel-pm-eisenkot-work-netanyahu-protests-6709786"]
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "name": "Live population clocks and sites report world population near 8.33 billion on 11 December 2026, based on UN WPP 2024.",
+      "posts": 7,
+      "engagements": 190,
+      "score": 62,
+      "terms": ["world population", "8.33 billion", "UN", "clock", "2026"],
+      "sampleUrls": ["https://nationsgeo.com/population/", "https://www.globalstatsx.com/live"]
+    },
+    {
+      "slug": "myanmar-humanitarian-appeal",
+      "name": "Continuing UN $2 billion appeal for Myanmar with over 4 million displaced.",
+      "posts": 6,
+      "engagements": 160,
+      "score": 55,
+      "terms": ["Myanmar", "displacement", "UN appeal", "humanitarian"],
+      "sampleUrls": ["https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355"]
+    },
+    {
+      "slug": "aging-world-dependency",
+      "name": "Ongoing notes on global aging and dependency ratios from PRB and others.",
+      "posts": 5,
+      "engagements": 120,
+      "score": 50,
+      "terms": ["aging", "dependency", "fertility", "65+"],
+      "sampleUrls": ["https://www.prb.org/resource/key-findings-for-reporters-2026-world-population-data-sheet/"]
+    }
+  ],
+  "posts": []
+}
