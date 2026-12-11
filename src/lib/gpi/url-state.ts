@@ -32,6 +32,7 @@ export type PageSearch = {
   chart?: string;
   series?: string;
   compare?: string;
+  scale?: string;
   log?: string;
   q?: string;
   map?: string;

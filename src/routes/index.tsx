@@ -26,8 +26,9 @@ import {
 } from "@/lib/gpi/reports";
 import { markScroll, restoreScroll } from "@/lib/gpi/keep-scroll";
 import { dayBrief, humanDate, humanizeCopy, publicSentence } from "@/lib/gpi/public-copy";
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
 import { selectTopicContext } from "../../scripts/topic-select.mjs";
+import { shareHead } from "../../scripts/share-meta.mjs";
+import { compareList } from "../../scripts/page-url.mjs";
 import { canonicalTopic } from "../../scripts/continuing-topics.mjs";
 import { isVagueTitle } from "../../scripts/short-title.mjs";
 import {
@@ -142,26 +143,24 @@ export const Route = createFileRoute("/")({
   pendingMs: 20_000,
   head: ({ loaderData, match }) => {
     const search = match.search as PageSearch;
-    const day = search.date ?? loaderData?.day;
     const topic = loaderData?.canonicalTopic || search.topic;
     const label = loaderData?.detail?.report?.title || loaderData?.detail?.topic?.label;
     const blurb = loaderData?.brief || loaderData?.detail?.report?.title || loaderData?.detail?.topic?.label;
-    const url = `${SITE_URL}${pageHref({ ...search, topic })}`;
-    const seriesLabel = search.series && INDICATORS.some((item) => item.code === search.series) ? indicatorByCode(search.series).short : "";
-    const title = [label, seriesLabel, day ? humanDate(String(day)) : ""].filter(Boolean).join(" · ") || `${SITE_NAME} — country-year evidence for the day's news`;
-    const titled = title.includes(SITE_NAME) ? title : `${title} · ${SITE_NAME}`;
-    const description = blurb ? String(blurb).slice(0, 180) : SITE_DESCRIPTION;
+    const seriesLabel = [search.series, ...(search.compare ? search.compare.split(",") : [])]
+      .map((code) => (code && INDICATORS.some((item) => item.code === code) ? indicatorByCode(code).short : ""))
+      .filter(Boolean)
+      .join(", ");
+    const shared = shareHead(
+      { ...search, topic },
+      { label: label ? publicSentence(String(label)) : "", summary: blurb ? publicSentence(String(blurb)) : "", seriesLabel },
+    );
     return {
       meta: [
-        { title: titled },
-        { name: "description", content: description },
-        { property: "og:title", content: titled },
-        { property: "og:description", content: description },
-        { property: "og:type", content: "website" },
-        { property: "og:url", content: url },
-        { name: "twitter:card", content: "summary" },
+        { title: shared.title },
+        { name: "description", content: shared.description },
+        ...shared.meta,
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: [{ rel: "canonical", href: shared.url }],
     };
   },
   component: Home,
@@ -212,6 +211,8 @@ function Home() {
   const countries = countryList(search.country);
   const primary = countries[0];
   const seriesCode = search.series && INDICATORS.some((item) => item.code === search.series) ? search.series : null;
+  const compares = compareList(search.compare, seriesCode);
+  const scale = search.scale === "index" || search.scale === "change" ? search.scale : "raw";
   const railReports = daily ? data.reports : [];
   function matchesCard(card: { slug: string; seriesCodes?: string[]; countries: { iso3: string }[] }) {
     if (search.topic && card.slug !== search.topic) return false;
@@ -379,7 +380,11 @@ function Home() {
           ...(search.topic ? [{ key: "topic", label: publicSentence(data.reports.find((report) => report.slug === search.topic)?.title) ?? publicSentence(data.deck.find((card) => card.slug === search.topic)?.title) ?? publicSentence(data.detail?.report.title) ?? search.topic, onRemove: () => go({ topic: undefined }, false) }] : []),
           ...(seriesCode ? [{ key: "series", label: indicatorByCode(seriesCode).short, onRemove: () => go({ series: undefined }, false) }] : []),
           ...(search.chart ? [{ key: "chart", label: { trend: "Trend", area: "Area", overlay: "Overlay", scatter: "Scatter", bars: "Rank" }[search.chart] ?? search.chart, onRemove: () => go({ chart: undefined }, false) }] : []),
-          ...(search.compare ? [{ key: "compare", label: indicatorByCode(search.compare).short, onRemove: () => go({ compare: undefined }, false) }] : []),
+          ...compares.map((code) => ({
+            key: `compare-${code}`,
+            label: indicatorByCode(code).short,
+            onRemove: () => go({ compare: compares.filter((item) => item !== code).join(",") || undefined }, false),
+          })),
           ...(search.log === "1" ? [{ key: "log", label: "Log scale", onRemove: () => go({ log: undefined }, false) }] : []),
           ...(search.sort ? [{ key: "sort", label: { interest: "Interest", recency: "Recency", coverage: "Coverage" }[search.sort] ?? search.sort, onRemove: () => go({ sort: undefined }, false) }] : []),
           ...(search.q ? [{ key: "q", label: search.q, onRemove: () => go({ q: undefined }, false) }] : []),
@@ -408,10 +413,12 @@ function Home() {
                 compareCode={search.compare ?? null}
                 logOn={search.log === "1"}
                 onChartMode={(mode) => go({ chart: mode }, true)}
-                onCompare={(code) => go({ compare: code || undefined }, true)}
+                onCompare={(code) => go({ compare: code || undefined, scale: search.scale }, true)}
                 onLog={(on) => go({ log: on ? "1" : undefined }, true)}
+                chartScale={scale}
+                onChartScale={(next) => go({ scale: next === "raw" ? undefined : next }, true)}
                 seriesCode={seriesCode}
-                onSeries={(code) => go({ series: code, compare: search.compare === code ? undefined : search.compare }, true)}
+                onSeries={(code) => go({ series: code, compare: compares.filter((item) => item !== code).join(",") || undefined }, true)}
                 search={{ ...search, date: liveDate }}
                 pinnedYear={dateYear(liveDate)}
               />
@@ -429,8 +436,10 @@ function Home() {
                 onChartMode={(mode) => go({ chart: mode }, true)}
                 onCompare={(code) => go({ compare: code || undefined }, true)}
                 onLog={(on) => go({ log: on ? "1" : undefined }, true)}
+                chartScale={scale}
+                onChartScale={(next) => go({ scale: next === "raw" ? undefined : next }, true)}
                 seriesCode={seriesCode}
-                onSeries={(code) => go({ series: code, compare: search.compare === code ? undefined : search.compare }, true)}
+                onSeries={(code) => go({ series: code, compare: compares.filter((item) => item !== code).join(",") || undefined }, true)}
               />
             )}
             {search.topic && daily && liveDate === activeDate && !data.detail && !seriesCode && (
@@ -510,9 +519,9 @@ function Home() {
         pinnedCompare={search.compare ?? null}
         pinnedLog={search.log === "1"}
         onMode={(mode) => go({ chart: mode }, true)}
-        onCompare={(code) => go({ compare: code && code !== seriesCode ? code : undefined }, true)}
+        onCompare={(code) => go({ compare: code || undefined }, true)}
         onLog={(on) => go({ log: on ? "1" : undefined }, true)}
-        onSeries={(code) => go({ series: code, compare: search.compare === code ? undefined : search.compare }, true)}
+        onSeries={(code) => go({ series: code, compare: compares.filter((item) => item !== code).join(",") || undefined }, true)}
       />
     </>
   );

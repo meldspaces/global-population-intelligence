@@ -12,8 +12,55 @@ export function newYorkDay(date = new Date()) {
   }).format(date);
 }
 
+const REGION_ISO = {
+  USA: "americas", CAN: "americas", MEX: "americas", BRA: "americas", ARG: "americas", COL: "americas",
+  GBR: "europe", FRA: "europe", DEU: "europe", ITA: "europe", GRC: "europe", MDA: "europe", UKR: "europe", POL: "europe", ESP: "europe",
+  CHN: "asia", IND: "asia", JPN: "asia", KOR: "asia", MMR: "asia", IDN: "asia", THA: "asia", VNM: "asia",
+  NGA: "africa", SDN: "africa", COD: "africa", ZAF: "africa", ETH: "africa", KEN: "africa", EGY: "africa",
+  ISR: "middle-east", PSE: "middle-east", YEM: "middle-east", IRN: "middle-east", SAU: "middle-east", IRQ: "middle-east", BOL: "americas",
+};
+
+/** Region and theme for the daily rail. Unknown text stays unspecified so a plain priority list is unchanged. */
+export function topicSpread(row) {
+  const text = `${row?.slug ?? ""} ${row?.topic ?? ""} ${row?.category ?? ""}`.toLowerCase();
+  const iso = String(row?.focusIso ?? row?.focus_iso ?? "").toUpperCase();
+  let region = REGION_ISO[iso] ?? "unspecified";
+  if (region === "unspecified") {
+    if (/ukrain|france|greece|italy|moldova|europe|germany|poland|spain/.test(text)) region = "europe";
+    else if (/\busa\b|united states|canada|brazil|mexico|america/.test(text)) region = "americas";
+    else if (/china|india|myanmar|japan|korea|asia|assam/.test(text)) region = "asia";
+    else if (/sudan|nigeria|congo|africa|ethiopia/.test(text)) region = "africa";
+    else if (/israel|gaza|yemen|palestine|iran/.test(text)) region = "middle-east";
+    else if (/bolivia|peru|ecuador|chile|colombia/.test(text)) region = "americas";
+  }
+  let theme = "unspecified";
+  if (/war|conflict|battle|airstrike|strike/.test(text)) theme = "conflict";
+  else if (/migrant|migration|refugee|diaspora|asylum|immigration/.test(text)) theme = "migration";
+  else if (/fertil|aging|ageing|dependency|population|birth|census/.test(text)) theme = "demographics";
+  else if (/ebola|outbreak|epidemic|health|disease/.test(text)) theme = "health";
+  else if (/heat|flood|disaster|earthquake|climate|drought|storm/.test(text)) theme = "climate";
+  else if (/gdp|econom|wage|income/.test(text)) theme = "economy";
+  return { region, theme };
+}
+
+function spreadBucket(value) {
+  return value && value !== "unspecified" ? value : null;
+}
+
+function withinSpread(row, selected) {
+  const region = spreadBucket(row.region);
+  const theme = spreadBucket(row.theme);
+  const regionFull = Boolean(region && selected.filter((item) => spreadBucket(item.region) === region).length >= 2);
+  const themeFull = Boolean(theme && selected.filter((item) => spreadBucket(item.theme) === theme).length >= 2);
+  if (regionFull && themeFull) return false;
+  if (regionFull && !theme) return false;
+  if (themeFull && !region) return false;
+  return true;
+}
+
 /**
- * Keep one row per story, highest priority first, at most ten.
+ * Keep one row per story. The rail prefers a new region or theme over a third story
+ * from the same place, and still fills the floor when nothing else is available.
  * A second call with the same rows returns the same selection.
  */
 export function selectTopics(findings, { cap = TOPIC_CAP, floor = TOPIC_FLOOR } = {}) {
@@ -22,22 +69,34 @@ export function selectTopics(findings, { cap = TOPIC_CAP, floor = TOPIC_FLOOR } 
     const slug = row?.slug ? String(row.slug) : "";
     if (!slug) continue;
     const priority = Number(row.priority);
+    const spread = topicSpread(row);
     const next = {
       slug,
       priority: Number.isFinite(priority) ? priority : 0,
       topic: row.topic ? String(row.topic) : slug,
       channel: row.channel ? String(row.channel) : null,
+      region: row.region || spread.region,
+      theme: row.theme || spread.theme,
     };
     const current = bySlug.get(slug);
     if (!current || next.priority > current.priority) bySlug.set(slug, next);
   }
-  const ranked = [...bySlug.values()].sort(
+  const pool = [...bySlug.values()].sort(
     (a, b) => b.priority - a.priority || a.slug.localeCompare(b.slug),
   );
-  const selected = ranked.slice(0, cap);
+  const selected = [];
+  while (selected.length < cap && pool.length) {
+    const open = pool.filter((row) => withinSpread(row, selected));
+    const choiceFrom = open.length ? open : selected.length < floor ? pool : [];
+    if (!choiceFrom.length) break;
+    const choice = choiceFrom[0];
+    selected.push(choice);
+    pool.splice(pool.indexOf(choice), 1);
+  }
   return {
     selected,
-    omitted: ranked.length - selected.length,
+    rest: pool,
+    omitted: pool.length,
     shortfall: Math.max(0, floor - selected.length),
   };
 }

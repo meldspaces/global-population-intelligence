@@ -18,6 +18,8 @@ export function DayTopic({
   onChartMode,
   onCompare,
   onLog,
+  chartScale = "raw",
+  onChartScale,
   seriesCode = null,
   onSeries,
   search,
@@ -34,6 +36,8 @@ export function DayTopic({
   onChartMode?: (mode: ChartMode) => void;
   onCompare?: (code: string | null) => void;
   onLog?: (on: boolean) => void;
+  chartScale?: "raw" | "index" | "change";
+  onChartScale?: (scale: "raw" | "index" | "change") => void;
   seriesCode?: string | null;
   onSeries?: (code: string) => void;
   search: PageSearch;
@@ -81,6 +85,8 @@ export function DayTopic({
         onChartMode={onChartMode}
         onCompare={onCompare}
         onLog={onLog}
+        chartScale={chartScale}
+        onChartScale={onChartScale}
         seriesCode={seriesCode}
         onSeries={onSeries}
       />

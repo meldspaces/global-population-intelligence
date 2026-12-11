@@ -104,6 +104,25 @@ export function publicSeries(code) {
   return SERIES_SHORT[code] || code;
 }
 export const COUNTRY_LIMIT = 5;
+export const SERIES_LIMIT = 5;
+
+/**
+ * @param {unknown} raw
+ * @param {string | null | undefined} [primary]
+ */
+export function compareList(raw, primary = null) {
+  const text = asText(raw);
+  if (!text) return [];
+  const codes = [];
+  const lead = canonicalSeries(primary);
+  for (const part of String(text).split(",")) {
+    const code = canonicalSeries(part);
+    if (!code || code === lead || codes.includes(code)) continue;
+    codes.push(code);
+    if (codes.length === SERIES_LIMIT - 1) break;
+  }
+  return codes;
+}
 
 export function countryList(raw) {
   const text = asText(raw);
@@ -150,7 +169,8 @@ export function parsePageSearch(search) {
   const chart = CHARTS.includes(search?.chart) ? search.chart : null;
   const q = asText(search?.q)?.trim().slice(0, 80) || null;
   const series = canonicalSeries(search?.series);
-  const compare = canonicalSeries(search?.compare);
+  const compares = compareList(search?.compare, series);
+  const scale = search?.scale === "index" || search?.scale === "change" ? search.scale : null;
   const log = search?.log === "1" || search?.log === "true" || search?.log === true ? "1" : null;
   return {
     ...(countries.length ? { country: countries.join(",") } : {}),
@@ -160,7 +180,8 @@ export function parsePageSearch(search) {
     ...(sort ? { sort } : {}),
     ...(chart ? { chart } : {}),
     ...(series ? { series } : {}),
-    ...(compare && compare !== series ? { compare } : {}),
+    ...(compares.length ? { compare: compares.join(",") } : {}),
+    ...(scale ? { scale } : {}),
     ...(log ? { log } : {}),
     ...(q ? { q } : {}),
   };
@@ -177,7 +198,9 @@ export function pageHref(search) {
   if (search?.chart) params.set("chart", search.chart);
   if (search?.q) params.set("q", search.q);
   if (search?.series) params.set("series", publicSeries(search.series));
-  if (search?.compare) params.set("compare", publicSeries(search.compare));
+  const compares = compareList(search?.compare, search?.series);
+  if (compares.length) params.set("compare", compares.map((code) => publicSeries(code)).join(","));
+  if (search?.scale === "index" || search?.scale === "change") params.set("scale", search.scale);
   if (search?.log === "1") params.set("log", "1");
   if (search?.map) params.set("map", search.map);
   const query = params.toString();

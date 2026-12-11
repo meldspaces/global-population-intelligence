@@ -2,6 +2,7 @@ import { useEffect, useState, type ComponentType } from "react";
 import { ChartSection } from "@/components/gpi/chart-section";
 import { CountryRank } from "@/components/gpi/country-rank";
 import type { TrendChartProps } from "@/components/gpi/trend-chart";
+import { compareList } from "../../../scripts/page-url.mjs";
 import {
   coverageFor,
   countryByCode,
@@ -47,7 +48,8 @@ export function Dashboard({
   const [code, setCode] = useState(pinnedCode || START);
   const [year, setYear] = useState(() => pinnedYear ?? defaultYear(pinnedCode || START));
   const [focus, setFocus] = useState(pinnedFocus || "USA");
-  const [compare, setCompare] = useState<string | null>(pinnedCompare);
+  const [compares, setCompares] = useState<string[]>(() => compareList(pinnedCompare));
+  const [scale, setScale] = useState<"raw" | "index" | "change">("raw");
   const [mode, setMode] = useState<ChartMode>(pinnedMode || "trend");
   const [log, setLog] = useState(pinnedLog);
   const [Chart, setChart] = useState<ComponentType<TrendChartProps> | null>(null);
@@ -71,7 +73,7 @@ export function Dashboard({
   }, [pinnedMode]);
 
   useEffect(() => {
-    setCompare(pinnedCompare ?? null);
+    setCompares(compareList(pinnedCompare));
   }, [pinnedCompare]);
 
   useEffect(() => {
@@ -109,9 +111,7 @@ export function Dashboard({
     setCode(next);
     onSeries?.(next);
     setYear((current) => pinnedYear ?? Math.min(bounds.maxYear, Math.max(bounds.minYear, current)));
-    if (compare === next) {
-      setCompare(INDICATORS.find((item) => item.code !== next)?.code ?? null);
-    }
+    if (compares.includes(next)) setCompares(compares.filter((code) => code !== next));
   }
 
   return (
@@ -168,12 +168,14 @@ export function Dashboard({
             setMode(next);
             onMode?.(next);
           }}
-          compare={compare}
+          compares={compares}
           onCompare={(next) => {
-            setCompare(next);
-            onCompare?.(next);
+            setCompares(next);
+            onCompare?.(next.join(",") || null);
           }}
-          options={INDICATORS.filter((item) => item.code !== code).map((item) => ({ code: item.code, name: item.name }))}
+          scale={scale}
+          onScale={setScale}
+          options={INDICATORS.filter((item) => item.code !== code).map((item) => ({ code: item.code, name: item.short }))}
           log={log}
           onLog={(next) => {
             setLog(next);
@@ -192,7 +194,9 @@ export function Dashboard({
             <Chart
               mode={mode}
               code={code}
-              compare={compare}
+              compare={compares[0] ?? null}
+              compares={compares}
+              scale={scale}
               year={viewYear}
               focus={chartFocus}
               pins={chartPins}

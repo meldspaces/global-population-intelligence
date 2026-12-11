@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { countryByCode, type ChartMode } from "@/lib/gpi/model";
 
 const MODES: { id: ChartMode; label: string }[] = [
@@ -13,8 +13,10 @@ export function ChartSection({
   note,
   mode,
   onMode,
-  compare,
+  compares,
   onCompare,
+  scale,
+  onScale,
   options,
   log,
   onLog,
@@ -27,8 +29,10 @@ export function ChartSection({
   note?: string;
   mode: ChartMode;
   onMode: (mode: ChartMode) => void;
-  compare: string | null;
-  onCompare: (code: string | null) => void;
+  compares: string[];
+  onCompare: (codes: string[]) => void;
+  scale: "raw" | "index" | "change";
+  onScale: (scale: "raw" | "index" | "change") => void;
   options: { code: string; name: string }[];
   log: boolean;
   onLog: (on: boolean) => void;
@@ -39,6 +43,8 @@ export function ChartSection({
   children: ReactNode;
 }) {
   const [expanded, setExpanded] = useState(false);
+  const comparesRef = useRef(compares);
+  comparesRef.current = compares;
   const focusName = countryByCode(focusIso)?.name ?? focusIso;
   const focusPinned = countries.includes(focusIso);
 
@@ -77,17 +83,45 @@ export function ChartSection({
             </button>
           ))}
         </div>
-        <label className="compare">
-          Compare
-          <select value={compare ?? ""} onChange={(event) => onCompare(event.target.value || null)}>
-            <option value="">None</option>
-            {options.map((item) => (
-              <option key={item.code} value={item.code}>
+        <div className="chip-row" role="group" aria-label="Compare series">
+          {options.map((item) => {
+            const on = compares.includes(item.code);
+            const full = !on && compares.length >= 4;
+            return (
+              <button
+                key={item.code}
+                type="button"
+                className="chip series-choice"
+                aria-pressed={on}
+                disabled={full}
+                onMouseDown={hold}
+                onClick={() => {
+                  const current = comparesRef.current;
+                  const next = current.includes(item.code)
+                    ? current.filter((code) => code !== item.code)
+                    : [...current, item.code].slice(0, 4);
+                  comparesRef.current = next;
+                  onCompare(next);
+                }}
+              >
                 {item.name}
-              </option>
-            ))}
-          </select>
-        </label>
+              </button>
+            );
+          })}
+        </div>
+        <div className="chip-row" role="group" aria-label="Chart scale">
+          {(
+            [
+              ["raw", "Raw"],
+              ["index", "Indexed"],
+              ["change", "Change"],
+            ] as const
+          ).map(([id, label]) => (
+            <button key={id} type="button" className="chip" aria-pressed={scale === id} onMouseDown={hold} onClick={() => onScale(id)}>
+              {label}
+            </button>
+          ))}
+        </div>
         <button type="button" className="text-button" aria-pressed={log} disabled={!logAllowed} onMouseDown={hold} onClick={() => onLog(!log)}>
           Log scale
         </button>

@@ -37,6 +37,7 @@ export function TopicBoard({
   afterRail?: ReactNode;
 }) {
   const [place, setPlace] = useState("");
+  const [copied, setCopied] = useState(false);
   const matches = place ? searchCountries(place).filter((item) => !countries.includes(item.iso3)) : [];
   const tabs = reports.slice(0, 10);
   const daily = date ? isDailyDate(date) : false;
@@ -48,6 +49,16 @@ export function TopicBoard({
     if (tab && place && tab === place) return title ?? tab;
     return tab ?? title ?? report.title;
   };
+
+  async function shareLink() {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   function addCountry(iso3: string) {
     if (countries.includes(iso3) || countries.length >= COUNTRY_LIMIT) return;
@@ -62,6 +73,14 @@ export function TopicBoard({
           <h1 className="brand-title">
             <img src="/brand/meld-logo-metallic.png" alt="" />
             Global Population Intelligence
+            <button
+              type="button"
+              className="share-link"
+              onMouseDown={(event) => event.preventDefault()}
+              onClick={() => void shareLink()}
+            >
+              {copied ? "Copied" : "Share"}
+            </button>
           </h1>
           {brief && <p className="lede">{humanizeCopy(brief)}</p>}
           <ul className={`param-chips scroll-quiet${chips?.length ? "" : " is-empty"}`} aria-hidden={chips?.length ? undefined : true}>

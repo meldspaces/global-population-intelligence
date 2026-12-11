@@ -1,7 +1,7 @@
 import { createRouter } from "@tanstack/react-router";
 import { AppErrorComponent } from "@/lib/error-component";
 import { previewPathRewrite } from "@/lib/preview-path-prefix";
-import { publicSeries } from "../scripts/page-url.mjs";
+import { compareList, publicSeries } from "../scripts/page-url.mjs";
 import { routeTree } from "./routeTree.gen";
 
 function parseSearch(searchStr: string): Record<string, string> {
@@ -15,7 +15,9 @@ function stringifySearch(search: Record<string, unknown>): string {
   const params = new URLSearchParams();
   for (const [key, value] of Object.entries(search)) {
     if (value == null || value === "") continue;
-    params.set(key, key === "series" || key === "compare" ? publicSeries(String(value)) : String(value));
+    if (key === "compare") params.set(key, compareList(String(value)).map((code) => publicSeries(code)).join(","));
+    else if (key === "series") params.set(key, publicSeries(String(value)));
+    else params.set(key, String(value));
   }
   const query = params.toString();
   return query ? `?${query}` : "";

@@ -19,6 +19,7 @@ import {
 import {
   countryByCode,
   dualSeriesRows,
+  multiSeriesRows,
   formatAxis,
   formatWithUnit,
   indicatorByCode,
@@ -37,6 +38,8 @@ export type TrendChartProps = {
   mode: ChartMode;
   code: string;
   compare: string | null;
+  compares?: string[];
+  scale?: "raw" | "index" | "change";
   year: number;
   focus: string;
   pins: string[];
@@ -125,6 +128,14 @@ export function TrendChart(props: TrendChartProps) {
     return list.slice(0, 5);
   }, [props.focus, props.pins]);
 
+  const extras = (props.compares ?? (props.compare ? [props.compare] : [])).filter((code) => code !== props.code).slice(0, 4);
+  const codes = [props.code, ...extras];
+  const mixed = new Set(codes.map((code) => indicatorByCode(code).unit)).size > 1;
+  const displayScale = props.scale === "change" ? "change" : props.scale === "index" || (mixed && extras.length > 0) ? "index" : "raw";
+  const multi = useMemo(
+    () => (extras.length ? multiSeriesRows(codes, isos, displayScale) : []),
+    [extras.join(","), codes.join(","), isos, displayScale],
+  );
   const trend = useMemo(() => trendRows(props.code, isos), [props.code, isos]);
   const dual = useMemo(
     () => (compare ? dualSeriesRows(props.code, compare.code, isos) : []),
@@ -161,7 +172,48 @@ export function TrendChart(props: TrendChartProps) {
 
   let body = <p className="chart-empty">No observations for this selection.</p>;
 
-  if (paired && compare && dual.length) {
+  if (extras.length > 1 || (extras.length === 1 && displayScale !== "raw")) {
+    const suffix = displayScale === "index" ? "index" : displayScale === "change" ? "% change" : indicator.unit;
+    body = (
+      <ResponsiveContainer width="100%" height="100%">
+        <ComposedChart data={multi} margin={{ top: 12, right: 12, left: 0, bottom: 0 }}>
+          <CartesianGrid stroke={ink.line} vertical={false} />
+          <XAxis dataKey="year" tick={tick} minTickGap={28} />
+          <YAxis tick={tick} width={56} tickFormatter={(value) => (displayScale === "raw" ? formatAxis(Number(value), indicator) : `${Math.round(Number(value))}`)} />
+          <Tooltip content={<SeriesTip />} />
+          <Legend />
+          <ReferenceLine x={props.year} stroke={ink.copper} strokeDasharray="3 3" />
+          {codes.flatMap((code, seriesIndex) =>
+            isos.map((iso) => {
+              const place = countryByCode(iso)?.name ?? iso;
+              const name = indicatorByCode(code).short;
+              return (
+                <Line
+                  key={`${iso}|${code}`}
+                  type="monotone"
+                  dataKey={`${iso}|${code}`}
+                  name={`${place} · ${name}`}
+                  stroke={SERIES[(seriesIndex + isos.indexOf(iso)) % SERIES.length]}
+                  strokeDasharray={["", "6 4", "2 2", "8 3", "1 3"][seriesIndex] || ""}
+                  strokeWidth={iso === props.focus ? 2.4 : 1.5}
+                  dot={false}
+                  connectNulls={false}
+                />
+              );
+            }),
+          )}
+        </ComposedChart>
+      </ResponsiveContainer>
+    );
+    if (displayScale !== "raw") {
+      body = (
+        <>
+          <p className="fine chart-scale-note">{suffix === "index" ? "Indexed 0–100 within each line" : "Change from the first year on each line"}</p>
+          {body}
+        </>
+      );
+    }
+  } else if (paired && compare && dual.length) {
     body = (
       <ResponsiveContainer width="100%" height="100%">
         <ComposedChart data={dual} margin={{ top: 12, right: 8, left: 0, bottom: 0 }}>

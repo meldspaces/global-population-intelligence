@@ -145,6 +145,31 @@ table button {
   text-transform: uppercase;
 }
 
+.chart-tools .chip,
+.chart-tools .series-choice {
+  height: 2.15rem;
+  min-height: 2.15rem;
+  max-height: 2.15rem;
+  padding: 0 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.chart-panel.is-expanded {
+  position: fixed;
+  inset: 0.6rem;
+  z-index: 40;
+  overflow: auto;
+  background: var(--color-paper);
+}
+
+.chart-panel.is-expanded .chart-frame,
+.chart-frame {
+  width: 100%;
+  min-height: 22rem;
+}
+
 .toolbar,
 .chart-tools,
 .panel-head,
@@ -806,6 +831,21 @@ table button {
   max-height: 2rem;
   padding: 0 0.35rem 0 0;
   font-size: 0.82rem;
+}
+
+.header-tools .share-link,
+.share-link {
+  height: 2.15rem;
+  min-height: 2.15rem;
+  max-height: 2.15rem;
+  padding: 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.82rem;
+  line-height: 1;
+  box-sizing: border-box;
 }
 
 .header-tools .finder input {

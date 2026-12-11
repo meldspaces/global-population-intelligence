@@ -210,8 +210,11 @@ if (database && migrate.code === 0) {
       `select f.report_slug as slug,
               coalesce(i.score, f.priority) as priority,
               f.topic,
-              f.channel
+              f.channel,
+              r.focus_iso as "focusIso",
+              r.category
        from interest_findings f
+       join reports r on r.slug = f.report_slug
        left join topic_interest i
          on i.report_slug = f.report_slug and i.observed_on = f.observed_on
        where f.observed_on = $1::date
@@ -219,6 +222,7 @@ if (database && migrate.code === 0) {
       [day],
     );
     selection = selectTopics(findings.rows);
+    await applyTopicSpread(client, day, selection);
     const focus = await client.query(
       `select count(*)::int as n
        from topic_context
@@ -388,6 +392,22 @@ function interestFile(day) {
   if (process.env.GPI_INTEREST_FILE) return process.env.GPI_INTEREST_FILE;
   const guessed = join(root, "data", "interest", `${day}.json`);
   return existsSync(guessed) ? guessed : null;
+}
+
+async function applyTopicSpread(client, day, selection) {
+  const selected = selection?.selected ?? [];
+  for (let index = 0; index < selected.length; index += 1) {
+    await client.query(
+      `update interest_findings set priority = $3 where observed_on = $1::date and report_slug = $2`,
+      [day, selected[index].slug, 100 - index],
+    );
+  }
+  for (const row of selection?.rest ?? []) {
+    await client.query(
+      `update interest_findings set priority = least(priority, 12) where observed_on = $1::date and report_slug = $2`,
+      [day, row.slug],
+    );
+  }
 }
 
 async function rerankDay(client, day) {

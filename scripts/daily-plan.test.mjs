@@ -40,6 +40,26 @@ test("topic selection is capped, deduped, and stable", () => {
   assert.equal(capped.selected[0].slug, "t11");
 });
 
+test("the daily rail spreads regions and themes", () => {
+  const findings = [
+    { slug: "us-fertility-1", priority: 100, topic: "US fertility drop", focusIso: "USA" },
+    { slug: "us-fertility-2", priority: 99, topic: "US birth rates", focusIso: "USA" },
+    { slug: "us-fertility-3", priority: 98, topic: "US fertility treatment", focusIso: "USA" },
+    { slug: "sudan-conflict", priority: 40, topic: "Sudan conflict", focusIso: "SDN" },
+    { slug: "bolivia-heat", priority: 30, topic: "Record heat Bolivia", focusIso: "BOL" },
+    { slug: "india-diaspora", priority: 20, topic: "India diaspora", focusIso: "IND" },
+  ];
+  const selected = selectTopics(findings).selected.map((row) => row.slug);
+  assert.ok(selected.includes("sudan-conflict"));
+  assert.ok(selected.includes("bolivia-heat"));
+  assert.ok(selected.includes("india-diaspora"));
+  assert.ok(selected.filter((slug) => slug.startsWith("us-fertility")).length <= 2);
+  const regions = new Set(selectTopics(findings).selected.map((row) => row.region));
+  const themes = new Set(selectTopics(findings).selected.map((row) => row.theme));
+  assert.ok(regions.size >= 3);
+  assert.ok(themes.size >= 3);
+});
+
 test("suggestions name the next source or ETL step", () => {
   const lines = suggestImprovements({
     corrupt: 1,

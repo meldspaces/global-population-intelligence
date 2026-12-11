@@ -551,6 +551,47 @@ export function overlayFor(iso3: string, primary: string, assigned: string[] = [
   return null;
 }
 
+export type SeriesScale = "raw" | "index" | "change";
+
+/** Several series on one chart. Index and change put mixed units on one axis. */
+export function multiSeriesRows(codes: string[], isos: string[], scale: SeriesScale = "raw") {
+  const years = new Set<number>();
+  for (const code of codes) {
+    for (const iso of isos) {
+      for (const [year] of indexes[code]?.ordered.get(iso) ?? []) years.add(year);
+    }
+  }
+  const sorted = [...years].sort((a, b) => a - b);
+  const keys: string[] = [];
+  const raw: Record<string, (number | null)[]> = {};
+  for (const code of codes) {
+    for (const iso of isos) {
+      const key = `${iso}|${code}`;
+      keys.push(key);
+      raw[key] = sorted.map((year) => valueAt(code, iso, year));
+    }
+  }
+  function normalize(values: (number | null)[]) {
+    const nums = values.filter((value): value is number => value != null && Number.isFinite(value));
+    if (!nums.length || scale === "raw") return values;
+    if (scale === "index") {
+      const min = Math.min(...nums);
+      const max = Math.max(...nums);
+      const span = max - min || 1;
+      return values.map((value) => (value == null ? null : ((value - min) / span) * 100));
+    }
+    const first = nums[0];
+    if (!first) return values.map(() => null);
+    return values.map((value) => (value == null ? null : ((value - first) / Math.abs(first)) * 100));
+  }
+  const scaled = Object.fromEntries(keys.map((key) => [key, normalize(raw[key])]));
+  return sorted.map((year, index) => {
+    const row: Record<string, number | null> & { year: number } = { year };
+    for (const key of keys) row[key] = scaled[key][index];
+    return row;
+  });
+}
+
 /** Primary series and a compare series for the same countries, so a chart can use two axes. */
 export function dualSeriesRows(primary: string, compare: string, isos: string[]): Array<Record<string, number | null> & { year: number }> {
   const years = new Set<number>();

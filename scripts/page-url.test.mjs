@@ -77,6 +77,14 @@ test("chart compare and log scale stay in the address", () => {
   assert.equal(parsePageSearch({ series: "gdp", compare: "alcohol", log: "true" }).log, "1");
   assert.equal(parsePageSearch({ series: "gdp", compare: "gdp" }).compare, undefined);
   assert.equal(
+    parsePageSearch({ series: "population", compare: "fertility,migration,dependency" }).compare,
+    "fertility_rate,net_migration,old_age_dependency",
+  );
+  assert.equal(
+    decodeURIComponent(pageHref({ series: "population", compare: "fertility_rate,net_migration,old_age_dependency" })),
+    "/?series=population&compare=fertility,migration,dependency",
+  );
+  assert.equal(
     pageHref({ series: "gdp_per_capita", compare: "alcohol_per_capita", chart: "trend", log: "1" }),
     "/?chart=trend&series=gdp&compare=alcohol&log=1",
   );

@@ -1,0 +1,64 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { renderOgPng } from "./og-image.mjs";
+import { shareHead } from "./share-meta.mjs";
+
+test("a share card is a real PNG of the series", () => {
+  const png = renderOgPng({
+    title: "Ukraine war",
+    description: "Conflict deaths for Ukraine. Source: UCDP.",
+    dateLabel: "11 December 2026",
+    lines: [
+      {
+        name: "Ukraine Conflict",
+        points: [
+          { year: 2014, value: 1200 },
+          { year: 2018, value: 800 },
+          { year: 2022, value: 9000 },
+          { year: 2024, value: 2400 },
+        ],
+      },
+      {
+        name: "Ukraine Fertility",
+        points: [
+          { year: 2014, value: 1.5 },
+          { year: 2018, value: 1.4 },
+          { year: 2022, value: 1.2 },
+          { year: 2024, value: 1.1 },
+        ],
+      },
+    ],
+  });
+  assert.equal(png[0], 0x89);
+  assert.equal(png[1], 0x50);
+  assert.equal(png[2], 0x4e);
+  assert.equal(png[3], 0x47);
+  assert.ok(png.length > 8000);
+});
+
+test("share tags name the topic, the image, and a written date", () => {
+  const head = shareHead(
+    {
+      topic: "ukraine-war",
+      country: "UKR",
+      date: "2026-12-11",
+      series: "conflict_deaths",
+      compare: "fertility_rate,net_migration",
+    },
+    {
+      label: "Ukraine war",
+      summary: "The war continued on 2026-12-11. Source: example.com.",
+      seriesLabel: "Conflict, Fertility, Migration",
+    },
+  );
+  const card = head.meta.find((item) => item.name === "twitter:card");
+  const image = head.meta.find((item) => item.property === "og:image");
+  const description = head.meta.find((item) => item.property === "og:description");
+  assert.equal(card.content, "summary_large_image");
+  assert.match(image.content, /\/api\/og\?/);
+  assert.match(image.content, /topic=ukraine-war/);
+  assert.match(head.title, /Ukraine war/);
+  assert.match(head.title, /11 December 2026/);
+  assert.equal(description.content.includes("2026-12-11"), false);
+  assert.match(description.content, /11 December 2026/);
+});

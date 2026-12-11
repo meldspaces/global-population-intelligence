@@ -8,6 +8,7 @@ import { TopicIcon } from "@/components/gpi/topic-icon";
 import type { TrendChartProps } from "@/components/gpi/trend-chart";
 import { humanDate, publicSentence } from "@/lib/gpi/public-copy";
 import { pageHref } from "@/lib/gpi/url-state";
+import { compareList } from "../../../scripts/page-url.mjs";
 import {
   coverageFor,
   countryByCode,
@@ -36,6 +37,8 @@ export function ReportView({
   onChartMode,
   onCompare,
   onLog,
+  chartScale = "raw",
+  onChartScale,
   seriesCode = null,
   onSeries,
 }: {
@@ -50,6 +53,8 @@ export function ReportView({
   onChartMode?: (mode: ChartMode) => void;
   onCompare?: (code: string | null) => void;
   onLog?: (on: boolean) => void;
+  chartScale?: "raw" | "index" | "change";
+  onChartScale?: (scale: "raw" | "index" | "change") => void;
   seriesCode?: string | null;
   onSeries?: (code: string) => void;
 }) {
@@ -63,7 +68,8 @@ export function ReportView({
   const [year, setYear] = useState(pinnedYear ?? openingYear);
   const [focus, setFocus] = useState(openingFocus);
   const [mode, setMode] = useState<ChartMode>(chartMode ?? (openingOverlay ? "overlay" : "trend"));
-  const [compare, setCompare] = useState<string | null>(compareCode === undefined ? openingOverlay : compareCode);
+  const [compares, setCompares] = useState<string[]>(() => compareList(compareCode === undefined ? openingOverlay : compareCode));
+  const [scale, setScale] = useState<"raw" | "index" | "change">(chartScale);
   const [log, setLog] = useState(logOn);
   const [Chart, setChart] = useState<ComponentType<TrendChartProps> | null>(null);
 
@@ -90,8 +96,12 @@ export function ReportView({
   }, [seriesCode]);
 
   useEffect(() => {
-    if (compareCode !== undefined) setCompare(compareCode);
+    if (compareCode !== undefined) setCompares(compareList(compareCode));
   }, [compareCode]);
+
+  useEffect(() => {
+    setScale(chartScale);
+  }, [chartScale]);
 
   useEffect(() => {
     setLog(logOn);
@@ -122,9 +132,9 @@ export function ReportView({
     if (!onSeries) setYear((current) => Math.min(nextBounds.maxYear, Math.max(nextBounds.minYear, current)));
     if (!onCompare) {
       const next = overlayFor(focus, nextCode, seriesList);
-      setCompare(next);
+      setCompares(next ? [next] : []);
       setMode((current) => (!next && current === "overlay" ? "trend" : current));
-    } else if (compare === nextCode) onCompare(null);
+    } else if (compares.includes(nextCode)) onCompare(compares.filter((item) => item !== nextCode).join(",") || null);
   }
 
   return (
@@ -202,12 +212,17 @@ export function ReportView({
             setMode(next);
             onChartMode?.(next);
           }}
-          compare={compare}
+          compares={compares}
           onCompare={(next) => {
-            setCompare(next);
-            onCompare?.(next);
+            setCompares(next);
+            onCompare?.(next.join(",") || null);
           }}
-          options={countrySources.filter((item) => item.code !== code).map((item) => ({ code: item.code, name: indicatorByCode(item.code).name }))}
+          scale={scale}
+          onScale={(next) => {
+            setScale(next);
+            onChartScale?.(next);
+          }}
+          options={countrySources.filter((item) => item.code !== code).map((item) => ({ code: item.code, name: indicatorByCode(item.code).short }))}
           log={log}
           onLog={(next) => {
             setLog(next);
@@ -222,7 +237,9 @@ export function ReportView({
             <Chart
               mode={mode}
               code={code}
-              compare={compare}
+              compare={compares[0] ?? null}
+              compares={compares}
+              scale={scale}
               year={viewYear}
               focus={chartFocus}
               pins={chartPins}

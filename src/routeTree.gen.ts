@@ -15,6 +15,7 @@ import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
+import { Route as ApiOgRouteImport } from './routes/api/og'
 import { Route as ApiRollupRouteImport } from './routes/api/rollup'
 import { Route as ApiTopicsDaySlugRouteImport } from './routes/api/topics/$day/$slug'
 
@@ -48,6 +49,11 @@ const ApiHealthRoute = ApiHealthRouteImport.update({
   path: '/api/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiOgRoute = ApiOgRouteImport.update({
+  id: '/api/og',
+  path: '/api/og',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiRollupRoute = ApiRollupRouteImport.update({
   id: '/api/rollup',
   path: '/api/rollup',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/og': typeof ApiOgRoute
   '/api/rollup': typeof ApiRollupRoute
   '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/og': typeof ApiOgRoute
   '/api/rollup': typeof ApiRollupRoute
   '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/robots.txt': typeof RobotsDottxtRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/api/health': typeof ApiHealthRoute
+  '/api/og': typeof ApiOgRoute
   '/api/rollup': typeof ApiRollupRoute
   '/api/topics/$day/$slug': typeof ApiTopicsDaySlugRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/health'
+    | '/api/og'
     | '/api/rollup'
     | '/api/topics/$day/$slug'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/health'
+    | '/api/og'
     | '/api/rollup'
     | '/api/topics/$day/$slug'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/robots.txt'
     | '/sitemap.xml'
     | '/api/health'
+    | '/api/og'
     | '/api/rollup'
     | '/api/topics/$day/$slug'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   RobotsDottxtRoute: typeof RobotsDottxtRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ApiHealthRoute: typeof ApiHealthRoute
+  ApiOgRoute: typeof ApiOgRoute
   ApiRollupRoute: typeof ApiRollupRoute
   ApiTopicsDaySlugRoute: typeof ApiTopicsDaySlugRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/og': {
+      id: '/api/og'
+      path: '/api/og'
+      fullPath: '/api/og'
+      preLoaderRoute: typeof ApiOgRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/rollup': {
       id: '/api/rollup'
       path: '/api/rollup'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   RobotsDottxtRoute: RobotsDottxtRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ApiHealthRoute: ApiHealthRoute,
+  ApiOgRoute: ApiOgRoute,
   ApiRollupRoute: ApiRollupRoute,
   ApiTopicsDaySlugRoute: ApiTopicsDaySlugRoute,
 }
