@@ -524,6 +524,15 @@ test("vite config keeps the nitro serverDir wiring", () => {
   assert.match(viteConfig, /grokPwaPlugin\(\)/);
 });
 
+test("an app chart card is left in the head", () => {
+  const html = `<!doctype html><html><head><title>Ukraine war</title><meta property="og:title" content="Ukraine war"><meta property="og:description" content="Conflict deaths."><meta property="og:image" content="https://example.com/api/og?topic=ukraine-war"><meta property="og:url" content="https://example.com/?topic=ukraine-war"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://example.com/api/og?topic=ukraine-war"></head><body></body></html>`;
+  const out = injectGrokPwaHead(html, { host: "global-population-intelligence-production.up.railway.app" });
+  assert.match(out, /\/api\/og\?topic=ukraine-war/);
+  assert.doesNotMatch(out, /og\.grok\.me/);
+  assert.match(out, /property="og:description"/);
+  assert.match(out, /name="twitter:image"/);
+});
+
 test("nitro middleware and its bundled assets exist", () => {
   const middleware = readFileSync(join(TEMPLATE_ROOT, "server/middleware/grok-pwa.ts"), "utf8");
   assert.match(middleware, /install-page\.html\?raw/);
