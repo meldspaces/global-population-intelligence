@@ -2,8 +2,8 @@
 /** A topic title is a short name. The sentence that produced it stays the summary. */
 
 const RULES = [
+  [/old-age dependency|old age dependency|aging world|ageing world|dependency ratio|aging accelerates/, "Aging world dependency"],
   [/fertil|ivf|birth treatment/, "Fertility treatment limits"],
-  [/old-age dependency|old age dependency/, "Old-age dependency"],
   [/garment|wage protest/, "Bangladesh garment unrest"],
   [/learjet|greenacres/, "Florida Learjet crash"],
   [/assam|delimitation/, "Assam delimitation"],
@@ -18,7 +18,6 @@ const RULES = [
   [/yemen|houthi/, "Yemen conflict"],
   [/myanmar/, "Myanmar conflict"],
   [/sudan/, "Sudan conflict"],
-  [/aging world|ageing world|dependency ratio/, "Aging and dependency"],
 ];
 
 const FRAGMENT = /\b(including|least|between|after|during|people|killed|injured|reported|several|another|template)\b/i;
@@ -53,7 +52,7 @@ function kindFrom(text) {
   if (/explosion|blast/.test(source)) return "explosion";
   if (/protest|unrest|clash/.test(source)) return "unrest";
   if (/migrant|migration|refugee/.test(source)) return "migration";
-  if (/kill|death|dead|died/.test(source)) return "deaths";
+  if (/\bkill|\bdeaths?\b|\bdead\b|\bdied\b/.test(source)) return "deaths";
   if (/attack|strike|bomb/.test(source)) return "attack";
   return "";
 }

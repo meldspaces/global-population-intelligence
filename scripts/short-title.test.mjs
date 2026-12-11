@@ -17,6 +17,14 @@ test("a topic title is two to five words", () => {
     assert.ok(count >= 2 && count <= 5, `${JSON.stringify(short)} has ${count} words`);
   }
   assert.equal(shortTitle("Fertility treatment limits"), "Fertility treatment limits");
+  assert.equal(
+    shortTitle("Aging accelerates as fertility stays below replacement.", "Old-age dependency ratios are rising fast."),
+    "Aging world dependency",
+  );
+  assert.notEqual(
+    shortTitle("Eisenkot faces a Sunday deadline to form a government.", "The rival is racing the deadline."),
+    "Eisenkot deaths",
+  );
   assert.equal(shortTitle("Sudan conflict"), "Sudan conflict");
   assert.equal(shortTitle("Garment workers have been killed in protests over the wage", "Bangladesh garment"), "Bangladesh garment unrest");
   assert.equal(shortTitle("Denmark event", "Twelve people were killed off Denmark."), "Denmark deaths");
