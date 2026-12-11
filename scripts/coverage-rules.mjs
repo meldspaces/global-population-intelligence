@@ -28,6 +28,7 @@ export const SERIES_RULES = {
   old_age_dependency: { modernStart: 1950, unit: [0, 80], daily: false, publisher: "UN WPP via Our World in Data" },
   median_age: { modernStart: 1950, unit: [10, 70], daily: false, publisher: "UN WPP via Our World in Data" },
   net_migration: { modernStart: 1960, unit: [-20_000_000, 20_000_000], daily: false, publisher: "World Bank WDI SM.POP.NETM" },
+  migrant_stock_share: { modernStart: 1990, unit: [0, 100], daily: false, publisher: "UN DESA via Our World in Data" },
 };
 
 export function daySpan(start, end) {

@@ -87,6 +87,7 @@ const SERIES_ALIAS = {
   dependency: "old_age_dependency",
   "median-age": "median_age",
   migration: "net_migration",
+  "migrant-stock": "migrant_stock_share",
 };
 const SERIES_SHORT = Object.fromEntries(Object.entries(SERIES_ALIAS).map(([short, code]) => [code, short]));
 const SERIES_CODES = new Set(Object.values(SERIES_ALIAS));

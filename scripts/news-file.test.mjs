@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { citationFromWikiLine, parseNewsFile, slugFromSummary } from "./news-file.mjs";
 
@@ -33,4 +34,12 @@ test("a current-events citation becomes one sourced line", () => {
   const slug = slugFromSummary("Five people are killed in a flood in Bogor", taken);
   assert.match(slug, /^[a-z0-9-]{8,80}$/);
   assert.equal(taken.has(slug), false);
+});
+
+test("a repeated news article still counts as stored", async () => {
+  const source = await readFile(new URL("./daily-pipeline.mjs", import.meta.url), "utf8");
+  assert.match(source, /articles \+= 1/);
+  assert.doesNotMatch(source, /articles \+= inserted\.rowCount/);
+  assert.match(source, /on conflict \(observed_on, report_slug\) do update set/);
+  assert.match(source, /\[news\]/);
 });

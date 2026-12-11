@@ -246,6 +246,9 @@ function MapViewInner({
   const [mapError, setMapError] = useState<string | null>(null);
   const placesRef = useRef(places);
   placesRef.current = places;
+  const selectedRef = useRef(selected);
+  selectedRef.current = selected;
+  const markedRef = useRef<Set<string>>(new Set());
   const subnationalRef = useRef(subnational);
   subnationalRef.current = subnational;
   const painted = useMemo(
@@ -443,32 +446,52 @@ function MapViewInner({
     };
   }, []);
 
+  function applyMarks(map: MlMap, marked: Set<string>) {
+    const previous = markedRef.current;
+    for (const iso of previous) {
+      if (!marked.has(iso)) map.setFeatureState({ source: "countries", id: iso }, { selected: false });
+    }
+    for (const iso of marked) {
+      if (!previous.has(iso)) map.setFeatureState({ source: "countries", id: iso }, { selected: true });
+    }
+    markedRef.current = marked;
+    if (map.getLayer("focus-line")) {
+      map.setFilter("focus-line", marked.size ? ["in", ["get", "iso3"], ["literal", [...marked]]] : ["==", ["get", "iso3"], ""]);
+    }
+    if (map.getLayer("cities")) {
+      const only = marked.size === 1 ? [...marked][0] : "";
+      map.setFilter("cities", only ? ["==", ["get", "iso3"], only] : ["has", "iso3"]);
+    }
+  }
+
   useEffect(() => {
     const map = mapRef.current;
     if (!ready || !map) return;
     const source = map.getSource("countries") as GeoJSONSource | undefined;
     const base = features ? { type: "FeatureCollection" as const, features } : painted.data;
     source?.setData(base as never);
+    const current = selectedRef.current;
+    const marked = new Set(current.length ? current : focusRef.current ? [focusRef.current] : []);
+    markedRef.current = new Set();
+    applyMarks(map, marked);
+  }, [painted, features, ready]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
     const marked = new Set(selected.length ? selected : focus ? [focus] : []);
-    const collection = (features ? { type: "FeatureCollection", features } : painted.data) as {
-      features: { properties: { iso3: string } }[];
-    };
-    for (const feature of collection.features) {
-      map.setFeatureState({ source: "countries", id: feature.properties.iso3 }, { selected: marked.has(feature.properties.iso3) });
-    }
-    if (map.getLayer("focus-line")) {
-      map.setFilter("focus-line", marked.size ? ["in", ["get", "iso3"], ["literal", [...marked]]] : ["==", ["get", "iso3"], ""]);
-    }
-    if (map.getLayer("cities")) {
-      const iso = selected.length === 1 ? selected[0] : focus;
-      map.setFilter("cities", iso ? ["==", ["get", "iso3"], iso] : ["has", "iso3"]);
-    }
+    applyMarks(map, marked);
+  }, [selected, focus, ready]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!ready || !map) return;
     const states = map.getSource("states") as GeoJSONSource | undefined;
     states?.setData({ type: "FeatureCollection", features: subnational } as never);
     for (const feature of subnational) {
       map.setFeatureState({ source: "states", id: feature.properties.iso3 }, { selected: feature.properties.iso3 === stateFocus });
     }
-  }, [painted, focus, ready, selected, features, subnational, stateFocus]);
+  }, [subnational, stateFocus, ready]);
 
   useEffect(() => {
     const map = mapRef.current;

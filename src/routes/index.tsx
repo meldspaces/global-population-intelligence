@@ -27,7 +27,7 @@ import {
 import { markScroll, restoreScroll } from "@/lib/gpi/keep-scroll";
 import { dayBrief, humanDate, humanizeCopy, publicSentence } from "@/lib/gpi/public-copy";
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/gpi/site";
-import { relevantSeries } from "../../scripts/topic-series.mjs";
+import { selectTopicContext } from "../../scripts/topic-select.mjs";
 import { canonicalTopic } from "../../scripts/continuing-topics.mjs";
 import { isVagueTitle } from "../../scripts/short-title.mjs";
 import {
@@ -203,8 +203,10 @@ function Home() {
     setLiveDate(activeDate);
   }, [activeDate]);
   const daily = isDailyDate(liveDate);
-  const topicDays = search.topic ? data.detail?.topic?.days ?? [] : [];
-  const historyStart = search.topic ? data.detail?.topic?.historyStart ?? null : null;
+  const selectedReport = search.topic ? data.reports.find((report) => report.slug === search.topic) : undefined;
+  const detailTopic = data.detail && data.detail.topic?.slug === search.topic ? data.detail.topic : null;
+  const topicDays = detailTopic?.days?.length ? detailTopic.days : selectedReport?.days ?? [];
+  const historyStart = detailTopic?.historyStart ?? selectedReport?.historyStart ?? null;
   const topicMarks = search.topic && (topicDays.length > 0 || historyStart) ? topicSpanMarks(topicDays, historyStart) : null;
   const marks = topicMarks ?? timelineMarks(data.days, today);
   const countries = countryList(search.country);
@@ -241,10 +243,10 @@ function Home() {
     }));
   }, [states, search.region]);
 
-  function go(next: PageSearch, replace: boolean) {
+  function go(next: PageSearch, replace: boolean, reset = false) {
     markScroll();
-    const base = draftRef.current ?? searchRef.current;
-    const parsed = parsePageSearch({ ...base, ...next });
+    const base = reset ? {} : (draftRef.current ?? searchRef.current);
+    const parsed = parsePageSearch(reset ? next : { ...base, ...next });
     draftRef.current = parsed;
     if (goTimer.current) window.clearTimeout(goTimer.current);
     goTimer.current = window.setTimeout(() => {
@@ -296,25 +298,34 @@ function Home() {
   }, [activeDate, search.topic, data.reports, data.detail, data.redirects]);
 
   function openTopic(slug: string) {
-    const report = data.reports.find((item) => item.slug === slug) ?? data.deck.find((item) => item.slug === slug);
+    const report = data.reports.find((item) => item.slug === slug);
     const card = data.deck.find((item) => item.slug === slug);
-    const named = card && "countries" in card ? card.countries.map((place) => place.iso3) : [];
-    const focus = report && "focusIso" in report ? report.focusIso : null;
-    const picked = (named.length ? named : focus ? [focus] : []).slice(0, 5);
-    const text = [slug, report && "title" in report ? report.title : "", report && "dek" in report ? report.dek : "", report && "findingSummary" in report ? report.findingSummary : ""]
-      .filter(Boolean)
-      .join(" ");
-    const series = relevantSeries(text);
-    go(
-      {
-        topic: slug,
-        country: picked.join(",") || undefined,
-        series: series[0],
-        compare: series[1],
-        region: undefined,
-      },
-      false,
-    );
+    const stories = data.stories.filter((story) => story.slug === slug);
+    const summary = data.copy.topics.find((item) => item.slug === slug)?.summary ?? "";
+    const detailLinks = data.detail?.report.slug === slug
+      ? data.detail.report.links
+          .filter((link) => link.kind !== "social")
+          .map((link) => ({ title: link.title, summary: link.summary || link.excerpt || "" }))
+      : [];
+    const sources = [
+      ...(report?.sources ?? []),
+      ...detailLinks,
+      ...stories.map((story) => ({ title: story.title, summary: story.summary || "" })),
+      ...(report?.findingSummary ? [{ title: report.title, summary: report.findingSummary }] : []),
+      ...(summary ? [{ title: report?.title || card?.title || slug, summary }] : []),
+    ];
+    const next = selectTopicContext({
+      slug,
+      countries: [...(report?.countries ?? []), ...(card?.countries.map((place) => place.iso3) ?? [])],
+      focusIso: report?.focusIso ?? null,
+      days: report?.days?.length ? report.days : data.detail?.topic?.slug === slug ? data.detail.topic.days : [],
+      historyStart: report?.historyStart ?? (data.detail?.topic?.slug === slug ? data.detail.topic.historyStart : null),
+      sources,
+      summary,
+      title: report?.title || card?.title || "",
+      dek: report?.dek || card?.dek || "",
+    });
+    go(next, false, true);
   }
 
   function toggleCountry(iso3: string) {

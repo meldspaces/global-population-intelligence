@@ -15,8 +15,9 @@ const warehouse = JSON.parse(await readFile(join(root, "src/lib/gpi/warehouse.js
 const drugs = JSON.parse(await readFile(join(root, "src/lib/gpi/drugs.json"), "utf8"));
 const urban = JSON.parse(await readFile(join(root, "src/lib/gpi/urban.json"), "utf8"));
 const demographics = JSON.parse(await readFile(join(root, "src/lib/gpi/demographics.json"), "utf8"));
-warehouse.indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators];
-warehouse.series = { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series };
+const migrantStock = JSON.parse(await readFile(join(root, "src/lib/gpi/migrant-stock.json"), "utf8"));
+warehouse.indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators, ...migrantStock.indicators];
+warehouse.series = { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series, ...migrantStock.series };
 const indicators = new Map(warehouse.indicators.map((item) => [item.code, item]));
 const countries = new Set(warehouse.countries.map((item) => item.iso3));
 

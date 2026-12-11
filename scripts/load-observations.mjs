@@ -21,8 +21,9 @@ const warehouse = JSON.parse(await readFile(join(root, "src/lib/gpi/warehouse.js
 const drugs = JSON.parse(await readFile(join(root, "src/lib/gpi/drugs.json"), "utf8"));
 const urban = JSON.parse(await readFile(join(root, "src/lib/gpi/urban.json"), "utf8"));
 const demographics = JSON.parse(await readFile(join(root, "src/lib/gpi/demographics.json"), "utf8"));
-const indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators];
-const series = { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series };
+const migrantStock = JSON.parse(await readFile(join(root, "src/lib/gpi/migrant-stock.json"), "utf8"));
+const indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators, ...migrantStock.indicators];
+const series = { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series, ...migrantStock.series };
 const map = JSON.parse(await readFile(join(root, "src/lib/gpi/world-110m.json"), "utf8"));
 const schema = await readFile(join(root, "schema/postgres_postgis.sql"), "utf8");
 

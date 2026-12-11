@@ -19,6 +19,10 @@ export type ReportCard = {
   findingSummary: string | null;
   pageDay?: string | null;
   focusIso?: string | null;
+  days: string[];
+  historyStart: number | null;
+  countries: string[];
+  sources: { title: string; summary: string }[];
 };
 
 export type DayStats = {
@@ -116,6 +120,10 @@ function card(row: Record<string, unknown>): ReportCard {
     contextNote: row.context_note ? String(row.context_note) : null,
     findingSummary: row.finding_summary ? String(row.finding_summary) : null,
     focusIso: row.context_focus ? String(row.context_focus) : row.focus_iso ? String(row.focus_iso) : null,
+    days: [],
+    historyStart: null,
+    countries: [],
+    sources: [],
   };
 }
 
@@ -195,7 +203,71 @@ export const listTopicDay = createServerFn({ method: "GET" })
     } catch {
       stats = { sources: 0, news: 0, posts: 0, engagement: 0 };
     }
-    return { day, days, reports: rows.map(card), stats };
+    const reports = rows.map(card);
+    const slugs = reports.map((report) => report.slug);
+    if (slugs.length) {
+      try {
+        const [spans, history, places, links] = await Promise.all([
+          sql.query<{ report_slug: string; day: string }>(
+            `select report_slug, observed_on::text as day
+             from interest_findings
+             where report_slug = any($1::text[])
+             order by observed_on`,
+            [slugs],
+          ),
+          sql.query<{ slug: string; history_start: number | null }>(
+            `select slug, history_start from dim_topic where slug = any($1::text[])`,
+            [slugs],
+          ),
+          sql.query<{ slug: string; iso3: string }>(
+            `select topic_slug as slug, country_code as iso3
+             from topic_country
+             where topic_slug = any($1::text[])
+             group by topic_slug, country_code
+             order by topic_slug, sum(mentions) desc, country_code`,
+            [slugs],
+          ),
+          sql.query<{ slug: string; title: string; summary: string }>(
+            `select r.slug, l.title, coalesce(l.summary, l.excerpt, '') as summary
+             from report_links l
+             join reports r on r.id = l.report_id
+             where r.slug = any($1::text[])
+               and l.kind <> 'social'
+             order by l.relevance desc`,
+            [slugs],
+          ),
+        ]);
+        const daysBySlug = new Map<string, string[]>();
+        for (const span of spans) {
+          const list = daysBySlug.get(span.report_slug) ?? [];
+          const day = String(span.day).slice(0, 10);
+          if (!list.includes(day)) list.push(day);
+          daysBySlug.set(span.report_slug, list);
+        }
+        const historyBySlug = new Map(history.map((row) => [row.slug, row.history_start == null ? null : Number(row.history_start)]));
+        const countriesBySlug = new Map<string, string[]>();
+        for (const place of places) {
+          const list = countriesBySlug.get(place.slug) ?? [];
+          if (list.length < 5) list.push(place.iso3);
+          countriesBySlug.set(place.slug, list);
+        }
+        const sourcesBySlug = new Map<string, { title: string; summary: string }[]>();
+        for (const link of links) {
+          const list = sourcesBySlug.get(link.slug) ?? [];
+          if (list.length < 8) list.push({ title: link.title, summary: link.summary });
+          sourcesBySlug.set(link.slug, list);
+        }
+        for (const report of reports) {
+          report.days = daysBySlug.get(report.slug) ?? [];
+          report.historyStart = historyBySlug.get(report.slug) ?? null;
+          report.countries = countriesBySlug.get(report.slug) ?? [];
+          report.sources = sourcesBySlug.get(report.slug) ?? [];
+        }
+      } catch (error) {
+        console.error("[reports] topic context", error);
+      }
+    }
+    return { day, days, reports, stats };
   });
 
 export type TopicDeckCard = {

@@ -21,6 +21,7 @@ import { parseInterestFile } from "./interest-file.mjs";
 import { parseNewsFile } from "./news-file.mjs";
 import { pullDataBranch } from "./fetch-data-branch.mjs";
 import { matchTopic } from "./topic-match.mjs";
+import { shortTitle } from "./short-title.mjs";
 import {
   buildRunReport,
   newYorkDay,
@@ -132,6 +133,7 @@ if (database && migrate.code === 0) {
       const parsed = parseNewsFile(file.text, file.name.replace(/\.json$/, ""));
       const saved = await storeParsedNews(client, parsed);
       newsArticles += saved.articles;
+      console.log(`[news] ${parsed.date} file=${file.name} parsed=${parsed.articles.length} stored=${saved.articles} skipped=${saved.skipped}`);
       if (saved.articles) ingestedDays.add(parsed.date);
     }
     try {
@@ -459,6 +461,7 @@ async function storeParsedNews(client, parsed) {
   const catalog = await client.query(`select slug, normalized_key as "normalizedKey" from reports`);
   const known = new Set(catalog.rows.map((row) => row.slug));
   let articles = 0;
+  let skipped = 0;
   for (const article of parsed.articles) {
     const match = matchTopic(
       { slug: article.slug, name: article.title, summary: article.summary },
@@ -466,7 +469,10 @@ async function storeParsedNews(client, parsed) {
     );
     const slug = match.slug || article.slug;
     if (!known.has(slug)) {
-      if (!article.create && !match.matched) continue;
+      if (!article.create && !match.matched) {
+        skipped += 1;
+        continue;
+      }
       await client.query(
         `insert into reports
            (slug, title, dek, tab_label, category, icon_key, priority, evidence, as_of, series_codes, analysis, span)
@@ -477,12 +483,19 @@ async function storeParsedNews(client, parsed) {
       known.add(slug);
       catalog.rows.push({ slug, normalizedKey: slug });
     }
+    const topicLabel = shortTitle(article.title, article.summary) || article.title.slice(0, 80);
     await client.query(
       `insert into interest_findings
          (observed_on, topic, category, summary, search_query, priority, source_url, report_slug, pipeline_status, channel)
        values ($1::date, $2, 'other', $3, $4, $5, $6, $4, 'shipped', 'press')
-       on conflict (observed_on, report_slug) do nothing`,
-      [parsed.date, article.title, article.summary, slug, article.priority ?? 70, article.url],
+       on conflict (observed_on, report_slug) do update set
+         topic = excluded.topic,
+         summary = excluded.summary,
+         source_url = excluded.source_url,
+         priority = excluded.priority,
+         pipeline_status = 'shipped',
+         channel = 'press'`,
+      [parsed.date, topicLabel, article.summary, slug, article.priority ?? 70, article.url],
     );
     await client.query(
       `update interest_findings set priority = $3
@@ -496,18 +509,22 @@ async function storeParsedNews(client, parsed) {
         [slug, article.headline === false ? "minor" : "regular", article.priority ?? 70, article.title],
       );
     }
-    const inserted = await client.query(
+    await client.query(
       `insert into report_links
          (report_id, kind, title, url, published_on, excerpt, summary, relevance, relevance_reason)
        select r.id, $2, $3, $4, $5::date, $6, $6, 80, 'Published source already cited for this topic.'
        from reports r
        where r.slug = $1
-       on conflict (report_id, url) do nothing`,
+       on conflict (report_id, url) do update set
+         title = excluded.title,
+         excerpt = excluded.excerpt,
+         summary = excluded.summary,
+         published_on = excluded.published_on`,
       [slug, article.kind, article.title, article.url, article.publishedOn, article.summary],
     );
-    articles += inserted.rowCount ?? 0;
+    articles += 1;
   }
-  return { articles };
+  return { articles, skipped };
 }
 
 async function storeParsedInterest(client, parsed) {

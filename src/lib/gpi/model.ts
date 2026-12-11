@@ -2,6 +2,7 @@ import warehouseJson from "./warehouse.json" with { type: "json" };
 import drugsJson from "./drugs.json" with { type: "json" };
 import urbanJson from "./urban.json" with { type: "json" };
 import demographicsJson from "./demographics.json" with { type: "json" };
+import migrantStockJson from "./migrant-stock.json" with { type: "json" };
 
 export type Scale = "sequential" | "diverging";
 export type Transform = "linear" | "sqrt";
@@ -36,11 +37,13 @@ const warehouse = warehouseJson as unknown as Warehouse;
 const drugs = drugsJson as unknown as Pick<Warehouse, "indicators" | "series">;
 const urban = urbanJson as unknown as Pick<Warehouse, "indicators" | "series">;
 const demographics = demographicsJson as unknown as Pick<Warehouse, "indicators" | "series">;
+const migrantStock = migrantStockJson as unknown as Pick<Warehouse, "indicators" | "series">;
 const seriesByCode: Record<string, Record<string, Point[]>> = {
   ...warehouse.series,
   ...drugs.series,
   ...urban.series,
   ...demographics.series,
+  ...migrantStock.series,
 };
 
 /** UCDP's current-year file is a partial, preliminary count. */
@@ -55,6 +58,7 @@ export const INDICATORS: Indicator[] = [
   ...drugs.indicators,
   ...urban.indicators,
   ...demographics.indicators,
+  ...migrantStock.indicators,
 ];
 export const COUNTRIES: Country[] = warehouse.countries;
 
