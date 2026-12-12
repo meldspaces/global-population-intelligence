@@ -1,25 +1,24 @@
 {
   "date": "2026-12-12",
   "dbChanges": [
-    "Backup f23465e9-7dd5-4ad6-8c0b-c996a98b3678 before migration 0039.",
-    "Migration 0039 renames vague November titles and records continuing-topic redirects. No rows were deleted.",
-    "Old-age dependency accepts the published Vatican ratios, up to 120."
+    "Backup fa2a7fe4-6b7e-428c-b631-482c9d2f87be before migration 0040.",
+    "interest_findings gained region and theme. 319 findings were filled from the spread rules.",
+    "No rows were deleted."
   ],
   "bugfixes": [
-    "An interest file with an x.com/example URL is rejected.",
-    "The daily pass fails when today's news file is missing.",
-    "The 24 November UK heat-deaths article is no longer filed on the Gaza slug."
+    "The share card draws each line on its own 0-100 scale, with larger type and a full legend.",
+    "The phone's first long task fell from 316 ms to 179-181 ms at 4x CPU.",
+    "One topic_trends key gap remains. It still has no single stored country to copy, so it was left."
   ],
   "uiAdjustments": [
-    "Continuing stories keep the names Ukraine war and Gaza conflict.",
-    "No layout change."
+    "README screenshots were replaced. The phone image is sized to 280 pixels wide."
   ],
   "sources": [
     "UN WPP 2024-2026 fertility and life expectancy, projection column, via Our World in Data.",
     "Maddison Project GDP per capita, 1930-2022, as its own series. It is not spliced onto World Bank GDP."
   ],
   "refreshed": [
-    "12 December news stored 10 articles. The rail has 9 topics. Duplicates are 0.",
-    "November public titles were renamed. Slugs were kept."
+    "Daily pass ok. Duplicates 0. Keys closed except the one topic_trends gap.",
+    "Region and theme are stored on the findings."
   ]
 }
