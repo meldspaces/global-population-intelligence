@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-02",
+  "day": "Three people are killed and five more injured in two separated mass shootings at two drug rehabilitation centers in Mazatlán, Sinaloa, Mexico. Israeli forces withdraw from areas around Hebron in the occupied West Bank after a multi-day operation following the killing of two Israeli soldiers at a checkpoint. The Rapid Support Forces launches drone strikes against three distribution stations in Sudan's Kassala and Northern states. Source: jornada.com.mx, rfi.fr, sudantribune.com.",
+  "topics": [
+    {
+      "slug": "mexico-security-operations",
+      "summary": "Three people are killed and five more injured in two separated mass shootings at two drug rehabilitation centers in Mazatlán, Sinaloa, Mexico. Source: jornada.com.mx."
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "summary": "Israeli forces withdraw from areas around Hebron in the occupied West Bank after a multi-day operation following the killing of two Israeli soldiers at a checkpoint. Source: rfi.fr."
+    },
+    {
+      "slug": "sudan-battle-deaths",
+      "summary": "The Rapid Support Forces launches drone strikes against three distribution stations in Sudan's Kassala and Northern states. Source: sudantribune.com."
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "summary": "Russian forces drop at least nine bombs on a school building serving as a civilian shelter and humanitarian aid distribution centre in Komyshuvakha, Zaporizhzhia Oblast, Ukraine, killing at least 33 people and leaving 50 others missing. Source: cnn.com."
+    },
+    {
+      "slug": "united-states-airstrike",
+      "summary": "The United States military carries out airstrikes on Iranian targets across the Strait of Hormuz after Iranian surface-to-air missiles attack American aircraft in the Strait. Source: aljazeera.com."
+    },
+    {
+      "slug": "planadas-deaths",
+      "summary": "A truck bomb explodes near a military base in Planadas, Tolima Department, Colombia, killing four people, including a baby, and wounding several others. Source: bbc.com."
+    },
+    {
+      "slug": "salvadoran-deaths",
+      "summary": "Salvadoran, Haitian, and Gang Suppression Force soldiers launch an offensive in Plain of the Cul-de-Sac which extends from Haiti to the Dominican Republic, killing at least a dozen gang members. Source: efe.com."
+    },
+    {
+      "slug": "villa-el-salvador-deaths",
+      "summary": "An unidentified person throws an IED bomb at the home of Villa El Salvador mayor-elect Marcelino Huamán Cano in Lima, Peru, while he was with his family, causing property damage but no reported injuries. Source: peru21.pe."
+    }
+  ]
+}
