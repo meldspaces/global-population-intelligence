@@ -44,7 +44,7 @@ The atlas on the page still reads the shipped file, so a visitor sees every seri
 - coverage is `ln(1 + cited links) / ln(21)`, capped at 1. Cited links are those with relevance of at least 60 that are not marked dead.
 - recency is `exp(-days since the latest finding / 14)`.
 
-Rank 1 is the highest score. `scripts/derive-context.mjs` writes `topic_interest.rank_score` and `rank_index`, `topic_bias_mix`, and `topic_sentiment`. Coverage bias counts stories and outlets by the leaning in `dim_outlet`. That leaning is Wikidata P1387, retrieved 7 December 2026. The method is in `docs/BIAS.md`. Sentiment is a word list in `scripts/lexicon.mjs`, not a model call.
+Rank 1 is the highest score. `scripts/derive-context.mjs` writes `topic_interest.rank_score` and `rank_index`, `topic_bias_mix`, and `topic_sentiment`. Coverage bias counts stories and outlets by the leaning in `dim_outlet`. That leaning is Wikidata P1387 and P1142, retrieved 7 December 2026 and checked again on 12 December 2026. The method is in `docs/BIAS.md`. Sentiment is a word list in `scripts/lexicon.mjs`, not a model call.
 
 ## What the assistant still judges
 

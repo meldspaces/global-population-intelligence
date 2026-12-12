@@ -15,6 +15,12 @@ A topic is one story over time, not a new row each day. The public name is two t
 
 Coverage bias is the split of stories and of outlets across leanings. The leaning is Wikidata P1387, stored on `dim_outlet` with the retrieval date. A missing or conflicting statement stays Unrated. The method is `docs/BIAS.md`. The main map toggles up to five countries. Only the United States drills down to states, on that same map.
 
+## What the cron does, and what the assistant still judges
+
+The cron is deterministic. It does not call a model. `npm run gpi:daily` migrates, loads observations and outlets, derives rank, bias, and sentiment, validates interest and news files (an example X URL is rejected; a missing news file for today fails the pass), matches continuing topics, stores `region` and `theme`, enforces the spread, audits coverage, backfills published cells, and generates keys. `npm test` runs the regressions named below. `npm run gpi:smoke` checks the live page.
+
+The assistant does the judgment the scripts cannot: read the day's press and X, write `data/interest` and `data/news` and `data/briefs` on the `data` branch, decide whether a new published table is the same measure, and make one targeted code change when a check names a real gap. It does not re-derive rank, bias, keys, or the spread by hand.
+
 The smoke gate is `npm run gpi:smoke` and these regressions: `scripts/scroll-hold.test.mjs` (desktop and iPhone 14, scroll stays within 10px), `scripts/header-pills.test.mjs` (28px pills and topic reset), `scripts/topic-select.test.mjs` (filters clear, then countries, span, and series are chosen from the stored articles), `scripts/multi-series.test.mjs` (three or more series, URL, scroll), `scripts/share-card.test.mjs` (`/api/og` returns a PNG and the page head keeps the dynamic card), `scripts/daily-plan.test.mjs` (the rail spreads region and theme), and `scripts/public-copy.test.mjs`. `npm run gpi:coverage` and `npm run gpi:keys` stay in the cron. Coverage gaps stay empty. Keys that cannot be filled without a guess stay in `key_gaps`.
 
 The assistant is the judgment half. It reads X, chooses whether a stored story needs a clearer public sentence, and reviews the page. Descriptions it writes go in `data/briefs/YYYY-MM-DD.json`. Interest and post URLs go in `data/interest/YYYY-MM-DD.json`. The pipeline stores both. The assistant does not put an X API key in the app.

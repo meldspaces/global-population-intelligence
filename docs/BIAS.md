@@ -4,9 +4,11 @@ The page measures how coverage of a topic is split across outlet leanings. It do
 
 ## Source
 
-Outlet leaning comes from [Wikidata political alignment (P1387)](https://www.wikidata.org/wiki/Property:P1387). Wikidata is CC0. AllSides, Ad Fontes, and MBFC are not used.
+Outlet leaning comes from [Wikidata political alignment (P1387)](https://www.wikidata.org/wiki/Property:P1387) and [political ideology (P1142)](https://www.wikidata.org/wiki/Property:P1142). Wikidata is CC0. AllSides, Ad Fontes, and MBFC are not used. No other rating set is copied in.
 
-`src/lib/gpi/outlets.json` is the snapshot. Each row has the domain, the Wikidata id when one was found, the leaning, the alignment item, the source, and the retrieval date (7 December 2026). `scripts/load-outlets.mjs` upserts that file into `dim_outlet`. An outlet that is not in the snapshot, or that has no P1387 statement, is Unrated.
+`src/lib/gpi/outlets.json` is the snapshot. Each row has the domain, the Wikidata id when one was found, the leaning, the alignment item, the source, and the retrieval date (7 December 2026). On 12 December 2026 the major unrated domains were checked again for P1387 and P1142. `scripts/load-outlets.mjs` upserts that file into `dim_outlet`. An outlet that is not in the snapshot, or whose mapped statements are missing or disagree, is Unrated.
+
+A host is matched after `www`, `m`, `mobile`, `amp`, and `edition` are removed. `ap.org` is the same outlet as `apnews.com`. `bbc.co.uk` is the same outlet as `bbc.com`. The parent domain is tried when the full host is absent.
 
 ## Bucket rule
 
@@ -28,7 +30,7 @@ Only these Wikidata alignment items are mapped. The English label is what the bu
 | Q76074 | right-wing | Right |
 | Q204481 | right-wing extremism | Right |
 
-Any other statement is ignored. If the mapped statements disagree, the outlet stays Unrated. The Indian Express is stored that way: Wikidata lists both centrism and centre-left. The BBC and Reuters have no P1387 statement, so they stay Unrated.
+P1142 uses the same table. Any other statement is ignored, including BBC's P1142 value "public interest," which is not a political leaning. If the mapped statements disagree, the outlet stays Unrated. The Indian Express is stored that way: Wikidata lists both centrism and centre-left. BBC, Reuters, Al Jazeera, AFP, Anadolu, Deutsche Welle, France 24, NPR, and The Economist had no mapped P1387 or P1142 statement on 12 December 2026, so they stay Unrated.
 
 ## What is counted
 

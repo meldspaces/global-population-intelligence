@@ -1,6 +1,6 @@
 // @ts-nocheck
 /**
- * Coverage bias from Wikidata political alignment (P1387), CC0.
+ * Coverage bias from Wikidata political alignment (P1387) and political ideology (P1142), both CC0.
  * A bucket is used only when every mapped statement agrees.
  * A missing statement, an unmapped statement, or a conflict stays Unrated.
  * The page counts stories and outlets. It does not take a side.
@@ -33,6 +33,15 @@ export const LEANINGS = ["Left", "Lean left", "Center", "Lean right", "Right", "
 
 const BY_DOMAIN = new Map(outletsFile.outlets.map((outlet) => [outlet.domain, outlet]));
 
+/** Hosts that Wikidata lists as the same outlet. The target is the stored domain. */
+const HOST_ALIAS = {
+  "ap.org": "apnews.com",
+  "bbc.co.uk": "bbc.com",
+  "aje.news": "aljazeera.com",
+};
+
+const HOST_PREFIX = new Set(["www", "m", "mobile", "amp", "edition"]);
+
 export function leaningFromAlignments(qids) {
   const buckets = [...new Set((qids ?? []).map((qid) => ALIGNMENT_BUCKETS[qid]).filter(Boolean))];
   return buckets.length === 1 ? buckets[0] : "Unrated";
@@ -40,21 +49,27 @@ export function leaningFromAlignments(qids) {
 
 export function domainFromUrl(url) {
   try {
-    const host = new URL(url).hostname.toLowerCase().replace(/^www\./, "");
-    return host || null;
+    return normalizeHost(new URL(url).hostname);
   } catch {
     return null;
   }
 }
 
+export function normalizeHost(domain) {
+  const parts = String(domain ?? "").toLowerCase().split(".").filter(Boolean);
+  while (parts.length > 2 && HOST_PREFIX.has(parts[0])) parts.shift();
+  const host = parts.join(".");
+  return HOST_ALIAS[host] || host || null;
+}
+
 export function outletForDomain(domain) {
-  let host = String(domain ?? "").toLowerCase().replace(/^www\./, "");
-  while (host.includes(".")) {
+  let host = normalizeHost(domain);
+  while (host && host.includes(".")) {
     const found = BY_DOMAIN.get(host);
     if (found) return found;
     host = host.slice(host.indexOf(".") + 1);
   }
-  return null;
+  return host ? BY_DOMAIN.get(host) ?? null : null;
 }
 
 export function leaningForDomain(domain) {

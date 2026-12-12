@@ -254,27 +254,27 @@ export function ReportView({
         </ChartSection>
       </div>
 
-      <section className="panel rank-panel" aria-label="Ranking">
-        <CountryRank code={code} year={viewYear} countries={selected} onToggle={onToggleCountry} />
-      </section>
-
-      <section className="panel">
-        <h2>Data sources</h2>
-        <ul className="link-list">
-          {sources.map((link) => (
-            <li key={link.url}>
-              <a href={link.url} target="_blank" rel="noreferrer">
-                {link.title}
-              </a>
-              <span>
-                {link.author ?? "Source"} · relevance {link.relevance}. {link.relevanceReason}
-              </span>
-            </li>
-          ))}
-          {sources.length === 0 && <li>No available data</li>}
-        </ul>
-      </section>
       <CoverageBias links={report.links} />
+
+      <section className={sources.length ? "panel" : "panel is-placeholder"}>
+        <h2>Data sources</h2>
+        {sources.length ? (
+          <ul className="link-list">
+            {sources.map((link) => (
+              <li key={link.url}>
+                <a href={link.url} target="_blank" rel="noreferrer">
+                  {link.title}
+                </a>
+                <span>
+                  {link.author ?? "Source"} · relevance {link.relevance}. {link.relevanceReason}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="empty-data">No available data</p>
+        )}
+      </section>
       <section className="panel">
         <h2>Posts</h2>
         <ul className="link-list">
@@ -290,7 +290,7 @@ export function ReportView({
               {link.excerpt && <span>{link.excerpt}</span>}
             </li>
           ))}
-          {posts.length === 0 && <li>No X or local post is stored for this topic yet.</li>}
+          {posts.length === 0 && <li className="empty-data">No available data</li>}
         </ul>
       </section>
       <section className="panel">
@@ -306,7 +306,7 @@ export function ReportView({
               {link.excerpt && <span>{link.excerpt}</span>}
             </li>
           ))}
-          {dayLinks.length === 0 && <li>No press or social source was stored for this day.</li>}
+          {dayLinks.length === 0 && <li className="empty-data">No available data</li>}
         </ul>
       </section>
       {earlier.length > 0 && (
@@ -325,6 +325,9 @@ export function ReportView({
           </ul>
         </section>
       )}
+      <section className="panel rank-panel" aria-label="Ranking">
+        <CountryRank code={code} year={viewYear} countries={selected} onToggle={onToggleCountry} />
+      </section>
       {report.people.length > 0 && (
         <section className="panel">
           <h2>People named in the sources</h2>

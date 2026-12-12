@@ -14,6 +14,7 @@ test("a conflict or a missing alignment stays Unrated", () => {
   assert.equal(leaningFromAlignments(["Q737014", "Q76074"]), "Unrated");
   assert.equal(leaningFromAlignments([]), "Unrated");
   assert.equal(leaningFromAlignments(["Q29627"]), "Unrated");
+  assert.equal(leaningFromAlignments(["Q737014", "Q162719"]), "Lean left");
 });
 
 test("stored outlets use the retrieved Wikidata snapshot", () => {
@@ -23,8 +24,11 @@ test("stored outlets use the retrieved Wikidata snapshot", () => {
   assert.equal(leaningForDomain("jornada.com.mx"), "Left");
   assert.equal(leaningForDomain("indianexpress.com"), "Unrated");
   assert.equal(leaningForDomain("bbc.com"), "Unrated");
+  assert.equal(leaningForDomain("bbc.co.uk"), "Unrated");
   assert.equal(leaningForDomain("reuters.com"), "Unrated");
   assert.equal(leaningForDomain("edition.cnn.com"), "Unrated");
+  assert.equal(leaningForDomain("m.theguardian.com"), "Lean left");
+  assert.equal(leaningForDomain("ap.org"), "Center");
   assert.equal(leaningForDomain("example.test"), "Unrated");
 });
 

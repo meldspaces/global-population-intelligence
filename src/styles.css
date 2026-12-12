@@ -420,6 +420,10 @@ body.chart-lock {
   .chart-expand {
     display: inline-flex;
   }
+
+  .map-wide .map-frame {
+    height: min(34vh, 16rem);
+  }
 }
 
 .map-canvas,
@@ -488,6 +492,11 @@ body.chart-lock {
 .table-wrap,
 .rank-panel {
   width: 100%;
+}
+
+.rank-panel {
+  max-height: 22rem;
+  overflow: auto;
 }
 
 .table-wrap {
@@ -923,7 +932,7 @@ table button {
 .share-95 { width: 95%; }
 .share-100 { width: 100%; }
 .drill-toggle { margin: 0.6rem 0 0; }
-.defer-section { content-visibility: auto; contain-intrinsic-size: auto 36rem; }
+.defer-section { content-visibility: auto; contain-intrinsic-size: auto 8rem; }
 .flag-row { display: flex; gap: 0.15rem; flex-wrap: nowrap; overflow: hidden; }
 .flag-row button { min-width: 2rem; min-height: 2rem; padding: 0; }
 .people-row, .news-grid, .post-row { display: grid; gap: 0.7rem; }
@@ -933,8 +942,10 @@ table button {
 .news-source img { width: 1rem; height: 1rem; }
 .topic-chip { display: inline-block; border: 1px solid var(--color-line); border-radius: 999px; padding: 0.1rem 0.5rem; }
 .topic-facts { max-width: 76rem; margin: 0 auto; padding: 0 1rem 1rem; width: 100%; box-sizing: border-box; }
-.map-wide { width: 100%; max-width: none; margin: 0; padding: 0 0 1rem; }
-.map-wide .map-frame { height: min(70vh, 40rem); width: 100%; position: relative; }
+.map-wide { width: 100%; max-width: none; margin: 0; padding: 0 0 0.6rem; }
+.map-wide .map-frame { height: min(42vh, 26rem); width: 100%; position: relative; }
+.panel.is-placeholder { padding-bottom: 0.4rem; }
+.panel.is-placeholder .empty-data { margin-top: 0.2rem; }
 .topic-tab.is-on { outline: 2px solid var(--color-copper); background: #fff; }
 .map-preview { position: absolute; top: 0.6rem; left: 0.6rem; z-index: 2; width: min(18rem, calc(100% - 1.2rem)); max-height: calc(100% - 1.2rem); overflow: auto; background: var(--color-paper); color: var(--color-ink); border: 1px solid var(--color-line); border-radius: 0.8rem; padding: 0.7rem; }
 .map-preview header { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; }
@@ -1471,6 +1482,7 @@ body {
   left: 0;
   right: 0;
   bottom: var(--footer-h);
+  margin: 0;
   z-index: 35;
   display: flex;
   gap: 0.4rem;

@@ -62,7 +62,9 @@ Each morning the page takes the subjects people are actually talking about and k
 
 One map follows the address. On the rollup a darker country means more of that day's topics, weighted by the same public-interest score as the topic rank. Clicking a country toggles it, up to five. Clicking the United States opens the states. The chart can hold five series. Mixed units use an index from 0 to 100, or change from the first year, and the raw scale stays available. The header pills share one height. The page stays where you scrolled.
 
-Coverage bias is the split of that topic's stories and outlets. The leaning is Wikidata P1387, retrieved once and stored with the date. A missing or conflicting statement stays Unrated. The method is [docs/BIAS.md](docs/BIAS.md). The page does not take a side.
+Coverage bias is the split of that topic's stories and outlets. The leaning is Wikidata P1387 and P1142, both CC0, retrieved and stored with the date. A missing or conflicting statement stays Unrated. The bar shows the rated share and the unrated share. The method is [docs/BIAS.md](docs/BIAS.md). The page does not take a side.
+
+The morning cron does the mechanical work: ingest, outlet leaning, topic matching, spread, coverage, keys, and the regression tests. The assistant writes the day's sources and makes a code change only when a check names a gap. The split is in [docs/DAILY_ROUTINE.md](docs/DAILY_ROUTINE.md).
 
 Share copies the address. The page head sets `og:title`, `og:description`, `og:image`, `og:url`, and the Twitter card from that address. `GET /api/og` with the same query returns a PNG of the chart, the title, the written date, and a short sourced sentence.
 

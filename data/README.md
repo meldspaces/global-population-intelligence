@@ -73,4 +73,4 @@ Published articles for that day. `url` is `https`. The title is a short topic na
 }
 ```
 
-The cron copies this onto `run_reports` for that day.
+The cron copies this onto `run_reports` for that day. The same pass validates these files, matches continuing topics, stores region and theme, and loads outlet leaning. The assistant does not redo those steps.

@@ -77,8 +77,11 @@ export function CoverageBias({ links }: { links: ReportLink[] }) {
         </p>
       )}
       <p className="bias-note">
-        Leaning is the outlet's Wikidata political alignment, retrieved {humanDate(RETRIEVED_ON)}. One mapped alignment is kept. A conflict or a blank stays Unrated. This count does not take a side.{" "}
-        <a href={BIAS_SOURCE_URL}>Wikidata P1387</a>.
+        Rated stories {Math.round((100 - split.unrated) * 10) / 10}%. Unrated {split.unrated}%. {split.outlets} outlets in this count.
+      </p>
+      <p className="bias-note">
+        Leaning is Wikidata political alignment (P1387) and political ideology (P1142), retrieved {humanDate(RETRIEVED_ON)}. One mapped statement is kept. A conflict, a blank, or an unmapped statement stays Unrated. This count does not take a side.{" "}
+        <a href={BIAS_SOURCE_URL}>Method</a>.
       </p>
     </section>
   );
