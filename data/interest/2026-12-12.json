@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-12",
+  "signals": [
+    {
+      "slug": "us-population-shrink-update",
+      "name": "US population decline",
+      "posts": 8,
+      "engagements": 280,
+      "score": 98,
+      "terms": ["US population", "decline", "Brookings", "net migration", "immigration"],
+      "sampleUrls": ["https://www.gzeromedia.com/news/by-ian-bremmer/the-us-population-is-now-shrinking-thats-a-problem"]
+    },
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine armed conflict",
+      "posts": 9,
+      "engagements": 310,
+      "score": 95,
+      "terms": ["Ukraine", "hunger", "children", "Russia", "displacement"],
+      "sampleUrls": ["https://thedefensepost.com/2026/12/11/kyiv-russia-weaponizing-hunger/"]
+    },
+    {
+      "slug": "aging-world-dependency",
+      "name": "Aging world dependency",
+      "posts": 6,
+      "engagements": 150,
+      "score": 85,
+      "terms": ["aging", "dependency", "fertility", "65+"],
+      "sampleUrls": ["https://www.prb.org/news/one-third-of-the-worlds-population-lives-where-older-adults-already-outnumber-children/"]
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "name": "World population",
+      "posts": 5,
+      "engagements": 120,
+      "score": 80,
+      "terms": ["world population", "8.33 billion", "UN", "clock"],
+      "sampleUrls": ["https://www.globalstatsx.com/live"]
+    },
+    {
+      "slug": "myanmar-conflict",
+      "name": "Myanmar conflict",
+      "posts": 4,
+      "engagements": 90,
+      "score": 75,
+      "terms": ["Myanmar", "displacement", "humanitarian"],
+      "sampleUrls": ["https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355"]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce",
+      "posts": 3,
+      "engagements": 70,
+      "score": 70,
+      "terms": ["Congo", "Ebola", "WHO"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/10/who-calls-for-six-month-truce-to-contain-dr-congo-ebola-outbreak"]
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "name": "Eisenkot government",
+      "posts": 3,
+      "engagements": 60,
+      "score": 65,
+      "terms": ["Israel", "Eisenkot", "Gaza"],
+      "sampleUrls": ["https://en.yenisafak.com/world/156-million-in-syria-need-aid-un-tells-security-council-3726601"]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/example/status/2131725065284673832",
+      "postId": "2131725065284673832",
+      "handle": "PalmerWould",
+      "engagements": 0,
+      "postedAt": "2026-12-12T12:17:15Z"
+    }
+  ]
+}
