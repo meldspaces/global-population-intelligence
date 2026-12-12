@@ -1,0 +1,9 @@
+{
+  "date": "2026-12-12",
+  "dbChanges": ["Interest and briefs files committed for 2026-12-12 on data branch."],
+  "bugfixes": ["No code changes. Integrity not run locally as no DATABASE_URL."],
+  "uiAdjustments": [],
+  "sources": ["No new country-year series imported. Existing series assigned to continuing topics."],
+  "refreshed": ["None."],
+  "smoke": "Pending next pipeline run or deploy."
+}
