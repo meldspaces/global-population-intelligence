@@ -16,11 +16,34 @@ function serverSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "
   return import("./published-additions.json", { with: { type: "json" } });
 }
 
-function clientSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "additions") {
-  if (kind === "warehouse") return import("./warehouse.json");
+function parseOffThread(url: string) {
+  const source = "self.onmessage=async(e)=>{const text=await(await fetch(e.data)).text();self.postMessage(JSON.parse(text));};";
+  const worker = new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));
+  return new Promise((resolve, reject) => {
+    worker.onmessage = (event) => {
+      worker.terminate();
+      resolve({ default: event.data });
+    };
+    worker.onerror = () => {
+      worker.terminate();
+      reject(new Error("The series file did not load."));
+    };
+    worker.postMessage(url);
+  });
+}
+
+async function seriesUrl(kind: "warehouse" | "demographics") {
+  const relative = kind === "warehouse"
+    ? (await import("./warehouse.json?url")).default
+    : (await import("./demographics.json?url")).default;
+  return new URL(relative, window.location.href).href;
+}
+
+async function clientSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "additions") {
+  if (kind === "warehouse") return parseOffThread(await seriesUrl("warehouse"));
+  if (kind === "demographics") return parseOffThread(await seriesUrl("demographics"));
   if (kind === "drugs") return import("./drugs.json");
   if (kind === "urban") return import("./urban.json");
-  if (kind === "demographics") return import("./demographics.json");
   if (kind === "migrant") return import("./migrant-stock.json");
   return import("./published-additions.json");
 }
