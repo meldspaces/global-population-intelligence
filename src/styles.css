@@ -1471,10 +1471,17 @@ body {
   height: var(--footer-h);
   margin: 0;
   padding: 0 1rem;
+  flex-wrap: nowrap;
+  overflow-x: auto;
   align-items: center;
   background: var(--glass);
   backdrop-filter: blur(16px);
   border-top: 1px solid color-mix(in srgb, white 50%, var(--color-line));
+}
+
+.site-foot a,
+.site-foot span {
+  flex: none;
 }
 
 .series-ticker {
