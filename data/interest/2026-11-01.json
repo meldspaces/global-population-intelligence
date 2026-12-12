@@ -1,0 +1,275 @@
+{
+  "date": "2026-11-01",
+  "signals": [
+    {
+      "slug": "ujjain-deaths",
+      "name": "Ujjain Deaths",
+      "posts": 25,
+      "engagements": 1414,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/RahulSeeker/status/2117130498246132222",
+        "https://x.com/sachin_11004/status/2116949928719319483",
+        "https://x.com/NoNoiseStories/status/2117270384139813354"
+      ],
+      "score": 100
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "name": "Gaza and Palestinian casualties",
+      "posts": 24,
+      "engagements": 1476,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/DropSiteNews/status/2117141328525971460",
+        "https://x.com/swilkinsonbc/status/2116880823609675901",
+        "https://x.com/QudsNen/status/2116854589341180405"
+      ],
+      "score": 100
+    },
+    {
+      "slug": "florida-learjet-crash",
+      "name": "Florida Learjet crash",
+      "posts": 24,
+      "engagements": 856,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/AZ_Intel_/status/2116997655901635051",
+        "https://x.com/TheBestqueenx/status/2117019356370510120",
+        "https://x.com/TrueCrimeBelieb/status/2116997772255629810"
+      ],
+      "score": 95
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "name": "Bangladesh garment wage protests",
+      "posts": 24,
+      "engagements": 88,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/Tahosin_Hasan07/status/2117118659747598412",
+        "https://x.com/sagor250/status/2116901410163880200",
+        "https://x.com/kazi_mamun/status/2116915208769970261"
+      ],
+      "score": 73
+    }
+  ],
+  "posts": [
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/Tahosin_Hasan07/status/2117118659747598412",
+      "postId": "2117118659747598412",
+      "handle": "Tahosin_Hasan07",
+      "engagements": 31,
+      "postedAt": "2026-11-02T04:56:37Z",
+      "title": "BREAKING: Massive garment worker protests entering 4th day cause gridlock in Dhaka & Gazipur. • Dhaka-Tangail Highwa"
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/sagor250/status/2116901410163880200",
+      "postId": "2116901410163880200",
+      "handle": "sagor250",
+      "engagements": 21,
+      "postedAt": "2026-11-01T14:33:20Z",
+      "title": "পোশাক শ্রমিককে ধরে পুলিশ আছাড় মারলো ?? Police slammed a garment worker to the ground during a protest demanding higher "
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/kazi_mamun/status/2116915208769970261",
+      "postId": "2116915208769970261",
+      "handle": "kazi_mamun",
+      "engagements": 11,
+      "postedAt": "2026-11-01T15:28:10Z",
+      "title": "Police baton-charge a female garment worker protesting for a minimum wage. November 1, Mirpur, Dhaka picture : Daily Sta"
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/Arafath023/status/2116947472723664983",
+      "postId": "2116947472723664983",
+      "handle": "Arafath023",
+      "engagements": 10,
+      "postedAt": "2026-11-01T17:36:23Z",
+      "title": "Garment worker killed, many injured in police firing in Mirpur. Over 100 workers arrested."
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/sajudulkarim/status/2116912824958238973",
+      "postId": "2116912824958238973",
+      "handle": "sajudulkarim",
+      "engagements": 9,
+      "postedAt": "2026-11-01T15:18:42Z",
+      "title": "Police baton-charge a female garment worker protesting for a minimum wage. November 1, Mirpur, Dhaka picture : Daily Sta"
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/Bermuda_Intl/status/2116890506974171418",
+      "postId": "2116890506974171418",
+      "handle": "Bermuda_Intl",
+      "engagements": 6,
+      "postedAt": "2026-11-01T13:50:01Z",
+      "title": "Bangladesh: Massive Garment Worker Protests! Garment workers are taking to the streets across #Bangladesh , demanding a "
+    },
+    {
+      "slug": "ujjain-deaths",
+      "url": "https://x.com/RahulSeeker/status/2117130498246132222",
+      "postId": "2117130498246132222",
+      "handle": "RahulSeeker",
+      "engagements": 1389,
+      "postedAt": "2026-11-02T05:43:39Z",
+      "title": "Good Morning India. Nitin Binarwan (28), Wahid Khan (29), Kamlesh Tamboli (30), Manoj Meena (25) these 4 men died while "
+    },
+    {
+      "slug": "ujjain-deaths",
+      "url": "https://x.com/sachin_11004/status/2116949928719319483",
+      "postId": "2116949928719319483",
+      "handle": "sachin_11004",
+      "engagements": 6,
+      "postedAt": "2026-11-01T17:46:08Z",
+      "title": "Ujjain tragedy Four sanitation workers died of suspected gas suffocation while cleaning a waste pit at a private hotel."
+    },
+    {
+      "slug": "ujjain-deaths",
+      "url": "https://x.com/NoNoiseStories/status/2117270384139813354",
+      "postId": "2117270384139813354",
+      "handle": "NoNoiseStories",
+      "engagements": 6,
+      "postedAt": "2026-11-02T14:59:31Z",
+      "title": "Four workers died after allegedly inhaling toxic gas while cleaning a hotel waste chamber in Ujjain, Madhya Pradesh. Two"
+    },
+    {
+      "slug": "ujjain-deaths",
+      "url": "https://x.com/IndiaToday/status/2117097280117653887",
+      "postId": "2117097280117653887",
+      "handle": "IndiaToday",
+      "engagements": 6,
+      "postedAt": "2026-11-02T03:31:40Z",
+      "title": "Four workers died after inhaling toxic gas while cleaning a food waste chamber at a private hotel in Madhya Pradesh's Uj"
+    },
+    {
+      "slug": "ujjain-deaths",
+      "url": "https://x.com/the_hindu/status/2116828003535839453",
+      "postId": "2116828003535839453",
+      "handle": "the_hindu",
+      "engagements": 4,
+      "postedAt": "2026-11-01T09:41:39Z",
+      "title": "Four workers who entered a waste chamber for cleaning at a private hotel in Madhya Pradesh’s Ujjain died due to a suspec"
+    },
+    {
+      "slug": "ujjain-deaths",
+      "url": "https://x.com/ians_india/status/2116749521271349253",
+      "postId": "2116749521271349253",
+      "handle": "ians_india",
+      "engagements": 3,
+      "postedAt": "2026-11-01T04:29:47Z",
+      "title": "Ujjain, Madhya Pradesh: Four workers died and one was seriously injured after inhaling toxic gas while cleaning a tank a"
+    },
+    {
+      "slug": "florida-learjet-crash",
+      "url": "https://x.com/AZ_Intel_/status/2116997655901635051",
+      "postId": "2116997655901635051",
+      "handle": "AZ_Intel_",
+      "engagements": 419,
+      "postedAt": "2026-11-01T20:55:47Z",
+      "title": "BREAKING: At least 9 people killed in business jet crash in Greenacres, Florida, transportation secretary says."
+    },
+    {
+      "slug": "florida-learjet-crash",
+      "url": "https://x.com/TheBestqueenx/status/2117019356370510120",
+      "postId": "2117019356370510120",
+      "handle": "TheBestqueenx",
+      "engagements": 358,
+      "postedAt": "2026-11-01T22:22:01Z",
+      "title": "The business jet crash in Greenacres near West Palm Beach, Florida. Very sad!"
+    },
+    {
+      "slug": "florida-learjet-crash",
+      "url": "https://x.com/TrueCrimeBelieb/status/2116997772255629810",
+      "postId": "2116997772255629810",
+      "handle": "TrueCrimeBelieb",
+      "engagements": 29,
+      "postedAt": "2026-11-01T20:56:15Z",
+      "title": "At least 9 people killed in business jet crash in Greenacres, Florida"
+    },
+    {
+      "slug": "florida-learjet-crash",
+      "url": "https://x.com/djmllssnHQ/status/2117040548439826693",
+      "postId": "2117040548439826693",
+      "handle": "djmllssnHQ",
+      "engagements": 25,
+      "postedAt": "2026-11-01T23:46:14Z",
+      "title": "🚨 BREAKING: DEADLY PRIVATE JET CRASH IN FLORIDA 🇺🇸 A private Learjet 60 crashed near Greenacres in Palm Beach County,"
+    },
+    {
+      "slug": "florida-learjet-crash",
+      "url": "https://x.com/JungleAlex13227/status/2117035766799048861",
+      "postId": "2117035766799048861",
+      "handle": "JungleAlex13227",
+      "engagements": 14,
+      "postedAt": "2026-11-01T23:27:14Z",
+      "title": "Closeup footage shows the large crater from the business jet crash which killed 9 people in Greenacres, Florida. This is"
+    },
+    {
+      "slug": "florida-learjet-crash",
+      "url": "https://x.com/THEJLATESHOW/status/2117017778586869887",
+      "postId": "2117017778586869887",
+      "handle": "THEJLATESHOW",
+      "engagements": 11,
+      "postedAt": "2026-11-01T22:15:45Z",
+      "title": "FLORIDA JET CRASH: Dashcam footage shows a Learjet 60 nose-dive and explode in Greenacres, Florida. All nine onboard die"
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/DropSiteNews/status/2117141328525971460",
+      "postId": "2117141328525971460",
+      "handle": "DropSiteNews",
+      "engagements": 609,
+      "postedAt": "2026-11-02T06:26:41Z",
+      "title": "⭕️ 4 Palestinians were killed and several others wounded in Israeli attacks across Gaza on Monday morning, amid continue"
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/swilkinsonbc/status/2116880823609675901",
+      "postId": "2116880823609675901",
+      "handle": "swilkinsonbc",
+      "engagements": 295,
+      "postedAt": "2026-11-01T13:11:32Z",
+      "title": "Five Palestinians were killed today by the israelis in an airstrike on a police post in Al-Mawasi area, west of Khan You"
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/QudsNen/status/2116854589341180405",
+      "postId": "2116854589341180405",
+      "handle": "QudsNen",
+      "engagements": 219,
+      "postedAt": "2026-11-01T11:27:18Z",
+      "title": "Five Palestinians were killed today in an Israeli airstrike on a police post in Al-Mawasi, west of Khan Younis in southe"
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/OnlinePalEng/status/2116938831798862306",
+      "postId": "2116938831798862306",
+      "handle": "OnlinePalEng",
+      "engagements": 163,
+      "postedAt": "2026-11-01T17:02:02Z",
+      "title": "Israeli attacks across Gaza killed today at least eight Palestinians, including a child, and wounded others. In al-Mawas"
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/QudsNen/status/2116833736339992993",
+      "postId": "2116833736339992993",
+      "handle": "QudsNen",
+      "engagements": 114,
+      "postedAt": "2026-11-01T10:04:26Z",
+      "title": "Breaking | Five Palestinians were killed in an Israeli airstrike on al-Mawasi, west of Khan Younis, in southern Gaza."
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/doamuslims/status/2116875475507196211",
+      "postId": "2116875475507196211",
+      "handle": "doamuslims",
+      "engagements": 76,
+      "postedAt": "2026-11-01T12:50:17Z",
+      "title": "BREAKING! Five Palestinians were killed today in an Israeli airstrike on a police post in Al-Mawasi area of Khan Younis,"
+    }
+  ]
+}
