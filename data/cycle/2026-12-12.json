@@ -1,9 +1,25 @@
 {
   "date": "2026-12-12",
-  "dbChanges": ["Interest and briefs files committed for 2026-12-12 on data branch."],
-  "bugfixes": ["No code changes. Integrity not run locally as no DATABASE_URL."],
-  "uiAdjustments": [],
-  "sources": ["No new country-year series imported. Existing series assigned to continuing topics."],
-  "refreshed": ["None."],
-  "smoke": "Pending next pipeline run or deploy."
+  "dbChanges": [
+    "Backup f23465e9-7dd5-4ad6-8c0b-c996a98b3678 before migration 0039.",
+    "Migration 0039 renames vague November titles and records continuing-topic redirects. No rows were deleted.",
+    "Old-age dependency accepts the published Vatican ratios, up to 120."
+  ],
+  "bugfixes": [
+    "An interest file with an x.com/example URL is rejected.",
+    "The daily pass fails when today's news file is missing.",
+    "The 24 November UK heat-deaths article is no longer filed on the Gaza slug."
+  ],
+  "uiAdjustments": [
+    "Continuing stories keep the names Ukraine war and Gaza conflict.",
+    "No layout change."
+  ],
+  "sources": [
+    "UN WPP 2024-2026 fertility and life expectancy, projection column, via Our World in Data.",
+    "Maddison Project GDP per capita, 1930-2022, as its own series. It is not spliced onto World Bank GDP."
+  ],
+  "refreshed": [
+    "12 December news stored 10 articles. The rail has 9 topics. Duplicates are 0.",
+    "November public titles were renamed. Slugs were kept."
+  ]
 }
