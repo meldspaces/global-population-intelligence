@@ -9,6 +9,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
+import { mergeAddedSeries } from "./merge-series.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const warehouse = JSON.parse(await readFile(join(root, "src/lib/gpi/warehouse.json"), "utf8"));
@@ -16,8 +17,12 @@ const drugs = JSON.parse(await readFile(join(root, "src/lib/gpi/drugs.json"), "u
 const urban = JSON.parse(await readFile(join(root, "src/lib/gpi/urban.json"), "utf8"));
 const demographics = JSON.parse(await readFile(join(root, "src/lib/gpi/demographics.json"), "utf8"));
 const migrantStock = JSON.parse(await readFile(join(root, "src/lib/gpi/migrant-stock.json"), "utf8"));
-warehouse.indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators, ...migrantStock.indicators];
-warehouse.series = { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series, ...migrantStock.series };
+const additions = JSON.parse(await readFile(join(root, "src/lib/gpi/published-additions.json"), "utf8"));
+warehouse.indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators, ...migrantStock.indicators, ...(additions.indicators ?? [])];
+warehouse.series = mergeAddedSeries(
+  { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series, ...migrantStock.series },
+  additions.series,
+);
 const indicators = new Map(warehouse.indicators.map((item) => [item.code, item]));
 const countries = new Set(warehouse.countries.map((item) => item.iso3));
 

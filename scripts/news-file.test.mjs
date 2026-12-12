@@ -42,4 +42,5 @@ test("a repeated news article still counts as stored", async () => {
   assert.doesNotMatch(source, /articles \+= inserted\.rowCount/);
   assert.match(source, /on conflict \(observed_on, report_slug\) do update set/);
   assert.match(source, /\[news\]/);
+  assert.match(source, /\[news\] MISSING/);
 });

@@ -12,6 +12,7 @@ export const CONTINUING = [
   { slug: "yemen-conflict", title: "Yemen conflict", historyStart: 2015, test: /yemen|houthi/i, countries: ["YEM"], series: ["conflict_deaths", "refugee_asylum"] },
   { slug: "myanmar-conflict", title: "Myanmar conflict", historyStart: 2021, test: /myanmar/i, countries: ["MMR"], series: ["conflict_deaths"] },
   { slug: "bogor-mine-flood", title: "Bogor mine flood", historyStart: null, test: /bogor/i, countries: ["IDN"], series: ["disaster_deaths"] },
+  { slug: "world-population-estimate-dec11", title: "World population", historyStart: null, test: /world-population-estimate|world population estimate|global population estimate/i, countries: [], series: ["population"] },
 ];
 
 export function canonicalTopic(slug, redirects = {}) {

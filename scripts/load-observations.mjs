@@ -9,6 +9,7 @@ import { readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import pg from "pg";
+import { mergeAddedSeries } from "./merge-series.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const databaseUrl = process.env.DATABASE_URL;
@@ -22,8 +23,12 @@ const drugs = JSON.parse(await readFile(join(root, "src/lib/gpi/drugs.json"), "u
 const urban = JSON.parse(await readFile(join(root, "src/lib/gpi/urban.json"), "utf8"));
 const demographics = JSON.parse(await readFile(join(root, "src/lib/gpi/demographics.json"), "utf8"));
 const migrantStock = JSON.parse(await readFile(join(root, "src/lib/gpi/migrant-stock.json"), "utf8"));
-const indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators, ...migrantStock.indicators];
-const series = { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series, ...migrantStock.series };
+const additions = JSON.parse(await readFile(join(root, "src/lib/gpi/published-additions.json"), "utf8"));
+const indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators, ...migrantStock.indicators, ...(additions.indicators ?? [])];
+const series = mergeAddedSeries(
+  { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series, ...migrantStock.series },
+  additions.series,
+);
 const map = JSON.parse(await readFile(join(root, "src/lib/gpi/world-110m.json"), "utf8"));
 const schema = await readFile(join(root, "schema/postgres_postgis.sql"), "utf8");
 

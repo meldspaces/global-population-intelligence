@@ -135,6 +135,12 @@ if (database && migrate.code === 0) {
       console.log(`[news] ${parsed.date} file=${file.name} parsed=${parsed.articles.length} stored=${saved.articles} skipped=${saved.skipped}`);
       if (saved.articles) ingestedDays.add(parsed.date);
     }
+    const newsDays = new Set((remote.news ?? []).map((file) => file.name.replace(/\.json$/, "")));
+    if (!newsDays.has(day)) {
+      console.error(`[news] MISSING data/news/${day}.json`);
+      validationFailures.push(`No data/news/${day}.json on the data branch. Today's rail has no press file.`);
+      failed = true;
+    }
     try {
       const cleanup = JSON.parse(await readFile(join(root, "data", "topic-cleanup.json"), "utf8"));
       const applied = await applyTopicCleanup(client, cleanup);

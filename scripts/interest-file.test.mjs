@@ -12,7 +12,7 @@ test("an interest file keeps one row per topic", () => {
           posts: 40,
           engagements: 12000,
           terms: ["fertility"],
-          sampleUrls: ["https://x.com/example/status/1", "notaurl"],
+          sampleUrls: ["https://x.com/reuters/status/1", "notaurl"],
         },
       ],
     },
@@ -22,8 +22,17 @@ test("an interest file keeps one row per topic", () => {
   assert.equal(parsed.signals.length, 1);
   assert.equal(parsed.signals[0].slug, "aging-world-dependency");
   assert.equal(parsed.signals[0].score > 1, true);
-  assert.deepEqual(parsed.signals[0].sampleUrls, ["https://x.com/example/status/1"]);
+  assert.deepEqual(parsed.signals[0].sampleUrls, ["https://x.com/reuters/status/1"]);
   assert.deepEqual(parsed.posts, []);
+  assert.throws(() =>
+    parseInterestFile(
+      {
+        date: "2026-12-07",
+        posts: [{ slug: "aging-world-dependency", url: "https://x.com/example/status/1" }],
+      },
+      "2026-12-07",
+    ),
+  );
 });
 
 test("posts carry id, handle, engagement, and time", () => {

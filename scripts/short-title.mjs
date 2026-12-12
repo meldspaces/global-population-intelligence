@@ -1,6 +1,8 @@
 // @ts-nocheck
 /** A topic title is a short name. The sentence that produced it stays the summary. */
 
+import { continuingFor } from "./continuing-topics.mjs";
+
 const RULES = [
   [/old-age dependency|old age dependency|aging world|ageing world|dependency ratio|aging accelerates/, "Aging world dependency"],
   [/fertil|ivf|birth treatment/, "Fertility treatment limits"],
@@ -76,6 +78,8 @@ export function isVagueTitle(title) {
  */
 export function shortTitle(title, summary = "") {
   const current = clean(title);
+  const family = continuingFor(`${current} ${summary ?? ""}`);
+  if (family) return family.title;
   if (wordCount(current) >= 2 && wordCount(current) <= 5 && !FRAGMENT.test(current) && !isVagueTitle(current)) return current;
   const text = `${current} ${summary ?? ""}`;
   for (const [test, name] of RULES) {

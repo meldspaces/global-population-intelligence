@@ -2,7 +2,7 @@
 
 Warehouse facts join on three keys. `date_key` is `Y:1930` through `Y:2026` for a year and `D:2026-11-01` onward for a day. `country_code` is ISO alpha-3, or a region such as `US-FL`. The page accepts at most five countries. `topic_slug` is the existing report slug. A new table written by this routine uses those three columns. `npm run gpi:keys` fills them from a stored date, country name, ISO code, map point, or topic slug. Rows that cannot be keyed are listed in `key_gaps`. The series view is `fact_observation`. The coverage audit is `npm run gpi:coverage`.
 
-The page address `series` is separate from these files. Short names map to the warehouse codes: `homicide`, `calories`, `conflict`, `gdp`, `alcohol`, `temperature`, `earthquake`, `disaster`, `food`, `refugees`, `refugees-origin`, `population`, `life-expectancy`, `cannabis`, `opioids`, `cocaine`, `amphetamines`, `urban`, `fertility`, `dependency`, `median-age`, `migration`, `migrant-stock`. `compare` adds up to four more of those names (five series in one chart). `scale=index` draws each line from 0 to 100. `scale=change` draws each line against its first year. The raw scale omits `scale`.
+The page address `series` is separate from these files. Short names map to the warehouse codes: `homicide`, `calories`, `conflict`, `gdp`, `alcohol`, `temperature`, `earthquake`, `disaster`, `food`, `refugees`, `refugees-origin`, `population`, `life-expectancy`, `cannabis`, `opioids`, `cocaine`, `amphetamines`, `urban`, `fertility`, `dependency`, `median-age`, `migration`, `migrant-stock`, `maddison`. `maddison` is the Maddison Project GDP per capita series. It is not spliced onto `gdp`. `compare` adds up to four more of those names (five series in one chart). `scale=index` draws each line from 0 to 100. `scale=change` draws each line against its first year. The raw scale omits `scale`.
 
 A topic name is two to five words. The same topic continues across days: a later story matches an existing slug (normalized key, country or entity, and keyword overlap) and does not create a second topic. The day's rail also spreads region and theme, at most two of each when another is available. Region and theme are inferred from the text and the focus country. They are not stored columns. `first_seen` and `last_seen` are the news days on file. `history_start` is a published year when the annual series has one, such as 2014 for the Ukraine war. Country and series links for that topic are refreshed each daily pass. Choosing a topic clears the other filters, then selects that topic's countries, date span, and the series named in its articles. Regressions: `scripts/scroll-hold.test.mjs`, `scripts/header-pills.test.mjs`, `scripts/topic-select.test.mjs`, `scripts/multi-series.test.mjs`, `scripts/share-card.test.mjs`, `scripts/daily-plan.test.mjs`, and `scripts/public-copy.test.mjs`. Coverage is `npm run gpi:coverage`. Conformed keys are `npm run gpi:keys`. Share cards are `GET /api/og` with the same query as the page.
 
@@ -23,13 +23,13 @@ This folder is what the daily routine writes. Commit it on the `data` branch, no
       "engagements": 12000,
       "score": 90,
       "terms": ["fertility"],
-      "sampleUrls": ["https://x.com/example/status/1"]
+      "sampleUrls": ["https://x.com/reuters/status/1"]
     }
   ],
   "posts": [
     {
       "slug": "aging-world-dependency",
-      "url": "https://x.com/example/status/1",
+      "url": "https://x.com/reuters/status/1",
       "postId": "1",
       "handle": "example",
       "engagements": 12000,
@@ -40,7 +40,7 @@ This folder is what the daily routine writes. Commit it on the `data` branch, no
 }
 ```
 
-`slug` must already exist. `url` is `https`. `postId` is optional and is taken from `/status/` when omitted. `score` is 0–100.
+`slug` must already exist. `url` is `https`. `postId` is optional and is taken from `/status/` when omitted. `score` is 0–100. An `x.com/example` URL is rejected.
 
 ## data/briefs/YYYY-MM-DD.json
 

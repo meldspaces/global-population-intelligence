@@ -54,7 +54,8 @@ test("drug prevalence and urban share cite the published file and do not invent 
   assert.ok(usa && Math.abs(usa.value - 80.12) < 0.02);
   const fertility = seriesReadings("fertility_rate", 2023, false).find((row) => row.iso3 === "USA");
   assert.equal(fertility?.value, 1.624);
-  assert.equal(seriesReadings("fertility_rate", 2025, false).find((row) => row.iso3 === "USA"), undefined);
+  const fertilityProjection = seriesReadings("fertility_rate", 2025, false).find((row) => row.iso3 === "USA");
+  assert.equal(fertilityProjection?.value, 1.623);
   assert.match(indicatorByCode("median_age").citation, /World Population Prospects/);
   assert.match(indicatorByCode("net_migration").source, /SM\.POP\.NETM/);
 });
@@ -72,6 +73,8 @@ test("population and life expectancy keep the published 2023 row and the 1930 fi
   assert.equal(projected?.[1], 349035484);
   assert.equal(projected?.[2], 1);
   assert.equal((warehouse.series.life_expectancy.USA ?? []).some((point) => point[0] === 2026), false);
+  const lifeProjection = seriesReadings("life_expectancy", 2026, false).find((row) => row.iso3 === "USA");
+  assert.ok(lifeProjection && Math.abs(lifeProjection.value - 79.76) < 0.01);
 });
 test("calorie supply gains published years and does not invent Palestine", () => {
   const sudan = warehouse.series.calorie_supply.SDN ?? [];
