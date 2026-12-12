@@ -2,77 +2,447 @@
   "date": "2026-12-12",
   "signals": [
     {
-      "slug": "us-population-shrink-update",
-      "name": "US population decline",
-      "posts": 8,
-      "engagements": 280,
-      "score": 98,
-      "terms": ["US population", "decline", "Brookings", "net migration", "immigration"],
-      "sampleUrls": ["https://www.gzeromedia.com/news/by-ian-bremmer/the-us-population-is-now-shrinking-thats-a-problem"]
-    },
-    {
-      "slug": "ukraine-war",
-      "name": "Ukraine armed conflict",
-      "posts": 9,
-      "engagements": 310,
-      "score": 95,
-      "terms": ["Ukraine", "hunger", "children", "Russia", "displacement"],
-      "sampleUrls": ["https://thedefensepost.com/2026/12/11/kyiv-russia-weaponizing-hunger/"]
-    },
-    {
       "slug": "aging-world-dependency",
       "name": "Aging world dependency",
-      "posts": 6,
-      "engagements": 150,
-      "score": 85,
-      "terms": ["aging", "dependency", "fertility", "65+"],
-      "sampleUrls": ["https://www.prb.org/news/one-third-of-the-worlds-population-lives-where-older-adults-already-outnumber-children/"]
-    },
-    {
-      "slug": "world-population-estimate-dec11",
-      "name": "World population",
-      "posts": 5,
-      "engagements": 120,
-      "score": 80,
-      "terms": ["world population", "8.33 billion", "UN", "clock"],
-      "sampleUrls": ["https://www.globalstatsx.com/live"]
-    },
-    {
-      "slug": "myanmar-conflict",
-      "name": "Myanmar conflict",
-      "posts": 4,
-      "engagements": 90,
-      "score": 75,
-      "terms": ["Myanmar", "displacement", "humanitarian"],
-      "sampleUrls": ["https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355"]
-    },
-    {
-      "slug": "congo-ebola-ceasefire",
-      "name": "Congo Ebola truce",
-      "posts": 3,
-      "engagements": 70,
-      "score": 70,
-      "terms": ["Congo", "Ebola", "WHO"],
-      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/10/who-calls-for-six-month-truce-to-contain-dr-congo-ebola-outbreak"]
+      "posts": 834,
+      "engagements": 1344,
+      "terms": [
+        "birth rate",
+        "aging population",
+        "Canada",
+        "immigration"
+      ],
+      "sampleUrls": [
+        "https://x.com/LeslynLewis/status/2131419180196917326",
+        "https://x.com/PoliSciChick84/status/2131484203678372333",
+        "https://x.com/604Now/status/2131516980263809534"
+      ],
+      "score": 100
     },
     {
       "slug": "israel-eisenkot-deadline",
       "name": "Eisenkot government",
-      "posts": 3,
-      "engagements": 60,
-      "score": 65,
-      "terms": ["Israel", "Eisenkot", "Gaza"],
-      "sampleUrls": ["https://en.yenisafak.com/world/156-million-in-syria-need-aid-un-tells-security-council-3726601"]
+      "posts": 9062,
+      "engagements": 110,
+      "terms": [
+        "Eisenkot",
+        "prime minister",
+        "Netanyahu",
+        "Knesset"
+      ],
+      "sampleUrls": [
+        "https://x.com/AynReagan/status/2131573542408122439",
+        "https://x.com/MalikSaqibH/status/2131674533715423741",
+        "https://x.com/thetect0nic/status/2131600408900456550"
+      ],
+      "score": 99
+    },
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine armed conflict",
+      "posts": 5070,
+      "engagements": 133,
+      "terms": [
+        "holiday ceasefire",
+        "Zaporizhzhia",
+        "Kyiv car bomb",
+        "prisoner exchange"
+      ],
+      "sampleUrls": [
+        "https://x.com/DropSiteNews/status/2131449164538183762",
+        "https://x.com/MilitarySummary/status/2131701838898397484",
+        "https://x.com/bloombergbell/status/2131454118380085262"
+      ],
+      "score": 96
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce",
+      "posts": 249,
+      "engagements": 44,
+      "terms": [
+        "Ebola",
+        "DRC",
+        "humanitarian truce",
+        "WHO"
+      ],
+      "sampleUrls": [
+        "https://x.com/thee_alfa_house/status/2131452706472734758",
+        "https://x.com/GeoffyPJohnston/status/2131572166751850667",
+        "https://x.com/telesurenglish/status/2131418735185674704"
+      ],
+      "score": 67
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "name": "US population decline",
+      "posts": 14,
+      "engagements": 649,
+      "terms": [
+        "US population",
+        "shrink",
+        "net migration",
+        "Brookings"
+      ],
+      "sampleUrls": [
+        "https://x.com/BillKristol/status/2131394739727737286",
+        "https://x.com/a16z/status/2131485931349975243",
+        "https://x.com/EugeneNg/status/2131617487246573676"
+      ],
+      "score": 66
+    },
+    {
+      "slug": "myanmar-conflict",
+      "name": "Myanmar conflict",
+      "posts": 156,
+      "engagements": 56,
+      "terms": [
+        "Myanmar",
+        "by-election",
+        "Arakan Army",
+        "Kyaukphyu"
+      ],
+      "sampleUrls": [
+        "https://x.com/LeongWaiKitCNA/status/2131604460648673528",
+        "https://x.com/DMGEnglish/status/2131599865285353846",
+        "https://x.com/DMGEnglish/status/2131365885310902768"
+      ],
+      "score": 65
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "name": "World population",
+      "posts": 6,
+      "engagements": 82,
+      "terms": [
+        "world population",
+        "8.3 billion",
+        "India",
+        "most populous"
+      ],
+      "sampleUrls": [
+        "https://x.com/SustPopAus/status/2130771729924665562",
+        "https://x.com/Eunoitheaa/status/2131411186982031556",
+        "https://x.com/Talwar_1009/status/2131281351508963456"
+      ],
+      "score": 46
     }
   ],
   "posts": [
     {
+      "slug": "ukraine-war",
+      "url": "https://x.com/DropSiteNews/status/2131449164538183762",
+      "postId": "2131449164538183762",
+      "handle": "DropSiteNews",
+      "engagements": 57,
+      "postedAt": "2026-12-11T18:00:55Z",
+      "title": "🇺🇦 A car bomb in central Kyiv on Friday killed 4 people, including the deputy commander of Ukraine's Operational Comma"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/MilitarySummary/status/2131701838898397484",
+      "postId": "2131701838898397484",
+      "handle": "MilitarySummary",
+      "engagements": 45,
+      "postedAt": "2026-12-12T10:44:58Z",
+      "title": "#UkraineRussiaWar #MilitarySummary 🕊 Two historic phone calls in 24 hours: Putin–Trump (45 min) and Trump–Zelensky (50 "
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/bloombergbell/status/2131454118380085262",
+      "postId": "2131454118380085262",
+      "handle": "bloombergbell",
+      "engagements": 10,
+      "postedAt": "2026-12-11T18:20:36Z",
+      "title": "‼️BREAKING DAY RECAP || RUSSIA HITS KYIV'S SOUTHERN BRIDGE IN 57-MISSILE BARRAGE -- 25 DEAD IN ZAPORIZHZHIA BUS STRIKES,"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/intelphere/status/2131521150626770975",
+      "postId": "2131521150626770975",
+      "handle": "intelphere",
+      "engagements": 8,
+      "postedAt": "2026-12-11T22:46:58Z",
+      "title": "🚨 NEGOTIATION AT GUNPOINT. SAYS YES TO CEASEFIRE — WHILE HITS DEEP INSIDE RUSSIA. 🇺🇦🇷🇺🇺🇸 THE STRIKES: 🔴 Ukraine "
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/thetect0nic/status/2131466547747225899",
+      "postId": "2131466547747225899",
+      "handle": "thetect0nic",
+      "engagements": 8,
+      "postedAt": "2026-12-11T19:10:00Z",
+      "title": "US envoy Jared Kushner called the outcome of Trump's call with Putin \"important humanitarian breakthroughs\", posting a s"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/World_At_War_6/status/2131675447540785335",
+      "postId": "2131675447540785335",
+      "handle": "World_At_War_6",
+      "engagements": 5,
+      "postedAt": "2026-12-12T09:00:05Z",
+      "title": "🇷🇺🇺🇦 25 civilians killed on two Ukrainian buses - hours later, Putin agrees to holiday ceasefires: Trump announced o"
+    },
+    {
       "slug": "us-population-shrink-update",
-      "url": "https://x.com/example/status/2131725065284673832",
-      "postId": "2131725065284673832",
-      "handle": "PalmerWould",
-      "engagements": 0,
-      "postedAt": "2026-12-12T12:17:15Z"
+      "url": "https://x.com/BillKristol/status/2131394739727737286",
+      "postId": "2131394739727737286",
+      "handle": "BillKristol",
+      "engagements": 485,
+      "postedAt": "2026-12-11T14:24:40Z",
+      "title": "\"Thanks to Trump, this year the US population is on track to shrink. The official White House account on X is celebratin"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/a16z/status/2131485931349975243",
+      "postId": "2131485931349975243",
+      "handle": "a16z",
+      "engagements": 153,
+      "postedAt": "2026-12-11T20:27:01Z",
+      "title": "The US population is on track to shrink for the first time ever this year Annual population growth, roughly: - 1950s: ~1"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/EugeneNg/status/2131617487246573676",
+      "postId": "2131617487246573676",
+      "handle": "EugeneNg",
+      "engagements": 6,
+      "postedAt": "2026-12-12T05:09:47Z",
+      "title": "This a16z chart of US population change gets me worried about America's long-term economic growth. Natural population gr"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://x.com/TomZWTPC/status/2131373954484822371",
+      "postId": "2131373954484822371",
+      "handle": "TomZWTPC",
+      "engagements": 5,
+      "postedAt": "2026-12-11T13:02:04Z",
+      "title": "A Brookings study projects the US population could decline in 2026 for the first time since census records began in 1790"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://x.com/LeslynLewis/status/2131419180196917326",
+      "postId": "2131419180196917326",
+      "handle": "LeslynLewis",
+      "engagements": 1137,
+      "postedAt": "2026-12-11T16:01:47Z",
+      "title": "So now the Liberal government is using Canada’s declining birth rate to justify mass, unplanned immigration. Canada’s fe"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://x.com/PoliSciChick84/status/2131484203678372333",
+      "postId": "2131484203678372333",
+      "handle": "PoliSciChick84",
+      "engagements": 200,
+      "postedAt": "2026-12-11T20:20:09Z",
+      "title": "Quite apart from the moral and ethical objections to his immigration policies and the heavy-handed use of ICE, Stephen M"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://x.com/604Now/status/2131516980263809534",
+      "postId": "2131516980263809534",
+      "handle": "604Now",
+      "engagements": 5,
+      "postedAt": "2026-12-11T22:30:24Z",
+      "title": "Immigration Minister Lena Diab cited Canada's aging population and low birth rate when defending federal immigration lev"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://x.com/Khrom3ium/status/2131608753669566598",
+      "postId": "2131608753669566598",
+      "handle": "Khrom3ium",
+      "engagements": 2,
+      "postedAt": "2026-12-12T04:35:04Z",
+      "title": "Births are another story In 2025, the recorded number of births in Cuba was 68,064, or a fertility rate of 1.29 and a bi"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/LeongWaiKitCNA/status/2131604460648673528",
+      "postId": "2131604460648673528",
+      "handle": "LeongWaiKitCNA",
+      "engagements": 17,
+      "postedAt": "2026-12-12T04:18:01Z",
+      "title": "#Myanmar military invites international observers for its planned by-election in April This comes even as its staggered "
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/DMGEnglish/status/2131599865285353846",
+      "postId": "2131599865285353846",
+      "handle": "DMGEnglish",
+      "engagements": 13,
+      "postedAt": "2026-12-12T03:59:45Z",
+      "title": "Fighting between the military junta and the Arakan Army has intensified in Kyaukphyu Township, Arakan State, where major"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/DMGEnglish/status/2131365885310902768",
+      "postId": "2131365885310902768",
+      "handle": "DMGEnglish",
+      "engagements": 12,
+      "postedAt": "2026-12-11T12:30:00Z",
+      "title": "Pregnant women and new mothers in conflict-ridden Arakan State are suffering psychological and physical harm amid fears "
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/DMGEnglish/status/2131609992570515844",
+      "postId": "2131609992570515844",
+      "handle": "DMGEnglish",
+      "engagements": 6,
+      "postedAt": "2026-12-12T04:40:00Z",
+      "title": "Fierce clashes are raging between the military junta and the Arakan Army near Thaphanyaung Village along the Arakan moun"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/bnionline1/status/2131410052913537183",
+      "postId": "2131410052913537183",
+      "handle": "bnionline1",
+      "engagements": 5,
+      "postedAt": "2026-12-11T15:25:30Z",
+      "title": "Fears of intensifying military airstrikes have forced residents and displaced people from multiple villages and camps in"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/DMGEnglish/status/2131646386613690819",
+      "postId": "2131646386613690819",
+      "handle": "DMGEnglish",
+      "engagements": 3,
+      "postedAt": "2026-12-12T07:04:37Z",
+      "title": "Two civilians killed, six injured in junta airstrike on Paletwa village DMG Newsroom 12 December 2026, Paletwa, Chin Sta"
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "url": "https://x.com/AynReagan/status/2131573542408122439",
+      "postId": "2131573542408122439",
+      "handle": "AynReagan",
+      "engagements": 69,
+      "postedAt": "2026-12-12T02:15:09Z",
+      "title": "~Trump and Eisenkot are cynical. Faithless. Indifferent to the safety of Jews. Therefore Eisenkot is Trump's preferred n"
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "url": "https://x.com/MalikSaqibH/status/2131674533715423741",
+      "postId": "2131674533715423741",
+      "handle": "MalikSaqibH",
+      "engagements": 36,
+      "postedAt": "2026-12-12T08:56:28Z",
+      "title": "🚨 nETANYAHU IS NO MORE: Donald Trump welcomes Gadi Eisenkot replacing Benjamin Netanyahu as Israel’s Prime Minister. Tr"
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "url": "https://x.com/thetect0nic/status/2131600408900456550",
+      "postId": "2131600408900456550",
+      "handle": "thetect0nic",
+      "engagements": 4,
+      "postedAt": "2026-12-12T04:01:55Z",
+      "title": "🇮🇱 “The era of words is over; the time for action has come.” In his first Shabbat message as Israel's prime minister, "
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "url": "https://x.com/tradomateOne/status/2131708391567589772",
+      "postId": "2131708391567589772",
+      "handle": "tradomateOne",
+      "engagements": 1,
+      "postedAt": "2026-12-12T11:11:00Z",
+      "title": "📢 Gadi Eisenkot Replaces Benjamin Netanyahu as Israel’s Prime Minister 🇮🇱 Former Israeli military chief Gadi Eisenkot"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/thee_alfa_house/status/2131452706472734758",
+      "postId": "2131452706472734758",
+      "handle": "thee_alfa_house",
+      "engagements": 28,
+      "postedAt": "2026-12-11T18:15:00Z",
+      "title": "The World Health Organization is SOUNDING THE ALARM to the United Nations Security Council over the DRC Ebola catastroph"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/GeoffyPJohnston/status/2131572166751850667",
+      "postId": "2131572166751850667",
+      "handle": "GeoffyPJohnston",
+      "engagements": 8,
+      "postedAt": "2026-12-12T02:09:41Z",
+      "title": "‘Fighting and artillery fire near a displacement camp in the eastern Democratic Republic of the Congo (DRC) are hamperin"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/telesurenglish/status/2131418735185674704",
+      "postId": "2131418735185674704",
+      "handle": "telesurenglish",
+      "engagements": 3,
+      "postedAt": "2026-12-11T16:00:00Z",
+      "title": "The World Health Organization (WHO) urged the United Nations Security Council to call for a 6-month humanitarian truce i"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/sachin_11004/status/2131451448194199807",
+      "postId": "2131451448194199807",
+      "handle": "sachin_11004",
+      "engagements": 3,
+      "postedAt": "2026-12-11T18:10:00Z",
+      "title": "Ebola crossed 13,000 in Congo In DR Congo, confirmed Ebola cases became 13,037, 6,495 people died. This is second bigges"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/ThepeaceToday/status/2131440944063168730",
+      "postId": "2131440944063168730",
+      "handle": "ThepeaceToday",
+      "engagements": 2,
+      "postedAt": "2026-12-11T17:28:15Z",
+      "title": "A deadly Ebola outbreak in the DR Congo has infected more than 13,000 people and killed nearly 6,500, as fighting and at"
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "url": "https://x.com/SustPopAus/status/2130771729924665562",
+      "postId": "2130771729924665562",
+      "handle": "SustPopAus",
+      "engagements": 44,
+      "postedAt": "2026-12-09T21:09:02Z",
+      "title": "Scratching at the bones of nature's carcass to feed a growing global population of 8.3 billion. Yet still we have to suf"
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "url": "https://x.com/Eunoitheaa/status/2131411186982031556",
+      "postId": "2131411186982031556",
+      "handle": "Eunoitheaa",
+      "engagements": 12,
+      "postedAt": "2026-12-11T15:30:01Z",
+      "title": "The global population balance is shifting. India has overtaken China, marking a historic demographic change. INDIA 2016 "
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "url": "https://x.com/Talwar_1009/status/2131281351508963456",
+      "postId": "2131281351508963456",
+      "handle": "Talwar_1009",
+      "engagements": 10,
+      "postedAt": "2026-12-11T06:54:06Z",
+      "title": "🌍 World's Top 10 Most Populous Countries (2026) 🌎 1. 🇮🇳 India – 1.477 Billion 2. 🇨🇳 China – 1.413 Billion 3. 🇺🇸 "
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "url": "https://x.com/SustPopAus/status/2130563345719955572",
+      "postId": "2130563345719955572",
+      "handle": "SustPopAus",
+      "engagements": 7,
+      "postedAt": "2026-12-09T07:21:00Z",
+      "title": "We'll be following Valorie's work closely from here on. Looking forward to her doco. \"If a sustainable global population"
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "url": "https://x.com/Eunoitheaa/status/2131501781163311156",
+      "postId": "2131501781163311156",
+      "handle": "Eunoitheaa",
+      "engagements": 5,
+      "postedAt": "2026-12-11T21:30:00Z",
+      "title": "The internet has transformed the world over the past decade, connecting billions of people who were previously offline. "
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "url": "https://x.com/SystemNomad9/status/2130633566661038588",
+      "postId": "2130633566661038588",
+      "handle": "SystemNomad9",
+      "engagements": 4,
+      "postedAt": "2026-12-09T12:00:02Z",
+      "title": "The world population is roughly 8.33 billion, you just need to find a niche to build."
     }
   ]
 }
