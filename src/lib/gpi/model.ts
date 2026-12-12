@@ -1,10 +1,29 @@
-import warehouseJson from "./warehouse.json" with { type: "json" };
-import drugsJson from "./drugs.json" with { type: "json" };
-import urbanJson from "./urban.json" with { type: "json" };
-import demographicsJson from "./demographics.json" with { type: "json" };
-import migrantStockJson from "./migrant-stock.json" with { type: "json" };
-import additionsJson from "./published-additions.json" with { type: "json" };
 import { mergeAddedSeries } from "../../../scripts/merge-series.mjs";
+
+async function readSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "additions"): Promise<unknown> {
+  const nodeServer = typeof window === "undefined";
+  const loaded = import.meta.env?.SSR || nodeServer ? await serverSeries(kind) : await clientSeries(kind);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  return (loaded as { default: unknown }).default;
+}
+
+function serverSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "additions") {
+  if (kind === "warehouse") return import("./warehouse.json", { with: { type: "json" } });
+  if (kind === "drugs") return import("./drugs.json", { with: { type: "json" } });
+  if (kind === "urban") return import("./urban.json", { with: { type: "json" } });
+  if (kind === "demographics") return import("./demographics.json", { with: { type: "json" } });
+  if (kind === "migrant") return import("./migrant-stock.json", { with: { type: "json" } });
+  return import("./published-additions.json", { with: { type: "json" } });
+}
+
+function clientSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "additions") {
+  if (kind === "warehouse") return import("./warehouse.json");
+  if (kind === "drugs") return import("./drugs.json");
+  if (kind === "urban") return import("./urban.json");
+  if (kind === "demographics") return import("./demographics.json");
+  if (kind === "migrant") return import("./migrant-stock.json");
+  return import("./published-additions.json");
+}
 
 export type Scale = "sequential" | "diverging";
 export type Transform = "linear" | "sqrt";
@@ -35,12 +54,12 @@ type Warehouse = {
   series: Record<string, Record<string, Point[]>>;
 };
 
-const warehouse = warehouseJson as unknown as Warehouse;
-const drugs = drugsJson as unknown as Pick<Warehouse, "indicators" | "series">;
-const urban = urbanJson as unknown as Pick<Warehouse, "indicators" | "series">;
-const demographics = demographicsJson as unknown as Pick<Warehouse, "indicators" | "series">;
-const migrantStock = migrantStockJson as unknown as Pick<Warehouse, "indicators" | "series">;
-const additions = additionsJson as unknown as Pick<Warehouse, "indicators" | "series">;
+const warehouse = (await readSeries("warehouse")) as unknown as Warehouse;
+const drugs = (await readSeries("drugs")) as unknown as Pick<Warehouse, "indicators" | "series">;
+const urban = (await readSeries("urban")) as unknown as Pick<Warehouse, "indicators" | "series">;
+const demographics = (await readSeries("demographics")) as unknown as Pick<Warehouse, "indicators" | "series">;
+const migrantStock = (await readSeries("migrant")) as unknown as Pick<Warehouse, "indicators" | "series">;
+const additions = (await readSeries("additions")) as unknown as Pick<Warehouse, "indicators" | "series">;
 const seriesByCode: Record<string, Record<string, Point[]>> = mergeAddedSeries(
   {
     ...warehouse.series,

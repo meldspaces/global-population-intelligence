@@ -2,15 +2,15 @@
 
 One public page for the day's news, with the published statistics underneath it.
 
-![Home on a desktop, with the glass header, map, and dataset ribbon](docs/screenshots/desktop-home.png)
+<img src="docs/screenshots/desktop-home.png" alt="Home on a desktop, with the glass header, map, and dataset ribbon" width="720">
 
 The address is the whole app. Filters, the map, the topic, and the chart write `country`, `region`, `date`, `topic`, `series`, `compare`, `scale`, `chart`, `sort`, and `q` into that address. A series uses a short name, such as `series=conflict`. `compare` adds up to four more series. `scale=index` or `scale=change` puts mixed units on one chart. A year such as `1975` is annual. A day from 1 November 2026 is a news day. Country codes are ISO 3166-1 alpha-3, up to five. A US state is `region=US-FL`. Clicking the United States on the map opens the states.
 
-![Ukraine war, four series on one chart, and the coverage-bias bar](docs/screenshots/desktop-topic-chart.png)
+<img src="docs/screenshots/desktop-topic-chart.png" alt="Ukraine war, with conflict and refugee series on one indexed chart" width="720">
 
-![The same home page on an iPhone 14](docs/screenshots/mobile-home.png)
+<img src="docs/screenshots/mobile-home.png" alt="The same home page on an iPhone 14" width="280">
 
-![Share card drawn from the live chart for that address](docs/screenshots/share-card-og.png)
+<img src="docs/screenshots/share-card-og.png" alt="Share card drawn from the live chart for that address" width="720">
 
 ## How a visit is assembled
 

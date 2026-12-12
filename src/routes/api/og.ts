@@ -40,8 +40,9 @@ export const Route = createFileRoute("/api/og")({
           for (const iso of countries) {
             const points = linePoints(code, iso);
             if (!points.length) continue;
-            const place = countryByCode(iso)?.name ?? iso;
-            lines.push({ name: `${place} ${indicator.short}`, points });
+            const place = (countryByCode(iso)?.name ?? iso).replace("Russian Federation", "Russia").replace("United States", "US");
+            const seriesName = indicator.short.replace("Refugees by asylum", "Refugees").replace("Refugees by origin", "Refugee origin");
+            lines.push({ name: `${place} ${seriesName}`, points });
             if (lines.length >= 4) break;
           }
           if (lines.length >= 4) break;
