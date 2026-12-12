@@ -1,0 +1,409 @@
+{
+  "date": "2026-11-02",
+  "signals": [
+    {
+      "slug": "ukraine-battle-deaths",
+      "name": "Ukraine war report",
+      "posts": 23,
+      "engagements": 2257,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/bayraktar_1love/status/2117306468701471136",
+        "https://x.com/United24media/status/2117303911237222450",
+        "https://x.com/Xenta777/status/2117305802880856392"
+      ],
+      "score": 100
+    },
+    {
+      "slug": "united-states-airstrike",
+      "name": "United States Airstrike",
+      "posts": 22,
+      "engagements": 2141,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/caitoz/status/2117595884364103871",
+        "https://x.com/khaledmahmoued1/status/2117371049553649917",
+        "https://x.com/VocalPolitics1/status/2117573857871536429"
+      ],
+      "score": 99
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "name": "Gaza and Palestinian casualties",
+      "posts": 24,
+      "engagements": 1388,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/RamAbdu/status/2117498525848105458",
+        "https://x.com/OnlinePalEng/status/2117642479121911965",
+        "https://x.com/TheCradleMedia/status/2117184317596004547"
+      ],
+      "score": 96
+    },
+    {
+      "slug": "sudan-battle-deaths",
+      "name": "Sudan conflict",
+      "posts": 25,
+      "engagements": 804,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/AfriMEOSINT/status/2117235307787543002",
+        "https://x.com/war_noir/status/2117674870171373797",
+        "https://x.com/Habtishgreat/status/2117296661466587333"
+      ],
+      "score": 91
+    },
+    {
+      "slug": "mexico-security-operations",
+      "name": "Mexico security operations",
+      "posts": 24,
+      "engagements": 240,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/blogdelnarcomex/status/2117406484682141824",
+        "https://x.com/blogdelnarcomx/status/2117407095364735429",
+        "https://x.com/ContactoRevist/status/2117119618430984255"
+      ],
+      "score": 80
+    },
+    {
+      "slug": "planadas-deaths",
+      "name": "Planadas Deaths",
+      "posts": 24,
+      "engagements": 91,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/RonaldMonroyMo3/status/2117224528157749469",
+        "https://x.com/vanguardiacom/status/2117234572429557843",
+        "https://x.com/BrinkWire1/status/2117277141956202729"
+      ],
+      "score": 71
+    }
+  ],
+  "posts": [
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/RamAbdu/status/2117498525848105458",
+      "postId": "2117498525848105458",
+      "handle": "RamAbdu",
+      "engagements": 1228,
+      "postedAt": "2026-11-03T06:06:04Z",
+      "title": "Heavily armed Israeli occupation forces arrested Palestinian journalist Montaser Nassar in Hebron, in the occupied West "
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/OnlinePalEng/status/2117642479121911965",
+      "postId": "2117642479121911965",
+      "handle": "OnlinePalEng",
+      "engagements": 93,
+      "postedAt": "2026-11-03T15:38:05Z",
+      "title": "Israeli occupation forces destroy Palestinian homes and structures in Hebron, the occupation West Bank."
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/TheCradleMedia/status/2117184317596004547",
+      "postId": "2117184317596004547",
+      "handle": "TheCradleMedia",
+      "engagements": 33,
+      "postedAt": "2026-11-02T09:17:31Z",
+      "title": "Israeli occupation forces withdraw from Hebron (Al-Khalil) after displacing residents of 540 homes, leaving widespread d"
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/DmodosCutter/status/2117184373749326274",
+      "postId": "2117184373749326274",
+      "handle": "DmodosCutter",
+      "engagements": 16,
+      "postedAt": "2026-11-02T09:17:44Z",
+      "title": "❗️Israeli occupation forces withdraw from Hebron (Al-Khalil) after displacing residents of 540 homes, leaving widespread"
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/JimmyJMedia/status/2117139643494015163",
+      "postId": "2117139643494015163",
+      "handle": "JimmyJMedia",
+      "engagements": 10,
+      "postedAt": "2026-11-02T06:20:00Z",
+      "title": "🚨JUST IN | Israeli troops withdraw from the Khalda area in Hebron city, West Bank. via sohaibewiwe.3/IG"
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "url": "https://x.com/World_News_37/status/2117198958862995842",
+      "postId": "2117198958862995842",
+      "handle": "World_News_37",
+      "engagements": 8,
+      "postedAt": "2026-11-02T10:15:42Z",
+      "title": "🚨 ISRAELI FORCES WITHDRAW FROM HEBRON AFTER BRUTAL 10-DAY SIEGE! 🇵🇸🇮🇱🔥 Troops pull out of the occupied West Bank c"
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://x.com/blogdelnarcomex/status/2117406484682141824",
+      "postId": "2117406484682141824",
+      "handle": "blogdelnarcomex",
+      "engagements": 145,
+      "postedAt": "2026-11-03T00:00:20Z",
+      "title": "Ataques armados a centros de rehabilitación en Mazatlán, Sinaloa dejaron tres muertos y cinco heridos, LEE MÁS AQUÍ 👇👉"
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://x.com/blogdelnarcomx/status/2117407095364735429",
+      "postId": "2117407095364735429",
+      "handle": "blogdelnarcomx",
+      "engagements": 59,
+      "postedAt": "2026-11-03T00:02:45Z",
+      "title": "Ataques armados a centros de rehabilitación en Mazatlán, Sinaloa dejaron tres muertos y cinco heridos, LEE MÁS AQUÍ 👇👉"
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://x.com/ContactoRevist/status/2117119618430984255",
+      "postId": "2117119618430984255",
+      "handle": "ContactoRevist",
+      "engagements": 17,
+      "postedAt": "2026-11-02T05:00:25Z",
+      "title": "🚨 MAZATLÁN. SEGUNDO ATAQUE ARMADO A UN CENTRO DE REHABILITACIÓN HOY🚨 Un nuevo *ataque armado* contra un centro de reha"
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://x.com/noroestemx/status/2117061060842954809",
+      "postId": "2117061060842954809",
+      "handle": "noroestemx",
+      "engagements": 8,
+      "postedAt": "2026-11-02T01:07:44Z",
+      "title": "🚨 Un muerto y cuatro personas lesionadas fue el saldo de un ataque armado registrado este domingo al interior de un cen"
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://x.com/michelleriveraa/status/2117102990959968311",
+      "postId": "2117102990959968311",
+      "handle": "michelleriveraa",
+      "engagements": 7,
+      "postedAt": "2026-11-02T03:54:21Z",
+      "title": "🚨 #Sinaloa | Ataque armado en un centro de rehabilitación de #Mazatlán deja un muerto y cuatro heridos. Hombres armados"
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://x.com/hectorrgonzalez/status/2117457112481824839",
+      "postId": "2117457112481824839",
+      "handle": "hectorrgonzalez",
+      "engagements": 4,
+      "postedAt": "2026-11-03T03:21:30Z",
+      "title": "Ataques a centros de rehabilitación y agresión armada dejan cinco muertos en Mazatlán a través de @DOA_MX"
+    },
+    {
+      "slug": "planadas-deaths",
+      "url": "https://x.com/RonaldMonroyMo3/status/2117224528157749469",
+      "postId": "2117224528157749469",
+      "handle": "RonaldMonroyMo3",
+      "engagements": 64,
+      "postedAt": "2026-11-02T11:57:18Z",
+      "title": "Rechazo absoluto al atroz atentado en Planadas, Tolima, donde la explosión de un camión bomba cobró la vida de cuatro pe"
+    },
+    {
+      "slug": "planadas-deaths",
+      "url": "https://x.com/vanguardiacom/status/2117234572429557843",
+      "postId": "2117234572429557843",
+      "handle": "vanguardiacom",
+      "engagements": 19,
+      "postedAt": "2026-11-02T12:37:13Z",
+      "title": "🔴Atentado con camión bomba en Planadas, Tolima, deja cuatro muertos, entre ellos una bebé. La explosión cerca de una ba"
+    },
+    {
+      "slug": "planadas-deaths",
+      "url": "https://x.com/BrinkWire1/status/2117277141956202729",
+      "postId": "2117277141956202729",
+      "handle": "BrinkWire1",
+      "engagements": 3,
+      "postedAt": "2026-11-02T15:26:22Z",
+      "title": "🇨🇴 BREAKING: A truck bomb near a military base in Planadas, Colombia, killed four people, including a two-month-old ba"
+    },
+    {
+      "slug": "planadas-deaths",
+      "url": "https://x.com/CONDITION1NEWS/status/2117334316623482996",
+      "postId": "2117334316623482996",
+      "handle": "CONDITION1NEWS",
+      "engagements": 3,
+      "postedAt": "2026-11-02T19:13:33Z",
+      "title": "TRUCK BOMB: Planadas, Colombia Date: NOV 1 Time: ABOUT 9:44PM Local / 9:44PM EST A truck packed with explosives blew up "
+    },
+    {
+      "slug": "planadas-deaths",
+      "url": "https://x.com/ZoWorldd1/status/2117233649632596451",
+      "postId": "2117233649632596451",
+      "handle": "ZoWorldd1",
+      "engagements": 1,
+      "postedAt": "2026-11-02T12:33:33Z",
+      "title": "A truck bomb has killed four people, including a two-month-old baby, near a military base in Planadas, southern Colombia"
+    },
+    {
+      "slug": "planadas-deaths",
+      "url": "https://x.com/semperinvictus/status/2117316493675204756",
+      "postId": "2117316493675204756",
+      "handle": "semperinvictus",
+      "engagements": 1,
+      "postedAt": "2026-11-02T18:02:44Z",
+      "title": "🚨 TRUCK BOMB NEAR COLOMBIAN ARMY BASE KILLS 4, INCLUDING A 2-MONTH-OLD BABY 🚨 On Sunday night, a dump truck loaded wit"
+    },
+    {
+      "slug": "united-states-airstrike",
+      "url": "https://x.com/caitoz/status/2117595884364103871",
+      "postId": "2117595884364103871",
+      "handle": "caitoz",
+      "engagements": 2125,
+      "postedAt": "2026-11-03T12:32:56Z",
+      "title": "The propagandists of the American press have been uncritically describing recent US airstrikes on Iran as “defensive” de"
+    },
+    {
+      "slug": "united-states-airstrike",
+      "url": "https://x.com/khaledmahmoued1/status/2117371049553649917",
+      "postId": "2117371049553649917",
+      "handle": "khaledmahmoued1",
+      "engagements": 9,
+      "postedAt": "2026-11-02T21:39:31Z",
+      "title": "A series of explosions rocked coastal areas in southern Iran on Monday evening, including Qeshm Island and the city of B"
+    },
+    {
+      "slug": "united-states-airstrike",
+      "url": "https://x.com/VocalPolitics1/status/2117573857871536429",
+      "postId": "2117573857871536429",
+      "handle": "VocalPolitics1",
+      "engagements": 5,
+      "postedAt": "2026-11-03T11:05:24Z",
+      "title": "The US carried out airstrikes on Iran's Qeshm Island near the Strait of Hormuz on November 2, as Iranian state news agen"
+    },
+    {
+      "slug": "united-states-airstrike",
+      "url": "https://x.com/ApexWireApp/status/2117575819165909475",
+      "postId": "2117575819165909475",
+      "handle": "ApexWireApp",
+      "engagements": 1,
+      "postedAt": "2026-11-03T11:13:12Z",
+      "title": "Trump says he is in no rush to resume bombing Iran, as officials leak plans for US-Israeli strikes on its nuclear sites."
+    },
+    {
+      "slug": "united-states-airstrike",
+      "url": "https://x.com/Sentinel_Assam/status/2117591696615899269",
+      "postId": "2117591696615899269",
+      "handle": "Sentinel_Assam",
+      "engagements": 1,
+      "postedAt": "2026-11-03T12:16:18Z",
+      "title": "The United States military has launched targeted, small-scale defensive airstrikes against Iranian missile installations"
+    },
+    {
+      "slug": "united-states-airstrike",
+      "url": "https://x.com/AirwayBuzz/status/2117476419655573523",
+      "postId": "2117476419655573523",
+      "handle": "AirwayBuzz",
+      "engagements": 0,
+      "postedAt": "2026-11-03T04:38:13Z",
+      "title": "US Conducts Airstrikes on Iran’s Qeshm Island The US military reportedly carried out limited airstrikes on targets on Ir"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/bayraktar_1love/status/2117306468701471136",
+      "postId": "2117306468701471136",
+      "handle": "bayraktar_1love",
+      "engagements": 1210,
+      "postedAt": "2026-11-02T17:22:54Z",
+      "title": "Russian terrorists dropped nine aerial bombs on a school shelter where civilians were receiving humanitarian aid in Komy"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/United24media/status/2117303911237222450",
+      "postId": "2117303911237222450",
+      "handle": "United24media",
+      "engagements": 504,
+      "postedAt": "2026-11-02T17:12:44Z",
+      "title": "🚨 BREAKING: Russian forces struck a school delivering humanitarian aid with aerial bombs in Komyshuvakha, the Zaporizhz"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/Xenta777/status/2117305802880856392",
+      "postId": "2117305802880856392",
+      "handle": "Xenta777",
+      "engagements": 410,
+      "postedAt": "2026-11-02T17:20:15Z",
+      "title": "A terrible tragedy in Zaporizhzhia region About 20 bombs hit the village of Komyshuvakha, 18 people killed, Zelensky sai"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/EuromaidanPress/status/2117325710926704706",
+      "postId": "2117325710926704706",
+      "handle": "EuromaidanPress",
+      "engagements": 68,
+      "postedAt": "2026-11-02T18:39:22Z",
+      "title": "Russian aerial bombs killed 18 people in Komyshuvakha, Zaporizhzhia Oblast, hitting a school where locals got aid every "
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/OlgaK2013/status/2117324438844719391",
+      "postId": "2117324438844719391",
+      "handle": "OlgaK2013",
+      "engagements": 35,
+      "postedAt": "2026-11-02T18:34:18Z",
+      "title": "24 killed - such is the latest count of those killed by multiple Russian gliding bombs dropped on a school doubling as a"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/Hromadske/status/2117309946824110393",
+      "postId": "2117309946824110393",
+      "handle": "Hromadske",
+      "engagements": 30,
+      "postedAt": "2026-11-02T17:36:43Z",
+      "title": "Russian aerial bombs struck a school used to distribute humanitarian aid in Komyshuvakha, Zaporizhzhia Oblast, before a "
+    },
+    {
+      "slug": "sudan-battle-deaths",
+      "url": "https://x.com/AfriMEOSINT/status/2117235307787543002",
+      "postId": "2117235307787543002",
+      "handle": "AfriMEOSINT",
+      "engagements": 442,
+      "postedAt": "2026-11-02T12:40:08Z",
+      "title": "The Rapid Support Forces (RSF) launched another wave of drone attacks today, targeting three electricity substations acr"
+    },
+    {
+      "slug": "sudan-battle-deaths",
+      "url": "https://x.com/war_noir/status/2117674870171373797",
+      "postId": "2117674870171373797",
+      "handle": "war_noir",
+      "engagements": 319,
+      "postedAt": "2026-11-03T17:46:48Z",
+      "title": "#Sudan 🇸🇩: Sudanese Forces (#SAF) carried out a drone strike targeting members of the Rapid Support Forces (#RSF). SAF"
+    },
+    {
+      "slug": "sudan-battle-deaths",
+      "url": "https://x.com/Habtishgreat/status/2117296661466587333",
+      "postId": "2117296661466587333",
+      "handle": "Habtishgreat",
+      "engagements": 31,
+      "postedAt": "2026-11-02T16:43:56Z",
+      "title": "Breaking News‼️ The Ministry of Foreign Affairs of the Republic of Sudan has filed official complaints against Ethiopia "
+    },
+    {
+      "slug": "sudan-battle-deaths",
+      "url": "https://x.com/DNforHR/status/2117231802288841117",
+      "postId": "2117231802288841117",
+      "handle": "DNforHR",
+      "engagements": 5,
+      "postedAt": "2026-11-02T12:26:12Z",
+      "title": "Drone Attacks Hit Electricity Substations in Kassala State This morning, November 2, 2026, drones reportedly operated by"
+    },
+    {
+      "slug": "sudan-battle-deaths",
+      "url": "https://x.com/sudanaxis/status/2117129577055322283",
+      "postId": "2117129577055322283",
+      "handle": "sudanaxis",
+      "engagements": 4,
+      "postedAt": "2026-11-02T05:40:00Z",
+      "title": "#Sudan’s Rapid Support Forces (#RSF) reportedly launched drone attacks targeting electricity facilities in Aroma and New"
+    },
+    {
+      "slug": "sudan-battle-deaths",
+      "url": "https://x.com/CocoPostel/status/2117676178815263082",
+      "postId": "2117676178815263082",
+      "handle": "CocoPostel",
+      "engagements": 3,
+      "postedAt": "2026-11-03T17:52:00Z",
+      "title": "Sudan: Sudanese Armed Forces carried out a drone strike on Rapid Support Forces fighters. The SAF used a commercial DJI "
+    }
+  ]
+}
