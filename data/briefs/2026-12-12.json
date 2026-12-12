@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-12",
+  "day": "Press and reference sites continued coverage of projected US population decline from negative net migration, Ukrainian accusations of hunger as a weapon, UN reports of 15.6 million people in Syria needing aid, and live estimates placing the world population near 8.33 billion on 12 December 2026. Source: GZERO, The Defense Post, Yeni Safak, globalstatsx.com.",
+  "topics": [
+    {
+      "slug": "us-population-shrink-update",
+      "summary": "Analyses including Brookings continue to project that negative net migration could lead to the first recorded annual US population decline in 2026, with births still exceeding deaths by about 500,000. Source: GZERO Media, NPR."
+    },
+    {
+      "slug": "ukraine-war",
+      "summary": "Ukraine's Defense Ministry accused Russia of weaponizing hunger in occupied areas and reported verified cases of more than 20,000 Ukrainian children deported or transferred. Source: The Defense Post."
+    },
+    {
+      "slug": "aging-world-dependency",
+      "summary": "PRB and other sources note that more than 2.8 billion people live in places where adults 65+ outnumber children under 15, reflecting low fertility and rising life expectancy. Source: Population Reference Bureau."
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "summary": "Live population clocks based on UN World Population Prospects 2024 estimated the world population near 8.33 billion on 12 December 2026. Source: globalstatsx.com, nationsgeo.com."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "summary": "UN humanitarian appeals for Myanmar continue amid large-scale internal displacement. Source: Manila Times."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "WHO continued calls for a humanitarian truce in eastern DRC to address the Ebola outbreak. Source: Al Jazeera."
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "summary": "Coverage of the new Israeli government under Gadi Eisenkot continued alongside reports of humanitarian needs in the region, including Gaza winter impacts and Syria aid. Source: various."
+    }
+  ]
+}
