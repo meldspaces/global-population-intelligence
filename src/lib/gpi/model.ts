@@ -17,12 +17,35 @@ function serverSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "
 }
 
 function parseOffThread(url: string) {
-  const source = "self.onmessage=async(e)=>{const text=await(await fetch(e.data)).text();self.postMessage(JSON.parse(text));};";
+  const source = [
+    "self.onmessage=async(e)=>{",
+    "const data=JSON.parse(await(await fetch(e.data)).text());",
+    "const keys=Object.keys(data.series||{});",
+    "if (!keys.length){self.postMessage({part:0,data});return;}",
+    "const mid=Math.ceil(keys.length/2);",
+    "const first={};const second={};",
+    "keys.forEach((key,index)=>{(index<mid?first:second)[key]=data.series[key];});",
+    "self.postMessage({part:1,data:{...data,series:first}});",
+    "setTimeout(()=>self.postMessage({part:2,series:second}),0);",
+    "};",
+  ].join("");
   const worker = new Worker(URL.createObjectURL(new Blob([source], { type: "text/javascript" })));
   return new Promise((resolve, reject) => {
+    const parts: { head?: { series?: Record<string, unknown> }; series?: Record<string, unknown> } = {};
     worker.onmessage = (event) => {
-      worker.terminate();
-      resolve({ default: event.data });
+      const message = event.data as { part: number; data?: { series?: Record<string, unknown> }; series?: Record<string, unknown> };
+      if (message.part === 0) {
+        worker.terminate();
+        resolve({ default: message.data });
+        return;
+      }
+      if (message.part === 1) parts.head = message.data;
+      if (message.part === 2) parts.series = message.series;
+      if (parts.head && parts.series) {
+        parts.head.series = { ...parts.head.series, ...parts.series };
+        worker.terminate();
+        resolve({ default: parts.head });
+      }
     };
     worker.onerror = () => {
       worker.terminate();
