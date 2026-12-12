@@ -265,7 +265,22 @@ async function fillCountries(db, table, columns, rowKey) {
   }
   generated += await fillFromPoint(db, table, columns);
   generated += await fillFromMentions(db, table, columns, rowKey);
+  generated += await fillFromReportFocus(db, table, columns);
   return generated;
+}
+
+async function fillFromReportFocus(db, table, columns) {
+  if (!columns.has("report_slug")) return 0;
+  const result = await db.query(
+    `update ${quoteTable(table.schema, table.name)} as t
+     set country_code = report.focus_iso
+     from reports as report
+     where t.country_code is null
+       and t.report_slug = report.slug
+       and report.focus_iso ~ '^[A-Z]{3}$'
+       and exists (select 1 from dim_country country where country.code = report.focus_iso)`,
+  );
+  return changed(result);
 }
 
 async function fillFromPoint(db, table, columns) {

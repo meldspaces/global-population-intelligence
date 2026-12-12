@@ -118,12 +118,56 @@ function line(png, x0, y0, x1, y1, color) {
   }
 }
 
+function cleanText(text) {
+  return String(text ?? "").replace(/[^A-Za-z0-9 .,'%:/ -]/g, " ").replace(/\s+/g, " ").trim();
+}
+
 function fit(text, maxWidth, scale) {
-  const raw = String(text ?? "").replace(/[^A-Za-z0-9 .,'%:/ -]/g, " ").replace(/\s+/g, " ").trim();
+  const raw = cleanText(text);
   if (textWidth(raw, scale) <= maxWidth) return raw;
   let cut = raw;
   while (cut.length > 1 && textWidth(`${cut}...`, scale) > maxWidth) cut = cut.slice(0, -1);
   return `${cut.trim()}...`;
+}
+
+function wrap(text, maxWidth, scale, maxLines) {
+  const words = cleanText(text).split(" ").filter(Boolean);
+  const lines = [];
+  let current = "";
+  let used = 0;
+  for (const word of words) {
+    const next = current ? `${current} ${word}` : word;
+    if (current && textWidth(next, scale) > maxWidth) {
+      lines.push(current);
+      used += current.split(" ").length;
+      current = word;
+      if (lines.length === maxLines) break;
+    } else current = next;
+  }
+  if (lines.length === maxLines) {
+    lines[maxLines - 1] = fit(lines[maxLines - 1], maxWidth, scale);
+    return lines;
+  }
+  if (current) {
+    lines.push(current);
+    used += current.split(" ").length;
+  }
+  if (used < words.length && lines.length) lines[lines.length - 1] = fit(lines[lines.length - 1], maxWidth, scale);
+  return lines;
+}
+
+function indexed(points) {
+  const values = points.map((point) => point.value).filter((value) => Number.isFinite(value));
+  const low = Math.min(...values);
+  const high = Math.max(...values);
+  const span = high - low || 1;
+  return points.map((point) => ({ year: point.year, value: ((point.value - low) / span) * 100 }));
+}
+
+function stroke(png, x0, y0, x1, y1, color) {
+  line(png, x0, y0, x1, y1, color);
+  line(png, x0, y0 + 1, x1, y1 + 1, color);
+  line(png, x0 + 1, y0, x1 + 1, y1, color);
 }
 
 /**
@@ -132,41 +176,50 @@ function fit(text, maxWidth, scale) {
 export function renderOgPng(card) {
   const png = new PNG({ width: WIDTH, height: HEIGHT });
   fillRect(png, 0, 0, WIDTH, HEIGHT, PAPER);
-  fillRect(png, 0, 0, 18, HEIGHT, COPPER);
-  drawText(png, fit(card.title || "Global Population Intelligence", 1080, 4), 56, 48, 4, INK);
-  drawText(png, fit(card.dateLabel || "", 700, 3), 56, 96, 3, COPPER);
-  drawText(png, fit(card.description || "", 1080, 2), 56, 140, 2, MUTED);
+  fillRect(png, 0, 0, 16, HEIGHT, COPPER);
+  drawText(png, fit(card.title || "Global Population Intelligence", 1080, 5), 48, 36, 5, INK);
+  drawText(png, fit(card.dateLabel || "", 700, 3), 48, 86, 3, COPPER);
+  const description = wrap(card.description || "", 1080, 3, 2);
+  description.forEach((row, index) => drawText(png, row, 48, 124 + index * 28, 3, INK));
 
-  const plot = { x: 80, y: 200, w: 1040, h: 320 };
-  fillRect(png, plot.x, plot.y + plot.h, plot.w, 2, LINE);
-  fillRect(png, plot.x, plot.y, 2, plot.h, LINE);
+  const plot = { x: 72, y: 196, w: 1056, h: 250 };
+  fillRect(png, plot.x, plot.y + plot.h, plot.w, 2, INK);
+  fillRect(png, plot.x, plot.y, 2, plot.h, INK);
 
-  const lines = (card.lines ?? []).filter((item) => item.points?.length).slice(0, 5);
+  const lines = (card.lines ?? []).filter((item) => item.points?.length > 1).slice(0, 4);
   const years = [...new Set(lines.flatMap((item) => item.points.map((point) => point.year)))].sort((a, b) => a - b);
-  const values = lines.flatMap((item) => item.points.map((point) => point.value)).filter((value) => Number.isFinite(value));
-  if (years.length >= 2 && values.length) {
+  if (years.length >= 2) {
     const minYear = years[0];
     const maxYear = years[years.length - 1];
-    const minValue = Math.min(...values);
-    const maxValue = Math.max(...values);
-    const span = maxValue - minValue || 1;
     lines.forEach((item, index) => {
       const color = SERIES_COLORS[index % SERIES_COLORS.length];
-      const ordered = [...item.points].sort((a, b) => a.year - b.year);
+      const ordered = indexed(item.points).sort((a, b) => a.year - b.year);
       let previous = null;
       for (const point of ordered) {
-        const x = plot.x + ((point.year - minYear) / (maxYear - minYear || 1)) * plot.w;
-        const y = plot.y + plot.h - ((point.value - minValue) / span) * (plot.h - 8);
-        if (previous) line(png, previous.x, previous.y, x, y, color);
+        const x = plot.x + ((point.year - minYear) / (maxYear - minYear || 1)) * (plot.w - 8);
+        const y = plot.y + plot.h - 8 - (point.value / 100) * (plot.h - 16);
+        if (previous) stroke(png, previous.x, previous.y, x, y, color);
         previous = { x, y };
       }
-      drawText(png, fit(item.name, 220, 2), 80 + index * 210, 548, 2, color);
+    });
+    drawText(png, String(minYear), plot.x, plot.y + plot.h + 10, 3, MUTED);
+    const end = String(maxYear);
+    drawText(png, end, plot.x + plot.w - textWidth(end, 3), plot.y + plot.h + 10, 3, MUTED);
+    drawText(png, "Each line indexed 0-100", plot.x + 280, plot.y + plot.h + 10, 3, MUTED);
+    lines.forEach((item, index) => {
+      const color = SERIES_COLORS[index % SERIES_COLORS.length];
+      const column = index % 2;
+      const row = Math.floor(index / 2);
+      const x = 48 + column * 560;
+      const y = 500 + row * 32;
+      fillRect(png, x, y + 4, 22, 22, color);
+      drawText(png, fit(item.name, 500, 3), x + 32, y, 3, INK);
     });
   } else {
-    drawText(png, "No available data", plot.x + 24, plot.y + 140, 3, MUTED);
+    drawText(png, "No available data", plot.x + 24, plot.y + 100, 4, INK);
   }
 
-  drawText(png, "Global Population Intelligence", 56, 586, 2, INK);
-  drawText(png, "MeldSpaces", 980, 586, 2, COPPER);
+  drawText(png, "Global Population Intelligence", 48, 582, 3, INK);
+  drawText(png, "MeldSpaces", 980, 582, 3, COPPER);
   return PNG.sync.write(png);
 }

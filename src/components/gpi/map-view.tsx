@@ -269,6 +269,7 @@ function MapViewInner({
         const maplibregl = await import("maplibre-gl");
         maplibregl.setWorkerUrl(maplibreWorkerUrl);
         await import("maplibre-gl/dist/maplibre-gl.css");
+        await new Promise((resolve) => setTimeout(resolve, 0));
         if (dead || !container.current || !dataRef.current) return;
         map = new maplibregl.Map({
           container: container.current,
@@ -290,11 +291,21 @@ function MapViewInner({
         map.on("load", () => {
           const current = map;
           if (!current || !dataRef.current) return;
+          const features = dataRef.current.features ?? [];
           current.addSource("countries", {
             type: "geojson",
-            data: dataRef.current as never,
+            data: { type: "FeatureCollection", features: features.slice(0, 16) },
             promoteId: "iso3",
           });
+          let shown = Math.min(16, features.length);
+          const paintCountries = () => {
+            if (dead) return;
+            shown = Math.min(features.length, shown + 16);
+            const source = current.getSource("countries") as GeoJSONSource | undefined;
+            source?.setData({ type: "FeatureCollection", features: features.slice(0, shown) } as never);
+            if (shown < features.length) setTimeout(paintCountries, 0);
+          };
+          setTimeout(paintCountries, 0);
           current.addLayer({
             id: "fill",
             type: "fill",

@@ -122,6 +122,16 @@ test("log parsers read the maintain and integrity lines", () => {
   assert.deepEqual(parsed.conflicts, ["CONFLICT bad cell homicide USA 2020"]);
 });
 
+test("a stored region is what the rail reads", () => {
+  const picked = selectTopics([
+    { slug: "ukraine-war", priority: 90, topic: "Ukraine war", region: "asia", theme: "health" },
+    { slug: "plain", priority: 10, topic: "Plain note" },
+  ]);
+  assert.equal(picked.selected[0].region, "asia");
+  assert.equal(picked.selected[0].theme, "health");
+  assert.equal(picked.selected[1].region, "unspecified");
+});
+
 test("New York day is a calendar date", () => {
   const day = newYorkDay(new Date("2026-12-07T15:00:00.000Z"));
   assert.equal(day, "2026-12-07");

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { PNG } from "pngjs";
 import { renderOgPng } from "./og-image.mjs";
 import { shareHead } from "./share-meta.mjs";
 
@@ -33,7 +34,17 @@ test("a share card is a real PNG of the series", () => {
   assert.equal(png[1], 0x50);
   assert.equal(png[2], 0x4e);
   assert.equal(png[3], 0x47);
-  assert.ok(png.length > 8000);
+  const image = PNG.sync.read(png);
+  assert.equal(image.width, 1200);
+  assert.equal(image.height, 630);
+  let ink = 0;
+  let copper = 0;
+  for (let i = 0; i < image.data.length; i += 16) {
+    if (image.data[i] < 40 && image.data[i + 1] < 40) ink += 1;
+    if (image.data[i] > 150 && image.data[i + 1] < 120 && image.data[i + 2] < 80) copper += 1;
+  }
+  assert.ok(ink > 200, "title and lines are dark enough to read");
+  assert.ok(copper > 20, "the date and mark use the copper ink");
 });
 
 test("share tags name the topic, the image, and a written date", () => {

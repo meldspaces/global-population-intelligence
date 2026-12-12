@@ -28,7 +28,7 @@ flowchart LR
 
 The assistant searches the press and X, matches stories to existing slugs, and writes an interest file. Scripts then store signals, posts, and news, rank topics, mix published bias, score sentiment with a fixed word list, and cache citation metadata. The page only reads those rows.
 
-Choosing a topic clears countries, date, series, chart, compare, region, and search, then selects that topic's countries (up to five), its date span, and the series named in its stored articles. A continuing topic keeps its history, such as 2014 for the Ukraine war. The day's rail spreads regions and themes: at most two from the same region and two from the same theme when another is available. Region and theme are inferred when the rail is chosen. They are not stored columns.
+Choosing a topic clears countries, date, series, chart, compare, region, and search, then selects that topic's countries (up to five), its date span, and the series named in its stored articles. A continuing topic keeps its history, such as 2014 for the Ukraine war. The day's rail spreads regions and themes: at most two from the same region and two from the same theme when another is available. Region and theme are stored on each finding when the story is matched, and the rail reads those fields.
 
 ## Warehouse
 
