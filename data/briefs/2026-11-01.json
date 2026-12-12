@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-01",
+  "day": "Nine people are killed after a Learjet 60 business jet bound for The Bahamas crashes in Greenacres, Florida, United States. Five civil police officers are killed in an Israeli airstrike in al-Mawasi, Rafah, Gaza Strip. At least 20 people, including 4 police personnel, are injured in clashes between police and ready-made garment workers in Mirpur, Dhaka over low pay and the rising cost of living. Source: reuters.com, aljazeera.com.",
+  "topics": [
+    {
+      "slug": "florida-learjet-crash",
+      "summary": "Nine people are killed after a Learjet 60 business jet bound for The Bahamas crashes in Greenacres, Florida, United States. Source: reuters.com."
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "summary": "Five civil police officers are killed in an Israeli airstrike in al-Mawasi, Rafah, Gaza Strip. Separately, three more Palestinians, including a four-year-old child, are killed in an airstrike on a building in Gaza City. Source: aljazeera.com."
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "summary": "At least 20 people, including 4 police personnel, are injured in clashes between police and ready-made garment workers in Mirpur, Dhaka over low pay and the rising cost of living. In response, the government forms a wage board. Source: aljazeera.com."
+    },
+    {
+      "slug": "ujjain-deaths",
+      "summary": "Four workers are killed after entering a food waste tank at a hotel in Ujjain, Madhya Pradesh, India. Source: indianexpress.com."
+    }
+  ]
+}
