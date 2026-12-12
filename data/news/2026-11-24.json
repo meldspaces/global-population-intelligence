@@ -2,12 +2,12 @@
   "date": "2026-11-24",
   "articles": [
     {
-      "slug": "palestine-battle-deaths",
+      "slug": "uk-heat-deaths",
       "url": "https://www.reuters.com/business/environment/uk-records-highest-number-heat-related-deaths-2026-2026-11-24/",
-      "title": "The UK Health Security Agency says it recorded the highest number of heat-related deaths in the United Kingdom on record in 2026 at 5,258, surpassing the previous record in 2022.",
+      "title": "UK heat deaths",
       "summary": "The UK Health Security Agency says it recorded the highest number of heat-related deaths in the United Kingdom on record in 2026 at 5,258, surpassing the previous record in 2022.",
       "publishedOn": "2026-11-24",
-      "create": false,
+      "create": true,
       "headline": true,
       "priority": 88
     },
@@ -65,7 +65,7 @@
       "slug": "turkish-air-force-crash",
       "url": "https://apnews.com/article/turkey-military-helicopter-crash-eskisehir-d807011ff565dcfbce78fcf44d338994",
       "title": "Turkish Air Force Crash",
-      "summary": "A Turkish Air Force helicopter crashes during a training flight in Eskişehir, Turkey, killing five crew members.",
+      "summary": "A Turkish Air Force helicopter crashes during a training flight in Eski\u015fehir, Turkey, killing five crew members.",
       "publishedOn": "2026-11-24",
       "create": true,
       "headline": false,

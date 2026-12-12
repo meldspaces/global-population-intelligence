@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-12",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://apnews.com/article/trump-putin-ukraine-ceasefie-a9045cb613a418bbf6c25db995bc9abc",
+      "title": "Ukraine armed conflict",
+      "summary": "Trump said Putin agreed to ceasefires from 31 December to 2 January and from 6 to 8 January, and to an exchange of 1,702 prisoners from each side. Source: AP, BBC.",
+      "publishedOn": "2026-12-11",
+      "create": false,
+      "headline": true,
+      "priority": 96,
+      "kind": "article"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.aa.com.tr/en/world/death-toll-from-russian-strikes-on-buses-in-ukraine-s-zaporizhzhia-rises-to-27/4156655",
+      "title": "Ukraine armed conflict",
+      "summary": "Ukraine's emergency service said Russian strikes on two buses in Zaporizhzhia on 11 December killed 27 people, including a child, and injured 50. Source: Anadolu Agency, Ukrinform.",
+      "publishedOn": "2026-12-12",
+      "create": false,
+      "headline": true,
+      "priority": 96,
+      "kind": "article"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://news.un.org/en/story/2026/12/1168991",
+      "title": "Congo Ebola truce",
+      "summary": "UN News reported 13,037 confirmed Ebola cases and 6,495 deaths in the Democratic Republic of the Congo since May. WHO asked the Security Council for a six-month humanitarian truce. Source: UN News.",
+      "publishedOn": "2026-12-11",
+      "create": false,
+      "headline": true,
+      "priority": 92,
+      "kind": "article"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://www.dmediag.com/news/aartw.html",
+      "title": "Myanmar conflict",
+      "summary": "Development Media Group reported intensified fighting in Kyaukphyu and said the Arakan Army had taken two junta outposts near Minpyin and Yaynantaung. Source: Development Media Group.",
+      "publishedOn": "2026-12-11",
+      "create": false,
+      "headline": true,
+      "priority": 88,
+      "kind": "article"
+    },
+    {
+      "slug": "gabon-migrant-checks",
+      "url": "https://afreeque.com/en/news/gabon-launches-operation-targeting-900-000-undocumented-migrants",
+      "title": "Gabon migrant checks",
+      "summary": "Gabon began checks in Greater Libreville on 11 December. L'Union reported a government estimate of 900,000 undocumented foreigners and about 200 people detained by midday. Source: L'Union, via AFREEQUE.",
+      "publishedOn": "2026-12-12",
+      "create": true,
+      "headline": true,
+      "priority": 82,
+      "kind": "article"
+    },
+    {
+      "slug": "venezuela-migrant-returns",
+      "url": "https://efe.com/mundo/2026-12-11/exodo-venezolano-regreso-a-su-pais/",
+      "title": "Venezuela migrant returns",
+      "summary": "IOM told EFE that recorded land-border returns were 68 percent of movements and departures 32 percent from January through October, and that the return is gradual rather than a mass reversal. Source: EFE, IOM.",
+      "publishedOn": "2026-12-11",
+      "create": true,
+      "headline": true,
+      "priority": 78,
+      "kind": "article"
+    },
+    {
+      "slug": "telangana-farm-drought",
+      "url": "https://www.thehindu.com/news/national/telangana/el-nino-drives-farm-workers-to-rural-employment-scheme-in-telangana/article71806825.ece",
+      "title": "Telangana farm drought",
+      "summary": "The Hindu reported that El Niño pushed Telangana farm workers to the rural jobs scheme, with average daily wage-seekers at 6.02 lakh in November and 6.36 lakh in December, against 29,100 and 30,970 a year earlier. Source: The Hindu.",
+      "publishedOn": "2026-12-12",
+      "create": true,
+      "headline": true,
+      "priority": 74,
+      "kind": "article"
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/",
+      "title": "Eisenkot government",
+      "summary": "The Times of Israel reported that Gadi Eisenkot was sworn in as Israel's 15th prime minister after the Knesset approved his government 58 to 50. Source: The Times of Israel.",
+      "publishedOn": "2026-12-11",
+      "create": false,
+      "headline": true,
+      "priority": 68,
+      "kind": "article"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://www.brookings.edu/articles/macroeconomic-implications-of-immigration-flows-2025-2028-december-2026-update/",
+      "title": "US population decline",
+      "summary": "Brookings projects 2026 US net migration of minus 890,000 to minus 340,000. It says births exceeded deaths by about 500,000 and that the midpoint implies a population decline. Source: Brookings.",
+      "publishedOn": "2026-12-01",
+      "create": false,
+      "headline": true,
+      "priority": 64,
+      "kind": "article"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://www.westernstandard.news/news/immigration-minister-says-declining-birth-rate-justifies-higher-immigration-levels/79421",
+      "title": "Aging world dependency",
+      "summary": "Immigration minister Lena Diab cited a declining birth rate and an aging population when defending Canada's immigration levels, and told a Commons committee that the country needs young people. Source: Western Standard, Blacklock's Reporter.",
+      "publishedOn": "2026-12-09",
+      "create": false,
+      "headline": true,
+      "priority": 60,
+      "kind": "article"
+    }
+  ]
+}
