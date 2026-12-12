@@ -11,14 +11,22 @@
     "One topic_trends key gap remains. It still has no single stored country to copy, so it was left."
   ],
   "uiAdjustments": [
-    "README screenshots were replaced. The phone image is sized to 280 pixels wide."
+    "README screenshots were replaced. The phone image is sized to 280 pixels wide.",
+    "The map is shorter, the rank list scrolls, and an empty section says No available data.",
+    "The phone footer stays on one line so the dataset ribbon sits flush above it."
+  ],
+  "bias": [
+    "Wikidata P1387 and P1142, CC0, checked 12 December 2026. A conflict or a blank stays Unrated.",
+    "230 outlets, 158 rated. December news stories rated 9 of 81 (11.1%) before and after host matching.",
+    "Ukraine war stories stay Center 42.9% and Unrated 57.1%. BBC, Reuters, Al Jazeera, AFP, and Anadolu have no mapped statement."
   ],
   "sources": [
     "UN WPP 2024-2026 fertility and life expectancy, projection column, via Our World in Data.",
     "Maddison Project GDP per capita, 1930-2022, as its own series. It is not spliced onto World Bank GDP."
   ],
   "refreshed": [
-    "Daily pass ok. Duplicates 0. Keys closed except the one topic_trends gap.",
-    "Region and theme are stored on the findings."
+    "Daily pass ok. Duplicates 0/0. Keys closed except the one topic_trends gap.",
+    "Region and theme are stored on the findings.",
+    "The cron still does ingest, outlet leaning, topic matching, spread, coverage, and keys. No migration in the polish pass."
   ]
 }
