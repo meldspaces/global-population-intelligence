@@ -20,6 +20,14 @@ test("a news file keeps a real https article and rejects a guess", () => {
     "2026-12-07",
   );
   assert.equal(parsed.articles[0].kind, "article");
+  const ukraine = parseNewsFile(
+    {
+      date: "2026-12-13",
+      articles: [{ slug: "ukraine-war", url: "https://kyivindependent.com/a", title: "Ukraine war", summary: "Local authorities reported two people killed." }],
+    },
+    "2026-12-13",
+  );
+  assert.equal(ukraine.articles[0].title, "Ukraine war");
   assert.throws(() => parseNewsFile({ date: "2026-12-07", articles: [{ slug: "x", url: "http://nope", title: "short" }] }));
 });
 

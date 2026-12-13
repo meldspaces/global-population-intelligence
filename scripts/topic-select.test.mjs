@@ -74,6 +74,17 @@ test("a continuing topic keeps its full span and the latest news day", () => {
   assert.equal(next.compare, "refugee_origin");
 });
 
+test("a stored series list is what the topic opens", () => {
+  const next = selectTopicContext({
+    slug: "serbia-factory-blast",
+    focusIso: "SRB",
+    seriesCodes: ["disaster_deaths"],
+    sources: [{ title: "Serbia factory blasts", summary: "Rescuers recovered two more bodies." }],
+  });
+  assert.equal(next.country, "SRB");
+  assert.equal(next.series, "disaster_deaths");
+});
+
 test("december 11 migration uses real finding columns and data-branch slugs", async () => {
   const sql = await readFile(new URL("../migrations/0037_dec11_topics.sql", import.meta.url), "utf8");
   assert.match(sql, /observed_on, topic, category, summary/);

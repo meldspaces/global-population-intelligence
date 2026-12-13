@@ -319,6 +319,7 @@ function Home() {
       slug,
       countries: [...(report?.countries ?? []), ...(card?.countries.map((place) => place.iso3) ?? [])],
       focusIso: report?.focusIso ?? null,
+      seriesCodes: report?.seriesCodes ?? [],
       days: report?.days?.length ? report.days : data.detail?.topic?.slug === slug ? data.detail.topic.days : [],
       historyStart: report?.historyStart ?? (data.detail?.topic?.slug === slug ? data.detail.topic.historyStart : null),
       sources,

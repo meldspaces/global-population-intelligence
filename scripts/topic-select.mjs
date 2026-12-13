@@ -22,6 +22,7 @@ function uniqueCountries(countries, focusIso) {
  *   slug: string,
  *   countries?: string[],
  *   focusIso?: string | null,
+ *   seriesCodes?: string[],
  *   days?: string[],
  *   historyStart?: number | null,
  *   sources?: { title?: string, summary?: string, excerpt?: string }[],
@@ -38,10 +39,13 @@ export function selectTopicContext(input) {
     excerpt: source?.excerpt ?? "",
   }));
   const contextText = [input?.summary, input?.title, input?.dek].filter(Boolean).join(" ");
+  const stored = [...new Set((input?.seriesCodes ?? []).map((code) => String(code ?? "").trim()).filter(Boolean))].slice(0, 5);
   const fromArticles = seriesFromSources(articles);
-  const series = fromArticles.length && articles.some((item) => `${item.title} ${item.summary} ${item.excerpt}`.trim())
-    ? fromArticles
-    : seriesFromSources([{ summary: contextText }, ...articles]);
+  const series = stored.length
+    ? stored
+    : fromArticles.length && articles.some((item) => `${item.title} ${item.summary} ${item.excerpt}`.trim())
+      ? fromArticles
+      : seriesFromSources([{ summary: contextText }, ...articles]);
   const countries = uniqueCountries(input?.countries, input?.focusIso);
   const days = [...new Set((input?.days ?? []).filter((day) => /^\d{4}-\d{2}-\d{2}$/.test(day)))].sort();
   const historyStart = Number.isInteger(input?.historyStart) ? input.historyStart : null;

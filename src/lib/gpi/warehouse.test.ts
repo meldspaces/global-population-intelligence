@@ -58,6 +58,10 @@ test("drug prevalence and urban share cite the published file and do not invent 
   assert.equal(fertilityProjection?.value, 1.623);
   assert.match(indicatorByCode("median_age").citation, /World Population Prospects/);
   assert.match(indicatorByCode("net_migration").source, /SM\.POP\.NETM/);
+  const migration2024 = seriesReadings("net_migration", 2024, false).find((row) => row.iso3 === "USA");
+  const migration2025 = seriesReadings("net_migration", 2025, false).find((row) => row.iso3 === "USA");
+  assert.equal(migration2024?.value, 1286132);
+  assert.equal(migration2025?.value, 1230663);
 });
 
 test("population and life expectancy keep the published 2023 row and the 1930 file years", () => {

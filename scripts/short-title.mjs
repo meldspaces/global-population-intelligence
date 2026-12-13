@@ -78,9 +78,11 @@ export function isVagueTitle(title) {
  */
 export function shortTitle(title, summary = "") {
   const current = clean(title);
+  const fromTitle = continuingFor(current);
+  if (fromTitle) return fromTitle.title;
+  if (wordCount(current) >= 2 && wordCount(current) <= 5 && !FRAGMENT.test(current) && !isVagueTitle(current)) return current;
   const family = continuingFor(`${current} ${summary ?? ""}`);
   if (family) return family.title;
-  if (wordCount(current) >= 2 && wordCount(current) <= 5 && !FRAGMENT.test(current) && !isVagueTitle(current)) return current;
   const text = `${current} ${summary ?? ""}`;
   for (const [test, name] of RULES) {
     if (test.test(text)) return name;

@@ -25,6 +25,11 @@ test("the same story on two days stays one topic", () => {
   assert.equal(second.slug, "ukraine-war");
   assert.equal(first.created, false);
   assert.equal(second.created, false);
+  const yemen = matchTopic(
+    { slug: "yemen-conflict", name: "Yemen conflict", summary: "The prison strike is discussed next to Ukraine." },
+    catalog,
+  );
+  assert.equal(yemen.slug, "yemen-conflict");
   const flood = matchTopic({ slug: "bogor-flood-deaths", summary: "Another body is found at the Bogor mine." }, catalog);
   assert.equal(flood.slug, "bogor-mine-flood");
   assert.equal(flood.created, false);

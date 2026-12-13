@@ -37,7 +37,10 @@ import { markInterest, storeAssistantBriefs, writeDayCopy } from "./write-briefs
 import { parseBriefFile } from "./brief-file.mjs";
 import { assignRanks, rankScore } from "./rank-formula.mjs";
 import { applyTopicCleanup } from "./apply-topic-cleanup.mjs";
-import { ensureContinuingTopics, refreshTopicSpan } from "./continuing-topics.mjs";
+import { continuingFor, ensureContinuingTopics, refreshTopicSpan } from "./continuing-topics.mjs";
+import { applyStoredTitles } from "./topic-names.mjs";
+import { applyTopicPlaces } from "./topic-places.mjs";
+import { flagTitles } from "./title-quality.mjs";
 import { isVagueTitle, shortTitle, wordCount } from "./short-title.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -112,6 +115,7 @@ let selection = selectTopics([]);
 let missingFocus = 0;
 let unaligned = 0;
 let gaps = [];
+let titleFlags = [];
 let reportInterest = { stored: 0, unmatched: [] };
 let briefs = null;
 let duplicates = { topicDays: null, slugs: null };
@@ -160,6 +164,13 @@ if (database && migrate.code === 0) {
     try {
       const titled = await shortenStoredTitles(client);
       console.log(`[topics] short titles ${titled}`);
+      const named = await applyStoredTitles(client);
+      const placed = await applyTopicPlaces(client);
+      const titledRows = await client.query(
+        `select slug, title from reports where coalesce(span, 'regular') not in ('redirect')`,
+      );
+      titleFlags = flagTitles(titledRows.rows);
+      console.log(`[titles] renamed ${named} focus ${placed} vague ${titleFlags.length}`);
     } catch (error) {
       console.log(`[topics] titles skipped: ${error instanceof Error ? error.message : String(error)}`);
     }
@@ -269,9 +280,9 @@ if (database && migrate.code === 0) {
     );
     duplicates = { topicDays: dupes.rows[0]?.topic_days ?? 0, slugs: dupes.rows[0]?.slugs ?? 0 };
   } catch (error) {
-    validationFailures.push(
-      `Warehouse read failed: ${error instanceof Error ? error.message : String(error)}`,
-    );
+    const message = error instanceof Error ? error.message : String(error);
+    console.error(`[daily] warehouse ${message}`);
+    validationFailures.push(`Warehouse read failed: ${message}`);
     failed = true;
   } finally {
     await client.end().catch(() => undefined);
@@ -311,6 +322,15 @@ if (coverage?.annual?.series) {
       `Annual series stop before 2026 where the publisher has not released a later year: ${open.join("; ")}. No cell was interpolated.`,
     );
   }
+}
+if (titleFlags.length) {
+  const sample = titleFlags
+    .slice(0, 30)
+    .map((row) => `${row.slug} (${row.problems.join(", ")})`)
+    .join("; ");
+  suggestions.unshift(
+    `Vague titles still stored: ${titleFlags.length}. ${sample}. Rename each from its stored headline. Do not invent a name.`,
+  );
 }
 if (reportInterest.unmatched.length) {
   suggestions.unshift(
@@ -469,7 +489,15 @@ async function shortenStoredTitles(client) {
   const rows = await client.query(`select slug, title, dek from reports where coalesce(span, 'regular') <> 'redirect'`);
   let updated = 0;
   for (const row of rows.rows) {
-    const next = shortTitle(row.title, row.dek ?? "");
+    const canonical = continuingFor(String(row.slug ?? "").replace(/-/g, " "));
+    const next = canonical ? canonical.title : shortTitle(row.title, row.dek ?? "");
+    if (canonical) {
+      if (next !== row.title) {
+        await client.query(`update reports set title = $2, tab_label = $2 where slug = $1`, [row.slug, next]);
+        updated += 1;
+      }
+      continue;
+    }
     if (!next || isVagueTitle(next)) {
       await client.query(
         `update reports set span = 'minor', priority = 8 where slug = $1 and coalesce(span, 'regular') <> 'redirect'`,

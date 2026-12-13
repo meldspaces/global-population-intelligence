@@ -34,6 +34,7 @@ test("a topic title is two to five words", () => {
   assert.equal(isVagueTitle("Ukraine war"), false);
   assert.equal(shortTitle("Ukraine war report"), "Ukraine war");
   assert.equal(shortTitle("Palestine battle deaths"), "Gaza conflict");
+  assert.equal(shortTitle("Yemen conflict", "Talks also mentioned Ukraine."), "Yemen conflict");
 });
 
 test("a topic picks the published series that match its subject", () => {

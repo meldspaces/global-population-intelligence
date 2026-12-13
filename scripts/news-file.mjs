@@ -20,7 +20,8 @@ function parseArticle(row, index, date) {
   const title = String(row.title ?? "").trim().slice(0, 180);
   if (!/^[a-z0-9-]{3,80}$/.test(slug)) throw new Error(`Article ${index} needs a slug`);
   if (!URL_OK.test(url)) throw new Error(`Article ${index} needs an https url`);
-  if (title.length < 12) throw new Error(`Article ${index} needs a title`);
+  const words = title.split(/\s+/).filter(Boolean);
+  if (words.length < 2 || title.length < 8) throw new Error(`Article ${index} needs a title`);
   const summary = String(row.summary ?? title).trim().slice(0, 320);
   const publishedOn = /^\d{4}-\d{2}-\d{2}$/.test(row.publishedOn ?? "") ? row.publishedOn : date;
   return {

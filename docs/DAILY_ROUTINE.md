@@ -17,7 +17,7 @@ Coverage bias is the split of stories and of outlets across leanings. The leanin
 
 ## What the cron does, and what the assistant still judges
 
-The cron is deterministic. It does not call a model. `npm run gpi:daily` migrates, loads observations and outlets, derives rank, bias, and sentiment, validates interest and news files (an example X URL is rejected; a missing news file for today fails the pass), matches continuing topics, stores `region` and `theme`, enforces the spread, audits coverage, backfills published cells, and generates keys. `npm test` runs the regressions named below. `npm run gpi:smoke` checks the live page.
+The cron is deterministic. It does not call a model. After it stores the day's files it checks public titles and writes every empty title, sentence title, numeric suffix, trailing "report", and generic "Deaths", "Attack", or "event" name into the run report. `npm run gpi:daily` migrates, loads observations and outlets, derives rank, bias, and sentiment, validates interest and news files (an example X URL is rejected; a missing news file for today fails the pass), matches continuing topics, stores `region` and `theme`, enforces the spread, audits coverage, backfills published cells, and generates keys. `npm test` runs the regressions named below. `npm run gpi:smoke` checks the live page.
 
 The assistant does the judgment the scripts cannot: read the day's press and X, write `data/interest` and `data/news` and `data/briefs` on the `data` branch, decide whether a new published table is the same measure, and make one targeted code change when a check names a real gap. It does not re-derive rank, bias, keys, or the spread by hand.
 

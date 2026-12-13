@@ -17,6 +17,10 @@ export function normalizeKey(value) {
  */
 export function matchTopic(candidate, topics) {
   const slug = normalizeKey(candidate?.slug || candidate?.name || "");
+  const named =
+    continuingFor(String(candidate?.slug ?? "").replace(/-/g, " ")) ||
+    continuingFor(String(candidate?.name ?? ""));
+  if (named) return { slug: named.slug, matched: true, created: false };
   const described = `${candidate?.slug || ""} ${candidate?.name || ""} ${candidate?.summary || ""}`;
   const family = continuingFor(described);
   if (family) return { slug: family.slug, matched: true, created: false };
