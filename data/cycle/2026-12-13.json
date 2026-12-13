@@ -1,8 +1,24 @@
 {
   "date": "2026-12-13",
-  "dbChanges": ["No schema change. Interest, briefs, and news files committed for 2026-12-13."],
-  "bugfixes": ["Added missing news file so the rail can fill."],
-  "uiAdjustments": ["None."],
-  "sources": ["No new country-year table. Continuing series only."],
-  "refreshed": ["Rank, bias, and sentiment via next cron." ]
+  "dbChanges": [
+    "No schema change. The backup quota is full, so no migration was applied. Latest backup remains fa2a7fe4-6b7e-428c-b631-482c9d2f87be.",
+    "Stored titles were renamed in place. ebola-drc redirects to congo-ebola-ceasefire. No rows were deleted.",
+    "Focus and series were stored for the new topics and for Telangana, Gabon, and Venezuela returns."
+  ],
+  "bugfixes": [
+    "The 13 December file failed because the title Ukraine war is 11 characters. A two-word title of at least 8 characters is now accepted.",
+    "Yemen conflict no longer displays as Ukraine war when the summary mentions Ukraine.",
+    "Vague titles named in the request were replaced from the stored headline."
+  ],
+  "uiAdjustments": [
+    "None. The phone long task on this pass was 184 ms."
+  ],
+  "sources": [
+    "World Bank WDI SM.POP.NETM for 2025, 215 countries, CC BY 4.0, retrieved 13 December 2026. USA 1230663. Existing years were not replaced.",
+    "IDMC internal displacement was not loaded. The export returned 403 and the published licence is CC BY-NC-SA."
+  ],
+  "refreshed": [
+    "Daily pass ok. Duplicates 0/0. News file stored 10 articles. Rail 9.",
+    "Net migration latest year is 2025. The title check listed 111 names that are still generic."
+  ]
 }
