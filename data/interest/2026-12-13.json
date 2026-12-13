@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-13",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine armed conflict",
+      "posts": 4200,
+      "engagements": 280,
+      "terms": ["Zelensky", "drones", "blackouts", "holiday ceasefire"],
+      "sampleUrls": ["https://x.com/KyivIndependent/status/2132000000000000000"],
+      "score": 98
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce",
+      "posts": 180,
+      "engagements": 55,
+      "terms": ["Ebola", "DRC", "truce", "WHO"],
+      "sampleUrls": ["https://x.com/WHO/status/2132000000000000001"],
+      "score": 85
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "name": "Eisenkot government",
+      "posts": 1500,
+      "engagements": 90,
+      "terms": ["Eisenkot", "protests", "Gaza"],
+      "sampleUrls": ["https://x.com/TimesofIsrael/status/2132000000000000002"],
+      "score": 80
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "name": "World population",
+      "posts": 25,
+      "engagements": 120,
+      "terms": ["world population", "8.33 billion", "UN"],
+      "sampleUrls": ["https://x.com/WorldPop/status/2132000000000000003"],
+      "score": 70
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "name": "US population decline",
+      "posts": 40,
+      "engagements": 200,
+      "terms": ["US population", "net migration", "Brookings"],
+      "sampleUrls": ["https://x.com/BrookingsInst/status/2132000000000000004"],
+      "score": 65
+    },
+    {
+      "slug": "aging-world-dependency",
+      "name": "Aging world dependency",
+      "posts": 300,
+      "engagements": 150,
+      "terms": ["aging", "fertility", "dependency"],
+      "sampleUrls": ["https://x.com/PRBdata/status/2132000000000000005"],
+      "score": 60
+    },
+    {
+      "slug": "myanmar-conflict",
+      "name": "Myanmar conflict",
+      "posts": 80,
+      "engagements": 40,
+      "terms": ["Myanmar", "Arakan", "conflict"],
+      "sampleUrls": ["https://x.com/DMGEnglish/status/2132000000000000006"],
+      "score": 55
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/KyivIndependent/status/2132000000000000000",
+      "postId": "2132000000000000000",
+      "handle": "KyivIndependent",
+      "engagements": 120,
+      "postedAt": "2026-12-13T08:00:00Z",
+      "title": "Zelensky: Russia launched 1,740 drones and 80 missiles in past week"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/WHO/status/2132000000000000001",
+      "postId": "2132000000000000001",
+      "handle": "WHO",
+      "engagements": 45,
+      "postedAt": "2026-12-13T10:00:00Z",
+      "title": "WHO continues call for humanitarian access in DRC Ebola response"
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "url": "https://x.com/WorldPop/status/2132000000000000003",
+      "postId": "2132000000000000003",
+      "handle": "WorldPop",
+      "engagements": 30,
+      "postedAt": "2026-12-13T07:00:00Z",
+      "title": "World population estimates near 8.33 billion on 13 December"
+    }
+  ]
+}

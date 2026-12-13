@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-13",
+  "dbChanges": ["No schema change. Interest, briefs, and news files committed for 2026-12-13."],
+  "bugfixes": ["Added missing news file so the rail can fill."],
+  "uiAdjustments": ["None."],
+  "sources": ["No new country-year table. Continuing series only."],
+  "refreshed": ["Rank, bias, and sentiment via next cron." ]
+}

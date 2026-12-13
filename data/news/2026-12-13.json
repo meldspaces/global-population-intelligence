@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-13",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.kyivpost.com/post/92834",
+      "title": "Ukraine armed conflict",
+      "summary": "President Zelensky said Russian forces launched approximately 1,740 strike drones, nearly 1,500 guided aerial bombs, and more than 80 missiles against Ukraine over the past week, citing the Zaporizhzhia bus strikes and overnight infrastructure damage. Source: Kyiv Post.",
+      "publishedOn": "2026-12-13",
+      "create": false,
+      "headline": true,
+      "priority": 98,
+      "kind": "article"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.reuters.com/world/russia-says-it-struck-three-cargo-ships-near-ukraines-odesa-2026-12-13/",
+      "title": "Ukraine armed conflict",
+      "summary": "Russian strikes damaged critical infrastructure in six Ukrainian regions overnight, President Zelenskiy said, as he urged partners to consider such aggression in diplomatic engagement with Moscow. Source: Reuters.",
+      "publishedOn": "2026-12-13",
+      "create": false,
+      "headline": true,
+      "priority": 96,
+      "kind": "article"
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "url": "https://nationsgeo.com/population/",
+      "title": "World population",
+      "summary": "A live estimate based on UN Population Division data placed the world population at approximately 8.331 billion on 13 December 2026, with daily births in the low hundreds of thousands. Source: nationsgeo.com.",
+      "publishedOn": "2026-12-13",
+      "create": false,
+      "headline": true,
+      "priority": 85,
+      "kind": "article"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://www.who.int/news-room/speeches/item/who-director-general-s-remarks-at-united-nations-security-council-briefing-on-ebola-in-the-democratic-republic-of-the-congo---9-december-2026",
+      "title": "Congo Ebola truce",
+      "summary": "WHO Director-General Tedros reiterated the need for six-month humanitarian truces in the Democratic Republic of the Congo to allow access for the Ebola response, with cases exceeding 13,000. Source: WHO.",
+      "publishedOn": "2026-12-11",
+      "create": false,
+      "headline": true,
+      "priority": 80,
+      "kind": "article"
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "url": "https://crispng.com/global-morning-news-wrap-december-13-2026/",
+      "title": "Eisenkot government",
+      "summary": "Israeli police arrested people at a protest against Prime Minister Gadi Eisenkot's new government in Tel Aviv, while coverage noted ongoing fighting in Gaza. Source: CrispNG, AP.",
+      "publishedOn": "2026-12-13",
+      "create": false,
+      "headline": true,
+      "priority": 75,
+      "kind": "article"
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "url": "https://www.gzeromedia.com/news/by-ian-bremmer/the-us-population-is-now-shrinking-thats-a-problem",
+      "title": "US population decline",
+      "summary": "GZERO Media and Brookings analyses continue to project that negative net migration could produce the first annual US population decline on record in 2026. Source: GZERO Media, Brookings.",
+      "publishedOn": "2026-12-09",
+      "create": false,
+      "headline": true,
+      "priority": 70,
+      "kind": "article"
+    },
+    {
+      "slug": "aging-world-dependency",
+      "url": "https://www.prb.org/resource/key-findings-for-reporters-2026-world-population-data-sheet/",
+      "title": "Aging world dependency",
+      "summary": "The PRB 2026 World Population Data Sheet notes the rising share of people aged 65 and older and associated dependency ratios across many countries. Source: Population Reference Bureau.",
+      "publishedOn": "2026-10-20",
+      "create": false,
+      "headline": true,
+      "priority": 65,
+      "kind": "article"
+    }
+  ]
+}

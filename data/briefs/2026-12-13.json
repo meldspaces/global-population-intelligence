@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-13",
+  "day": "On 13 December, Ukraine's president said Russia launched about 1,740 drones and more than 80 missiles in the past week, with blackouts reported, while live clocks based on UN data placed the world population near 8.33 billion. Source: Kyiv Post, Reuters, UN World Population Prospects 2024.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "President Zelensky said Russian forces launched approximately 1,740 strike drones, nearly 1,500 guided aerial bombs, and more than 80 missiles against Ukraine over the past week, with overnight damage to critical infrastructure in six regions and blackouts including in Zhytomyr. Source: Kyiv Post, Reuters."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "The Ebola outbreak in the Democratic Republic of the Congo continued with more than 13,000 confirmed cases and over 6,400 deaths; WHO has requested six-month humanitarian truces for access. Source: WHO, UN News."
+    },
+    {
+      "slug": "israel-eisenkot-deadline",
+      "summary": "Protests against Prime Minister Gadi Eisenkot's new government led to arrests in Tel Aviv, while Israeli strikes continued in Gaza. Source: AP, local reports."
+    },
+    {
+      "slug": "world-population-estimate-dec11",
+      "summary": "Multiple live population estimates drawing on UN World Population Prospects 2024 placed the world population near 8.33 billion on 13 December 2026. Source: nationsgeo.com, globalstatsx.com."
+    },
+    {
+      "slug": "us-population-shrink-update",
+      "summary": "Analyses continue to project that negative net migration could lead to the first annual US population decline on record in 2026. Source: Brookings, GZERO Media."
+    },
+    {
+      "slug": "aging-world-dependency",
+      "summary": "Reference materials including the PRB 2026 World Population Data Sheet continue to note the rising share of people aged 65 and older and associated dependency ratios. Source: Population Reference Bureau."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "summary": "Fighting continued in Myanmar, with reports of intensified clashes involving the Arakan Army in Rakhine State. Source: Development Media Group."
+    }
+  ]
+}
