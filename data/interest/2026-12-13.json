@@ -2,96 +2,447 @@
   "date": "2026-12-13",
   "signals": [
     {
+      "slug": "serbia-factory-blast",
+      "name": "Serbia factory blasts",
+      "posts": 8488,
+      "engagements": 1058,
+      "score": 100,
+      "terms": [
+        "Baric",
+        "Prva Iskra",
+        "explosion"
+      ],
+      "sampleUrls": [
+        "https://x.com/nexta_tv/status/2131682313826087344",
+        "https://x.com/MojtabaKhamen/status/2131675411386134665",
+        "https://x.com/VijayKu69883117/status/2131688039881785710"
+      ]
+    },
+    {
       "slug": "ukraine-war",
-      "name": "Ukraine armed conflict",
-      "posts": 4200,
-      "engagements": 280,
-      "terms": ["Zelensky", "drones", "blackouts", "holiday ceasefire"],
-      "sampleUrls": ["https://x.com/KyivIndependent/status/2132000000000000000"],
-      "score": 98
+      "name": "Ukraine war",
+      "posts": 1382,
+      "engagements": 82,
+      "score": 80,
+      "terms": [
+        "holiday ceasefire",
+        "prisoner exchange",
+        "Ukraine"
+      ],
+      "sampleUrls": [
+        "https://x.com/faultlineworld/status/2131714179320930387",
+        "https://x.com/bobbymorris280/status/2131811630136582167",
+        "https://x.com/NBSHARMA3/status/2131782428872282587"
+      ]
     },
     {
       "slug": "congo-ebola-ceasefire",
       "name": "Congo Ebola truce",
-      "posts": 180,
-      "engagements": 55,
-      "terms": ["Ebola", "DRC", "truce", "WHO"],
-      "sampleUrls": ["https://x.com/WHO/status/2132000000000000001"],
-      "score": 85
+      "posts": 217,
+      "engagements": 13,
+      "score": 60,
+      "terms": [
+        "Ebola",
+        "Ituri",
+        "North Kivu"
+      ],
+      "sampleUrls": [
+        "https://x.com/SautiyaAfrika_/status/2131777164517482573",
+        "https://x.com/AFENETAfrica/status/2131763700013183116",
+        "https://x.com/TMS_Japan/status/2131740804901404791"
+      ]
     },
     {
-      "slug": "israel-eisenkot-deadline",
-      "name": "Eisenkot government",
-      "posts": 1500,
-      "engagements": 90,
-      "terms": ["Eisenkot", "protests", "Gaza"],
-      "sampleUrls": ["https://x.com/TimesofIsrael/status/2132000000000000002"],
-      "score": 80
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 206,
+      "engagements": 6,
+      "score": 59,
+      "terms": [
+        "Carrefour",
+        "gangs",
+        "displaced"
+      ],
+      "sampleUrls": [
+        "https://x.com/EritajGwadloup/status/2132087857120460857",
+        "https://x.com/ivyasaa/status/2131960262626509290",
+        "https://x.com/FreeonFreedom/status/2131914839018676382"
+      ]
     },
     {
-      "slug": "world-population-estimate-dec11",
-      "name": "World population",
-      "posts": 25,
-      "engagements": 120,
-      "terms": ["world population", "8.33 billion", "UN"],
-      "sampleUrls": ["https://x.com/WorldPop/status/2132000000000000003"],
-      "score": 70
+      "slug": "venezuela-tps-case",
+      "name": "Venezuelan TPS case",
+      "posts": 171,
+      "engagements": 53,
+      "score": 57,
+      "terms": [
+        "TPS",
+        "Supreme Court",
+        "Venezuelans"
+      ],
+      "sampleUrls": [
+        "https://x.com/gadot_paul/status/2131588522767458527",
+        "https://x.com/Patrici04211472/status/2131545545197994134",
+        "https://x.com/SueEllenBelI/status/2131759833502154880"
+      ]
     },
     {
-      "slug": "us-population-shrink-update",
-      "name": "US population decline",
-      "posts": 40,
-      "engagements": 200,
-      "terms": ["US population", "net migration", "Brookings"],
-      "sampleUrls": ["https://x.com/BrookingsInst/status/2132000000000000004"],
-      "score": 65
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 141,
+      "engagements": 11,
+      "score": 55,
+      "terms": [
+        "Saada",
+        "prison strike",
+        "Houthi"
+      ],
+      "sampleUrls": [
+        "https://x.com/aprajitanefes/status/2131976783042101447",
+        "https://x.com/aurabora_invest/status/2131786746102784086",
+        "https://x.com/ivyasaa/status/2131723323939975370"
+      ]
     },
     {
-      "slug": "aging-world-dependency",
-      "name": "Aging world dependency",
-      "posts": 300,
-      "engagements": 150,
-      "terms": ["aging", "fertility", "dependency"],
-      "sampleUrls": ["https://x.com/PRBdata/status/2132000000000000005"],
-      "score": 60
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 132,
+      "engagements": 44,
+      "score": 54,
+      "terms": [
+        "Darfur",
+        "displaced",
+        "IOM"
+      ],
+      "sampleUrls": [
+        "https://x.com/Regulusij6k/status/2131635544085934383",
+        "https://x.com/sadiea8/status/2131847366609441216",
+        "https://x.com/sadiea8/status/2132047228692738419"
+      ]
     },
     {
       "slug": "myanmar-conflict",
       "name": "Myanmar conflict",
-      "posts": 80,
-      "engagements": 40,
-      "terms": ["Myanmar", "Arakan", "conflict"],
-      "sampleUrls": ["https://x.com/DMGEnglish/status/2132000000000000006"],
-      "score": 55
+      "posts": 88,
+      "engagements": 62,
+      "score": 50,
+      "terms": [
+        "junta",
+        "Chin",
+        "Arakan Army"
+      ],
+      "sampleUrls": [
+        "https://x.com/DMGEnglish/status/2131599865285353846",
+        "https://x.com/DMGEnglish/status/2131609992570515844"
+      ]
+    },
+    {
+      "slug": "tonga-fiji-drought",
+      "name": "Tonga Fiji drought",
+      "posts": 18,
+      "engagements": 53,
+      "score": 33,
+      "terms": [
+        "El Niño",
+        "drought",
+        "Tonga",
+        "Fiji"
+      ],
+      "sampleUrls": [
+        "https://x.com/AnnaPowles/status/2131901435768095175",
+        "https://x.com/XHNews/status/2131905555061195251",
+        "https://x.com/AndrewW66619812/status/2131824439360954840"
+      ]
     }
   ],
   "posts": [
     {
       "slug": "ukraine-war",
-      "url": "https://x.com/KyivIndependent/status/2132000000000000000",
-      "postId": "2132000000000000000",
-      "handle": "KyivIndependent",
-      "engagements": 120,
-      "postedAt": "2026-12-13T08:00:00Z",
-      "title": "Zelensky: Russia launched 1,740 drones and 80 missiles in past week"
+      "url": "https://x.com/faultlineworld/status/2131714179320930387",
+      "postId": "2131714179320930387",
+      "handle": "faultlineworld",
+      "engagements": 69,
+      "postedAt": "2026-12-12T11:34:00Z",
+      "title": "Look at what actually happened across the planet in just the last 24 hours. Read this whole list before you sc"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/bobbymorris280/status/2131811630136582167",
+      "postId": "2131811630136582167",
+      "handle": "bobbymorris280",
+      "engagements": 7,
+      "postedAt": "2026-12-12T18:01:14Z",
+      "title": "🚨 BREAKING: 🇺🇸🇷🇺🇺🇦 President Donald Trump just brokered a major holiday ceasefire and prisoner exchange"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/NBSHARMA3/status/2131782428872282587",
+      "postId": "2131782428872282587",
+      "handle": "NBSHARMA3",
+      "engagements": 2,
+      "postedAt": "2026-12-12T16:05:12Z",
+      "title": "Top 5 - World Headlines | December 12, 2026 1 -Ukraine holiday truce Russia backed two proposed pauses: Dec 31"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/NewsVOG/status/2131807145280827882",
+      "postId": "2131807145280827882",
+      "handle": "NewsVOG",
+      "engagements": 2,
+      "postedAt": "2026-12-12T17:43:25Z",
+      "title": "Putin, Trump talk by phone; Russia agrees to holiday truce and prisoner swap Kremlin: US President Donald Trum"
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "url": "https://x.com/nexta_tv/status/2131682313826087344",
+      "postId": "2131682313826087344",
+      "handle": "nexta_tv",
+      "engagements": 997,
+      "postedAt": "2026-12-12T09:27:23Z",
+      "title": "⚡️ BREAKING: 700 injured in Serbia. Authorities raise the possibility of sabotage for the first time The trage"
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "url": "https://x.com/MojtabaKhamen/status/2131675411386134665",
+      "postId": "2131675411386134665",
+      "handle": "MojtabaKhamen",
+      "engagements": 33,
+      "postedAt": "2026-12-12T08:59:57Z",
+      "title": "🚨 BREAKING: MASSIVE EXPLOSIONS ROCK SERBIA! A powerful blast ripped through the Prva Iskra explosives factory"
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "url": "https://x.com/VijayKu69883117/status/2131688039881785710",
+      "postId": "2131688039881785710",
+      "handle": "VijayKu69883117",
+      "engagements": 7,
+      "postedAt": "2026-12-12T09:50:08Z",
+      "title": "💔 BREAKING: Serbia Factory Blast Turns Deadly Baric, near Belgrade — 12 Dec, 3:30 AM A massive explosion ripp"
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "url": "https://x.com/airnewsalerts/status/2131983783737839634",
+      "postId": "2131983783737839634",
+      "handle": "airnewsalerts",
+      "engagements": 7,
+      "postedAt": "2026-12-13T05:25:19Z",
+      "title": "A blast at explosives factory in #Serbia kills 11, injuring over 1,770 in a series of powerful explosions at t"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/aprajitanefes/status/2131976783042101447",
+      "postId": "2131976783042101447",
+      "handle": "aprajitanefes",
+      "engagements": 5,
+      "postedAt": "2026-12-13T04:57:29Z",
+      "title": "🇾🇪🇸🇦|THEY WERE LOCKED IN. THEY COULD NOT RUN. THE BOMBS KNEW THAT. Dec. 11, 2026. Saada, Yemen. A prison i"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/aurabora_invest/status/2131786746102784086",
+      "postId": "2131786746102784086",
+      "handle": "aurabora_invest",
+      "engagements": 2,
+      "postedAt": "2026-12-12T16:22:21Z",
+      "title": "Houthi Health Authorities Say Death Toll From Saada Prison Airstrike Climbs To 57 - AP"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/ivyasaa/status/2131723323939975370",
+      "postId": "2131723323939975370",
+      "handle": "ivyasaa",
+      "engagements": 1,
+      "postedAt": "2026-12-12T12:10:20Z",
+      "title": "2️⃣ 🇾🇪 🇸🇦 Yemen &amp; Saudi Arabia — 🛡️ 2/4 || World Breaking News || 12, Dec Saturday Saada &amp; Riyadh"
     },
     {
       "slug": "congo-ebola-ceasefire",
-      "url": "https://x.com/WHO/status/2132000000000000001",
-      "postId": "2132000000000000001",
-      "handle": "WHO",
-      "engagements": 45,
-      "postedAt": "2026-12-13T10:00:00Z",
-      "title": "WHO continues call for humanitarian access in DRC Ebola response"
+      "url": "https://x.com/SautiyaAfrika_/status/2131777164517482573",
+      "postId": "2131777164517482573",
+      "handle": "SautiyaAfrika_",
+      "engagements": 4,
+      "postedAt": "2026-12-12T15:44:17Z",
+      "title": "ITURI, DRC. Jamhuri ya Kidemokrasia ya Congo #DRC imerekodi maambukizi 13,037 ya Ebola na vifo 6,495, huku kiw"
     },
     {
-      "slug": "world-population-estimate-dec11",
-      "url": "https://x.com/WorldPop/status/2132000000000000003",
-      "postId": "2132000000000000003",
-      "handle": "WorldPop",
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/AFENETAfrica/status/2131763700013183116",
+      "postId": "2131763700013183116",
+      "handle": "AFENETAfrica",
+      "engagements": 3,
+      "postedAt": "2026-12-12T14:50:46Z",
+      "title": "🦠 On the frontlines of the Ebola response! The IPC team is actively detecting suspected cases, monitoring con"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/TMS_Japan/status/2131740804901404791",
+      "postId": "2131740804901404791",
+      "handle": "TMS_Japan",
+      "engagements": 2,
+      "postedAt": "2026-12-12T13:19:48Z",
+      "title": "出典 👉Ebola deaths hit highest weekly toll in months 🔗https://t.co/P9JAEbPtYW 👉Ebola outbreak 2026, DRC: surv"
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/EritajGwadloup/status/2132087857120460857",
+      "postId": "2132087857120460857",
+      "handle": "EritajGwadloup",
+      "engagements": 2,
+      "postedAt": "2026-12-13T12:18:52Z",
+      "title": "🟢 - 🇭🇹 Haïti / 🇸🇻 Salvador : Les autorités haïtiennes évacuent par bateau des milliers d'habitants de Car"
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/ivyasaa/status/2131960262626509290",
+      "postId": "2131960262626509290",
+      "handle": "ivyasaa",
+      "engagements": 1,
+      "postedAt": "2026-12-13T03:51:51Z",
+      "title": "2️⃣ 🇭🇹 Haiti — 🚢 2/4 || World Breaking News || 13, Dec Sunday Carrefour - Thousands Evacuated By Boat To Po"
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/FreeonFreedom/status/2131914839018676382",
+      "postId": "2131914839018676382",
+      "handle": "FreeonFreedom",
+      "engagements": 1,
+      "postedAt": "2026-12-13T00:51:21Z",
+      "title": "🇭🇹 HAITÍ EVACÚA POR MAR A FAMILIAS DE CARREFOUR EN MEDIO DE LOS COMBATES Familias de Carrefour, al suroeste "
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/NCZAS1/status/2132077794100150649",
+      "postId": "2132077794100150649",
+      "handle": "NCZAS1",
+      "engagements": 1,
+      "postedAt": "2026-12-13T11:38:52Z",
+      "title": "🚨 Misja Salwadoru na Haiti przestała być misją ratunkową. Prezydent Salwadoru Nayib Bukele wysłał na Haiti ok"
+    },
+    {
+      "slug": "venezuela-tps-case",
+      "url": "https://x.com/gadot_paul/status/2131588522767458527",
+      "postId": "2131588522767458527",
+      "handle": "gadot_paul",
       "engagements": 30,
-      "postedAt": "2026-12-13T07:00:00Z",
-      "title": "World population estimates near 8.33 billion on 13 December"
+      "postedAt": "2026-12-12T03:14:41Z",
+      "title": "Justice Elena Kagan just did the right thing regarding TPS for Venezuelans. Shockingly. She blocked a lower co"
+    },
+    {
+      "slug": "venezuela-tps-case",
+      "url": "https://x.com/Patrici04211472/status/2131545545197994134",
+      "postId": "2131545545197994134",
+      "handle": "Patrici04211472",
+      "engagements": 16,
+      "postedAt": "2026-12-12T00:23:54Z",
+      "title": "President Donald Trump scored a significant temporary victory at the United States Supreme Court on Friday in "
+    },
+    {
+      "slug": "venezuela-tps-case",
+      "url": "https://x.com/SueEllenBelI/status/2131759833502154880",
+      "postId": "2131759833502154880",
+      "handle": "SueEllenBelI",
+      "engagements": 2,
+      "postedAt": "2026-12-12T14:35:25Z",
+      "title": "BREAKING: Liberal Supreme Court Justice Elena Kagan Temporarily Blocks Ninth Circuit Ruling That Would Restore"
+    },
+    {
+      "slug": "venezuela-tps-case",
+      "url": "https://x.com/GrumpyNews_/status/2131798682601443395",
+      "postId": "2131798682601443395",
+      "handle": "GrumpyNews_",
+      "engagements": 1,
+      "postedAt": "2026-12-12T17:09:47Z",
+      "title": "**Humor steelman:** The Supreme Court just told a California appeals court to hold its horses on forcing 600,0"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/Regulusij6k/status/2131635544085934383",
+      "postId": "2131635544085934383",
+      "handle": "Regulusij6k",
+      "engagements": 18,
+      "postedAt": "2026-12-12T06:21:32Z",
+      "title": "🚨 HUMANITARIAN CRISIS IN SUDAN! Renewed fighting in West Darfur is forcing Sudanese families to flee across t"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/sadiea8/status/2131847366609441216",
+      "postId": "2131847366609441216",
+      "handle": "sadiea8",
+      "engagements": 14,
+      "postedAt": "2026-12-12T20:23:14Z",
+      "title": "BLUE NILE, SUDAN | A Deepening Humanitarian Crisis 🇸🇩 While much of the world’s attention remains elsewhere,"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/sadiea8/status/2132047228692738419",
+      "postId": "2132047228692738419",
+      "handle": "sadiea8",
+      "engagements": 5,
+      "postedAt": "2026-12-13T09:37:25Z",
+      "title": "URGENT HUMANITARIAN APPEAL | NORTH KORDOFAN, SUDAN More than 900 displaced families in urgent need of humanita"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/FactCheckero1/status/2132068656523919740",
+      "postId": "2132068656523919740",
+      "handle": "FactCheckero1",
+      "engagements": 3,
+      "postedAt": "2026-12-13T11:02:34Z",
+      "title": "VERIFIED ✅ 🚨 SUDAN | DARFUR HUMANITARIAN CRISIS More than three years of war, worsening drought and food shor"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/DMGEnglish/status/2131599865285353846",
+      "postId": "2131599865285353846",
+      "handle": "DMGEnglish",
+      "engagements": 25,
+      "postedAt": "2026-12-12T03:59:45Z",
+      "title": "Fighting between the military junta and the Arakan Army has intensified in Kyaukphyu Township, Arakan State, w"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/DMGEnglish/status/2131609992570515844",
+      "postId": "2131609992570515844",
+      "handle": "DMGEnglish",
+      "engagements": 9,
+      "postedAt": "2026-12-12T04:40:00Z",
+      "title": "Fierce clashes are raging between the military junta and the Arakan Army near Thaphanyaung Village along the A"
+    },
+    {
+      "slug": "tonga-fiji-drought",
+      "url": "https://x.com/AnnaPowles/status/2131901435768095175",
+      "postId": "2131901435768095175",
+      "handle": "AnnaPowles",
+      "engagements": 36,
+      "postedAt": "2026-12-12T23:58:05Z",
+      "title": "This was starkly obvious flying across Viti Levu, Fiji, from Suva to the west, yesterday. And it is much worse"
+    },
+    {
+      "slug": "tonga-fiji-drought",
+      "url": "https://x.com/XHNews/status/2131905555061195251",
+      "postId": "2131905555061195251",
+      "handle": "XHNews",
+      "engagements": 7,
+      "postedAt": "2026-12-13T00:14:27Z",
+      "title": "Once lush and green, grasslands across Tonga have turned brown and barren under a prolonged drought, a stark c"
+    },
+    {
+      "slug": "tonga-fiji-drought",
+      "url": "https://x.com/AndrewW66619812/status/2131824439360954840",
+      "postId": "2131824439360954840",
+      "handle": "AndrewW66619812",
+      "engagements": 2,
+      "postedAt": "2026-12-12T18:52:08Z",
+      "title": "\"Fiji exports ‘Earth's finest water’ as almost 100 communities run dry\" ‘El Niño drought hits the Pacific Isla"
+    },
+    {
+      "slug": "tonga-fiji-drought",
+      "url": "https://x.com/pully8/status/2131817462442385718",
+      "postId": "2131817462442385718",
+      "handle": "pully8",
+      "engagements": 2,
+      "postedAt": "2026-12-12T18:24:24Z",
+      "title": "El Niño drought hits the Pacific Islands putting Fiji Water under the spotlight https://t.co/5K4YHYr28a via @A"
     }
   ]
 }

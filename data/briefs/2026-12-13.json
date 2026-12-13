@@ -1,34 +1,42 @@
 {
   "date": "2026-12-13",
-  "day": "On 13 December, Ukraine's president said Russia launched about 1,740 drones and more than 80 missiles in the past week, with blackouts reported, while live clocks based on UN data placed the world population near 8.33 billion. Source: Kyiv Post, Reuters, UN World Population Prospects 2024.",
+  "day": "On 12 and 13 December, the death toll from blasts at a Serbian explosives factory rose to 13, Russia and Ukraine agreed to two holiday truces, and Houthi health authorities said 57 people were killed in an airstrike on a prison in Yemen. Source: AP, Reuters, Al Jazeera.",
   "topics": [
     {
+      "slug": "serbia-factory-blast",
+      "summary": "AP reported that rescuers recovered two more bodies on 13 December, raising the death toll from the blasts at the Prva Iskra explosives factory in Baric, near Belgrade, to 13. Reuters reported more than 1,700 injured. Source: AP, Reuters."
+    },
+    {
       "slug": "ukraine-war",
-      "summary": "President Zelensky said Russian forces launched approximately 1,740 strike drones, nearly 1,500 guided aerial bombs, and more than 80 missiles against Ukraine over the past week, with overnight damage to critical infrastructure in six regions and blackouts including in Zhytomyr. Source: Kyiv Post, Reuters."
+      "summary": "Russia and Ukraine agreed to truces from 31 December to 2 January and from 6 to 8 January; Russian attacks killed at least two people and injured 23 over the day to 13 December. Source: Al Jazeera, The Kyiv Independent."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Houthi health authorities said the death toll from an airstrike on a Houthi-run prison in Saada rose to 57. The Houthis blamed Saudi Arabia, and AP could not independently verify the claim. Source: AP."
     },
     {
       "slug": "congo-ebola-ceasefire",
-      "summary": "The Ebola outbreak in the Democratic Republic of the Congo continued with more than 13,000 confirmed cases and over 6,400 deaths; WHO has requested six-month humanitarian truces for access. Source: WHO, UN News."
+      "summary": "AP reported that the Ebola outbreak in the Democratic Republic of the Congo passed 13,000 confirmed cases. UN News reported 6,495 deaths, with Ituri and North Kivu driving new infections. Source: AP, UN News."
     },
     {
-      "slug": "israel-eisenkot-deadline",
-      "summary": "Protests against Prime Minister Gadi Eisenkot's new government led to arrests in Tel Aviv, while Israeli strikes continued in Gaza. Source: AP, local reports."
+      "slug": "haiti-carrefour-displacement",
+      "summary": "AP reported that thousands were evacuated from Carrefour, on the edge of Port-au-Prince, as the multinational Gang Suppression Force fought armed gangs. OCHA and IOM counted 2,586 people displaced by 10 December. Source: AP, OCHA."
     },
     {
-      "slug": "world-population-estimate-dec11",
-      "summary": "Multiple live population estimates drawing on UN World Population Prospects 2024 placed the world population near 8.33 billion on 13 December 2026. Source: nationsgeo.com, globalstatsx.com."
+      "slug": "venezuela-tps-case",
+      "summary": "Justice Elena Kagan temporarily paused an appeals court order that would have restored Temporary Protected Status for Venezuelans in the US. Responses are due on 18 December. Source: SCOTUSblog, AP."
     },
     {
-      "slug": "us-population-shrink-update",
-      "summary": "Analyses continue to project that negative net migration could lead to the first annual US population decline on record in 2026. Source: Brookings, GZERO Media."
-    },
-    {
-      "slug": "aging-world-dependency",
-      "summary": "Reference materials including the PRB 2026 World Population Data Sheet continue to note the rising share of people aged 65 and older and associated dependency ratios. Source: Population Reference Bureau."
+      "slug": "sudan-conflict",
+      "summary": "IOM confirmed that 1,405 people were displaced from Maqshasha village in West Darfur on 7 and 8 December after a tribal conflict. Source: IOM, via Sudan War Monitor."
     },
     {
       "slug": "myanmar-conflict",
-      "summary": "Fighting continued in Myanmar, with reports of intensified clashes involving the Arakan Army in Rakhine State. Source: Development Media Group."
+      "summary": "Burma News International reported that the military junta sent hundreds more soldiers to southern Chin State frontlines after a buildup of more than 1,000 troops earlier in the week. Source: Khonumthung News, via BNI."
+    },
+    {
+      "slug": "tonga-fiji-drought",
+      "summary": "Tonga Meteorological Services gave an 80 to 100 percent chance of very dry conditions across all island groups from December to February. Fiji reported 107 communities facing critical water shortages. Source: Matangi Tonga, Mai TV."
     }
   ]
 }

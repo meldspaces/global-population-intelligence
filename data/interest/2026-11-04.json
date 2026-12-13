@@ -1,0 +1,107 @@
+{
+  "date": "2026-11-04",
+  "signals": [
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 19,
+      "engagements": 111,
+      "score": 72,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/FSNAFaisal/status/2117724593704104023",
+        "https://x.com/haighdavid/status/2118065414517211567",
+        "https://x.com/sudanaxis/status/2117685872451813528"
+      ]
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "name": "Bangladesh garment wage protests",
+      "posts": 23,
+      "engagements": 725,
+      "score": 100,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/HasanNazmul07/status/2117965189111001279",
+        "https://x.com/albd1971/status/2117665106117165442",
+        "https://x.com/SheikhEnan71/status/2117669135190773902"
+      ]
+    },
+    {
+      "slug": "panasonic-explosion",
+      "name": "Panasonic Explosion",
+      "posts": 1,
+      "engagements": 0,
+      "score": 1,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/zyberno/status/2117989619228967290"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/FSNAFaisal/status/2117724593704104023",
+      "postId": "2117724593704104023",
+      "handle": "FSNAFaisal",
+      "engagements": 33,
+      "postedAt": "2026-11-03T21:04:23Z",
+      "title": "Accountability Cannot Stop at the Trigger. Ms. Nusseibeh, Sudan does not need another eloquent condemnation of"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/haighdavid/status/2118065414517211567",
+      "postId": "2118065414517211567",
+      "handle": "haighdavid",
+      "engagements": 30,
+      "postedAt": "2026-11-04T19:38:41Z",
+      "title": "Human Rights Watch wants the EU to condemn the UAE's military support to the RSF and sanction the UAE-based fi"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/sudanaxis/status/2117685872451813528",
+      "postId": "2117685872451813528",
+      "handle": "sudanaxis",
+      "engagements": 16,
+      "postedAt": "2026-11-03T18:30:31Z",
+      "title": "Lana Nusseibeh now demands accountability for #RSF atrocities in El #Fasher. Yet Human Rights Watch accuses he"
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/HasanNazmul07/status/2117965189111001279",
+      "postId": "2117965189111001279",
+      "handle": "HasanNazmul07",
+      "engagements": 154,
+      "postedAt": "2026-11-04T13:00:25Z",
+      "title": "If the workers survive, the country survives. Rise up, Bangladesh. People across Bangladesh stand united on th"
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/albd1971/status/2117665106117165442",
+      "postId": "2117665106117165442",
+      "handle": "albd1971",
+      "engagements": 120,
+      "postedAt": "2026-11-03T17:08:00Z",
+      "title": "⁨📷⁩ ⁨At government directives, Police criminalises garment workers for demanding fair wage to keep up with in"
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/SheikhEnan71/status/2117669135190773902",
+      "postId": "2117669135190773902",
+      "handle": "SheikhEnan71",
+      "engagements": 109,
+      "postedAt": "2026-11-03T17:24:00Z",
+      "title": "A 21-year-old worker. A fatherless son who left home to support his family. His name was Toufiq Sheikh. He wen"
+    },
+    {
+      "slug": "panasonic-explosion",
+      "url": "https://x.com/zyberno/status/2117989619228967290",
+      "postId": "2117989619228967290",
+      "handle": "zyberno",
+      "engagements": 0,
+      "postedAt": "2026-11-04T14:37:30Z",
+      "title": "Panasonic in the news: “Two people missing after explosion at Panasonic plant in Taiwan — Daily Maverick”Tesla"
+    }
+  ]
+}

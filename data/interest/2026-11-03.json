@@ -1,0 +1,207 @@
+{
+  "date": "2026-11-03",
+  "signals": [
+    {
+      "slug": "air-dynasty-deaths",
+      "name": "Everest helicopter crash",
+      "posts": 22,
+      "engagements": 146,
+      "score": 79,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/iNikhilsaini/status/2117478074430468191",
+        "https://x.com/Archita_shri08/status/2117512384197853225",
+        "https://x.com/LW_WorldNews/status/2117525960081715330"
+      ]
+    },
+    {
+      "slug": "bacoor-deaths",
+      "name": "Bacoor police shootout",
+      "posts": 25,
+      "engagements": 402,
+      "score": 95,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/ABSCBNNews/status/2117837285408604591",
+        "https://x.com/gmanews/status/2117484931089932402",
+        "https://x.com/gmanews/status/2117575709174485038"
+      ]
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "name": "Bangladesh garment wage protests",
+      "posts": 22,
+      "engagements": 411,
+      "score": 95,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/albd1971/status/2117665106117165442",
+        "https://x.com/SheikhEnan71/status/2117669135190773902",
+        "https://x.com/albd1971/status/2117830948905693313"
+      ]
+    },
+    {
+      "slug": "bomb-deaths",
+      "name": "Flight bomb hoaxes",
+      "posts": 19,
+      "engagements": 557,
+      "score": 100,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/CoffeReport/status/2117569508994896058",
+        "https://x.com/GuidoFawkes/status/2117591189465493850",
+        "https://x.com/NoLongerTheFuzz/status/2117617674763022825"
+      ]
+    },
+    {
+      "slug": "musandam-governorate-deaths",
+      "name": "Musandam vessel attack",
+      "posts": 21,
+      "engagements": 98,
+      "score": 73,
+      "terms": [],
+      "sampleUrls": [
+        "https://x.com/aprajitanefes/status/2117572800642973866",
+        "https://x.com/osintmeobserver/status/2117454956911276473",
+        "https://x.com/aprajitanefes/status/2117851957901795555"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "air-dynasty-deaths",
+      "url": "https://x.com/iNikhilsaini/status/2117478074430468191",
+      "postId": "2117478074430468191",
+      "handle": "iNikhilsaini",
+      "engagements": 108,
+      "postedAt": "2026-11-03T04:44:48Z",
+      "title": "Another day, another aviation accident. This time, two helicopters have collided in Pheriche, Everest region, "
+    },
+    {
+      "slug": "air-dynasty-deaths",
+      "url": "https://x.com/Archita_shri08/status/2117512384197853225",
+      "postId": "2117512384197853225",
+      "handle": "Archita_shri08",
+      "engagements": 35,
+      "postedAt": "2026-11-03T07:01:08Z",
+      "title": "Tragedy at Nepal’s Everest Base Camp: Two helicopters collide, claiming the life of one foreign national and l"
+    },
+    {
+      "slug": "air-dynasty-deaths",
+      "url": "https://x.com/LW_WorldNews/status/2117525960081715330",
+      "postId": "2117525960081715330",
+      "handle": "LW_WorldNews",
+      "engagements": 2,
+      "postedAt": "2026-11-03T07:55:05Z",
+      "title": "🚨 #NEPAL #EVEREST #Helicopter #Crash #Aviation Terrifying.. Video ©: Webcam Nepal 🔴 NEPAL : MOMENT HELICOPTE"
+    },
+    {
+      "slug": "bacoor-deaths",
+      "url": "https://x.com/ABSCBNNews/status/2117837285408604591",
+      "postId": "2117837285408604591",
+      "handle": "ABSCBNNews",
+      "engagements": 278,
+      "postedAt": "2026-11-04T04:32:11Z",
+      "title": "Muntik nang makabangga at makasagasa ng mga pedestrian ang kotseng lulan ang limang hinihinalang holdaper na t"
+    },
+    {
+      "slug": "bacoor-deaths",
+      "url": "https://x.com/gmanews/status/2117484931089932402",
+      "postId": "2117484931089932402",
+      "handle": "gmanews",
+      "engagements": 52,
+      "postedAt": "2026-11-03T05:12:03Z",
+      "title": "‘NO FORM OF MISCONDUCT, DISRESPECTFUL REMARKS, OR UNPROFESSIONAL BEHAVIOR WILL BE TOLERATED’ READ: Bacoor PNP "
+    },
+    {
+      "slug": "bacoor-deaths",
+      "url": "https://x.com/gmanews/status/2117575709174485038",
+      "postId": "2117575709174485038",
+      "handle": "gmanews",
+      "engagements": 26,
+      "postedAt": "2026-11-03T11:12:46Z",
+      "title": "BABALA: Sensitibong balita na may kinalaman sa pagkasawi. Maging disente sa pagkomento. TINGNAN: Limang hinihi"
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/albd1971/status/2117665106117165442",
+      "postId": "2117665106117165442",
+      "handle": "albd1971",
+      "engagements": 120,
+      "postedAt": "2026-11-03T17:08:00Z",
+      "title": "⁨📷⁩ ⁨At government directives, Police criminalises garment workers for demanding fair wage to keep up with in"
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/SheikhEnan71/status/2117669135190773902",
+      "postId": "2117669135190773902",
+      "handle": "SheikhEnan71",
+      "engagements": 109,
+      "postedAt": "2026-11-03T17:24:00Z",
+      "title": "A 21-year-old worker. A fatherless son who left home to support his family. His name was Toufiq Sheikh. He wen"
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "url": "https://x.com/albd1971/status/2117830948905693313",
+      "postId": "2117830948905693313",
+      "handle": "albd1971",
+      "engagements": 75,
+      "postedAt": "2026-11-04T04:07:00Z",
+      "title": "Bangladesh’s garment workers are taking to the streets, demanding a minimum monthly wage of Tk 30,000, up from"
+    },
+    {
+      "slug": "bomb-deaths",
+      "url": "https://x.com/CoffeReport/status/2117569508994896058",
+      "postId": "2117569508994896058",
+      "handle": "CoffeReport",
+      "engagements": 236,
+      "postedAt": "2026-11-03T10:48:08Z",
+      "title": "🚨🇩🇰🇵🇱 UPDATE: NEW IMAGES FROM SAS BOMB THREAT IN WARSAW Danish newspaper B.T. has obtained photographs sh"
+    },
+    {
+      "slug": "bomb-deaths",
+      "url": "https://x.com/GuidoFawkes/status/2117591189465493850",
+      "postId": "2117591189465493850",
+      "handle": "GuidoFawkes",
+      "engagements": 119,
+      "postedAt": "2026-11-03T12:14:17Z",
+      "title": "BBC: Two passenger planes have been inspected in Warsaw, and a third in Murcia in Spain, following a series of"
+    },
+    {
+      "slug": "bomb-deaths",
+      "url": "https://x.com/NoLongerTheFuzz/status/2117617674763022825",
+      "postId": "2117617674763022825",
+      "handle": "NoLongerTheFuzz",
+      "engagements": 83,
+      "postedAt": "2026-11-03T13:59:31Z",
+      "title": "🚨 Bomb threats hit flights across Europe 😳✈️ Flights across Europe have been forced to land after a series o"
+    },
+    {
+      "slug": "musandam-governorate-deaths",
+      "url": "https://x.com/aprajitanefes/status/2117572800642973866",
+      "postId": "2117572800642973866",
+      "handle": "aprajitanefes",
+      "engagements": 32,
+      "postedAt": "2026-11-03T11:01:12Z",
+      "title": "🇮🇷|IRGC Navy: Three Tankers Since Dawn. The Fires Turned the Eastern Strait Into Daylight. The statement: \"T"
+    },
+    {
+      "slug": "musandam-governorate-deaths",
+      "url": "https://x.com/osintmeobserver/status/2117454956911276473",
+      "postId": "2117454956911276473",
+      "handle": "osintmeobserver",
+      "engagements": 23,
+      "postedAt": "2026-11-03T03:12:56Z",
+      "title": "Morning update, Tue 3 Nov. Two things happened on Monday night. The US struck Iran's Qeshm Island, and a Qatar"
+    },
+    {
+      "slug": "musandam-governorate-deaths",
+      "url": "https://x.com/aprajitanefes/status/2117851957901795555",
+      "postId": "2117851957901795555",
+      "handle": "aprajitanefes",
+      "engagements": 11,
+      "postedAt": "2026-11-04T05:30:29Z",
+      "title": "🔴|4 November 2026: The Ledger Across Six Fronts. Riyadh's Sirens. Taiz's Training Center. Iraq's Skies. Hormu"
+    }
+  ]
+}
