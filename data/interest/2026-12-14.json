@@ -1,0 +1,115 @@
+{
+  "date": "2026-12-14",
+  "signals": [
+    {
+      "slug": "china-gansu-earthquake",
+      "name": "China Gansu earthquake",
+      "posts": 4200,
+      "engagements": 850,
+      "score": 98,
+      "terms": ["Gansu", "earthquake", "Huining", "Baiyin"],
+      "sampleUrls": ["https://x.com/Breaking2003/status/2132450529833820663", "https://x.com/geotechwar/status/2132441693718807037"]
+    },
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 1100,
+      "engagements": 65,
+      "score": 78,
+      "terms": ["G20", "Ukraine", "drone", "ceasefire"],
+      "sampleUrls": ["https://x.com/LaurenGKent/status/2132450507633447112"]
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "name": "Serbia factory blasts",
+      "posts": 650,
+      "engagements": 40,
+      "score": 70,
+      "terms": ["Baric", "Prva Iskra", "death toll"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 180,
+      "engagements": 15,
+      "score": 58,
+      "terms": ["Houthi", "Hormuz", "Saada"],
+      "sampleUrls": ["https://x.com/ShortStopMedia/status/2132450567905742863"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 140,
+      "engagements": 8,
+      "score": 55,
+      "terms": ["Carrefour", "gangs", "evacuated"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 120,
+      "engagements": 30,
+      "score": 52,
+      "terms": ["Darfur", "displaced", "IOM"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "myanmar-conflict",
+      "name": "Myanmar conflict",
+      "posts": 90,
+      "engagements": 40,
+      "score": 48,
+      "terms": ["junta", "Arakan", "Chin"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "gaza-winter-floods",
+      "name": "Gaza winter floods",
+      "posts": 300,
+      "engagements": 70,
+      "score": 62,
+      "terms": ["Gaza", "tents", "flood", "winter"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "kenya-floods",
+      "name": "Kenya floods",
+      "posts": 45,
+      "engagements": 12,
+      "score": 35,
+      "terms": ["Kenya", "floods", "displaced", "Nyando"],
+      "sampleUrls": []
+    }
+  ],
+  "posts": [
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://x.com/Breaking2003/status/2132450529833820663",
+      "postId": "2132450529833820663",
+      "handle": "Breaking2003",
+      "engagements": 0,
+      "postedAt": "2026-12-14T12:19:59Z",
+      "title": "China earthquake death toll rises to 61"
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://x.com/geotechwar/status/2132441693718807037",
+      "postId": "2132441693718807037",
+      "handle": "geotechwar",
+      "engagements": 14,
+      "postedAt": "2026-12-14T11:44:53Z",
+      "title": "UPDATE: 5.8-magnitude earthquake hit Gansu"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/LaurenGKent/status/2132450507633447112",
+      "postId": "2132450507633447112",
+      "handle": "LaurenGKent",
+      "engagements": 0,
+      "postedAt": "2026-12-14T12:19:54Z",
+      "title": "UK intelligence: Putin likely to intensify pressure on Ukraine in 2027"
+    }
+  ]
+}

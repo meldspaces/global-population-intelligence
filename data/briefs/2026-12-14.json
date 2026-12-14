@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-14",
+  "day": "On 14 December a magnitude 5.8 earthquake in Gansu, China, killed at least 61 people and damaged thousands of houses; Ukraine remained the deadliest conflict in an ACLED analysis of rising global political violence. Source: Reuters, CNN, ACLED.",
+  "topics": [
+    {
+      "slug": "china-gansu-earthquake",
+      "summary": "Reuters and state media reported a magnitude 5.8 earthquake on 14 December killed at least 61 people (59 in Gansu, 2 in Ningxia), injured more than 100, and damaged more than 6,300 houses near Huining county. Rescuers worked in freezing conditions. Source: Reuters, Xinhua, Al Jazeera."
+    },
+    {
+      "slug": "ukraine-war",
+      "summary": "CNN reported ACLED data showing Ukraine as the deadliest conflict in 2026 with more than 61,900 reported fatalities. Overnight Russian drone attacks continued; one person was killed in a Dnipro strike. Source: CNN, ACLED, Ukrinform."
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "summary": "Serbian officials said two more bodies were recovered near the Barič explosives plant, raising the death toll to at least 13. Source: officials via tickerline.io."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Reports noted Houthi claims of operations against Saudi targets and mine strikes in Hormuz (denied by the US). Saudi Arabia continued to press for de-escalation. Source: WarMonit, Reuters."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "Reuters reported more than 2,800 people displaced from Carrefour; residents were ferried by boat to Léogâne after gangs blocked land routes. Source: Reuters, IOM."
+    },
+    {
+      "slug": "gaza-winter-floods",
+      "summary": "Local authorities said rain flooded or damaged more than 100,000 tents sheltering displaced Palestinians, affecting more than 220,000 people, and declared over 1,000 sites disaster areas. Source: Reuters."
+    },
+    {
+      "slug": "kenya-floods",
+      "summary": "Kenya News Agency reported more than 120 households displaced in Kisumu County after River Nyando burst its banks, with further displacements from River Awach. Source: Kenya News Agency."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "UN agencies continue to warn that funding shortfalls risk leaving millions of displaced Sudanese without emergency shelter. Source: UNHCR, IOM via Reuters."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "summary": "ACLED data ranked Myanmar among the most fragmented conflicts of 2026, with more than 50 non-state groups active and more than 11,800 reported fatalities. Source: CNN, ACLED."
+    }
+  ]
+}

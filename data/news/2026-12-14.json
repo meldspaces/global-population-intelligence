@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-14",
+  "articles": [
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
+      "title": "China Gansu earthquake",
+      "summary": "Reuters reported that a magnitude 5.8 earthquake killed at least 61 people, injured more than 100, and damaged more than 6,300 houses in Gansu province on 14 December. Two deaths were in neighbouring Ningxia. Rescuers worked in freezing conditions. Source: Reuters, Xinhua.",
+      "publishedOn": "2026-12-14",
+      "create": true,
+      "headline": true,
+      "priority": 99,
+      "kind": "article"
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://www.aljazeera.com/news/2026/12/14/earthquake-in-northwest-china-kills-at-least-39",
+      "title": "China Gansu earthquake",
+      "summary": "Al Jazeera reported at least 61 killed and 116 injured in the Gansu quake near Huining county. More than 6,300 houses damaged. Xi Jinping ordered all-out rescue efforts. Source: Al Jazeera, state media.",
+      "publishedOn": "2026-12-14",
+      "create": true,
+      "headline": true,
+      "priority": 98,
+      "kind": "article"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.cnn.com/2026/12/14/world/global-conflict-acled-report-drone-strikes-intl-vis",
+      "title": "Ukraine war",
+      "summary": "CNN reported an ACLED analysis finding global political violence up 16 percent in 2026, with Ukraine the deadliest conflict (more than 61,900 reported fatalities). Drone strikes drove much of the increase. Source: CNN, ACLED.",
+      "publishedOn": "2026-12-14",
+      "create": false,
+      "headline": true,
+      "priority": 92,
+      "kind": "article"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://theglobaleye.it/2026/12/14/eye-on-russia-ukraine-14-december-2026/",
+      "title": "Ukraine war",
+      "summary": "Ukrinform reported Russian attacks on Kharkiv region injuring two, and 123 drones launched overnight with 93 intercepted. One person killed in Dnipro transport strike. Source: Ukrinform.",
+      "publishedOn": "2026-12-14",
+      "create": false,
+      "headline": true,
+      "priority": 90,
+      "kind": "article"
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "url": "https://tickerline.io/last-24-hours-geopolitics-december-13-2026/",
+      "title": "Serbia factory blasts",
+      "summary": "Serbian officials said two more bodies were found near the Barič plant, raising the death toll to at least 13. Source: tickerline.io citing officials.",
+      "publishedOn": "2026-12-14",
+      "create": false,
+      "headline": true,
+      "priority": 85,
+      "kind": "article"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://warmonit.com/briefings",
+      "title": "Yemen conflict",
+      "summary": "WarMonit brief noted Iran claims of mine strikes on tankers in Hormuz (US denies) and Houthi targeting of Saudi sites. Saudi Arabia pressing for de-escalation. Source: WarMonit, Reuters, Al Jazeera.",
+      "publishedOn": "2026-12-14",
+      "create": false,
+      "headline": true,
+      "priority": 80,
+      "kind": "article"
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://www.reuters.com/world/americas/haitians-fleeing-gang-violence-ferried-safety-fighting-displaces-thousands-2026-12-13/",
+      "title": "Haiti Carrefour displacement",
+      "summary": "Reuters reported more than 2,800 people displaced from Carrefour between 1 and 9 December. Residents boarded boats to Léogâne after gangs blocked escape routes. Source: Reuters, IOM.",
+      "publishedOn": "2026-12-13",
+      "create": false,
+      "headline": true,
+      "priority": 78,
+      "kind": "article"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.reuters.com/world/africa/millions-displaced-sudanese-risk-losing-shelter-funds-run-low-un-warns-2026-11-06/",
+      "title": "Sudan conflict",
+      "summary": "Earlier UNHCR/IOM warning that millions of displaced Sudanese risk losing emergency shelter as funding shortfalls leave warehouses empty. Source: Reuters, UNHCR, IOM.",
+      "publishedOn": "2026-11-06",
+      "create": false,
+      "headline": false,
+      "priority": 60,
+      "kind": "article"
+    },
+    {
+      "slug": "gaza-winter-floods",
+      "url": "https://international.astroawani.com/global-news/rain-turns-1000-gaza-displacement-camps-disaster-areas",
+      "title": "Gaza winter floods",
+      "summary": "Local authorities said torrential rain flooded or damaged more than 100,000 tents, affecting more than 220,000 people, and declared over 1,000 displacement sites disaster areas. Source: Reuters via Astro Awani.",
+      "publishedOn": "2026-12-08",
+      "create": true,
+      "headline": true,
+      "priority": 75,
+      "kind": "article"
+    },
+    {
+      "slug": "kenya-floods",
+      "url": "https://www.kenyanews.go.ke/hundreds-homeless-as-river-nyando-bursts-banks-in-kisumu-county/",
+      "title": "Kenya floods",
+      "summary": "Kenya News Agency reported more than 120 households displaced after River Nyando burst its banks in Kisumu County. Additional displacements from River Awach. Source: Kenya News Agency, Kenya Red Cross.",
+      "publishedOn": "2026-12-14",
+      "create": true,
+      "headline": true,
+      "priority": 70,
+      "kind": "article"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://www.cnn.com/2026/12/14/world/global-conflict-acled-report-drone-strikes-intl-vis",
+      "title": "Myanmar conflict",
+      "summary": "ACLED data cited by CNN ranked Myanmar as the conflict with the highest number of non-state armed groups active in 2026, with more than 11,800 reported fatalities. Source: CNN, ACLED.",
+      "publishedOn": "2026-12-14",
+      "create": false,
+      "headline": true,
+      "priority": 65,
+      "kind": "article"
+    }
+  ]
+}

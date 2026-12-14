@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-14",
+  "dbChanges": ["Interest, news and briefs committed to data branch for 2026-12-14. New topics china-gansu-earthquake, gaza-winter-floods, kenya-floods created on ingest. Continuing topics matched."],
+  "bugfixes": ["Mechanical pass for 2026-12-14 had already run with no news file (rail empty). Research files added after 12:00 UTC. Next ingest or server start will store them."],
+  "uiAdjustments": [],
+  "sources": ["Reuters, Al Jazeera, CNN/ACLED, Xinhua, Ukrinform, Kenya News Agency, IOM, WarMonit. Headline counts left as citations; earthquake_deaths used only as context (annual series already stored to 2024)."],
+  "refreshed": ["2026-12-14 research files on data branch"]
+}
