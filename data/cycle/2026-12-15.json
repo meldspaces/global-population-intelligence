@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-15",
+  "dbChanges": ["Interest, news and briefs for 2026-12-15 committed to data branch. Continuing topics matched: ukraine-war, china-gansu-earthquake, sudan-conflict, serbia-factory-blast, yemen-conflict, gaza-and-palestinian-casualties, congo-ebola-ceasefire."],
+  "bugfixes": ["Smoke check recorded after deploy."],
+  "uiAdjustments": [],
+  "sources": ["No new country-year table published today. Existing series used as context only. Headline counts left as citations."],
+  "refreshed": ["2026-12-15 research files on data branch"]
+}

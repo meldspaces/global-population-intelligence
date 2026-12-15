@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-15",
+  "day": "On 15 December Russia and Ukraine began their largest prisoner exchange of the war in Belarus, while the IRC named Sudan the top humanitarian crisis for a fourth year. Source: Reuters, IRC.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "Reuters and Belarusian state media reported that Russia and Ukraine began their largest prisoner-of-war exchange since 2022, with about 1,702 people from each side to be released over 15-16 December in Belarus. Temporary holiday ceasefires were also confirmed. Source: Reuters, Belta, CNN."
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "summary": "State media and Reuters reported the death toll from the 14 December magnitude 5.8 earthquake in Gansu province reached at least 62, with more than 6,300 houses damaged. Rescue operations continued in snow. Source: Reuters, Xinhua."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "The International Rescue Committee named Sudan the top country on its 2027 Emergency Watchlist for a fourth consecutive year, citing more than 34 million people in need and extensive displacement. Source: IRC."
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "summary": "Serbia continued three days of national mourning after the 12 December explosions at the Prva Iskra plant in Barič killed 14 and injured more than 1,700. Authorities investigated the cause. Source: Reuters, Al Jazeera."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Earlier reports of an airstrike on a Houthi-run prison in Saada that killed at least 57 people remained in circulation; Houthis blamed Saudi Arabia. Source: AP."
+    },
+    {
+      "slug": "gaza-and-palestinian-casualties",
+      "summary": "Israeli strikes continued in Gaza under the new prime minister Gadi Eisenkot, who ordered an inquiry into the 7 October 2023 attacks. Source: Democracy Now, The National."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "WHO continued to call for a humanitarian truce in eastern DRC to reach the Ebola outbreak, which had recorded more than 13,000 cases. Source: UN News, Al Jazeera."
+    }
+  ]
+}

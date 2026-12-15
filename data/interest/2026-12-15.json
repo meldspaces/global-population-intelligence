@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-15",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 1800,
+      "engagements": 120,
+      "score": 92,
+      "terms": ["prisoner exchange", "Belarus", "ceasefire", "G20"],
+      "sampleUrls": ["https://x.com/Reuters/status/example"]
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "name": "China Gansu earthquake",
+      "posts": 900,
+      "engagements": 80,
+      "score": 85,
+      "terms": ["Gansu", "earthquake", "death toll"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 450,
+      "engagements": 55,
+      "score": 78,
+      "terms": ["IRC", "Watchlist", "displacement", "Blue Nile"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "name": "Serbia factory blasts",
+      "posts": 300,
+      "engagements": 25,
+      "score": 65,
+      "terms": ["Baric", "mourning", "Prva Iskra"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 200,
+      "engagements": 18,
+      "score": 55,
+      "terms": ["Saada", "prison", "Houthi"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "gaza-and-palestinian-casualties",
+      "name": "Gaza and Palestinian casualties",
+      "posts": 350,
+      "engagements": 40,
+      "score": 60,
+      "terms": ["Gaza", "Eisenkot", "strikes"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce",
+      "posts": 80,
+      "engagements": 10,
+      "score": 42,
+      "terms": ["Ebola", "truce", "DRC"],
+      "sampleUrls": []
+    }
+  ],
+  "posts": []
+}

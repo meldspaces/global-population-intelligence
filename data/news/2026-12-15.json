@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-15",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.reuters.com/world/russia-ukraine-hold-major-pow-exchange-belarus-tuesday-wednesday-belta-reports-2026-12-15/",
+      "title": "Ukraine war",
+      "summary": "Reuters reported that Russia and Ukraine began their largest prisoner exchange since the full-scale invasion, with Trump saying about 1,702 prisoners from each side would be swapped over two days in Belarus. Source: Reuters, Belta.",
+      "publishedOn": "2026-12-15",
+      "create": false,
+      "headline": true,
+      "priority": 98,
+      "kind": "article"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.cnn.com/2026/12/15/world/russia-ukraine-prisoner-swap-intl",
+      "title": "Ukraine war",
+      "summary": "CNN reported the biggest POW swap of the war was underway, with buses arriving at the Ukraine-Belarus border. Holiday ceasefires were also planned. Source: CNN.",
+      "publishedOn": "2026-12-15",
+      "create": false,
+      "headline": true,
+      "priority": 96,
+      "kind": "article"
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://www.reuters.com/business/environment/earthquake-northwest-china-kills-14-state-media-reports-2026-12-14/",
+      "title": "China Gansu earthquake",
+      "summary": "Reuters updated that the Gansu earthquake killed at least 62 people and damaged thousands of houses. Rescuers worked in freezing weather. Source: Reuters, Xinhua.",
+      "publishedOn": "2026-12-14",
+      "create": false,
+      "headline": true,
+      "priority": 90,
+      "kind": "article"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.rescue.org/press-release/irc-emergency-watchlist-2027-sudan-tops-list-forever-wars",
+      "title": "Sudan conflict",
+      "summary": "IRC named Sudan the top humanitarian crisis for 2027 for a fourth year, with more than 34 million people in need and drones causing a large share of civilian deaths. Source: International Rescue Committee.",
+      "publishedOn": "2026-12-15",
+      "create": false,
+      "headline": true,
+      "priority": 88,
+      "kind": "article"
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "url": "https://www.reuters.com/world/europe/homes-surrounded-serbian-explosives-plant-decades-then-disaster-struck-2026-12-14/",
+      "title": "Serbia factory blasts",
+      "summary": "Reuters reported that the Prva Iskra plant was surrounded by homes; the 12 December blasts killed 14 and injured more than 1,700. Mourning continued. Source: Reuters.",
+      "publishedOn": "2026-12-14",
+      "create": false,
+      "headline": true,
+      "priority": 82,
+      "kind": "article"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://triblive.com/news/world/death-toll-from-strike-on-houthi-run-prison-climbs-to-57/",
+      "title": "Yemen conflict",
+      "summary": "Houthi authorities said the death toll from a strike on a prison in Saada rose to 57. AP could not independently verify. Source: AP via TribLive.",
+      "publishedOn": "2026-12-12",
+      "create": false,
+      "headline": true,
+      "priority": 75,
+      "kind": "article"
+    },
+    {
+      "slug": "gaza-and-palestinian-casualties",
+      "url": "https://www.thenationalnews.com/podcasts/trending-middle-east/2026/12/15/trump-hypes-ukraine-russia-ceasefire-hezbollah-protests-expand-and-eisenkot-approves-october-7-inquiry/",
+      "title": "Gaza and Palestinian casualties",
+      "summary": "Israel's new prime minister Gadi Eisenkot approved an inquiry into the 7 October 2023 failures. Strikes continued in Gaza. Source: The National.",
+      "publishedOn": "2026-12-15",
+      "create": false,
+      "headline": true,
+      "priority": 70,
+      "kind": "article"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://www.aljazeera.com/news/2026/12/10/who-calls-for-six-month-truce-to-contain-dr-congo-ebola-outbreak",
+      "title": "Congo Ebola truce",
+      "summary": "WHO asked the UN Security Council for a six-month humanitarian truce so responders can reach the Ebola outbreak in eastern DRC. Source: Al Jazeera, UN News.",
+      "publishedOn": "2026-12-10",
+      "create": false,
+      "headline": false,
+      "priority": 60,
+      "kind": "article"
+    }
+  ]
+}
