@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-16",
+  "day": "Ukraine and Russia continued the largest prisoner exchange of the war while Russian strikes killed at least seven in Kyiv. India reported 18 deaths and dozens trapped in a West Bengal coal mine explosion. The G20 in Miami adopted a declaration omitting climate change and Ukraine, which Brazil refused to sign. Source: Al Jazeera, Reuters, EL PAÍS, IOM.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "Al Jazeera and Reuters reported the second day of the largest prisoner swap, with US envoys in Belarus, while Russian ballistic missiles killed at least seven in Kyiv and injured others, including children. IOM estimated nearly 4 million Ukrainians displaced over the past year due to war and cold. Source: Al Jazeera, Reuters, IOM."
+    },
+    {
+      "slug": "india-asansol-coal-blast",
+      "summary": "Reuters and Indian outlets reported the death toll from the Chinakuri No. 3 coal mine explosion in West Bengal rose to 18, with about 40 miners still trapped underground after a methane blast on 13 December. Rescue efforts continued amid toxic gases. Source: Reuters, Eastern Coalfields Limited."
+    },
+    {
+      "slug": "g20-miami-declaration",
+      "summary": "The G20 summit in Miami ended with the Doral Declaration, the first to omit climate change and any mention of the Ukraine war. Brazil under Lula refused to sign, citing those omissions and trade language. Source: EL PAÍS, Washington Post, White House."
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "summary": "State media and international reports continued coverage of the Gansu earthquake, with the death toll holding near 62 as search efforts concluded. Source: Xinhua, Reuters."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "The International Rescue Committee ranked Sudan top of its 2027 Emergency Watchlist for the fourth year, noting over 34 million in need amid ongoing civil war. Source: IRC."
+    }
+  ]
+}
