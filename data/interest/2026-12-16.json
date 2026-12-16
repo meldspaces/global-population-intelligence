@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-16",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 2100,
+      "engagements": 150,
+      "score": 95,
+      "terms": ["prisoner swap", "Kyiv strikes", "Witkoff", "Kushner", "Belarus"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/16/russia-hits-ukraine-with-deadly-attacks-as-biggest-prisoner-swap-under-way"]
+    },
+    {
+      "slug": "india-asansol-coal-blast",
+      "name": "India Asansol coal blast",
+      "posts": 650,
+      "engagements": 45,
+      "score": 82,
+      "terms": ["Chinakuri", "Asansol", "coal mine", "West Bengal", "miners trapped"],
+      "sampleUrls": ["https://www.reuters.com/world/asia-pacific/how-india-is-racing-reach-workers-trapped-coal-mine-2026-12-16/"]
+    },
+    {
+      "slug": "g20-miami-declaration",
+      "name": "G20 Miami declaration",
+      "posts": 800,
+      "engagements": 60,
+      "score": 78,
+      "terms": ["Doral Declaration", "climate omitted", "Brazil", "Lula", "Trump"],
+      "sampleUrls": ["https://english.elpais.com/international/2026-12-16/g20-adopts-doral-declaration-without-brazils-backing-or-any-mention-of-ukraine.html"]
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "name": "China Gansu earthquake",
+      "posts": 400,
+      "engagements": 30,
+      "score": 70,
+      "terms": ["Gansu", "death toll", "rescue"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 300,
+      "engagements": 25,
+      "score": 65,
+      "terms": ["IRC Watchlist", "displacement", "Blue Nile"],
+      "sampleUrls": ["https://www.rescue.org/10-worst-crises"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 150,
+      "engagements": 12,
+      "score": 50,
+      "terms": ["Houthi", "Hormuz"],
+      "sampleUrls": []
+    }
+  ],
+  "posts": []
+}
