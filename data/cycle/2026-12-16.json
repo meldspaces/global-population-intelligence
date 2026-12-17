@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-16",
+  "dbChanges": ["Interest, news and briefs for 2026-12-16 committed to data branch. Topics: ukraine-war, sudan-conflict, gaza-and-palestinian-casualties, us-population-estimates, global-fertility-decline."],
+  "bugfixes": [],
+  "uiAdjustments": [],
+  "sources": ["No new country-year table published. Existing series used as context. Headline displacement and hunger counts left as citations."],
+  "refreshed": ["2026-12-16 research files on data branch"]
+}
