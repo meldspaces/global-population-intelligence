@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-16",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://news.un.org/en/story/2026/12/1169012",
+      "title": "Ukraine war",
+      "summary": "IOM head Amy Pope said nearly four million people in Ukraine were forced from their homes over the past year by war and cold, with 3.7 million still internally displaced. Source: UN News, IOM.",
+      "publishedOn": "2026-12-16",
+      "create": false,
+      "headline": true,
+      "priority": 95,
+      "kind": "article"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.thehindu.com/news/international/russia-hits-ukraine-with-deadly-strikes-despite-start-of-prisoner-swap/article71824250.ece",
+      "title": "Ukraine war",
+      "summary": "Russian ballistic missiles struck Kyiv during the prisoner exchange, killing at least seven people and disrupting heating. Source: The Hindu, AFP.",
+      "publishedOn": "2026-12-16",
+      "create": false,
+      "headline": true,
+      "priority": 93,
+      "kind": "article"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.winnipegfreepress.com/world/2026/12/16/takeaways-from-aps-reporting-on-sudans-worsening-hunger-crisis",
+      "title": "Sudan conflict",
+      "summary": "AP reported that Darfur faces one of the world's most severe food crises, with nearly 20 million people hungry in Sudan and camps swelling to one million. Source: Associated Press.",
+      "publishedOn": "2026-12-16",
+      "create": false,
+      "headline": true,
+      "priority": 85,
+      "kind": "article"
+    },
+    {
+      "slug": "gaza-and-palestinian-casualties",
+      "url": "https://spearnet.org/2026/12/16/global-watch-daily-december-16-2026/",
+      "title": "Gaza and Palestinian casualties",
+      "summary": "Israel's Cabinet approved a state commission of inquiry into the October 7, 2023 attack and subsequent war. Source: JNS via Spearnet.",
+      "publishedOn": "2026-12-16",
+      "create": false,
+      "headline": true,
+      "priority": 75,
+      "kind": "article"
+    },
+    {
+      "slug": "us-population-estimates",
+      "url": "https://www.prb.org/news/2026-year-in-review-slower-population-growth-panic-over-low-fertility-and-data-at-risk/",
+      "title": "US population estimates",
+      "summary": "PRB noted US population growth slowed to 0.5 percent between mid-2024 and mid-2025, with Census Vintage 2026 estimates scheduled for December 17. Source: Population Reference Bureau.",
+      "publishedOn": "2026-12-15",
+      "create": true,
+      "headline": true,
+      "priority": 70,
+      "kind": "article"
+    }
+  ]
+}
