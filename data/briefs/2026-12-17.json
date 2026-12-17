@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-17",
+  "day": "The U.S. Census Bureau released Vintage 2026 population estimates showing the national total and components of change through July 1, 2026. Bloomberg highlighted accelerating global declines in birth rates. Source: U.S. Census Bureau, Bloomberg.",
+  "topics": [
+    {
+      "slug": "us-population-estimates",
+      "summary": "The Census Bureau published July 1, 2026 population and voting-age estimates for the nation, states, and Puerto Rico, along with annual components of change since the 2020 Census. Source: U.S. Census Bureau."
+    },
+    {
+      "slug": "global-fertility-decline",
+      "summary": "Bloomberg reported that fertility rates are falling across Europe, East Asia, India, and Africa, with Danny Dorling noting that housing, marriage, and education costs do not fully explain the simultaneous decline. Source: Bloomberg."
+    },
+    {
+      "slug": "ukraine-war",
+      "summary": "Displacement figures from IOM remained in focus, with nearly 4 million Ukrainians forced from homes in the past year by war and infrastructure failures. Source: UN News, IOM."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "Reporting on Sudan's food crisis continued, with Darfur and Kordofan at risk of further famine conditions amid conflict and drought. Source: Associated Press."
+    }
+  ]
+}
