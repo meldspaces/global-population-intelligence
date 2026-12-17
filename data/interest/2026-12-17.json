@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-17",
+  "signals": [
+    {
+      "slug": "us-population-estimates",
+      "name": "US population estimates",
+      "posts": 1200,
+      "engagements": 90,
+      "score": 88,
+      "terms": ["Census Vintage 2026", "July 1 2026", "components of change"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "global-fertility-decline",
+      "name": "Global fertility decline",
+      "posts": 700,
+      "engagements": 65,
+      "score": 80,
+      "terms": ["birth rates", "Danny Dorling", "Bloomberg"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 1400,
+      "engagements": 100,
+      "score": 85,
+      "terms": ["prisoner exchange complete", "EU sanctions"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 400,
+      "engagements": 40,
+      "score": 70,
+      "terms": ["hunger", "Darfur", "displacement"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "gaza-and-palestinian-casualties",
+      "name": "Gaza and Palestinian casualties",
+      "posts": 350,
+      "engagements": 35,
+      "score": 65,
+      "terms": ["inquiry", "strikes"],
+      "sampleUrls": []
+    }
+  ],
+  "posts": []
+}
