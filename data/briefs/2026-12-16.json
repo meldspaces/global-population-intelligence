@@ -4,11 +4,27 @@
   "topics": [
     {
       "slug": "ukraine-war",
-      "summary": "Al Jazeera and Reuters reported the second day of the largest prisoner swap, with US envoys in Belarus, while Russian ballistic missiles killed at least seven in Kyiv and injured others, including children. IOM estimated nearly 4 million Ukrainians displaced over the past year due to war and cold. Source: Al Jazeera, Reuters, IOM."
+      "summary": "Al Jazeera and Reuters reported the second day of the largest prisoner swap, with US envoys in Belarus, while Russian ballistic missiles killed at least seven in Kyiv. IOM said nearly 4 million Ukrainians were displaced over the past year by war and cold. Source: Al Jazeera, Reuters, IOM."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "UN News reported preliminary UN figures showing more than 30,000 people fled gang and security-force violence in the Port-au-Prince area since 30 November, while thousands remained stranded in Carrefour, where an anti-gang operation was under way. Source: UN News."
     },
     {
       "slug": "india-asansol-coal-blast",
       "summary": "Reuters and Indian outlets reported the death toll from the Chinakuri No. 3 coal mine explosion in West Bengal rose to 18, with about 40 miners still trapped underground after a methane blast on 13 December. Rescue efforts continued amid toxic gases. Source: Reuters, Eastern Coalfields Limited."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "AP reported that Darfur faces one of the world's most severe food crises, with nearly 20 million people hungry in Sudan and camps swelling to one million. Source: Associated Press."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Democracy Now reported the Yemeni government warned that 1.6 million people in Taiz face starvation under a weeks-long Houthi siege, with food supplies down 90 percent, while renewed fighting forced nearly 1,200 schools to close. Source: Democracy Now, Yemeni government."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "Democracy Now reported two Palestinians were killed and 11 injured in Israeli attacks in Gaza on 15 December; the Palestinian Health Ministry says more than 1,700 Palestinians have been killed since the October 2025 ceasefire. Source: Democracy Now."
     },
     {
       "slug": "g20-miami-declaration",
@@ -16,11 +32,11 @@
     },
     {
       "slug": "china-gansu-earthquake",
-      "summary": "State media and international reports continued coverage of the Gansu earthquake, with the death toll holding near 62 as search efforts concluded. Source: Xinhua, Reuters."
+      "summary": "Bastille Post reported relief and resettlement efforts continued on the third day after the magnitude 5.8 earthquake in Huining, Gansu, which left 62 dead, 60 in Gansu and two in neighbouring Ningxia. Source: Bastille Post, Xinhua."
     },
     {
-      "slug": "sudan-conflict",
-      "summary": "The International Rescue Committee ranked Sudan top of its 2027 Emergency Watchlist for the fourth year, noting over 34 million in need amid ongoing civil war. Source: IRC."
+      "slug": "us-population-estimates",
+      "summary": "PRB noted US population growth slowed to 0.5 percent between mid-2024 and mid-2025, with Census Vintage 2026 estimates scheduled for December 17. Source: Population Reference Bureau."
     }
   ]
 }

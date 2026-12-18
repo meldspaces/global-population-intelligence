@@ -4,66 +4,242 @@
     {
       "slug": "ukraine-war",
       "name": "Ukraine war",
-      "posts": 1800,
-      "engagements": 120,
-      "score": 92,
-      "terms": ["prisoner exchange", "Belarus", "ceasefire", "G20"],
-      "sampleUrls": ["https://x.com/Reuters/status/example"]
+      "posts": 25773,
+      "engagements": 241,
+      "score": 77,
+      "terms": [
+        "Ukraine",
+        "Russia",
+        "Kyiv"
+      ],
+      "sampleUrls": [
+        "https://x.com/ABCWorldNews/status/2132946964660867161",
+        "https://x.com/SVOzone76/status/2132860217423495286"
+      ]
     },
     {
-      "slug": "china-gansu-earthquake",
-      "name": "China Gansu earthquake",
-      "posts": 900,
-      "engagements": 80,
-      "score": 85,
-      "terms": ["Gansu", "earthquake", "death toll"],
-      "sampleUrls": []
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 2233,
+      "engagements": 1451,
+      "score": 72,
+      "terms": [
+        "Gaza",
+        "flooded tents",
+        "winter storm"
+      ],
+      "sampleUrls": [
+        "https://x.com/PalestinePMO/status/2132834384646422639",
+        "https://x.com/Paddystinian/status/2132875836433080400"
+      ]
     },
     {
-      "slug": "sudan-conflict",
-      "name": "Sudan conflict",
-      "posts": 450,
-      "engagements": 55,
-      "score": 78,
-      "terms": ["IRC", "Watchlist", "displacement", "Blue Nile"],
-      "sampleUrls": []
+      "slug": "yemen-conflict",
+      "name": "Yemen Saada prison strike",
+      "posts": 5319,
+      "engagements": 105,
+      "score": 65,
+      "terms": [
+        "Yemen",
+        "Houthi",
+        "Taiz"
+      ],
+      "sampleUrls": [
+        "https://x.com/TheIranWatcher/status/2132888169817235588",
+        "https://x.com/AST_HQ/status/2132870654311780683"
+      ]
     },
     {
       "slug": "serbia-factory-blast",
       "name": "Serbia factory blasts",
-      "posts": 300,
-      "engagements": 25,
-      "score": 65,
-      "terms": ["Baric", "mourning", "Prva Iskra"],
-      "sampleUrls": []
-    },
-    {
-      "slug": "yemen-conflict",
-      "name": "Yemen conflict",
-      "posts": 200,
-      "engagements": 18,
-      "score": 55,
-      "terms": ["Saada", "prison", "Houthi"],
-      "sampleUrls": []
-    },
-    {
-      "slug": "gaza-and-palestinian-casualties",
-      "name": "Gaza and Palestinian casualties",
-      "posts": 350,
-      "engagements": 40,
+      "posts": 2206,
+      "engagements": 108,
       "score": 60,
-      "terms": ["Gaza", "Eisenkot", "strikes"],
-      "sampleUrls": []
+      "terms": [
+        "Baric",
+        "Prva Iskra",
+        "explosion"
+      ],
+      "sampleUrls": [
+        "https://x.com/Lukai1861/status/2132798638833164517",
+        "https://x.com/BreakingWire_X/status/2132744660393058667"
+      ]
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "name": "China Gansu earthquake",
+      "posts": 464,
+      "engagements": 134,
+      "score": 53,
+      "terms": [
+        "Gansu",
+        "Huining",
+        "earthquake"
+      ],
+      "sampleUrls": [
+        "https://x.com/CNYouthDaily/status/2132869528971604220",
+        "https://x.com/JasADRxquisites/status/2132793435450937636"
+      ]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 504,
+      "engagements": 78,
+      "score": 51,
+      "terms": [
+        "Sudan",
+        "Blue Nile",
+        "displaced"
+      ],
+      "sampleUrls": [
+        "https://x.com/MSF_canada/status/2132868488146374821",
+        "https://x.com/addisstandard/status/2132757717592736171"
+      ]
     },
     {
       "slug": "congo-ebola-ceasefire",
       "name": "Congo Ebola truce",
-      "posts": 80,
-      "engagements": 10,
-      "score": 42,
-      "terms": ["Ebola", "truce", "DRC"],
-      "sampleUrls": []
+      "posts": 105,
+      "engagements": 21,
+      "score": 38,
+      "terms": [
+        "Ebola",
+        "DRC",
+        "WHO"
+      ],
+      "sampleUrls": [
+        "https://x.com/sharonkgilbert/status/2132834038847262755",
+        "https://x.com/ABCWorldNews/status/2132955586643849260"
+      ]
     }
   ],
-  "posts": []
+  "posts": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/ABCWorldNews/status/2132946964660867161",
+      "postId": "2132946964660867161",
+      "handle": "ABCWorldNews",
+      "engagements": 230,
+      "postedAt": "2026-12-15T21:12:39Z",
+      "title": "Emotional reunions unfolded as Ukrainian prisoners of war were greeted by loved ones during what is expected to be th..."
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/SVOzone76/status/2132860217423495286",
+      "postId": "2132860217423495286",
+      "handle": "SVOzone76",
+      "engagements": 11,
+      "postedAt": "2026-12-15T15:27:57Z",
+      "title": "BREAKING 🇷🇺🇺🇦 Russia and Ukraine have completed the first phase of a large-scale prisoner exchange—a program base..."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/PalestinePMO/status/2132834384646422639",
+      "postId": "2132834384646422639",
+      "handle": "PalestinePMO",
+      "engagements": 1364,
+      "postedAt": "2026-12-15T13:45:18Z",
+      "title": "Heartbreaking cries from flooded displacement tents in Gaza capture the suffering of Palestinian families facing free..."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/Paddystinian/status/2132875836433080400",
+      "postId": "2132875836433080400",
+      "handle": "Paddystinian",
+      "engagements": 87,
+      "postedAt": "2026-12-15T16:30:00Z",
+      "title": "Two tiny newborns — Ilham al-Shaer and Raja Abu Hatab — less than a month old, fighting for their lives at Nasser Hos..."
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/TheIranWatcher/status/2132888169817235588",
+      "postId": "2132888169817235588",
+      "handle": "TheIranWatcher",
+      "engagements": 94,
+      "postedAt": "2026-12-15T17:19:01Z",
+      "title": "Four Iranian military experts were reportedly killed in strikes on a Houthi command site in Taiz where the IRGC alleg..."
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/AST_HQ/status/2132870654311780683",
+      "postId": "2132870654311780683",
+      "handle": "AST_HQ",
+      "engagements": 11,
+      "postedAt": "2026-12-15T16:09:25Z",
+      "title": "#Sanaa: Women in Taiz burn their headscarves, urging the government, tribes to break Houthi siege #Yemen #Houthis #Taiz"
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "url": "https://x.com/Lukai1861/status/2132798638833164517",
+      "postId": "2132798638833164517",
+      "handle": "Lukai1861",
+      "engagements": 100,
+      "postedAt": "2026-12-15T11:23:15Z",
+      "title": "#Serbia | Prva Iskra director Biočanin: “Explosion could only have been caused by lightning or sabotage; I refused a..."
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "url": "https://x.com/BreakingWire_X/status/2132744660393058667",
+      "postId": "2132744660393058667",
+      "handle": "BreakingWire_X",
+      "engagements": 8,
+      "postedAt": "2026-12-15T07:48:46Z",
+      "title": "🚨🇷🇸 BREAKING: QUESTIONS MOUNT OVER DEADLY EXPLOSION AT SERBIAN EXPLOSIVES FACTORY — POSSIBLE SAFETY FAILURES UNDER..."
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://x.com/CNYouthDaily/status/2132869528971604220",
+      "postId": "2132869528971604220",
+      "handle": "CNYouthDaily",
+      "engagements": 91,
+      "postedAt": "2026-12-15T16:04:57Z",
+      "title": "Gansu Quake: Two Ministries Allocate 140 Million Yuan for Rescue A magnitude 5.8 earthquake struck Huining County, Ba..."
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://x.com/JasADRxquisites/status/2132793435450937636",
+      "postId": "2132793435450937636",
+      "handle": "JasADRxquisites",
+      "engagements": 43,
+      "postedAt": "2026-12-15T11:02:35Z",
+      "title": "Subzero Cold Endangers Thousands After Gansu Quake Claims 62 Lives. Thousands of displaced residents in northwestern..."
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/MSF_canada/status/2132868488146374821",
+      "postId": "2132868488146374821",
+      "handle": "MSF_canada",
+      "engagements": 39,
+      "postedAt": "2026-12-15T16:00:49Z",
+      "title": "#TalkAboutSudan: More than 137,000 people were displaced in Blue Nile state between mid-Oct. and Nov. 25 due to fight..."
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/addisstandard/status/2132757717592736171",
+      "postId": "2132757717592736171",
+      "handle": "addisstandard",
+      "engagements": 39,
+      "postedAt": "2026-12-15T08:40:39Z",
+      "title": "News: Eight countries warn #Sudan’s #Blue_Nile fighting, eastern border buildup near #Ethiopia risk regional instabil..."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/sharonkgilbert/status/2132834038847262755",
+      "postId": "2132834038847262755",
+      "handle": "sharonkgilbert",
+      "engagements": 12,
+      "postedAt": "2026-12-15T13:43:55Z",
+      "title": "The Ebola outbreak in the Democratic Republic of Congo (DRC) has now reached 13,241 total confirmed cases and 6,602 c..."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/ABCWorldNews/status/2132955586643849260",
+      "postId": "2132955586643849260",
+      "handle": "ABCWorldNews",
+      "engagements": 9,
+      "postedAt": "2026-12-15T21:46:54Z",
+      "title": "Doctors Without Borders said a health post in the Democratic Republic of the Congo (DRC) was attacked as fighting con..."
+    }
+  ]
 }

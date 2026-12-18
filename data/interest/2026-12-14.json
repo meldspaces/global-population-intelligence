@@ -2,114 +2,281 @@
   "date": "2026-12-14",
   "signals": [
     {
-      "slug": "china-gansu-earthquake",
-      "name": "China Gansu earthquake",
-      "posts": 4200,
-      "engagements": 850,
-      "score": 98,
-      "terms": ["Gansu", "earthquake", "Huining", "Baiyin"],
-      "sampleUrls": ["https://x.com/Breaking2003/status/2132450529833820663", "https://x.com/geotechwar/status/2132441693718807037"]
-    },
-    {
       "slug": "ukraine-war",
       "name": "Ukraine war",
-      "posts": 1100,
-      "engagements": 65,
-      "score": 78,
-      "terms": ["G20", "Ukraine", "drone", "ceasefire"],
-      "sampleUrls": ["https://x.com/LaurenGKent/status/2132450507633447112"]
+      "posts": 23198,
+      "engagements": 536,
+      "score": 80,
+      "terms": [
+        "Ukraine",
+        "Russia",
+        "Kyiv"
+      ],
+      "sampleUrls": [
+        "https://x.com/andrii_sybiha/status/2132484264251785223",
+        "https://x.com/visegrad24/status/2132516710779380182"
+      ]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen Saada prison strike",
+      "posts": 6292,
+      "engagements": 250,
+      "score": 70,
+      "terms": [
+        "Yemen",
+        "Houthi",
+        "Taiz"
+      ],
+      "sampleUrls": [
+        "https://x.com/TheStudyofWar/status/2132483246688801183",
+        "https://x.com/yemen_newsroom/status/2132432656667439424"
+      ]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza winter floods",
+      "posts": 2752,
+      "engagements": 372,
+      "score": 67,
+      "terms": [
+        "Gaza",
+        "flooded tents",
+        "winter storm"
+      ],
+      "sampleUrls": [
+        "https://x.com/Reuters/status/2132470689739244020",
+        "https://x.com/PamphletsY/status/2132599381610090655"
+      ]
     },
     {
       "slug": "serbia-factory-blast",
       "name": "Serbia factory blasts",
-      "posts": 650,
-      "engagements": 40,
-      "score": 70,
-      "terms": ["Baric", "Prva Iskra", "death toll"],
-      "sampleUrls": []
-    },
-    {
-      "slug": "yemen-conflict",
-      "name": "Yemen conflict",
-      "posts": 180,
-      "engagements": 15,
-      "score": 58,
-      "terms": ["Houthi", "Hormuz", "Saada"],
-      "sampleUrls": ["https://x.com/ShortStopMedia/status/2132450567905742863"]
+      "posts": 3571,
+      "engagements": 43,
+      "score": 59,
+      "terms": [
+        "Baric",
+        "Prva Iskra",
+        "explosion"
+      ],
+      "sampleUrls": [
+        "https://x.com/Telegraph/status/2132392707955794147"
+      ]
     },
     {
       "slug": "haiti-carrefour-displacement",
       "name": "Haiti Carrefour displacement",
-      "posts": 140,
-      "engagements": 8,
-      "score": 55,
-      "terms": ["Carrefour", "gangs", "evacuated"],
-      "sampleUrls": []
+      "posts": 230,
+      "engagements": 240,
+      "score": 52,
+      "terms": [
+        "Haiti",
+        "Carrefour",
+        "displaced"
+      ],
+      "sampleUrls": [
+        "https://x.com/bettinna/status/2132559318965002538",
+        "https://x.com/JamaicaGleaner/status/2132268776683102318"
+      ]
     },
     {
       "slug": "sudan-conflict",
-      "name": "Sudan conflict",
-      "posts": 120,
-      "engagements": 30,
-      "score": 52,
-      "terms": ["Darfur", "displaced", "IOM"],
-      "sampleUrls": []
+      "name": "Sudan Blue Nile displacement",
+      "posts": 374,
+      "engagements": 104,
+      "score": 51,
+      "terms": [
+        "Sudan",
+        "Blue Nile",
+        "displaced"
+      ],
+      "sampleUrls": [
+        "https://x.com/UNOCHA/status/2132578888874082725",
+        "https://x.com/sahloul/status/2132509051745677505"
+      ]
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "name": "China Gansu earthquake",
+      "posts": 2119,
+      "engagements": 8,
+      "score": 49,
+      "terms": [
+        "Gansu",
+        "Huining",
+        "earthquake"
+      ],
+      "sampleUrls": [
+        "https://x.com/snnfinalnd/status/2132375035885027662",
+        "https://x.com/CirkaNews/status/2132379240649937247"
+      ]
     },
     {
       "slug": "myanmar-conflict",
       "name": "Myanmar conflict",
-      "posts": 90,
-      "engagements": 40,
-      "score": 48,
-      "terms": ["junta", "Arakan", "Chin"],
-      "sampleUrls": []
-    },
-    {
-      "slug": "gaza-winter-floods",
-      "name": "Gaza winter floods",
-      "posts": 300,
-      "engagements": 70,
-      "score": 62,
-      "terms": ["Gaza", "tents", "flood", "winter"],
-      "sampleUrls": []
+      "posts": 128,
+      "engagements": 64,
+      "score": 43,
+      "terms": [
+        "Myanmar",
+        "junta",
+        "airstrikes"
+      ],
+      "sampleUrls": [
+        "https://x.com/DMGEnglish/status/2132433670002934199",
+        "https://x.com/TheChindwin/status/2132366803431035105"
+      ]
     },
     {
       "slug": "kenya-floods",
       "name": "Kenya floods",
-      "posts": 45,
-      "engagements": 12,
-      "score": 35,
-      "terms": ["Kenya", "floods", "displaced", "Nyando"],
+      "posts": 9,
+      "engagements": 0,
+      "score": 12,
+      "terms": [
+        "Kenya",
+        "Nyando",
+        "floods"
+      ],
       "sampleUrls": []
     }
   ],
   "posts": [
     {
-      "slug": "china-gansu-earthquake",
-      "url": "https://x.com/Breaking2003/status/2132450529833820663",
-      "postId": "2132450529833820663",
-      "handle": "Breaking2003",
-      "engagements": 0,
-      "postedAt": "2026-12-14T12:19:59Z",
-      "title": "China earthquake death toll rises to 61"
-    },
-    {
-      "slug": "china-gansu-earthquake",
-      "url": "https://x.com/geotechwar/status/2132441693718807037",
-      "postId": "2132441693718807037",
-      "handle": "geotechwar",
-      "engagements": 14,
-      "postedAt": "2026-12-14T11:44:53Z",
-      "title": "UPDATE: 5.8-magnitude earthquake hit Gansu"
+      "slug": "ukraine-war",
+      "url": "https://x.com/andrii_sybiha/status/2132484264251785223",
+      "postId": "2132484264251785223",
+      "handle": "andrii_sybiha",
+      "engagements": 300,
+      "postedAt": "2026-12-14T14:34:02Z",
+      "title": "As the world enters the festive season, Russia continues to terrorise Ukraine and kill civilians. Over the past week,..."
     },
     {
       "slug": "ukraine-war",
-      "url": "https://x.com/LaurenGKent/status/2132450507633447112",
-      "postId": "2132450507633447112",
-      "handle": "LaurenGKent",
-      "engagements": 0,
-      "postedAt": "2026-12-14T12:19:54Z",
-      "title": "UK intelligence: Putin likely to intensify pressure on Ukraine in 2027"
+      "url": "https://x.com/visegrad24/status/2132516710779380182",
+      "postId": "2132516710779380182",
+      "handle": "visegrad24",
+      "engagements": 236,
+      "postedAt": "2026-12-14T16:42:58Z",
+      "title": "A New Year and Christmas ceasefire in Ukraine could become the largest truce since the war began and the first winter..."
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/TheStudyofWar/status/2132483246688801183",
+      "postId": "2132483246688801183",
+      "handle": "TheStudyofWar",
+      "engagements": 237,
+      "postedAt": "2026-12-14T14:30:00Z",
+      "title": "MORE: Yemeni government-aligned forces and anti-Houthi Yemeni media announced on December 12 and 13 that Yemeni gover..."
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/yemen_newsroom/status/2132432656667439424",
+      "postId": "2132432656667439424",
+      "handle": "yemen_newsroom",
+      "engagements": 13,
+      "postedAt": "2026-12-14T11:08:58Z",
+      "title": "Fighting continues between the govt forces and the Iran-backed Houthis in Al-Aqroudh, Al-Najadah and Kahlan areas of..."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/Reuters/status/2132470689739244020",
+      "postId": "2132470689739244020",
+      "handle": "Reuters",
+      "engagements": 211,
+      "postedAt": "2026-12-14T13:40:06Z",
+      "title": "🔊 Deadly winter storms are battering Gaza's displaced. ‘Most of the two million Palestinians are living in only 35%..."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/PamphletsY/status/2132599381610090655",
+      "postId": "2132599381610090655",
+      "handle": "PamphletsY",
+      "engagements": 161,
+      "postedAt": "2026-12-14T22:11:29Z",
+      "title": "🚨🇵🇸 BREAKING — Gaza Floods: New footage shows flooded shelters in Gaza. Storms flooded or damaged 120,000+ tents."
+    },
+    {
+      "slug": "serbia-factory-blast",
+      "url": "https://x.com/Telegraph/status/2132392707955794147",
+      "postId": "2132392707955794147",
+      "handle": "Telegraph",
+      "engagements": 43,
+      "postedAt": "2026-12-14T08:30:14Z",
+      "title": "Residents of Barič thought an earthquake had struck when the nearby Prva Iskra explosives factory blew up. The explos..."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/bettinna/status/2132559318965002538",
+      "postId": "2132559318965002538",
+      "handle": "bettinna",
+      "engagements": 231,
+      "postedAt": "2026-12-14T19:32:17Z",
+      "title": "A Haitian girl, forced to flee her home in Carrefour (Kafou), Haiti, and bringing her pet cat along too. 🇭🇹"
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/JamaicaGleaner/status/2132268776683102318",
+      "postId": "2132268776683102318",
+      "handle": "JamaicaGleaner",
+      "engagements": 9,
+      "postedAt": "2026-12-14T00:17:46Z",
+      "title": "Haiti evacuated thousands of people on Saturday from Carrefour, a community where Haitian and international security..."
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/UNOCHA/status/2132578888874082725",
+      "postId": "2132578888874082725",
+      "handle": "UNOCHA",
+      "engagements": 83,
+      "postedAt": "2026-12-14T20:50:03Z",
+      "title": "In #Sudan, partners conducted 11,000 health consultations at displacement sites in Blue Nile in the first nine days o..."
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/sahloul/status/2132509051745677505",
+      "postId": "2132509051745677505",
+      "handle": "sahloul",
+      "engagements": 21,
+      "postedAt": "2026-12-14T16:12:32Z",
+      "title": "In Sudan's Blue Nile, more than 257,000 people have fled this year. Half are children. Drone strikes destroyed four h..."
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://x.com/snnfinalnd/status/2132375035885027662",
+      "postId": "2132375035885027662",
+      "handle": "snnfinalnd",
+      "engagements": 5,
+      "postedAt": "2026-12-14T07:20:00Z",
+      "title": "The toll keeps rising in Gansu. A 5.8-magnitude earthquake struck Huining County before dawn on Monday, killing at le..."
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://x.com/CirkaNews/status/2132379240649937247",
+      "postId": "2132379240649937247",
+      "handle": "CirkaNews",
+      "engagements": 3,
+      "postedAt": "2026-12-14T07:36:43Z",
+      "title": "CHINA QUAKE DISASTER: DEATH TOLL CLIMBS TO 61! A magnitude 5.8 earthquake struck Huining County in China's Gansu prov..."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/DMGEnglish/status/2132433670002934199",
+      "postId": "2132433670002934199",
+      "handle": "DMGEnglish",
+      "engagements": 33,
+      "postedAt": "2026-12-14T11:13:00Z",
+      "title": "Myanmar has overtaken Palestine to rank first globally in the 2026 Conflict Index as the country experiencing the mos..."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/TheChindwin/status/2132366803431035105",
+      "postId": "2132366803431035105",
+      "handle": "TheChindwin",
+      "engagements": 31,
+      "postedAt": "2026-12-14T06:47:18Z",
+      "title": "The military junta's airstrikes over Kama town today resulted in the deaths of at least four civilians and inflicted..."
     }
   ]
 }

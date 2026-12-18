@@ -24,6 +24,28 @@
       "kind": "article"
     },
     {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://news.un.org/en/story/2026/12/1169018",
+      "title": "Haiti displacement surge",
+      "summary": "UN News reported preliminary UN figures showing more than 30,000 people fled gang and security-force violence in the Port-au-Prince area since 30 November, while thousands remained stranded in Carrefour, where an anti-gang operation was under way. Source: UN News.",
+      "publishedOn": "2026-12-16",
+      "create": false,
+      "headline": true,
+      "priority": 88,
+      "kind": "article"
+    },
+    {
+      "slug": "india-asansol-coal-blast",
+      "url": "https://www.nbcnews.com/world/india/18-dead-dozens-missing-indian-coal-mine-explosion-toxic-gas-warnings-rcna614876",
+      "title": "Asansol coal mine blast",
+      "summary": "NBC News reported the death toll from the explosion at the Chinakuri coal mine near Asansol, West Bengal, rose to 18, with dozens of miners still missing and chances of finding survivors bleak after workers had raised concerns about toxic gas. Source: NBC News.",
+      "publishedOn": "2026-12-16",
+      "create": true,
+      "headline": true,
+      "priority": 86,
+      "kind": "article"
+    },
+    {
       "slug": "sudan-conflict",
       "url": "https://www.winnipegfreepress.com/world/2026/12/16/takeaways-from-aps-reporting-on-sudans-worsening-hunger-crisis",
       "title": "Sudan conflict",
@@ -35,14 +57,47 @@
       "kind": "article"
     },
     {
-      "slug": "gaza-and-palestinian-casualties",
-      "url": "https://spearnet.org/2026/12/16/global-watch-daily-december-16-2026/",
-      "title": "Gaza and Palestinian casualties",
-      "summary": "Israel's Cabinet approved a state commission of inquiry into the October 7, 2023 attack and subsequent war. Source: JNS via Spearnet.",
+      "slug": "yemen-conflict",
+      "url": "https://www.democracynow.org/2026/12/16/headlines/16_million_people_in_taiz_face_starvation_due_to_siege_by_ansar_allah_fighters",
+      "title": "Taiz siege starvation",
+      "summary": "Democracy Now reported the Yemeni government warned that 1.6 million people in Taiz face starvation under a weeks-long Houthi siege, with food supplies down 90 percent, while renewed fighting forced nearly 1,200 schools to close. Source: Democracy Now, Yemeni government.",
       "publishedOn": "2026-12-16",
       "create": false,
       "headline": true,
-      "priority": 75,
+      "priority": 82,
+      "kind": "article"
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://www.democracynow.org/2026/12/16/headlines/israeli_forces_kill_two_palestinians_in_gaza",
+      "title": "Gaza conflict",
+      "summary": "Democracy Now reported two Palestinians were killed and 11 injured in Israeli attacks in Gaza on 15 December; the Palestinian Health Ministry says more than 1,700 Palestinians have been killed since the October 2025 ceasefire. Source: Democracy Now.",
+      "publishedOn": "2026-12-16",
+      "create": false,
+      "headline": true,
+      "priority": 78,
+      "kind": "article"
+    },
+    {
+      "slug": "g20-miami-declaration",
+      "url": "https://www.cnbc.com/2026/12/16/g20-communique-trump-ai-ukraine-war-climate.html",
+      "title": "G20 Doral declaration",
+      "summary": "CNBC reported the G20 Doral Declaration adopted at the Miami summit prioritizes growth and energy security and omits climate change and the war in Ukraine. Source: CNBC.",
+      "publishedOn": "2026-12-16",
+      "create": true,
+      "headline": true,
+      "priority": 72,
+      "kind": "article"
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://www.bastillepost.com/global/article/6463151-gansu-earthquake-relief-resettlement-efforts-continue-on-day-three",
+      "title": "Gansu quake resettlement",
+      "summary": "Bastille Post reported relief and resettlement efforts continued on the third day after the magnitude 5.8 earthquake in Huining, Gansu, which left 62 dead, 60 in Gansu and two in neighbouring Ningxia. Source: Bastille Post, Xinhua.",
+      "publishedOn": "2026-12-16",
+      "create": false,
+      "headline": true,
+      "priority": 68,
       "kind": "article"
     },
     {
@@ -53,7 +108,7 @@
       "publishedOn": "2026-12-15",
       "create": true,
       "headline": true,
-      "priority": 70,
+      "priority": 60,
       "kind": "article"
     }
   ]

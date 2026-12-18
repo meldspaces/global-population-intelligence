@@ -2,59 +2,281 @@
   "date": "2026-12-16",
   "signals": [
     {
-      "slug": "ukraine-war",
-      "name": "Ukraine war",
-      "posts": 2100,
-      "engagements": 150,
-      "score": 95,
-      "terms": ["prisoner swap", "Kyiv strikes", "Witkoff", "Kushner", "Belarus"],
-      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/16/russia-hits-ukraine-with-deadly-attacks-as-biggest-prisoner-swap-under-way"]
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 2611,
+      "engagements": 1193,
+      "score": 72,
+      "terms": [
+        "Gaza",
+        "flooded tents",
+        "winter storm"
+      ],
+      "sampleUrls": [
+        "https://x.com/MosabAbuToha/status/2133322258647040272",
+        "https://x.com/DropSiteNews/status/2133315855467569169"
+      ]
     },
     {
-      "slug": "india-asansol-coal-blast",
-      "name": "India Asansol coal blast",
-      "posts": 650,
-      "engagements": 45,
-      "score": 82,
-      "terms": ["Chinakuri", "Asansol", "coal mine", "West Bengal", "miners trapped"],
-      "sampleUrls": ["https://www.reuters.com/world/asia-pacific/how-india-is-racing-reach-workers-trapped-coal-mine-2026-12-16/"]
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 26684,
+      "engagements": 61,
+      "score": 71,
+      "terms": [
+        "Ukraine",
+        "Russia",
+        "Kyiv"
+      ],
+      "sampleUrls": [
+        "https://x.com/thetimes/status/2133170895447372261",
+        "https://x.com/Regulusij6k/status/2133129841318752606"
+      ]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Taiz siege starvation",
+      "posts": 4529,
+      "engagements": 172,
+      "score": 66,
+      "terms": [
+        "Yemen",
+        "Houthi",
+        "Taiz"
+      ],
+      "sampleUrls": [
+        "https://x.com/3p1ai/status/2133036692504264891",
+        "https://x.com/Alsakaniali/status/2133341513664847976"
+      ]
     },
     {
       "slug": "g20-miami-declaration",
-      "name": "G20 Miami declaration",
-      "posts": 800,
-      "engagements": 60,
-      "score": 78,
-      "terms": ["Doral Declaration", "climate omitted", "Brazil", "Lula", "Trump"],
-      "sampleUrls": ["https://english.elpais.com/international/2026-12-16/g20-adopts-doral-declaration-without-brazils-backing-or-any-mention-of-ukraine.html"]
-    },
-    {
-      "slug": "china-gansu-earthquake",
-      "name": "China Gansu earthquake",
-      "posts": 400,
-      "engagements": 30,
-      "score": 70,
-      "terms": ["Gansu", "death toll", "rescue"],
-      "sampleUrls": []
+      "name": "G20 Doral declaration",
+      "posts": 13161,
+      "engagements": 6,
+      "score": 58,
+      "terms": [
+        "G20",
+        "Doral Declaration",
+        "Miami"
+      ],
+      "sampleUrls": [
+        "https://x.com/bhatia_rk/status/2132999511358439759",
+        "https://x.com/MalamMBs_Daily/status/2132992194218692964"
+      ]
     },
     {
       "slug": "sudan-conflict",
       "name": "Sudan conflict",
-      "posts": 300,
-      "engagements": 25,
-      "score": 65,
-      "terms": ["IRC Watchlist", "displacement", "Blue Nile"],
-      "sampleUrls": ["https://www.rescue.org/10-worst-crises"]
+      "posts": 642,
+      "engagements": 191,
+      "score": 57,
+      "terms": [
+        "Sudan",
+        "Blue Nile",
+        "displaced"
+      ],
+      "sampleUrls": [
+        "https://x.com/tesfanews/status/2133226603198960117",
+        "https://x.com/SDN154/status/2133147116255989851"
+      ]
     },
     {
-      "slug": "yemen-conflict",
-      "name": "Yemen conflict",
-      "posts": 150,
-      "engagements": 12,
-      "score": 50,
-      "terms": ["Houthi", "Hormuz"],
+      "slug": "china-gansu-earthquake",
+      "name": "Gansu quake resettlement",
+      "posts": 221,
+      "engagements": 123,
+      "score": 49,
+      "terms": [
+        "Gansu",
+        "Huining",
+        "earthquake"
+      ],
+      "sampleUrls": [
+        "https://x.com/PDChina/status/2133185381625708938",
+        "https://x.com/XHNews/status/2133229840522494374"
+      ]
+    },
+    {
+      "slug": "india-asansol-coal-blast",
+      "name": "Asansol coal mine blast",
+      "posts": 360,
+      "engagements": 6,
+      "score": 39,
+      "terms": [
+        "Chinakuri",
+        "Asansol",
+        "coal mine"
+      ],
+      "sampleUrls": [
+        "https://x.com/FoejMedia/status/2133166574391689357",
+        "https://x.com/aurabora_invest/status/2133108127696552442"
+      ]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti displacement surge",
+      "posts": 524,
+      "engagements": 1,
+      "score": 36,
+      "terms": [
+        "Haiti",
+        "Carrefour",
+        "displaced"
+      ],
+      "sampleUrls": [
+        "https://x.com/maghaiti/status/2133343406122295578"
+      ]
+    },
+    {
+      "slug": "us-population-estimates",
+      "name": "US population estimates",
+      "posts": 111,
+      "engagements": 0,
+      "score": 25,
+      "terms": [
+        "Census Bureau",
+        "net international migration",
+        "population estimates"
+      ],
       "sampleUrls": []
     }
   ],
-  "posts": []
+  "posts": [
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/MosabAbuToha/status/2133322258647040272",
+      "postId": "2133322258647040272",
+      "handle": "MosabAbuToha",
+      "engagements": 963,
+      "postedAt": "2026-12-16T22:03:56Z",
+      "title": "It’s midnight in Gaza. Heavy rain is pouring down. A field hospital in Khan Younis has been flooded, along with hundr..."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/DropSiteNews/status/2133315855467569169",
+      "postId": "2133315855467569169",
+      "handle": "DropSiteNews",
+      "engagements": 230,
+      "postedAt": "2026-12-16T21:38:29Z",
+      "title": "🎥 Another storm is battering displacement camps in Gaza on Wednesday night, the fourth since early November, with fo..."
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/thetimes/status/2133170895447372261",
+      "postId": "2133170895447372261",
+      "handle": "thetimes",
+      "engagements": 46,
+      "postedAt": "2026-12-16T12:02:28Z",
+      "title": "Russia and Ukraine have exchanged 1,000 prisoners of war, with another 2,400 set to follow this week in a US-brokered..."
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/Regulusij6k/status/2133129841318752606",
+      "postId": "2133129841318752606",
+      "handle": "Regulusij6k",
+      "engagements": 15,
+      "postedAt": "2026-12-16T09:19:20Z",
+      "title": "🚨 WAR CONTINUES AS HISTORIC PRISONER SWAP BEGINS! Russian strikes have killed at least seven people in Kyiv as Russi..."
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/3p1ai/status/2133036692504264891",
+      "postId": "2133036692504264891",
+      "handle": "3p1ai",
+      "engagements": 91,
+      "postedAt": "2026-12-16T03:09:12Z",
+      "title": "A woman’s abaya and hijab are not just clothing; they represent modesty, chastity, and dignity, and hold a deeply imp..."
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/Alsakaniali/status/2133341513664847976",
+      "postId": "2133341513664847976",
+      "handle": "Alsakaniali",
+      "engagements": 81,
+      "postedAt": "2026-12-16T23:20:27Z",
+      "title": "Bloody fighting rages in #Taiz as govt forces beat back relentless Iran-backed #Houthi offensives, with the militia p..."
+    },
+    {
+      "slug": "g20-miami-declaration",
+      "url": "https://x.com/bhatia_rk/status/2132999511358439759",
+      "postId": "2132999511358439759",
+      "handle": "bhatia_rk",
+      "engagements": 5,
+      "postedAt": "2026-12-16T00:41:27Z",
+      "title": "G20 Miami Summit has produced the Doral Declaration comprising 39 paragraphs. A huge climb down or a marked improveme..."
+    },
+    {
+      "slug": "g20-miami-declaration",
+      "url": "https://x.com/MalamMBs_Daily/status/2132992194218692964",
+      "postId": "2132992194218692964",
+      "handle": "MalamMBs_Daily",
+      "engagements": 1,
+      "postedAt": "2026-12-16T00:12:22Z",
+      "title": "Brazil Refuses To Sign Declaration of the G20 Summit Brazil has refused to sign the final declaration of the G20 summ..."
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/tesfanews/status/2133226603198960117",
+      "postId": "2133226603198960117",
+      "handle": "tesfanews",
+      "engagements": 173,
+      "postedAt": "2026-12-16T15:43:50Z",
+      "title": "SUDAN ― 💥The crisis unfolding in Sudan's Blue Nile region could have unintended consequences for Abiy Ahmed's regime..."
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/SDN154/status/2133147116255989851",
+      "postId": "2133147116255989851",
+      "handle": "SDN154",
+      "engagements": 18,
+      "postedAt": "2026-12-16T10:27:59Z",
+      "title": "Sudan Doctors Network: 3,398 Pregnant Women and 8,732 Children Among Displaced Persons from Geissan as Health and Hum..."
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://x.com/PDChina/status/2133185381625708938",
+      "postId": "2133185381625708938",
+      "handle": "PDChina",
+      "engagements": 92,
+      "postedAt": "2026-12-16T13:00:02Z",
+      "title": "A total of 150 prefabricated houses are being built at a temporary resettlement site to shelter quake-hit residents i..."
+    },
+    {
+      "slug": "china-gansu-earthquake",
+      "url": "https://x.com/XHNews/status/2133229840522494374",
+      "postId": "2133229840522494374",
+      "handle": "XHNews",
+      "engagements": 31,
+      "postedAt": "2026-12-16T15:56:42Z",
+      "title": "Temporary shelters are being established across quake-affected areas of Huining County in northwest China's Gansu Pro..."
+    },
+    {
+      "slug": "india-asansol-coal-blast",
+      "url": "https://x.com/FoejMedia/status/2133166574391689357",
+      "postId": "2133166574391689357",
+      "handle": "FoejMedia",
+      "engagements": 5,
+      "postedAt": "2026-12-16T11:45:18Z",
+      "title": "A suspected methane gas explosion at the Chinakuri No. 3 coal mine near Asansol, West Bengal, on December 13 has repo..."
+    },
+    {
+      "slug": "india-asansol-coal-blast",
+      "url": "https://x.com/aurabora_invest/status/2133108127696552442",
+      "postId": "2133108127696552442",
+      "handle": "aurabora_invest",
+      "engagements": 1,
+      "postedAt": "2026-12-16T07:53:03Z",
+      "title": "India Coal Mine Blast Death Toll Rises To 18 At Chinakuri, With About 50 Miners Still Trapped - Reuters"
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/maghaiti/status/2133343406122295578",
+      "postId": "2133343406122295578",
+      "handle": "maghaiti",
+      "engagements": 1,
+      "postedAt": "2026-12-16T23:27:58Z",
+      "title": "10,785 people fled Carrefour in nine days, most by sea.@IOMHaiti registered 2,696 families between December 6 and 14,..."
+    }
+  ]
 }

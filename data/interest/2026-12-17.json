@@ -2,50 +2,282 @@
   "date": "2026-12-17",
   "signals": [
     {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 18105,
+      "engagements": 192,
+      "score": 74,
+      "terms": [
+        "Ukraine",
+        "Russia",
+        "Kyiv"
+      ],
+      "sampleUrls": [
+        "https://x.com/Zlatti_71/status/2133573938592596071",
+        "https://x.com/thetect0nic/status/2133529654635970819"
+      ]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza storm deaths",
+      "posts": 2576,
+      "engagements": 326,
+      "score": 66,
+      "terms": [
+        "Gaza",
+        "flooded tents",
+        "winter storm"
+      ],
+      "sampleUrls": [
+        "https://x.com/TheCradleMedia/status/2133513751433269350",
+        "https://x.com/QudsNen/status/2133593839663190353"
+      ]
+    },
+    {
       "slug": "us-population-estimates",
       "name": "US population estimates",
-      "posts": 1200,
-      "engagements": 90,
-      "score": 88,
-      "terms": ["Census Vintage 2026", "July 1 2026", "components of change"],
-      "sampleUrls": []
+      "posts": 359,
+      "engagements": 2647,
+      "score": 65,
+      "terms": [
+        "Census Bureau",
+        "net international migration",
+        "population estimates"
+      ],
+      "sampleUrls": [
+        "https://x.com/StatisticUrban/status/2133584164079407601",
+        "https://x.com/Kalshi/status/2133588025989095717"
+      ]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Taiz clashes",
+      "posts": 4393,
+      "engagements": 25,
+      "score": 58,
+      "terms": [
+        "Yemen",
+        "Houthi",
+        "Taiz"
+      ],
+      "sampleUrls": [
+        "https://x.com/BashaReport/status/2133358286715953154",
+        "https://x.com/AST_HQ/status/2133490210558349522"
+      ]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Darfur RSF camp strike",
+      "posts": 510,
+      "engagements": 177,
+      "score": 55,
+      "terms": [
+        "Sudan",
+        "Blue Nile",
+        "displaced"
+      ],
+      "sampleUrls": [
+        "https://x.com/UNICEF/status/2133653601272648102",
+        "https://x.com/AyinSudan/status/2133610833527582835"
+      ]
+    },
+    {
+      "slug": "israel-golan-peacekeepers",
+      "name": "Nepali peacekeepers killed",
+      "posts": 2362,
+      "engagements": 19,
+      "score": 53,
+      "terms": [
+        "Nepali peacekeepers",
+        "UNDOF",
+        "Golan"
+      ],
+      "sampleUrls": [
+        "https://x.com/KhaosodEnglish/status/2133464456151904258"
+      ]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola mission",
+      "posts": 159,
+      "engagements": 226,
+      "score": 50,
+      "terms": [
+        "Ebola",
+        "DRC",
+        "WHO"
+      ],
+      "sampleUrls": [
+        "https://x.com/WHO/status/2133646754742460446",
+        "https://x.com/kenyanwalstreet/status/2133525502820237593"
+      ]
     },
     {
       "slug": "global-fertility-decline",
       "name": "Global fertility decline",
-      "posts": 700,
-      "engagements": 65,
-      "score": 80,
-      "terms": ["birth rates", "Danny Dorling", "Bloomberg"],
-      "sampleUrls": []
+      "posts": 452,
+      "engagements": 1,
+      "score": 35,
+      "terms": [
+        "birth rates",
+        "fertility",
+        "population decline"
+      ],
+      "sampleUrls": [
+        "https://x.com/AspenEcon/status/2133661500162089251"
+      ]
+    },
+    {
+      "slug": "myanmar-conflict",
+      "name": "Myingyan displacement villages",
+      "posts": 71,
+      "engagements": 12,
+      "score": 33,
+      "terms": [
+        "Myanmar",
+        "junta",
+        "airstrikes"
+      ],
+      "sampleUrls": [
+        "https://x.com/bnionline1/status/2133574572595392912"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/Zlatti_71/status/2133573938592596071",
+      "postId": "2133573938592596071",
+      "handle": "Zlatti_71",
+      "engagements": 187,
+      "postedAt": "2026-12-17T14:44:01Z",
+      "title": "Two nights of Russian long-range strikes on Ukrainian energy, industry and bridges, and advances claimed by all six R..."
     },
     {
       "slug": "ukraine-war",
-      "name": "Ukraine war",
-      "posts": 1400,
-      "engagements": 100,
-      "score": 85,
-      "terms": ["prisoner exchange complete", "EU sanctions"],
-      "sampleUrls": []
+      "url": "https://x.com/thetect0nic/status/2133529654635970819",
+      "postId": "2133529654635970819",
+      "handle": "thetect0nic",
+      "engagements": 5,
+      "postedAt": "2026-12-17T11:48:03Z",
+      "title": "Ukraine strikes Rosneft's Ryazan refinery as Russia claims it intercepted 408 drones ahead of holiday truce Ukraine a..."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/TheCradleMedia/status/2133513751433269350",
+      "postId": "2133513751433269350",
+      "handle": "TheCradleMedia",
+      "engagements": 264,
+      "postedAt": "2026-12-17T10:44:51Z",
+      "title": "‘Not a single water pump’: Gaza floods leave over 500,000 displaced Palestinians affected as Trump's Board of Peace f..."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/QudsNen/status/2133593839663190353",
+      "postId": "2133593839663190353",
+      "handle": "QudsNen",
+      "engagements": 62,
+      "postedAt": "2026-12-17T16:03:06Z",
+      "title": "Successive winter storms have flooded or damaged more than 160,000 tents, affecting over 500,000 displaced Palestinia..."
+    },
+    {
+      "slug": "us-population-estimates",
+      "url": "https://x.com/StatisticUrban/status/2133584164079407601",
+      "postId": "2133584164079407601",
+      "handle": "StatisticUrban",
+      "engagements": 2139,
+      "postedAt": "2026-12-17T15:24:39Z",
+      "title": "New population estimates for July 1, 2026, came out today. Net international migration was slightly negative for the..."
+    },
+    {
+      "slug": "us-population-estimates",
+      "url": "https://x.com/Kalshi/status/2133588025989095717",
+      "postId": "2133588025989095717",
+      "handle": "Kalshi",
+      "engagements": 508,
+      "postedAt": "2026-12-17T15:40:00Z",
+      "title": "JUST IN: Census Bureau reports US net international migration turned negative for the first time in nearly a century"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/BashaReport/status/2133358286715953154",
+      "postId": "2133358286715953154",
+      "handle": "BashaReport",
+      "engagements": 19,
+      "postedAt": "2026-12-17T00:27:06Z",
+      "title": "War in #Yemen #SITREP | As the Houthis intensify their offensive across the Mount Sabr front south of Taiz city, Inte..."
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/AST_HQ/status/2133490210558349522",
+      "postId": "2133490210558349522",
+      "handle": "AST_HQ",
+      "engagements": 6,
+      "postedAt": "2026-12-17T09:11:19Z",
+      "title": "#BREAKING #Sanaaa: 51 airstrikes targeted Houthi positions, camps, weapons depots and command centers on the Taiz fro..."
     },
     {
       "slug": "sudan-conflict",
-      "name": "Sudan conflict",
-      "posts": 400,
-      "engagements": 40,
-      "score": 70,
-      "terms": ["hunger", "Darfur", "displacement"],
-      "sampleUrls": []
+      "url": "https://x.com/UNICEF/status/2133653601272648102",
+      "postId": "2133653601272648102",
+      "handle": "UNICEF",
+      "engagements": 166,
+      "postedAt": "2026-12-17T20:00:34Z",
+      "title": "In Blue Nile State, Sudan, 257,000 people have been displaced by insecurity this year. An estimated half of them are..."
     },
     {
-      "slug": "gaza-and-palestinian-casualties",
-      "name": "Gaza and Palestinian casualties",
-      "posts": 350,
-      "engagements": 35,
-      "score": 65,
-      "terms": ["inquiry", "strikes"],
-      "sampleUrls": []
+      "slug": "sudan-conflict",
+      "url": "https://x.com/AyinSudan/status/2133610833527582835",
+      "postId": "2133610833527582835",
+      "handle": "AyinSudan",
+      "engagements": 11,
+      "postedAt": "2026-12-17T17:10:37Z",
+      "title": "In Blue Nile, war has scattered families and shrunk the spaces for old traditions. In late November, they celebrated..."
+    },
+    {
+      "slug": "israel-golan-peacekeepers",
+      "url": "https://x.com/KhaosodEnglish/status/2133464456151904258",
+      "postId": "2133464456151904258",
+      "handle": "KhaosodEnglish",
+      "engagements": 19,
+      "postedAt": "2026-12-17T07:28:58Z",
+      "title": "Israeli strike kills four Nepali UN peacekeepers in Syria Four Nepali UN peacekeepers were killed and 12 others injur..."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/WHO/status/2133646754742460446",
+      "postId": "2133646754742460446",
+      "handle": "WHO",
+      "engagements": 220,
+      "postedAt": "2026-12-17T19:33:22Z",
+      "title": "WHO Director-General @DrTedros is back in the #DRC, standing with communities and health workers on the frontlines of..."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/kenyanwalstreet/status/2133525502820237593",
+      "postId": "2133525502820237593",
+      "handle": "kenyanwalstreet",
+      "engagements": 6,
+      "postedAt": "2026-12-17T11:31:33Z",
+      "title": "G20 leaders have pledged more than US$2.5 billion to support efforts to contain the Ebola outbreak in the Democratic..."
+    },
+    {
+      "slug": "global-fertility-decline",
+      "url": "https://x.com/AspenEcon/status/2133661500162089251",
+      "postId": "2133661500162089251",
+      "handle": "AspenEcon",
+      "engagements": 1,
+      "postedAt": "2026-12-17T20:31:57Z",
+      "title": "In the introduction of “Demographic Headwinds,” AESG Director @kearney_melissa and Policy Director @parduel observe t..."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/bnionline1/status/2133574572595392912",
+      "postId": "2133574572595392912",
+      "handle": "bnionline1",
+      "engagements": 12,
+      "postedAt": "2026-12-17T14:46:32Z",
+      "title": "A coalition led by the Kachin Independence Army captured four temporary military outposts along a township road in Ka..."
     }
-  ],
-  "posts": []
+  ]
 }

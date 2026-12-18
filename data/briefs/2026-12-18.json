@@ -1,6 +1,6 @@
 {
   "date": "2026-12-18",
-  "day": "U.S. Census Vintage 2026 estimates showed population growth slowed to 0.15 percent through July 1 2026, with net international migration at a historic low. UNFPA's State of World Population 2026 on succeeding generations received local coverage in Papua New Guinea, noting a young population from the 2024 census. Source: U.S. Census Bureau, The National (PNG), UNFPA.",
+  "day": "U.S. Census Vintage 2026 estimates showed population growth slowed to 0.15 percent through July 1, 2026, with net international migration at a historic low. Iran hit at least eight oil tankers in a single day near the Strait of Hormuz, and UNFPA's State of World Population 2026, Succeeding Generations, was covered at its launch in Papua New Guinea. Source: U.S. Census Bureau, Japan Times, The National (PNG).",
   "topics": [
     {
       "slug": "us-population-estimates",
@@ -11,16 +11,44 @@
       "summary": "The National in Papua New Guinea covered the local launch of UNFPA's State of World Population 2026, Succeeding Generations. The 2024 census showed about 10.2 million people, with two in five aged 12 to 30. Source: The National, UNFPA."
     },
     {
-      "slug": "global-fertility-decline",
-      "summary": "Bloomberg's report on falling birth rates across regions continued to circulate, with Danny Dorling noting usual explanations do not fully account for the simultaneous decline. Source: Bloomberg."
+      "slug": "ukraine-war",
+      "summary": "The Kyiv Independent reported Russian attacks killed 5 people and injured at least 46 across Ukraine over the past day, with 20 wounded in Zaporizhzhia Oblast, as Russia launched 192 drones overnight on 18 December. Source: Kyiv Independent."
     },
     {
-      "slug": "ukraine-war",
-      "summary": "Displacement and infrastructure impacts from the war remained in focus. Source: UN News, IOM."
+      "slug": "hormuz-mines",
+      "summary": "The Japan Times reported Iran hit at least eight oil tankers in a single day near the Strait of Hormuz, the biggest number of strikes in one day since the war with Iran began in February. Source: Japan Times, AFP."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "The IRC said more than 30,000 people fled their homes in Carrefour, south of Port-au-Prince, a number that nearly doubled between 13 and 15 December, as gang violence spread beyond the capital. Source: International Rescue Committee."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "Al Jazeera reported a month-old baby girl, Raja Abu Hatab, died from extreme cold in Gaza, the third infant to die from cold this winter, as storms flooded displacement camps. Source: Al Jazeera."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Middle East Eye reported the Houthis claimed five attacks on sites in Saudi Arabia and Yemen, including oil facilities in Riyadh and Jizan and military gatherings in Taiz and Al-Jawf. Source: Middle East Eye."
     },
     {
       "slug": "sudan-conflict",
-      "summary": "Reporting on Sudan's food crisis and displacement in Darfur continued. Source: Associated Press."
+      "summary": "Anadolu reported Sudan's army claimed advances in Kordofan and Blue Nile states as senior military and intelligence figures defected from the RSF, some bringing forces under their command. Source: Anadolu."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "Anadolu reported WHO chief Tedros said Ebola transmission persists in four DR Congo provinces where violence hampers the response, with confirmed cases surpassing 13,000, including 6,710 deaths. Source: Anadolu, WHO."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "summary": "Burma News International reported heavy fighting between Myanmar's military and resistance forces in Wetlet Township and along the Tigyaing-Katha road in Sagaing Region displaced tens of thousands and forced road closures. Source: BNI."
+    },
+    {
+      "slug": "niger-mahamid-expulsion",
+      "summary": "The Guardian Nigeria reported a Mahamid Arab community leader in Yobe State said Niger expelled members of the community without evidence, after thousands of expelled nomads sought refuge in northeastern Nigeria. Source: The Guardian Nigeria."
+    },
+    {
+      "slug": "global-fertility-decline",
+      "summary": "Bloomberg's report on falling birth rates across regions continued to circulate, with Danny Dorling noting usual explanations do not fully account for the simultaneous decline. Source: Bloomberg."
     }
   ]
 }

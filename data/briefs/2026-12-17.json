@@ -1,22 +1,42 @@
 {
   "date": "2026-12-17",
-  "day": "The U.S. Census Bureau released Vintage 2026 population estimates showing the national total and components of change through July 1, 2026. Bloomberg highlighted accelerating global declines in birth rates. Source: U.S. Census Bureau, Bloomberg.",
+  "day": "The U.S. Census Bureau released Vintage 2026 population estimates showing growth of 0.15 percent to 342.3 million through July 1, 2026, with net international migration turning negative. UN Peacekeeping said four Nepalese peacekeepers were killed by Israeli fire in the Golan, and at least 18 Palestinians died as winter storms battered Gaza. Source: U.S. Census Bureau, UN Peacekeeping, Anadolu.",
   "topics": [
     {
       "slug": "us-population-estimates",
-      "summary": "The Census Bureau published July 1, 2026 population and voting-age estimates for the nation, states, and Puerto Rico, along with annual components of change since the 2020 Census. Source: U.S. Census Bureau."
+      "summary": "The Census Bureau released Vintage 2026 estimates: the U.S. population grew by 507,881 (0.15 percent) to 342.3 million in the year to July 1, 2026. Net international migration turned negative, a net loss of 28,344, and 17 states and DC lost population. Source: U.S. Census Bureau."
+    },
+    {
+      "slug": "ukraine-war",
+      "summary": "The Kyiv Independent reported Russian attacks killed 12 people, including a child, and injured at least 73 across Ukraine over the past day, as Moscow continued targeting energy infrastructure and consumers in seven oblasts remained without electricity. Source: Kyiv Independent."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Al Jazeera reported continued fighting between Yemeni government forces and the Houthis near Taiz, with civilians, especially children, worst affected, while missiles were downed over Saudi Arabia. Source: Al Jazeera."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "Anadolu reported at least 18 Palestinians died as winter storms battered Gaza, flooding or damaging more than 160,000 tents and affecting more than half a million displaced people, with 206 displacement sites hit by flooding. Source: Anadolu, Gaza Government Media Office."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "The Defense Post, citing AP, reported Sudanese officials said army drone strikes on an RSF training camp outside Nyala in South Darfur killed at least 160 fighters and wounded about 200 people. Source: The Defense Post, AP."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "WHO said Director-General Tedros arrived in DR Congo for his third visit since the May 2026 Ebola outbreak, stressing that persistent insecurity is driving transmission in the four provinces where armed violence continues. Source: WHO."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "summary": "Burma News International reported Myanmar military columns advanced into villages and temporary shelters holding displaced people along the Myingyan-Ngazun border in Mandalay Region on 16 December. Source: BNI, Mizzima."
+    },
+    {
+      "slug": "israel-golan-peacekeepers",
+      "summary": "UN Peacekeeping said four Nepalese peacekeepers were killed early on Wednesday when their position in the Golan demilitarised zone along the Israel-Syria border was struck by Israeli fire. Source: UN Peacekeeping."
     },
     {
       "slug": "global-fertility-decline",
       "summary": "Bloomberg reported that fertility rates are falling across Europe, East Asia, India, and Africa, with Danny Dorling noting that housing, marriage, and education costs do not fully explain the simultaneous decline. Source: Bloomberg."
-    },
-    {
-      "slug": "ukraine-war",
-      "summary": "Displacement figures from IOM remained in focus, with nearly 4 million Ukrainians forced from homes in the past year by war and infrastructure failures. Source: UN News, IOM."
-    },
-    {
-      "slug": "sudan-conflict",
-      "summary": "Reporting on Sudan's food crisis continued, with Darfur and Kordofan at risk of further famine conditions amid conflict and drought. Source: Associated Press."
     }
   ]
 }

@@ -3,13 +3,90 @@
   "articles": [
     {
       "slug": "us-population-estimates",
-      "url": "https://www.census.gov/newsroom/press-releases/2026/vintage-2026-population-estimates.html",
+      "url": "https://www.census.gov/newsroom/press-releases/2026/net-international-migration-historic-low.html",
       "title": "US population estimates",
-      "summary": "The U.S. Census Bureau released Vintage 2026 population estimates for July 1, 2026, including total population, voting-age population, and components of change since 2020 for the nation, states, and Puerto Rico. Source: U.S. Census Bureau.",
+      "summary": "The Census Bureau released Vintage 2026 estimates: the U.S. population grew by 507,881 (0.15 percent) to 342.3 million in the year to July 1, 2026. Net international migration turned negative, a net loss of 28,344, and 17 states and DC lost population. Source: U.S. Census Bureau.",
+      "publishedOn": "2026-12-17",
+      "create": false,
+      "headline": true,
+      "priority": 96,
+      "kind": "article"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://kyivindependent.com/russian-attacks-kill-12-injure-73-across-ukraine-over-past-day-as-moscow-continues-targeting-energy-sector/",
+      "title": "Ukraine war",
+      "summary": "The Kyiv Independent reported Russian attacks killed 12 people, including a child, and injured at least 73 across Ukraine over the past day, as Moscow continued targeting energy infrastructure and consumers in seven oblasts remained without electricity. Source: Kyiv Independent.",
+      "publishedOn": "2026-12-17",
+      "create": false,
+      "headline": true,
+      "priority": 92,
+      "kind": "article"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia",
+      "title": "Taiz clashes",
+      "summary": "Al Jazeera reported continued fighting between Yemeni government forces and the Houthis near Taiz, with civilians, especially children, worst affected, while missiles were downed over Saudi Arabia. Source: Al Jazeera.",
+      "publishedOn": "2026-12-17",
+      "create": false,
+      "headline": true,
+      "priority": 88,
+      "kind": "article"
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://aa.com.tr/en/middle-east/-gaza-storms-kill-at-least-18-palestinians-affect-over-500-000-displaced-people-officials/4162680",
+      "title": "Gaza storm deaths",
+      "summary": "Anadolu reported at least 18 Palestinians died as winter storms battered Gaza, flooding or damaging more than 160,000 tents and affecting more than half a million displaced people, with 206 displacement sites hit by flooding. Source: Anadolu, Gaza Government Media Office.",
+      "publishedOn": "2026-12-17",
+      "create": false,
+      "headline": true,
+      "priority": 86,
+      "kind": "article"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://thedefensepost.com/2026/12/17/sudan-drone-strikes-rsf-fighters/",
+      "title": "Darfur RSF camp strike",
+      "summary": "The Defense Post, citing AP, reported Sudanese officials said army drone strikes on an RSF training camp outside Nyala in South Darfur killed at least 160 fighters and wounded about 200 people. Source: The Defense Post, AP.",
+      "publishedOn": "2026-12-17",
+      "create": false,
+      "headline": true,
+      "priority": 84,
+      "kind": "article"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://www.who.int/news/item/17-12-2026-who-director-general-returns-to-the-democratic-republic-of-the-congo-to-stress-need-for-peace-to-support-the-fight-against-ebola",
+      "title": "Congo Ebola mission",
+      "summary": "WHO said Director-General Tedros arrived in DR Congo for his third visit since the May 2026 Ebola outbreak, stressing that persistent insecurity is driving transmission in the four provinces where armed violence continues. Source: WHO.",
+      "publishedOn": "2026-12-17",
+      "create": false,
+      "headline": true,
+      "priority": 80,
+      "kind": "article"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://www.bnionline.net/en/news/myanmar-military-column-advances-displacement-villages-myingyan-ngazun-border",
+      "title": "Myingyan displacement villages",
+      "summary": "Burma News International reported Myanmar military columns advanced into villages and temporary shelters holding displaced people along the Myingyan-Ngazun border in Mandalay Region on 16 December. Source: BNI, Mizzima.",
+      "publishedOn": "2026-12-17",
+      "create": false,
+      "headline": true,
+      "priority": 76,
+      "kind": "article"
+    },
+    {
+      "slug": "israel-golan-peacekeepers",
+      "url": "https://peacekeeping.un.org/en/news/four-nepalese-peacekeepers-killed-after-israeli-military-strikes-un-position-in-the-golan",
+      "title": "Nepali peacekeepers killed",
+      "summary": "UN Peacekeeping said four Nepalese peacekeepers were killed early on Wednesday when their position in the Golan demilitarised zone along the Israel-Syria border was struck by Israeli fire. Source: UN Peacekeeping.",
       "publishedOn": "2026-12-17",
       "create": true,
       "headline": true,
-      "priority": 98,
+      "priority": 74,
       "kind": "article"
     },
     {
@@ -20,29 +97,7 @@
       "publishedOn": "2026-12-17",
       "create": true,
       "headline": true,
-      "priority": 90,
-      "kind": "article"
-    },
-    {
-      "slug": "ukraine-war",
-      "url": "https://news.un.org/en/story/2026/12/1169012",
-      "title": "Ukraine war",
-      "summary": "IOM continued to highlight that war and cold displaced nearly four million Ukrainians over the past year. Source: UN News.",
-      "publishedOn": "2026-12-16",
-      "create": false,
-      "headline": true,
-      "priority": 85,
-      "kind": "article"
-    },
-    {
-      "slug": "sudan-conflict",
-      "url": "https://www.winnipegfreepress.com/world/2026/12/16/takeaways-from-aps-reporting-on-sudans-worsening-hunger-crisis",
-      "title": "Sudan conflict",
-      "summary": "AP coverage of Sudan's hunger crisis in Darfur continued, with nearly 20 million people food insecure. Source: Associated Press.",
-      "publishedOn": "2026-12-16",
-      "create": false,
-      "headline": true,
-      "priority": 75,
+      "priority": 70,
       "kind": "article"
     }
   ]

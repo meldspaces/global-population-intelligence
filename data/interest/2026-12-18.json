@@ -2,59 +2,324 @@
   "date": "2026-12-18",
   "signals": [
     {
-      "slug": "us-population-estimates",
-      "name": "US population estimates",
-      "posts": 800,
-      "engagements": 70,
-      "score": 85,
-      "terms": ["Census Vintage 2026", "0.15 percent growth", "net international migration"],
-      "sampleUrls": ["https://www.census.gov/newsroom/press-releases/2026/net-international-migration-historic-low.html"]
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 15571,
+      "engagements": 147,
+      "score": 72,
+      "terms": [
+        "Ukraine",
+        "Russia",
+        "Kyiv"
+      ],
+      "sampleUrls": [
+        "https://x.com/EuromaidanPress/status/2133980128984150151"
+      ]
     },
     {
-      "slug": "succeeding-generations",
-      "name": "Succeeding generations",
-      "posts": 450,
-      "engagements": 40,
-      "score": 78,
-      "terms": ["UNFPA", "State of World Population 2026", "youth", "Papua New Guinea"],
-      "sampleUrls": ["https://www.thenational.com.pg/youths-must-push-change/"]
+      "slug": "gaza-conflict",
+      "name": "Gaza winter cold",
+      "posts": 2429,
+      "engagements": 486,
+      "score": 68,
+      "terms": [
+        "Gaza",
+        "flooded tents",
+        "winter storm"
+      ],
+      "sampleUrls": [
+        "https://x.com/DropSiteNews/status/2133857492924833819",
+        "https://x.com/TheCradleMedia/status/2133853429290185118"
+      ]
+    },
+    {
+      "slug": "hormuz-mines",
+      "name": "Hormuz tanker attacks",
+      "posts": 1424,
+      "engagements": 145,
+      "score": 59,
+      "terms": [
+        "Hormuz",
+        "tankers",
+        "Iran"
+      ],
+      "sampleUrls": [
+        "https://x.com/SputnikInt/status/2133759689959653422"
+      ]
+    },
+    {
+      "slug": "niger-mahamid-expulsion",
+      "name": "Mahamid expulsion from Niger",
+      "posts": 606,
+      "engagements": 184,
+      "score": 56,
+      "terms": [
+        "Mahamid",
+        "Niger",
+        "expelled"
+      ],
+      "sampleUrls": [
+        "https://x.com/instablog9ja/status/2133911473998991442",
+        "https://x.com/sambalily101/status/2133842347599269923"
+      ]
+    },
+    {
+      "slug": "us-population-estimates",
+      "name": "US population estimates",
+      "posts": 469,
+      "engagements": 125,
+      "score": 53,
+      "terms": [
+        "Census Bureau",
+        "net international migration",
+        "population estimates"
+      ],
+      "sampleUrls": [
+        "https://x.com/instablog9ja/status/2133891397765742857"
+      ]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Houthi strikes on Saudi",
+      "posts": 4070,
+      "engagements": 6,
+      "score": 52,
+      "terms": [
+        "Yemen",
+        "Houthi",
+        "Taiz"
+      ],
+      "sampleUrls": [
+        "https://x.com/yemen_newsroom/status/2133895457050886328"
+      ]
     },
     {
       "slug": "global-fertility-decline",
       "name": "Global fertility decline",
-      "posts": 600,
-      "engagements": 55,
-      "score": 75,
-      "terms": ["birth rates", "Danny Dorling", "Bloomberg"],
-      "sampleUrls": ["https://www.bloomberg.com/news/articles/2026-12-17/the-world-isn-t-ready-for-the-decline-of-people"]
+      "posts": 422,
+      "engagements": 66,
+      "score": 50,
+      "terms": [
+        "birth rates",
+        "fertility",
+        "population decline"
+      ],
+      "sampleUrls": [
+        "https://x.com/ResisttheMS/status/2133926003969777717"
+      ]
     },
     {
-      "slug": "ukraine-war",
-      "name": "Ukraine war",
-      "posts": 1100,
-      "engagements": 85,
-      "score": 82,
-      "terms": ["displacement", "IOM"],
-      "sampleUrls": []
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola transmission",
+      "posts": 211,
+      "engagements": 59,
+      "score": 46,
+      "terms": [
+        "Ebola",
+        "DRC",
+        "WHO"
+      ],
+      "sampleUrls": [
+        "https://x.com/AJEnglish/status/2133995712341766292"
+      ]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 174,
+      "engagements": 66,
+      "score": 45,
+      "terms": [
+        "Haiti",
+        "Carrefour",
+        "displaced"
+      ],
+      "sampleUrls": [
+        "https://x.com/MSF/status/2133990245188198854",
+        "https://x.com/caribbeannewsuk/status/2133969508159111369"
+      ]
     },
     {
       "slug": "sudan-conflict",
-      "name": "Sudan conflict",
-      "posts": 380,
-      "engagements": 35,
-      "score": 68,
-      "terms": ["hunger", "Darfur"],
-      "sampleUrls": []
+      "name": "Sudan army advances",
+      "posts": 349,
+      "engagements": 19,
+      "score": 44,
+      "terms": [
+        "Sudan",
+        "Blue Nile",
+        "displaced"
+      ],
+      "sampleUrls": [
+        "https://x.com/SudanTribune_EN/status/2134009388176138430"
+      ]
     },
     {
-      "slug": "gaza-and-palestinian-casualties",
-      "name": "Gaza and Palestinian casualties",
-      "posts": 320,
-      "engagements": 30,
-      "score": 62,
-      "terms": ["inquiry", "strikes"],
-      "sampleUrls": []
+      "slug": "myanmar-conflict",
+      "name": "Sagaing fighting displacement",
+      "posts": 88,
+      "engagements": 5,
+      "score": 31,
+      "terms": [
+        "Myanmar",
+        "junta",
+        "airstrikes"
+      ],
+      "sampleUrls": [
+        "https://x.com/scarlletnn/status/2133924993025318999"
+      ]
+    },
+    {
+      "slug": "succeeding-generations",
+      "name": "Succeeding generations",
+      "posts": 154,
+      "engagements": 0,
+      "score": 26,
+      "terms": [
+        "UNFPA",
+        "State of World Population",
+        "youth"
+      ],
+      "sampleUrls": [
+        "https://x.com/NewsfirstSL/status/2133973270739435549"
+      ]
     }
   ],
-  "posts": []
+  "posts": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/EuromaidanPress/status/2133980128984150151",
+      "postId": "2133980128984150151",
+      "handle": "EuromaidanPress",
+      "engagements": 147,
+      "postedAt": "2026-12-18T17:38:04Z",
+      "title": "A Ukrainian strike halted a Russian missile-fuel plant for four months, Kyiv says Russia planned to fire 250 more Isk..."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/DropSiteNews/status/2133857492924833819",
+      "postId": "2133857492924833819",
+      "handle": "DropSiteNews",
+      "engagements": 314,
+      "postedAt": "2026-12-18T09:30:46Z",
+      "title": "🇵🇸 BREAKING | Raja Abu Hatab, a 1-month-old baby girl, died Friday morning from severe cold in Gaza after six days..."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/TheCradleMedia/status/2133853429290185118",
+      "postId": "2133853429290185118",
+      "handle": "TheCradleMedia",
+      "engagements": 172,
+      "postedAt": "2026-12-18T09:14:37Z",
+      "title": "Palestinian infant freezes to death in Gaza as winter storms batter displaced families —— A 33-day-old Palestinian ba..."
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://x.com/SputnikInt/status/2133759689959653422",
+      "postId": "2133759689959653422",
+      "handle": "SputnikInt",
+      "engagements": 145,
+      "postedAt": "2026-12-18T03:02:08Z",
+      "title": "Two oil tankers explode in Strait of Hormuz IRGC Navy says the vessels caught fire after hitting naval mines in the e..."
+    },
+    {
+      "slug": "niger-mahamid-expulsion",
+      "url": "https://x.com/instablog9ja/status/2133911473998991442",
+      "postId": "2133911473998991442",
+      "handle": "instablog9ja",
+      "engagements": 180,
+      "postedAt": "2026-12-18T13:05:16Z",
+      "title": "Nigeria Relocates Expelled Nigerien Arabs to One Location for Profiling and Monitoring – Interior Minister The Minist..."
+    },
+    {
+      "slug": "niger-mahamid-expulsion",
+      "url": "https://x.com/sambalily101/status/2133842347599269923",
+      "postId": "2133842347599269923",
+      "handle": "sambalily101",
+      "engagements": 4,
+      "postedAt": "2026-12-18T08:30:35Z",
+      "title": "13,000 people fleeing Niger seek refuge in Nigeria Thousands of Mahamid Arab nomads expelled from neighbouring Niger..."
+    },
+    {
+      "slug": "us-population-estimates",
+      "url": "https://x.com/instablog9ja/status/2133891397765742857",
+      "postId": "2133891397765742857",
+      "handle": "instablog9ja",
+      "engagements": 125,
+      "postedAt": "2026-12-18T11:45:29Z",
+      "title": "US Records First Net Migration Loss in 72 Years as More People Leave the Country Than Arrive The United States has re..."
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/yemen_newsroom/status/2133895457050886328",
+      "postId": "2133895457050886328",
+      "handle": "yemen_newsroom",
+      "engagements": 6,
+      "postedAt": "2026-12-18T12:01:37Z",
+      "title": "France has strongly condemned the Houthi siege of #Taiz, accusing the group of violating international humanitarian l..."
+    },
+    {
+      "slug": "global-fertility-decline",
+      "url": "https://x.com/ResisttheMS/status/2133926003969777717",
+      "postId": "2133926003969777717",
+      "handle": "ResisttheMS",
+      "engagements": 66,
+      "postedAt": "2026-12-18T14:03:00Z",
+      "title": "Elon Musk says declining birth rates may be one of the most overlooked factors behind the fall of civilizations. He p..."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/AJEnglish/status/2133995712341766292",
+      "postId": "2133995712341766292",
+      "handle": "AJEnglish",
+      "engagements": 59,
+      "postedAt": "2026-12-18T18:40:00Z",
+      "title": "The head of the World Health Organization (WHO) has reiterated a call for a halt to conflict in the Democratic Republ..."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/MSF/status/2133990245188198854",
+      "postId": "2133990245188198854",
+      "handle": "MSF",
+      "engagements": 65,
+      "postedAt": "2026-12-18T18:18:16Z",
+      "title": "In Carrefour, a commune of Port-au-Prince, Haiti, people are trapped by ongoing violence and cut off from essential h..."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/caribbeannewsuk/status/2133969508159111369",
+      "postId": "2133969508159111369",
+      "handle": "caribbeannewsuk",
+      "engagements": 1,
+      "postedAt": "2026-12-18T16:55:52Z",
+      "title": "#HAITI: More than 30,000 people have fled their homes in Carrefour, a gang-controlled neighbourhood south of Port-au-..."
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/SudanTribune_EN/status/2134009388176138430",
+      "postId": "2134009388176138430",
+      "handle": "SudanTribune_EN",
+      "engagements": 19,
+      "postedAt": "2026-12-18T19:34:20Z",
+      "title": "Sudan's army says its forces repelled an attack by the RSF and SPLM-N alliance in eastern Blue Nile, regaining contro..."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/scarlletnn/status/2133924993025318999",
+      "postId": "2133924993025318999",
+      "handle": "scarlletnn",
+      "engagements": 5,
+      "postedAt": "2026-12-18T13:58:59Z",
+      "title": "#Sagaing Region, three gyrocopters reportedly operated by the Myanmar military attacked a monastery in Hpar Naing Vil..."
+    },
+    {
+      "slug": "succeeding-generations",
+      "url": "https://x.com/NewsfirstSL/status/2133973270739435549",
+      "postId": "2133973270739435549",
+      "handle": "NewsfirstSL",
+      "engagements": 0,
+      "postedAt": "2026-12-18T17:10:49Z",
+      "title": "Empowering Youth To Shape Tomorrow: UNFPA Launches State Of World Population 2026 Report Watch: #BRT #srilanka #unfpa..."
+    }
+  ]
 }

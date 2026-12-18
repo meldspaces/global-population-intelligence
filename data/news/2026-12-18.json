@@ -5,11 +5,11 @@
       "slug": "us-population-estimates",
       "url": "https://www.census.gov/newsroom/press-releases/2026/net-international-migration-historic-low.html",
       "title": "US population estimates",
-      "summary": "The U.S. Census Bureau reported Vintage 2026 estimates: population grew 0.15 percent to 342.3 million between July 1 2025 and July 1 2026. Net international migration reached a historic low with a net loss. Natural increase was the sole driver of growth. Seventeen states and DC lost population. Source: U.S. Census Bureau.",
+      "summary": "The U.S. Census Bureau reported Vintage 2026 estimates: population grew 0.15 percent to 342.3 million in the year to July 1, 2026. Net international migration hit a historic low, a net loss, leaving natural increase as the sole driver of growth. Seventeen states and DC lost population. Source: U.S. Census Bureau.",
       "publishedOn": "2026-12-17",
       "create": false,
       "headline": true,
-      "priority": 95,
+      "priority": 96,
       "kind": "article"
     },
     {
@@ -20,7 +20,106 @@
       "publishedOn": "2026-12-18",
       "create": true,
       "headline": true,
-      "priority": 88,
+      "priority": 80,
+      "kind": "article"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://kyivindependent.com/russian-attacks-kill-5-injure-at-least-46-across-ukraine-over-past-day-as-zaporizhzhia-oblast-reports-20-wounded-including-children/",
+      "title": "Ukraine war",
+      "summary": "The Kyiv Independent reported Russian attacks killed 5 people and injured at least 46 across Ukraine over the past day, with 20 wounded in Zaporizhzhia Oblast, as Russia launched 192 drones overnight on 18 December. Source: Kyiv Independent.",
+      "publishedOn": "2026-12-18",
+      "create": false,
+      "headline": true,
+      "priority": 92,
+      "kind": "article"
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://www.japantimes.co.jp/news/2026/12/18/world/iran-eight-tankers-one-day/",
+      "title": "Hormuz tanker attacks",
+      "summary": "The Japan Times reported Iran hit at least eight oil tankers in a single day near the Strait of Hormuz, the biggest number of strikes in one day since the war with Iran began in February. Source: Japan Times, AFP.",
+      "publishedOn": "2026-12-18",
+      "create": false,
+      "headline": true,
+      "priority": 90,
+      "kind": "article"
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://www.rescue.org/press-release/haiti-30000-flee-homes-2-days-violence-spreads-beyond-port-au-prince",
+      "title": "Haiti Carrefour displacement",
+      "summary": "The IRC said more than 30,000 people fled their homes in Carrefour, south of Port-au-Prince, a number that nearly doubled between 13 and 15 December, as gang violence spread beyond the capital. Source: International Rescue Committee.",
+      "publishedOn": "2026-12-18",
+      "create": false,
+      "headline": true,
+      "priority": 86,
+      "kind": "article"
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/18/month-old-baby-girl-dies-from-cold-in-gaza-amid-israels-ongoing-blockade",
+      "title": "Gaza winter cold",
+      "summary": "Al Jazeera reported a month-old baby girl, Raja Abu Hatab, died from extreme cold in Gaza, the third infant to die from cold this winter, as storms flooded displacement camps. Source: Al Jazeera.",
+      "publishedOn": "2026-12-18",
+      "create": false,
+      "headline": true,
+      "priority": 84,
+      "kind": "article"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://www.middleeasteye.net/live-blog/live-blog-update/houthis-claim-string-strikes-saudi-arabia-and-yemen",
+      "title": "Houthi strikes on Saudi",
+      "summary": "Middle East Eye reported the Houthis claimed five attacks on sites in Saudi Arabia and Yemen, including oil facilities in Riyadh and Jizan and military gatherings in Taiz and Al-Jawf. Source: Middle East Eye.",
+      "publishedOn": "2026-12-18",
+      "create": false,
+      "headline": true,
+      "priority": 82,
+      "kind": "article"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://aa.com.tr/en/africa/sudan-s-army-reports-advances-in-kordofan-blue-nile-as-defections-hit-rsf/4163991",
+      "title": "Sudan army advances",
+      "summary": "Anadolu reported Sudan's army claimed advances in Kordofan and Blue Nile states as senior military and intelligence figures defected from the RSF, some bringing forces under their command. Source: Anadolu.",
+      "publishedOn": "2026-12-18",
+      "create": false,
+      "headline": true,
+      "priority": 80,
+      "kind": "article"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://aa.com.tr/en/africa/who-chief-says-ebola-transmission-persists-in-4-dr-congo-provinces-due-to-insecurity/4164283",
+      "title": "Congo Ebola transmission",
+      "summary": "Anadolu reported WHO chief Tedros said Ebola transmission persists in four DR Congo provinces where violence hampers the response, with confirmed cases surpassing 13,000, including 6,710 deaths. Source: Anadolu, WHO.",
+      "publishedOn": "2026-12-18",
+      "create": false,
+      "headline": true,
+      "priority": 78,
+      "kind": "article"
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://www.bnionline.net/en/news/heavy-fighting-sagaing-region-displaces-thousands-forces-road-closures",
+      "title": "Sagaing fighting displacement",
+      "summary": "Burma News International reported heavy fighting between Myanmar's military and resistance forces in Wetlet Township and along the Tigyaing-Katha road in Sagaing Region displaced tens of thousands and forced road closures. Source: BNI.",
+      "publishedOn": "2026-12-18",
+      "create": false,
+      "headline": true,
+      "priority": 76,
+      "kind": "article"
+    },
+    {
+      "slug": "niger-mahamid-expulsion",
+      "url": "https://guardian.ng/news/niger-expelled-us-without-evidence-mahamid-community-leader-alleges/",
+      "title": "Mahamid expulsion from Niger",
+      "summary": "The Guardian Nigeria reported a Mahamid Arab community leader in Yobe State said Niger expelled members of the community without evidence, after thousands of expelled nomads sought refuge in northeastern Nigeria. Source: The Guardian Nigeria.",
+      "publishedOn": "2026-12-18",
+      "create": true,
+      "headline": true,
+      "priority": 72,
       "kind": "article"
     },
     {
@@ -31,29 +130,7 @@
       "publishedOn": "2026-12-17",
       "create": false,
       "headline": true,
-      "priority": 80,
-      "kind": "article"
-    },
-    {
-      "slug": "ukraine-war",
-      "url": "https://news.un.org/en/story/2026/12/1169012",
-      "title": "Ukraine war",
-      "summary": "IOM figures continued to show war and cold displaced nearly four million Ukrainians over the past year. Source: UN News.",
-      "publishedOn": "2026-12-16",
-      "create": false,
-      "headline": false,
-      "priority": 75,
-      "kind": "article"
-    },
-    {
-      "slug": "sudan-conflict",
-      "url": "https://www.winnipegfreepress.com/world/2026/12/16/takeaways-from-aps-reporting-on-sudans-worsening-hunger-crisis",
-      "title": "Sudan conflict",
-      "summary": "AP coverage of Sudan's hunger crisis in Darfur continued, with nearly 20 million people food insecure amid conflict and drought. Source: Associated Press.",
-      "publishedOn": "2026-12-16",
-      "create": false,
-      "headline": false,
-      "priority": 70,
+      "priority": 66,
       "kind": "article"
     }
   ]
