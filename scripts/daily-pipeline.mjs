@@ -542,3 +542,34 @@ async function shortenStoredTitles(client) {
   return updated;
 }
 
+
+async function storeFindingSpread(client) {
+  const rows = await client.query(
+    `select f.observed_on::text as day, f.report_slug as slug, f.topic, f.category, r.focus_iso as "focusIso"
+     from interest_findings f
+     left join reports r on r.slug = f.report_slug
+     where f.report_slug is not null`,
+  );
+  if (!rows.rows.length) return 0;
+  const days = [];
+  const slugs = [];
+  const regions = [];
+  const themes = [];
+  for (const row of rows.rows) {
+    const spread = topicSpread(row);
+    days.push(row.day);
+    slugs.push(row.slug);
+    regions.push(spread.region);
+    themes.push(spread.theme);
+  }
+  const updated = await client.query(
+    `update interest_findings as f
+     set region = pair.region, theme = pair.theme
+     from unnest($1::date[], $2::text[], $3::text[], $4::text[]) as pair(day, slug, region, theme)
+     where f.observed_on = pair.day and f.report_slug = pair.slug`,
+    [days, slugs, regions, themes],
+  );
+  console.log(`[spread] findings ${updated.rowCount ?? rows.rows.length}`);
+  return updated.rowCount ?? 0;
+}
+
