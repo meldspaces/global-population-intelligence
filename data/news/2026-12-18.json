@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-18",
+  "articles": [
+    {
+      "slug": "us-population-estimates",
+      "url": "https://www.census.gov/newsroom/press-releases/2026/net-international-migration-historic-low.html",
+      "title": "US population estimates",
+      "summary": "The U.S. Census Bureau reported Vintage 2026 estimates: population grew 0.15 percent to 342.3 million between July 1 2025 and July 1 2026. Net international migration reached a historic low with a net loss. Natural increase was the sole driver of growth. Seventeen states and DC lost population. Source: U.S. Census Bureau.",
+      "publishedOn": "2026-12-17",
+      "create": false,
+      "headline": true,
+      "priority": 95,
+      "kind": "article"
+    },
+    {
+      "slug": "succeeding-generations",
+      "url": "https://www.thenational.com.pg/youths-must-push-change/",
+      "title": "Succeeding generations",
+      "summary": "Papua New Guinea's The National covered the launch of UNFPA's 2026 State of World Population Report, Succeeding Generations. Officials highlighted the young population from the 2024 census of about 10.2 million, with two of five aged 12 to 30, and called for treating youth as partners in development. Source: The National, UNFPA.",
+      "publishedOn": "2026-12-18",
+      "create": true,
+      "headline": true,
+      "priority": 88,
+      "kind": "article"
+    },
+    {
+      "slug": "global-fertility-decline",
+      "url": "https://www.bloomberg.com/news/articles/2026-12-17/the-world-isn-t-ready-for-the-decline-of-people",
+      "title": "Global fertility decline",
+      "summary": "Bloomberg reported birth rates falling nearly everywhere. Danny Dorling of Oxford argued usual explanations of housing, marriage, and education do not fully explain the acceleration across societies. Source: Bloomberg.",
+      "publishedOn": "2026-12-17",
+      "create": false,
+      "headline": true,
+      "priority": 80,
+      "kind": "article"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://news.un.org/en/story/2026/12/1169012",
+      "title": "Ukraine war",
+      "summary": "IOM figures continued to show war and cold displaced nearly four million Ukrainians over the past year. Source: UN News.",
+      "publishedOn": "2026-12-16",
+      "create": false,
+      "headline": false,
+      "priority": 75,
+      "kind": "article"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.winnipegfreepress.com/world/2026/12/16/takeaways-from-aps-reporting-on-sudans-worsening-hunger-crisis",
+      "title": "Sudan conflict",
+      "summary": "AP coverage of Sudan's hunger crisis in Darfur continued, with nearly 20 million people food insecure amid conflict and drought. Source: Associated Press.",
+      "publishedOn": "2026-12-16",
+      "create": false,
+      "headline": false,
+      "priority": 70,
+      "kind": "article"
+    }
+  ]
+}

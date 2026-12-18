@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-18",
+  "day": "U.S. Census Vintage 2026 estimates showed population growth slowed to 0.15 percent through July 1 2026, with net international migration at a historic low. UNFPA's State of World Population 2026 on succeeding generations received local coverage in Papua New Guinea, noting a young population from the 2024 census. Source: U.S. Census Bureau, The National (PNG), UNFPA.",
+  "topics": [
+    {
+      "slug": "us-population-estimates",
+      "summary": "Vintage 2026 estimates put the U.S. population at 342.3 million on July 1 2026, up 507,881 (0.15 percent). Natural increase was the sole driver after net international migration fell to a net loss. Seventeen states and the District of Columbia lost population. Source: U.S. Census Bureau."
+    },
+    {
+      "slug": "succeeding-generations",
+      "summary": "The National in Papua New Guinea covered the local launch of UNFPA's State of World Population 2026, Succeeding Generations. The 2024 census showed about 10.2 million people, with two in five aged 12 to 30. Source: The National, UNFPA."
+    },
+    {
+      "slug": "global-fertility-decline",
+      "summary": "Bloomberg's report on falling birth rates across regions continued to circulate, with Danny Dorling noting usual explanations do not fully account for the simultaneous decline. Source: Bloomberg."
+    },
+    {
+      "slug": "ukraine-war",
+      "summary": "Displacement and infrastructure impacts from the war remained in focus. Source: UN News, IOM."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "Reporting on Sudan's food crisis and displacement in Darfur continued. Source: Associated Press."
+    }
+  ]
+}

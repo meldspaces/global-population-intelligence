@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-18",
+  "signals": [
+    {
+      "slug": "us-population-estimates",
+      "name": "US population estimates",
+      "posts": 800,
+      "engagements": 70,
+      "score": 85,
+      "terms": ["Census Vintage 2026", "0.15 percent growth", "net international migration"],
+      "sampleUrls": ["https://www.census.gov/newsroom/press-releases/2026/net-international-migration-historic-low.html"]
+    },
+    {
+      "slug": "succeeding-generations",
+      "name": "Succeeding generations",
+      "posts": 450,
+      "engagements": 40,
+      "score": 78,
+      "terms": ["UNFPA", "State of World Population 2026", "youth", "Papua New Guinea"],
+      "sampleUrls": ["https://www.thenational.com.pg/youths-must-push-change/"]
+    },
+    {
+      "slug": "global-fertility-decline",
+      "name": "Global fertility decline",
+      "posts": 600,
+      "engagements": 55,
+      "score": 75,
+      "terms": ["birth rates", "Danny Dorling", "Bloomberg"],
+      "sampleUrls": ["https://www.bloomberg.com/news/articles/2026-12-17/the-world-isn-t-ready-for-the-decline-of-people"]
+    },
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 1100,
+      "engagements": 85,
+      "score": 82,
+      "terms": ["displacement", "IOM"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 380,
+      "engagements": 35,
+      "score": 68,
+      "terms": ["hunger", "Darfur"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "gaza-and-palestinian-casualties",
+      "name": "Gaza and Palestinian casualties",
+      "posts": 320,
+      "engagements": 30,
+      "score": 62,
+      "terms": ["inquiry", "strikes"],
+      "sampleUrls": []
+    }
+  ],
+  "posts": []
+}

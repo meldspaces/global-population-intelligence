@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-18",
+  "dbChanges": ["Interest, news and briefs for 2026-12-18 committed to data branch. Topics: us-population-estimates, succeeding-generations, global-fertility-decline, ukraine-war, sudan-conflict, gaza-and-palestinian-casualties."],
+  "bugfixes": ["Smoke check to be recorded after deploy."],
+  "uiAdjustments": [],
+  "sources": ["No new country-year table published today. Census estimates are national and state; existing population series used as context. UNFPA report is narrative; headline counts left as citations. PNG 2024 census noted as published but not re-imported."],
+  "refreshed": ["2026-12-18 research files on data branch"]
+}
