@@ -14,10 +14,7 @@
         "304 million",
         "displacement"
       ],
-      "sampleUrls": [
-        "https://publications.iom.int/books/world-migration-report-2026",
-        "https://worldmigrationreport.iom.int/"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "us-population-shrink-update",
@@ -31,9 +28,7 @@
         "Brookings",
         "net migration"
       ],
-      "sampleUrls": [
-        "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "aging-world-dependency",
@@ -47,9 +42,7 @@
         "Census Bureau",
         "65+"
       ],
-      "sampleUrls": [
-        "https://populationconnection.org/article/in-the-news-december-2026/"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "fertility-treatment-limits",
@@ -77,9 +70,7 @@
         "migrants",
         "18.5 million"
       ],
-      "sampleUrls": [
-        "https://www.mappr.co/emigration-by-country/"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "ukraine-war",

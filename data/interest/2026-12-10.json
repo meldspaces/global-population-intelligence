@@ -14,10 +14,7 @@
         "net migration",
         "immigration"
       ],
-      "sampleUrls": [
-        "https://www.bostonglobe.com/2026/12/10/metro/brookings-us-population-decline-costs/",
-        "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "myanmar-conflict",
@@ -32,9 +29,7 @@
         "UN appeal",
         "4 million"
       ],
-      "sampleUrls": [
-        "https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "sudan-conflict",
@@ -49,9 +44,7 @@
         "IOM",
         "257000"
       ],
-      "sampleUrls": [
-        "https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "canada-immigration-levels",
@@ -66,9 +59,7 @@
         "fertility",
         "levels"
       ],
-      "sampleUrls": [
-        "https://www.westernstandard.news/news/immigration-minister-says-declining-birth-rate-justifies-higher-immigration-levels/79421"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "pope-migration-people",
@@ -83,9 +74,7 @@
         "migrants",
         "people"
       ],
-      "sampleUrls": [
-        "https://www.licas.news/2026/12/10/pope-to-iom-migration-is-about-people-not-statistics/"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "aging-world-dependency",
@@ -99,9 +88,7 @@
         "65+",
         "fertility"
       ],
-      "sampleUrls": [
-        "https://populationconnection.org/article/in-the-news-december-2026/"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "world-migration-report-2026",
@@ -115,9 +102,7 @@
         "migrants",
         "304 million"
       ],
-      "sampleUrls": [
-        "https://publications.iom.int/books/world-migration-report-2026"
-      ]
+      "sampleUrls": []
     }
   ],
   "posts": [

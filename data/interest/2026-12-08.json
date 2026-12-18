@@ -14,10 +14,7 @@
         "net migration",
         "decline"
       ],
-      "sampleUrls": [
-        "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline",
-        "https://theweek.com/business/economy/us-is-likely-to-reduce-in-population-for-the-first-time-in-a-century"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "aging-world-dependency",
@@ -32,9 +29,7 @@
         "fertility",
         "dependency"
       ],
-      "sampleUrls": [
-        "https://populationconnection.org/article/in-the-news-december-2026/"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "fertility-treatment-limits",
@@ -48,9 +43,7 @@
         "replacement",
         "treatment"
       ],
-      "sampleUrls": [
-        "https://www.earth.com/science/why-better-fertility-treatment-will-not-be-enough-to-reverse-the-worlds-falling-birth-rates/"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "canada-immigration-levels",
@@ -64,9 +57,7 @@
         "levels plan",
         "population growth"
       ],
-      "sampleUrls": [
-        "https://www.canada.ca/en/immigration-refugees-citizenship/news/2026/11/building-a-stronger-canada-through-a-well-managed-predictable-immigration-system.html"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "china-old-age-dependency",
@@ -94,9 +85,7 @@
         "irregular",
         "arrivals"
       ],
-      "sampleUrls": [
-        "https://www.dw.com/en/crete-protests-as-more-and-more-refugees-arrive-from-libya/a-80144661"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "moldova-population-shrink",
@@ -109,9 +98,7 @@
         "population",
         "shrink"
       ],
-      "sampleUrls": [
-        "https://www.birthrate.io/population"
-      ]
+      "sampleUrls": []
     }
   ],
   "posts": [

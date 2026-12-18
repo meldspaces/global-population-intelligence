@@ -14,10 +14,7 @@
         "net migration",
         "immigration"
       ],
-      "sampleUrls": [
-        "https://www.gzeromedia.com/news/by-ian-bremmer/the-us-population-is-now-shrinking-thats-a-problem",
-        "https://www.npr.org/2026/12/08/nx-s1-6068029/trump-administration-celebrates-us-population-decline"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "ukraine-war",
@@ -32,10 +29,7 @@
         "Russia",
         "Yale"
       ],
-      "sampleUrls": [
-        "https://www.globalissues.org/news/2026/12/11/44828",
-        "https://oeil.europarl.europa.eu/oeil/en/document-summary?id=1923353"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "congo-ebola-ceasefire",
@@ -50,10 +44,7 @@
         "ceasefire",
         "Tedros"
       ],
-      "sampleUrls": [
-        "https://www.aljazeera.com/news/2026/12/10/who-calls-for-six-month-truce-to-contain-dr-congo-ebola-outbreak",
-        "https://abcnews.com/Health/calls-council-demand-6-month-truce-drc-ebola/story?id=138813616"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "israel-eisenkot-deadline",
@@ -68,10 +59,7 @@
         "government",
         "Arab"
       ],
-      "sampleUrls": [
-        "https://www.afp.com/en/eisenkot-ousts-netanyahu-pm-promising-new-chapter-israel",
-        "https://www.channelnewsasia.com/world/new-israel-pm-eisenkot-work-netanyahu-protests-6709786"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "world-population-estimate-dec11",
@@ -86,10 +74,7 @@
         "clock",
         "2026"
       ],
-      "sampleUrls": [
-        "https://nationsgeo.com/population/",
-        "https://www.globalstatsx.com/live"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "myanmar-conflict",
@@ -103,9 +88,7 @@
         "UN appeal",
         "humanitarian"
       ],
-      "sampleUrls": [
-        "https://www.manilatimes.net/2026/12/10/world/un-news/world-news-in-brief-2-billion-appeal-for-myanmar-blue-nile-displacement-doubles-in-sudan-pregnant-women-at-risk-in-yemen/2487355"
-      ]
+      "sampleUrls": []
     },
     {
       "slug": "aging-world-dependency",
@@ -119,9 +102,7 @@
         "fertility",
         "65+"
       ],
-      "sampleUrls": [
-        "https://www.prb.org/resource/key-findings-for-reporters-2026-world-population-data-sheet/"
-      ]
+      "sampleUrls": []
     }
   ],
   "posts": [
