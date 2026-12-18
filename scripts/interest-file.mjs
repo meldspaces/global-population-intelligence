@@ -1,6 +1,7 @@
 /** Public-interest signals supplied by the daily assistant. No X API key. */
 
 const URL_OK = /^https:\/\/.+/;
+const X_POST = /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/i;
 const EXAMPLE_POST = /^https:\/\/(?:x|twitter)\.com\/example(?:\/|$)/i;
 
 export function parseInterestFile(raw, fileDay) {
@@ -23,7 +24,7 @@ export function parseInterestFile(raw, fileDay) {
     const score = numberOrNull(row.score) ?? derivedScore(posts, engagements);
     const terms = stringList(row.terms);
     const sampleUrls = stringList(row.sampleUrls ?? row.sample_urls).filter((url) => URL_OK.test(url));
-    sampleUrls.forEach((url, urlIndex) => rejectExample(url, `${index}.${urlIndex}`));
+    sampleUrls.forEach((url, urlIndex) => rejectNonX(url, `sample ${index}.${urlIndex}`));
     return { slug, name, posts, engagements, score, terms, sampleUrls };
   });
   const posts = (Array.isArray(data.posts) ? data.posts : []).map((row, index) => parsePost(row, index));
@@ -36,7 +37,7 @@ function parsePost(row, index) {
   const name = typeof row.name === "string" ? row.name.trim() : "";
   const url = String(row.url ?? "").trim();
   if (!URL_OK.test(url)) throw new Error(`Post ${index} needs an https url`);
-  rejectExample(url, index);
+  rejectNonX(url, index);
   if (!slug && !name) throw new Error(`Post ${index} needs slug or name`);
   const fromUrl = url.match(/status\/(\d+)/)?.[1] ?? null;
   const postId = String(row.postId ?? row.post_id ?? fromUrl ?? "").trim() || null;
@@ -48,8 +49,9 @@ function parsePost(row, index) {
   return { slug, name, url, postId, handle, engagements, postedAt, title };
 }
 
-function rejectExample(url, index) {
+function rejectNonX(url, index) {
   if (EXAMPLE_POST.test(String(url))) throw new Error(`Interest file rejects example X url at ${index}`);
+  if (!X_POST.test(String(url))) throw new Error(`Interest file rejects a non-X url at ${index}`);
 }
 
 function numberOrNull(value) {

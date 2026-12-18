@@ -19,6 +19,8 @@ import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { parseInterestFile } from "./interest-file.mjs";
 import { parseNewsFile } from "./news-file.mjs";
+import { storeParsedInterest, storeParsedNews } from "./store-day-files.mjs";
+import { slugMismatches } from "./slug-align.mjs";
 import { pullDataBranch } from "./fetch-data-branch.mjs";
 import { matchTopic } from "./topic-match.mjs";
 import {
@@ -116,6 +118,7 @@ let missingFocus = 0;
 let unaligned = 0;
 let gaps = [];
 let titleFlags = [];
+let slugFlags = [];
 let reportInterest = { stored: 0, unmatched: [] };
 let briefs = null;
 let duplicates = { topicDays: null, slugs: null };
@@ -133,8 +136,10 @@ if (database && migrate.code === 0) {
     let remotePosts = 0;
     const ingestedDays = new Set();
     let newsArticles = 0;
+    const newsSlugsByDay = new Map();
     for (const file of remote.news ?? []) {
       const parsed = parseNewsFile(file.text, file.name.replace(/\.json$/, ""));
+      newsSlugsByDay.set(parsed.date, parsed.articles.map((article) => article.slug));
       const saved = await storeParsedNews(client, parsed);
       newsArticles += saved.articles;
       console.log(`[news] ${parsed.date} file=${file.name} parsed=${parsed.articles.length} stored=${saved.articles} skipped=${saved.skipped}`);
@@ -176,6 +181,14 @@ if (database && migrate.code === 0) {
     }
     for (const file of remote.interest) {
       const parsed = parseInterestFile(file.text, file.name.replace(/\.json$/, ""));
+      slugFlags.push(
+        ...slugMismatches({
+          day: parsed.date,
+          newsSlugs: newsSlugsByDay.get(parsed.date) ?? [],
+          interestSlugs: [...parsed.signals.map((row) => row.slug), ...parsed.posts.map((row) => row.slug)],
+          briefSlugs: [],
+        }),
+      );
       const saved = await storeParsedInterest(client, parsed);
       remotePosts += saved.posts;
       if (saved.stored || saved.posts) {
@@ -185,6 +198,14 @@ if (database && migrate.code === 0) {
     }
     for (const file of remote.briefs) {
       const parsed = parseBriefFile(file.text, file.name.replace(/\.json$/, ""));
+      slugFlags.push(
+        ...slugMismatches({
+          day: parsed.date,
+          newsSlugs: newsSlugsByDay.get(parsed.date) ?? [],
+          interestSlugs: [],
+          briefSlugs: (parsed.topics ?? []).map((topic) => topic.slug),
+        }),
+      );
       await storeAssistantBriefs(client, parsed);
     }
     for (const file of remote.cycles ?? []) {
@@ -322,6 +343,13 @@ if (coverage?.annual?.series) {
       `Annual series stop before 2026 where the publisher has not released a later year: ${open.join("; ")}. No cell was interpolated.`,
     );
   }
+}
+if (slugFlags.length) {
+  const sample = slugFlags
+    .slice(0, 20)
+    .map((row) => `${row.day} ${row.kind} ${row.slug}`)
+    .join("; ");
+  suggestions.unshift(`Slug mismatches against that day's news file: ${slugFlags.length}. ${sample}.`);
 }
 if (titleFlags.length) {
   const sample = titleFlags
@@ -514,171 +542,3 @@ async function shortenStoredTitles(client) {
   return updated;
 }
 
-async function storeParsedNews(client, parsed) {
-  const catalog = await client.query(`select slug, normalized_key as "normalizedKey" from reports`);
-  const known = new Set(catalog.rows.map((row) => row.slug));
-  let articles = 0;
-  let skipped = 0;
-  for (const article of parsed.articles) {
-    const match = matchTopic(
-      { slug: article.slug, name: article.title, summary: article.summary },
-      catalog.rows,
-    );
-    const slug = match.slug || article.slug;
-    if (!known.has(slug)) {
-      if (!article.create && !match.matched) {
-        skipped += 1;
-        continue;
-      }
-      await client.query(
-        `insert into reports
-           (slug, title, dek, tab_label, category, icon_key, priority, evidence, as_of, series_codes, analysis, span)
-         values ($1, $2, $3, $4, 'other', 'globe', 70, 60, $5::date, '{}', '[]'::jsonb, 'regular')
-         on conflict (slug) do nothing`,
-        [slug, article.title, article.summary, article.title.slice(0, 48), parsed.date],
-      );
-      known.add(slug);
-      catalog.rows.push({ slug, normalizedKey: slug });
-    }
-    const topicLabel = shortTitle(article.title, article.summary) || article.title.slice(0, 80);
-    await client.query(
-      `insert into interest_findings
-         (observed_on, topic, category, summary, search_query, priority, source_url, report_slug, pipeline_status, channel)
-       values ($1::date, $2, 'other', $3, $4, $5, $6, $4, 'shipped', 'press')
-       on conflict (observed_on, report_slug) do update set
-         topic = excluded.topic,
-         summary = excluded.summary,
-         source_url = excluded.source_url,
-         priority = excluded.priority,
-         pipeline_status = 'shipped',
-         channel = 'press'`,
-      [parsed.date, topicLabel, article.summary, slug, article.priority ?? 70, article.url],
-    );
-    await client.query(
-      `update interest_findings set priority = $3
-       where observed_on = $1::date and report_slug = $2`,
-      [parsed.date, slug, article.priority ?? 70],
-    );
-    if (!match.matched) {
-      await client.query(
-        `update reports set span = $2, priority = $3, title = case when span = 'minor' then title else $4 end
-         where slug = $1`,
-        [slug, article.headline === false ? "minor" : "regular", article.priority ?? 70, article.title],
-      );
-    }
-    await client.query(
-      `insert into report_links
-         (report_id, kind, title, url, published_on, excerpt, summary, relevance, relevance_reason)
-       select r.id, $2, $3, $4, $5::date, $6, $6, 80, 'Published source already cited for this topic.'
-       from reports r
-       where r.slug = $1
-       on conflict (report_id, url) do update set
-         title = excluded.title,
-         excerpt = excluded.excerpt,
-         summary = excluded.summary,
-         published_on = excluded.published_on`,
-      [slug, article.kind, article.title, article.url, article.publishedOn, article.summary],
-    );
-    articles += 1;
-  }
-  return { articles, skipped };
-}
-
-async function storeFindingSpread(client) {
-  const rows = await client.query(
-    `select f.observed_on::text as day, f.report_slug as slug, f.topic, f.category, r.focus_iso as "focusIso"
-     from interest_findings f
-     left join reports r on r.slug = f.report_slug
-     where f.report_slug is not null`,
-  );
-  if (!rows.rows.length) return 0;
-  const days = [];
-  const slugs = [];
-  const regions = [];
-  const themes = [];
-  for (const row of rows.rows) {
-    const spread = topicSpread(row);
-    days.push(row.day);
-    slugs.push(row.slug);
-    regions.push(spread.region);
-    themes.push(spread.theme);
-  }
-  const updated = await client.query(
-    `update interest_findings as f
-     set region = pair.region, theme = pair.theme
-     from unnest($1::date[], $2::text[], $3::text[], $4::text[]) as pair(day, slug, region, theme)
-     where f.observed_on = pair.day and f.report_slug = pair.slug`,
-    [days, slugs, regions, themes],
-  );
-  console.log(`[spread] findings ${updated.rowCount ?? rows.rows.length}`);
-  return updated.rowCount ?? 0;
-}
-
-async function storeParsedInterest(client, parsed) {
-  const catalog = await client.query(`select slug, normalized_key as "normalizedKey" from reports`);
-  const unmatched = [];
-  let stored = 0;
-  for (const signal of parsed.signals) {
-    const match = matchTopic({ slug: signal.slug, name: signal.name }, catalog.rows);
-    if (!match.matched || !match.slug) {
-      unmatched.push(signal.name || signal.slug || "unnamed");
-      continue;
-    }
-    await client.query(
-      `insert into topic_interest
-         (observed_on, report_slug, score, posts, engagements, terms, sample_urls)
-       values ($1::date, $2, $3, $4, $5, $6::text[], $7::text[])
-       on conflict (observed_on, report_slug) do update set
-         score = excluded.score,
-         posts = excluded.posts,
-         engagements = excluded.engagements,
-         terms = excluded.terms,
-         sample_urls = excluded.sample_urls`,
-      [
-        parsed.date,
-        match.slug,
-        signal.score,
-        signal.posts,
-        signal.engagements,
-        signal.terms,
-        signal.sampleUrls,
-      ],
-    );
-    stored += 1;
-  }
-  let posts = 0;
-  for (const post of parsed.posts ?? []) {
-    const match = matchTopic({ slug: post.slug, name: post.name }, catalog.rows);
-    if (!match.matched || !match.slug) {
-      unmatched.push(post.name || post.slug || post.url);
-      continue;
-    }
-    const published = post.postedAt ? String(post.postedAt).slice(0, 10) : parsed.date;
-    await client.query(
-      `insert into report_links
-         (report_id, kind, title, url, account, published_on, excerpt, relevance, relevance_reason, post_id, engagements, posted_at)
-       select r.id, 'social', $2, $3, $4, $5::date, $6, 80, 'Stored from the interest file.', $7, $8, $9::timestamptz
-       from reports r
-       where r.slug = $1
-       on conflict (report_id, url) do update set
-         account = excluded.account,
-         post_id = excluded.post_id,
-         engagements = excluded.engagements,
-         posted_at = excluded.posted_at,
-         title = excluded.title`,
-      [
-        match.slug,
-        post.title,
-        post.url,
-        post.handle || null,
-        published,
-        post.handle ? `@${post.handle}` : null,
-        post.postId,
-        post.engagements,
-        post.postedAt,
-      ],
-    );
-    posts += 1;
-  }
-  return { stored, unmatched, posts };
-}

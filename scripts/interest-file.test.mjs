@@ -33,6 +33,15 @@ test("an interest file keeps one row per topic", () => {
       "2026-12-07",
     ),
   );
+  assert.throws(() =>
+    parseInterestFile(
+      {
+        date: "2026-12-07",
+        signals: [{ slug: "aging-world-dependency", sampleUrls: ["https://www.npr.org/2026/12/08/story"] }],
+      },
+      "2026-12-07",
+    ),
+  );
 });
 
 test("posts carry id, handle, engagement, and time", () => {

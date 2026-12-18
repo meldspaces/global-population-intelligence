@@ -41,7 +41,7 @@ Backfill a range without the link crawl. Idempotent. Does not create topics:
 node scripts/backfill-range.mjs --from 2026-12-01 --to YYYY-MM-DD
 ```
 
-The assistant does not have `DATABASE_URL` and does not need a shell. Commit the JSON files to the `data` branch with the GitHub API. The 12:00 UTC cron reads that branch and upserts every interest file and every brief file, including 2026-12-01 through 2026-12-07 when those files appear. A commit on `data` does not redeploy the site.
+The assistant does not have `DATABASE_URL` and does not need a shell. Commit the JSON files to the `data` branch with the GitHub API. The 12:00 UTC cron reads that branch and upserts every interest file and every brief file, including 2026-12-01 through 2026-12-07 when those files appear. A commit on `data` does not redeploy the site by itself. If a web deploy starts after those files exist, `scripts/ingest-day-files.mjs` runs in the background and upserts news, interest, and briefs again, so a file committed after the cron is not left unloaded. Interest sample links and post links must be X status URLs. A slug that is not on that day's news file is written into the run report.
 
 `GPI_DATA_TOKEN` is the optional Railway variable for a private repository. It is unset while the repository is public. `GPI_DATA_BRANCH` defaults to `data`.
 

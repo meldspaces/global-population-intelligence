@@ -46,9 +46,10 @@ test("a current-events citation becomes one sourced line", () => {
 
 test("a repeated news article still counts as stored", async () => {
   const source = await readFile(new URL("./daily-pipeline.mjs", import.meta.url), "utf8");
-  assert.match(source, /articles \+= 1/);
-  assert.doesNotMatch(source, /articles \+= inserted\.rowCount/);
-  assert.match(source, /on conflict \(observed_on, report_slug\) do update set/);
+  const store = await readFile(new URL("./store-day-files.mjs", import.meta.url), "utf8");
+  assert.match(store, /articles \+= 1/);
+  assert.doesNotMatch(store, /articles \+= inserted\.rowCount/);
+  assert.match(store, /on conflict \(observed_on, report_slug\) do update set/);
   assert.match(source, /\[news\]/);
   assert.match(source, /\[news\] MISSING/);
 });
