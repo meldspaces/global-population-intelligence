@@ -57,6 +57,7 @@ export const STORED_TITLES = {
   "toba-tek-singh-deaths": "Toba Tek Singh crash",
   "beirut-deaths": "Beirut driver shootout",
   "british-deaths": "DWP cyberattack",
+  "israel-golan-peacekeepers": "Nepali peacekeepers killed",
 };
 
 export async function applyStoredTitles(client) {
