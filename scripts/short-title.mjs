@@ -80,7 +80,7 @@ export function shortTitle(title, summary = "") {
   const current = clean(title);
   const fromTitle = continuingFor(current);
   if (fromTitle) return fromTitle.title;
-  if (wordCount(current) >= 2 && wordCount(current) <= 5 && !FRAGMENT.test(current) && !isVagueTitle(current)) return current;
+  if (wordCount(current) >= 2 && wordCount(current) <= 5 && !isVagueTitle(current)) return current;
   const family = continuingFor(`${current} ${summary ?? ""}`);
   if (family) return family.title;
   const text = `${current} ${summary ?? ""}`;
