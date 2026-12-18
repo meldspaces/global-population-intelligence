@@ -180,9 +180,11 @@ function indexSeries(raw: Record<string, Point[]> | undefined): SeriesIndex {
   };
 }
 
-const indexes: Record<string, SeriesIndex> = Object.fromEntries(
-  INDICATORS.map((indicator) => [indicator.code, indexSeries(seriesByCode[indicator.code])]),
-);
+const indexes: Record<string, SeriesIndex> = {};
+for (const [index, indicator] of INDICATORS.entries()) {
+  indexes[indicator.code] = indexSeries(seriesByCode[indicator.code]);
+  if (index % 3 === 2) await new Promise((resolve) => setTimeout(resolve, 0));
+}
 
 /** Latest year with published rows at or before the requested year. */
 export function latestCoveredYear(code: string, year: number): number {
