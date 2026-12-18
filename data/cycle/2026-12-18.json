@@ -1,8 +1,23 @@
 {
   "date": "2026-12-18",
-  "dbChanges": ["Interest, news and briefs for 2026-12-18 committed to data branch. Topics: us-population-estimates, succeeding-generations, global-fertility-decline, ukraine-war, sudan-conflict, gaza-and-palestinian-casualties."],
-  "bugfixes": ["Smoke check to be recorded after deploy."],
-  "uiAdjustments": [],
-  "sources": ["No new country-year table published today. Census estimates are national and state; existing population series used as context. UNFPA report is narrative; headline counts left as citations. PNG 2024 census noted as published but not re-imported."],
-  "refreshed": ["2026-12-18 research files on data branch"]
+  "dbChanges": [
+    "No schema change and no new backup. The volume is over the backup limit. No rows were deleted."
+  ],
+  "bugfixes": [
+    "Dec 18 was falling back to Dec 17. The web start now ingests news, interest, and briefs in the background.",
+    "The noon cron had failed because the day's news file was committed later. A later deploy now loads those files.",
+    "A stored short title that contains killed is kept. The Golan story reads Nepali peacekeepers killed.",
+    "The daily pass briefly lost the spread write. That function was restored before the successful cron."
+  ],
+  "uiAdjustments": [
+    "Series indexes are built in short turns. The iPhone 14 long task at 4x CPU was 109 ms."
+  ],
+  "sources": [
+    "No new country-year table. migrant_stock_share and the refugee series were already on file. No open replacement was added."
+  ],
+  "refreshed": [
+    "Daily pass ok for 2026-12-18. Duplicates 0/0. Dec 14 through Dec 18 each return their own day.",
+    "Dec 18 rail has 10 topics and the topic pages show the stored X posts.",
+    "32 non-X sample links were removed from the Dec 8-11 interest files. Vague titles from the stored headlines were renamed."
+  ]
 }
