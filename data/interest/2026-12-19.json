@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-19",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 14800,
+      "engagements": 156,
+      "score": 74,
+      "terms": ["Ukraine", "Russia", "Kyiv", "Crimean Bridge"],
+      "sampleUrls": ["https://x.com/KyivIndependent/status/2134261127282409909"]
+    },
+    {
+      "slug": "lampedusa-migrant-shipwreck",
+      "name": "Lampedusa migrant shipwreck",
+      "posts": 3200,
+      "engagements": 210,
+      "score": 70,
+      "terms": ["Lampedusa", "migrant", "shipwreck", "children"],
+      "sampleUrls": ["https://x.com/Fiodor1976/status/2134351112006193229"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza Maghazi strike",
+      "posts": 2100,
+      "engagements": 180,
+      "score": 66,
+      "terms": ["Gaza", "Maghazi", "strike", "cold"],
+      "sampleUrls": ["https://x.com/maijb1989/status/2134350764189352366"]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce call",
+      "posts": 450,
+      "engagements": 46,
+      "score": 58,
+      "terms": ["Ebola", "Congo", "Tedros", "Bunia"],
+      "sampleUrls": ["https://x.com/NewsHour/status/2134065901993382050"]
+    },
+    {
+      "slug": "hormuz-mines",
+      "name": "Hormuz tanker attacks",
+      "posts": 1100,
+      "engagements": 90,
+      "score": 55,
+      "terms": ["Hormuz", "Iran", "tankers"],
+      "sampleUrls": ["https://x.com/SputnikInt/status/2133759689959653422"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan IRC watchlist",
+      "posts": 380,
+      "engagements": 25,
+      "score": 48,
+      "terms": ["Sudan", "IRC", "watchlist", "displaced"],
+      "sampleUrls": ["https://x.com/SudanTribune_EN/status/2134009388176138430"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Houthi strikes continue",
+      "posts": 2900,
+      "engagements": 12,
+      "score": 50,
+      "terms": ["Yemen", "Houthi", "Sanaa"],
+      "sampleUrls": ["https://x.com/yemen_newsroom/status/2133895457050886328"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 160,
+      "engagements": 40,
+      "score": 42,
+      "terms": ["Haiti", "Carrefour", "displaced"],
+      "sampleUrls": ["https://x.com/MSF/status/2133990245188198854"]
+    },
+    {
+      "slug": "myanmar-conflict",
+      "name": "Sagaing fighting displacement",
+      "posts": 95,
+      "engagements": 8,
+      "score": 34,
+      "terms": ["Myanmar", "Sagaing", "fighting"],
+      "sampleUrls": ["https://x.com/scarlletnn/status/2133924993025318999"]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/KyivIndependent/status/2134261127282409909",
+      "postId": "2134261127282409909",
+      "handle": "KyivIndependent",
+      "engagements": 156,
+      "postedAt": "2026-12-19T12:14:40Z",
+      "title": "Russian attacks kill 8, injure at least 39 across Ukraine over past day."
+    },
+    {
+      "slug": "lampedusa-migrant-shipwreck",
+      "url": "https://x.com/Fiodor1976/status/2134351112006193229",
+      "postId": "2134351112006193229",
+      "handle": "Fiodor1976",
+      "engagements": 0,
+      "postedAt": "2026-12-19T18:12:14Z",
+      "title": "tutto sotto controllo. #Lampedusa #Naufragio"
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/maijb1989/status/2134350764189352366",
+      "postId": "2134350764189352366",
+      "handle": "maijb1989",
+      "engagements": 2,
+      "postedAt": "2026-12-19T18:10:51Z",
+      "title": "My children are suffering from the cold in Gaza..."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/NewsHour/status/2134065901993382050",
+      "postId": "2134065901993382050",
+      "handle": "NewsHour",
+      "engagements": 46,
+      "postedAt": "2026-12-18T23:18:54Z",
+      "title": "The Democratic Republic of the Congo is in the grip of the second-largest Ebola outbreak on record..."
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://x.com/SputnikInt/status/2133759689959653422",
+      "postId": "2133759689959653422",
+      "handle": "SputnikInt",
+      "engagements": 145,
+      "postedAt": "2026-12-18T03:02:08Z",
+      "title": "Two oil tankers explode in Strait of Hormuz..."
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/SudanTribune_EN/status/2134009388176138430",
+      "postId": "2134009388176138430",
+      "handle": "SudanTribune_EN",
+      "engagements": 19,
+      "postedAt": "2026-12-18T19:34:20Z",
+      "title": "Sudan's army says its forces repelled an attack by the RSF..."
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/yemen_newsroom/status/2133895457050886328",
+      "postId": "2133895457050886328",
+      "handle": "yemen_newsroom",
+      "engagements": 6,
+      "postedAt": "2026-12-18T12:01:37Z",
+      "title": "France has strongly condemned the Houthi siege of #Taiz..."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/MSF/status/2133990245188198854",
+      "postId": "2133990245188198854",
+      "handle": "MSF",
+      "engagements": 65,
+      "postedAt": "2026-12-18T18:18:16Z",
+      "title": "In Carrefour, a commune of Port-au-Prince, Haiti..."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "url": "https://x.com/scarlletnn/status/2133924993025318999",
+      "postId": "2133924993025318999",
+      "handle": "scarlletnn",
+      "engagements": 5,
+      "postedAt": "2026-12-18T13:58:59Z",
+      "title": "#Sagaing Region, three gyrocopters reportedly operated by the Myanmar military..."
+    }
+  ]
+}
