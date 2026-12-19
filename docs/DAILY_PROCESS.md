@@ -17,3 +17,4 @@ When the site starts, after migrations, `scripts/server-maintain.mjs` fills any 
 - Write the Daily runs row: sources, assignments, backfill, pages, the smoke result, and the gaps still open.
 
 Nothing in the warehouse is deleted. A headline count is not written into a table unless it is the same measure. Coordinates are not stored.
+# Daily note 2026-12-19
