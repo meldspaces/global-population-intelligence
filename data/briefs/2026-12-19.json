@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-19",
+  "day": "Russian attacks killed 8 and injured at least 39 across Ukraine. The death toll from a migrant shipwreck off Lampedusa rose to 19, including nine children. WHO chief Tedros arrived in Bunia to push for a truce as violence hampers the Ebola response in DR Congo. Source: Kyiv Independent, ABC News, PBS.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "The Kyiv Independent reported Russian attacks killed 8 people and injured at least 39 across Ukraine over the past day, with at least four children among the wounded, as Russia launched three ballistic missiles and 155 drones overnight on 19 December. Source: Kyiv Independent."
+    },
+    {
+      "slug": "lampedusa-migrant-shipwreck",
+      "summary": "ABC News reported the death toll from a migrant shipwreck off Lampedusa rose to 19, including nine children, after rescuers recovered four more bodies on Saturday. The dinghy had left Zuwara, Libya, and 32 people survived. Source: ABC News, Associated Press."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "The Associated Press reported an Israeli strike in Gaza early Saturday killed a woman and a 15-year-old girl in the Maghazi refugee camp. Israel's military said it targeted a Hamas militant. Source: Associated Press."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "PBS reported WHO Director-General Tedros arrived in Bunia to push for a truce as violence hampers the Ebola response. He called insecurity the biggest obstacle, with more than 130 attacks on health facilities since May and cases exceeding 13,000. Source: PBS, Associated Press."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "The International Rescue Committee ranked Sudan first on its 2027 Emergency Watchlist for a fourth consecutive year, with more than 34 million people in need. Source: International Rescue Committee."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Reporting continued on Houthi claims of strikes on sites in Saudi Arabia and Yemen, including oil facilities and military gatherings, as Saudi-led strikes hit Sanaa. Source: Middle East Eye, Al Jazeera."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "The IRC reported more than 30,000 people fled homes in Carrefour as gang violence spread beyond Port-au-Prince. Source: International Rescue Committee."
+    },
+    {
+      "slug": "myanmar-conflict",
+      "summary": "Burma News International reported heavy fighting in Wetlet Township and along the Tigyaing-Katha road in Sagaing Region displaced tens of thousands. Source: BNI."
+    },
+    {
+      "slug": "hormuz-mines",
+      "summary": "The Japan Times reported Iran hit at least eight oil tankers in a single day near the Strait of Hormuz. Source: Japan Times, AFP."
+    }
+  ]
+}
