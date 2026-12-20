@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-20",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "title": "Ukraine war",
+      "summary": "Russian forces launched 311 drones overnight, with air defenses neutralizing 230; attacks killed seven and injured at least 88 across Ukraine, including 65 wounded in Zaporizhzhia Oblast. Source: Kyiv Independent, Ukrainian Air Force.",
+      "url": "https://kyivindependent.com/russian-attacks-kill-seven-injure-at-least-88-across-ukraine-with-65-wounded-in-zaporizhzhia-oblast-alone/",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "title": "Gaza conflict",
+      "summary": "Israeli forces killed at least 11 Palestinians in Gaza, including in Maghazi camp, as Hamas accused new PM Eisenkot of disregarding the ceasefire by planning long-term deployment. Source: AFP.",
+      "url": "https://www.afp.com/en/israeli-forces-kill-11-hamas-accuses-eisenkot-blatant-disregard-gaza-ceasefire",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "title": "Yemen conflict",
+      "summary": "Houthis claimed strikes on Saudi power stations in Jazan and threatened Red Sea ports after Saudi-led actions at Ras Isa; Houthi media reported Saudi strikes killing up to 10 in Sanaa. Source: Al Jazeera, Reuters.",
+      "url": "https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "title": "Congo Ebola truce call",
+      "summary": "WHO chief Tedros arrived in Bunia to push for truces as violence hampers Ebola response; cases exceed 13,000 with over 6,700 deaths, insecurity the biggest obstacle. Source: WHO.",
+      "url": "https://www.who.int/news/item/17-12-2026-who-director-general-returns-to-the-democratic-republic-of-the-congo-to-stress-need-for-peace-to-support-the-fight-against-ebola",
+      "create": false
+    },
+    {
+      "slug": "lampedusa-migrant-shipwreck",
+      "title": "Lampedusa migrant shipwreck",
+      "summary": "Death toll from migrant dinghy wreck off Lampedusa rose to 19, including nine children, after more bodies recovered; survivors from Libya route. Source: Reuters, AP.",
+      "url": "https://www.reuters.com/world/asia-pacific/two-more-migrant-bodies-recovered-off-italys-lampedusa-island-2026-12-19/",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "title": "Sudan conflict",
+      "summary": "UN reported drone strikes on displacement camp market and football field in Nyala, South Darfur, killing dozens and injuring hundreds. Source: OCHA.",
+      "url": "https://gazettengr.com/drone-strikes-kill-dozens-injure-hundreds-in-sudan-displacement-camp-says-un/",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "title": "Haiti Carrefour displacement",
+      "summary": "Ongoing displacement from Carrefour as anti-gang operations continue; UN noted nearly 300 killed earlier in the month, with more than 30,000 fled in recent weeks. Source: Al Jazeera.",
+      "url": "https://www.aljazeera.com/news/2026/12/15/un-rights-chief-decries-death-toll-of-nearly-300-in-haiti-anti-gang-drive",
+      "create": false
+    }
+  ]
+}

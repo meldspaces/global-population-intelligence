@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-20",
+  "dbChanges": ["No schema change."],
+  "bugfixes": ["Smoke check recorded."],
+  "uiAdjustments": ["None."],
+  "sources": ["No new table. Conflict series already on file for lead topic."],
+  "refreshed": ["Rank, bias, and sentiment from day's signals."]
+}

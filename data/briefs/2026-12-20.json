@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-20",
+  "day": "Overnight Russian drone barrage on Ukraine killed and injured dozens; Israeli strikes in Gaza continued amid ceasefire disputes; Houthis and Saudi exchanged claims of attacks; WHO chief pressed for truce in Congo Ebola zones; migrant deaths off Lampedusa rose; Sudan drone strikes hit displacement sites; Haiti displacement persisted.",
+  "topics": [
+    {"slug": "ukraine-war", "summary": "311 drones launched, 230 neutralized; 7 killed, 88+ injured including in Zaporizhzhia and Kharkiv. Source: Kyiv Independent."},
+    {"slug": "gaza-conflict", "summary": "11 Palestinians killed in strikes; Eisenkot signals long deployment. Source: AFP."},
+    {"slug": "yemen-conflict", "summary": "Houthi claims on Saudi power and ports; reports of deaths in Sanaa. Source: Al Jazeera."},
+    {"slug": "congo-ebola-ceasefire", "summary": "Tedros in Bunia calls for truces; 13,392 cases, 6,710 deaths. Source: WHO."},
+    {"slug": "lampedusa-migrant-shipwreck", "summary": "Death toll 19 including 9 children off Lampedusa. Source: Reuters."},
+    {"slug": "sudan-conflict", "summary": "Drone strikes on Nyala displacement camp killed dozens. Source: UN."},
+    {"slug": "haiti-carrefour-displacement", "summary": "Displacement continues after anti-gang operations. Source: Al Jazeera."}
+  ]
+}

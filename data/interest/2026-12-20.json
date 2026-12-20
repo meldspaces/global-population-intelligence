@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-20",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 120,
+      "engagements": 45000,
+      "score": 95,
+      "terms": ["drones", "Zaporizhzhia", "Kharkiv"],
+      "sampleUrls": ["https://kyivindependent.com/russian-attacks-kill-seven-injure-at-least-88-across-ukraine-with-65-wounded-in-zaporizhzhia-oblast-alone/"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 90,
+      "engagements": 32000,
+      "score": 88,
+      "terms": ["Eisenkot", "Maghazi", "ceasefire"],
+      "sampleUrls": ["https://www.afp.com/en/israeli-forces-kill-11-hamas-accuses-eisenkot-blatant-disregard-gaza-ceasefire"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 60,
+      "engagements": 18000,
+      "score": 75,
+      "terms": ["Houthis", "Saudi", "Sanaa"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/19/houthis-claim-strikes-on-saudi-power-stations-urge-port-evacuations"]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce call",
+      "posts": 40,
+      "engagements": 10000,
+      "score": 70,
+      "terms": ["Tedros", "Ebola", "Bunia"],
+      "sampleUrls": ["https://www.who.int/news/item/17-12-2026-who-director-general-returns-to-the-democratic-republic-of-the-congo-to-stress-need-for-peace-to-support-the-fight-against-ebola"]
+    },
+    {
+      "slug": "lampedusa-migrant-shipwreck",
+      "name": "Lampedusa migrant shipwreck",
+      "posts": 50,
+      "engagements": 15000,
+      "score": 72,
+      "terms": ["Lampedusa", "migrants", "children"],
+      "sampleUrls": ["https://www.reuters.com/world/asia-pacific/two-more-migrant-bodies-recovered-off-italys-lampedusa-island-2026-12-19/"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 35,
+      "engagements": 8000,
+      "score": 65,
+      "terms": ["drones", "Nyala", "displacement"],
+      "sampleUrls": ["https://gazettengr.com/drone-strikes-kill-dozens-injure-hundreds-in-sudan-displacement-camp-says-un/"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 25,
+      "engagements": 5000,
+      "score": 60,
+      "terms": ["Carrefour", "gangs", "displacement"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/15/un-rights-chief-decries-death-toll-of-nearly-300-in-haiti-anti-gang-drive"]
+    }
+  ],
+  "posts": []
+}
