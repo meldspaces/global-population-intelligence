@@ -17,5 +17,7 @@ When the site starts, after migrations, `scripts/server-maintain.mjs` fills any 
 - Write the Daily runs row: sources, assignments, backfill, pages, the smoke result, and the gaps still open.
 
 Nothing in the warehouse is deleted. A headline count is not written into a table unless it is the same measure. Coordinates are not stored.
-# Daily note 2026-12-19
- 
+
+## 2026-12-20 pass
+
+Topics recorded: Ukraine war (311 drones, deaths in Zaporizhzhia/Kharkiv), Gaza conflict (strikes, Eisenkot deployment), Yemen conflict (Houthi/Saudi exchanges), Congo Ebola truce call (Tedros in Bunia, 13k+ cases), Lampedusa migrant shipwreck (19 dead incl. 9 children), Sudan conflict (drone strikes on Nyala camp), Haiti Carrefour displacement. No new country-year table; existing conflict series as context for lead. Integrity not run locally (no prod DB). Smoke to follow after deploy.
