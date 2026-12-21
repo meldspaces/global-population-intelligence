@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-21",
+  "day": "Ukraine struck the Kerch Bridge again, halting rail traffic to Crimea; Israeli shells hit a UN warehouse in Gaza killing three including a child ahead of Eisenkot-Trump talks; Houthis and Saudi continued cross-border claims and strikes; WHO chief warned violence could prolong Congo Ebola outbreak; MSF condemned drone attack in Nyala killing 43; Haiti displacement from Carrefour continued amid hunger warnings.",
+  "topics": [
+    {"slug": "ukraine-war", "summary": "Ukraine's forces hit the Kerch Bridge railway more than 20 times with drones and missiles, halting all transport links to occupied Crimea; partial rail resumed the next day. Source: Al Jazeera, AFP."},
+    {"slug": "gaza-conflict", "summary": "Israeli shells struck a UNRWA warehouse sheltering displaced people in Gaza City, killing three including a child; Eisenkot met Board of Peace officials ahead of Trump meeting. Source: Reuters."},
+    {"slug": "yemen-conflict", "summary": "Houthis claimed strikes on Saudi ports and energy facilities; Houthi media reported Saudi airstrikes killed nine in Yemen. Source: Xinhua, Reuters."},
+    {"slug": "congo-ebola-ceasefire", "summary": "Tedros said violence could keep the Ebola outbreak going until vaccines ready; cases exceed 13,500 with about 6,800 deaths, attacks on health workers continue. Source: AP, WHO."},
+    {"slug": "sudan-conflict", "summary": "MSF condemned drone strikes on Nyala market and football pitch that killed at least 43 including 10 children and injured over 150. Source: MSF."},
+    {"slug": "haiti-carrefour-displacement", "summary": "UN reported continuing displacement in Carrefour as fighting persists; over half population faces hunger, malnutrition worsening. Source: UN, NPR."}
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-21",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "title": "Ukraine war",
+      "summary": "Ukraine's General Staff said forces carried out more than 20 strikes on the Kerch Bridge railway section, damaging the arch and tracks and completely halting transport links to occupied Crimea; Russia reported intercepting over 200 drones and missiles. Source: Al Jazeera, AFP.",
+      "url": "https://www.aljazeera.com/news/2026/12/21/how-and-why-is-ukraine-striking-the-kerch-bridge-again",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "title": "Gaza conflict",
+      "summary": "Israeli shells hit a UNRWA distribution centre sheltering displaced Palestinians in Gaza City, killing three including a child; a separate airstrike killed three men. Eisenkot met Board of Peace officials before meeting Trump. Source: Reuters.",
+      "url": "https://www.reuters.com/world/middle-east/israeli-shells-hit-un-warehouse-gaza-killing-three-gaza-civil-defence-says-2026-12-21/",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "title": "Yemen conflict",
+      "summary": "Houthis claimed strikes on Jeddah and Jazan ports and energy sites in response to Saudi actions at Ras Isa; Houthi media reported Saudi airstrikes killed at least nine across Yemen. Source: Xinhua.",
+      "url": "https://www.chinadailyhk.com/hk/article/644544",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "title": "Congo Ebola truce call",
+      "summary": "WHO chief Tedros said armed violence in eastern Congo could prolong the Ebola outbreak at least until vaccines and treatments are ready; more than 13,500 infected, about half dead, with continued attacks on health facilities. Source: AP.",
+      "url": "https://abcnews.com/Health/wireStory/chief-violence-prolong-congos-ebola-outbreak-vaccines-treatments-139084889",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "title": "Sudan conflict",
+      "summary": "MSF condemned weekend drone strikes on a market and football pitch in Nyala, South Darfur, that killed at least 43 people including 10 children and injured more than 150. Source: MSF.",
+      "url": "https://www.msf.org/sudan-msf-condemns-drone-attack-nyala-killed-least-43-people",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "title": "Haiti Carrefour displacement",
+      "summary": "UN spokesman said displacement continues as fighting escalates in Carrefour; nearly 17,000 uprooted since late November, with humanitarian access limited and hunger affecting over half the population. Source: UN.",
+      "url": "https://caribbeantoday.com/sections/regional/un-expresses-concern-at-displacement-of-haitians-as-fighting-continues-in-carrefour",
+      "create": false
+    }
+  ]
+}

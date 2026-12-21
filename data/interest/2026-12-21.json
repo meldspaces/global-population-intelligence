@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-21",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 110,
+      "engagements": 42000,
+      "score": 92,
+      "terms": ["Crimea", "Kerch Bridge", "drones"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/21/how-and-why-is-ukraine-striking-the-kerch-bridge-again"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 85,
+      "engagements": 30000,
+      "score": 85,
+      "terms": ["UNRWA", "Eisenkot", "warehouse"],
+      "sampleUrls": ["https://www.reuters.com/world/middle-east/israeli-shells-hit-un-warehouse-gaza-killing-three-gaza-civil-defence-says-2026-12-21/"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 55,
+      "engagements": 16000,
+      "score": 72,
+      "terms": ["Houthis", "Saudi", "ports"],
+      "sampleUrls": ["https://www.chinadailyhk.com/hk/article/644544"]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce call",
+      "posts": 38,
+      "engagements": 9500,
+      "score": 68,
+      "terms": ["Tedros", "Ebola", "attacks"],
+      "sampleUrls": ["https://abcnews.com/Health/wireStory/chief-violence-prolong-congos-ebola-outbreak-vaccines-treatments-139084889"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 32,
+      "engagements": 7500,
+      "score": 63,
+      "terms": ["Nyala", "drones", "MSF"],
+      "sampleUrls": ["https://www.msf.org/sudan-msf-condemns-drone-attack-nyala-killed-least-43-people"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 22,
+      "engagements": 4800,
+      "score": 58,
+      "terms": ["Carrefour", "displacement", "hunger"],
+      "sampleUrls": ["https://caribbeantoday.com/sections/regional/un-expresses-concern-at-displacement-of-haitians-as-fighting-continues-in-carrefour"]
+    }
+  ],
+  "posts": []
+}
