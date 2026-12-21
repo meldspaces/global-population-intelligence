@@ -18,6 +18,10 @@ When the site starts, after migrations, `scripts/server-maintain.mjs` fills any 
 
 Nothing in the warehouse is deleted. A headline count is not written into a table unless it is the same measure. Coordinates are not stored.
 
+## 2026-12-21 pass
+
+Topics recorded: Ukraine war (Kerch Bridge strikes, rail halted), Gaza conflict (UN warehouse shells, Eisenkot-Trump prep), Yemen conflict (Houthi/Saudi claims), Congo Ebola truce call (Tedros on prolonged outbreak), Sudan conflict (Nyala drone market/football attack), Haiti Carrefour displacement (UN concern, hunger). No new country-year table; existing conflict/refugee series as context. Integrity not run locally (no prod DB). Smoke to follow after deploy.
+
 ## 2026-12-20 pass
 
 Topics recorded: Ukraine war (311 drones, deaths in Zaporizhzhia/Kharkiv), Gaza conflict (strikes, Eisenkot deployment), Yemen conflict (Houthi/Saudi exchanges), Congo Ebola truce call (Tedros in Bunia, 13k+ cases), Lampedusa migrant shipwreck (19 dead incl. 9 children), Sudan conflict (drone strikes on Nyala camp), Haiti Carrefour displacement. No new country-year table; existing conflict series as context for lead. Integrity not run locally (no prod DB). Smoke to follow after deploy.
