@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-22",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 95,
+      "engagements": 38000,
+      "score": 90,
+      "terms": ["Zelensky", "missile strikes", "Kerch Bridge", "EU loan"],
+      "sampleUrls": ["https://www.independent.co.uk/news/world/europe/ukraine-russia-war-latest-zelensky-putin-missile-strikes-christmas-ceasefire-b2871234.html"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 78,
+      "engagements": 28000,
+      "score": 84,
+      "terms": ["strikes", "Palestinians killed", "Barrot", "Eisenkot"],
+      "sampleUrls": ["https://www.dawn.com/news/newspaper/international"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 48,
+      "engagements": 14000,
+      "score": 70,
+      "terms": ["Houthis", "Taiz", "siege", "Saudi"],
+      "sampleUrls": ["https://www.globalsconflicts.com/today/"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 35,
+      "engagements": 8000,
+      "score": 65,
+      "terms": ["Blue Nile", "displacement", "drones", "Security Council"],
+      "sampleUrls": ["https://news.un.org/en/story/2026/12/1168971"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 25,
+      "engagements": 5200,
+      "score": 60,
+      "terms": ["Carrefour", "boats", "gangs", "displacement"],
+      "sampleUrls": ["https://www.euronews.com/2026/12/22/haitians-flee-by-boat-carrefour"]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce call",
+      "posts": 30,
+      "engagements": 7000,
+      "score": 62,
+      "terms": ["Tedros", "Ebola", "13k cases", "violence"],
+      "sampleUrls": ["https://www.10things.news/p/10-things-global-news-22nd-december"]
+    },
+    {
+      "slug": "iran-israel-escalation",
+      "name": "Iran-Israel escalation",
+      "posts": 60,
+      "engagements": 18000,
+      "score": 75,
+      "terms": ["Iraq drone", "Iranians killed", "Basra"],
+      "sampleUrls": ["https://warnpoint.com/report/2026-12-22"]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/KyivIndependent/status/2135340974679195970",
+      "postId": "2135340974679195970",
+      "handle": "KyivIndependent",
+      "engagements": 48,
+      "postedAt": "2026-12-22T11:45:35Z",
+      "title": "Ukraine more than doubles drone procurement over 2026"
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/swilkinsonbc/status/2135346476964262235",
+      "postId": "2135346476964262235",
+      "handle": "swilkinsonbc",
+      "engagements": 15,
+      "postedAt": "2026-12-22T12:07:27Z",
+      "title": "At least 11 Palestinian people were killed by the israelis"
+    }
+  ]
+}

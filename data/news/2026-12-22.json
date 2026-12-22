@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-22",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.independent.co.uk/news/world/europe/ukraine-russia-war-latest-zelensky-putin-missile-strikes-christmas-ceasefire-b2871234.html",
+      "title": "Zelensky claims Putin preparing new missile strikes",
+      "summary": "Ukraine-Russia war latest: Zelensky claims Putin preparing new missile strikes ahead of Christmas ceasefire. Kerch Bridge rail traffic halted after strikes.",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://www.dawn.com/news/newspaper/international",
+      "title": "Israeli strikes kill eight Palestinians in Gaza",
+      "summary": "Israeli strikes kill eight Palestinians in Gaza. US imposes visa restrictions on four Palestine Action members. French minister visit draws claims on blockade.",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://www.globalsconflicts.com/today/",
+      "title": "Saudi-led coalition strikes Houthi targets as UN warns of Taiz famine",
+      "summary": "Fighting intensifies around the besieged Yemeni city as UNICEF says 12.2 million children need humanitarian aid.",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://news.un.org/en/story/2026/12/1168971",
+      "title": "Blue Nile displacement doubles in Sudan",
+      "summary": "More than 257,000 people forced from homes in Sudan’s Blue Nile state since start of year, more than double mid-October figures. Drones and widening war noted.",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://www.euronews.com/2026/12/22/haitians-flee-by-boat-carrefour",
+      "title": "Haitians flee by boat as fighting grips Port-au-Prince area",
+      "summary": "Residents in Carrefour crowd boats at Khawly port to flee clashes between security forces and gangs, as violence kills hundreds and displaces thousands.",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://www.10things.news/p/10-things-global-news-22nd-december",
+      "title": "WHO warns violence could prolong Congo Ebola outbreak",
+      "summary": "Since May, 13,566 confirmed cases and 6,800 deaths. Transmission stopped in four provinces without conflict but continues in four affected by fighting.",
+      "create": false
+    },
+    {
+      "slug": "iran-israel-escalation",
+      "url": "https://warnpoint.com/report/2026-12-22",
+      "title": "Iran-Israel escalation: drone strike kills three Iranians in Iraq",
+      "summary": "Tehran blames Washington for Iraq drone strike that killed 3 Iranians. Escalating alongside Ukraine and Sudan conflicts.",
+      "create": true
+    }
+  ]
+}

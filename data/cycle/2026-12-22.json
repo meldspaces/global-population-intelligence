@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-22",
+  "dbChanges": ["No schema change."],
+  "bugfixes": ["None. Smoke recorded after deploy."],
+  "uiAdjustments": ["None. Daily process note updated for clarity on the pass."],
+  "sources": ["No new country-year table. Existing conflict and refugee series used as context. UNHCR mid-year 2026 figures noted but not re-imported pending full country-year append."],
+  "refreshed": ["Rank, bias, and sentiment via daily pipeline."]
+}

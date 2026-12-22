@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-22",
+  "day": "Continued conflicts in Ukraine (missile strike claims, Kerch Bridge), Gaza (civilian deaths from strikes), Yemen (Taiz siege), Sudan (Blue Nile displacement doubling), Haiti (Carrefour boat flights), Congo (Ebola cases amid violence), and new escalation in Iran-Israel via Iraq drone strike. Migration pressures and anti-migrant sentiment noted in parallel reports.",
+  "topics": [
+    { "slug": "ukraine-war", "summary": "Zelensky claims Putin preparing new missile strikes ahead of Christmas; Kerch Bridge rail halted; EU disburses further Ukraine support loan. Source: Independent, Kyiv Independent." },
+    { "slug": "gaza-conflict", "summary": "Israeli strikes kill multiple Palestinians including in shelters; French minister visit sparks blockade claims. Source: Dawn, Le Figaro." },
+    { "slug": "yemen-conflict", "summary": "Houthi siege on Taiz intensifies; Saudi-led strikes; UNICEF on children needing aid. Source: GlobalConflicts, Al Jazeera." },
+    { "slug": "sudan-conflict", "summary": "Blue Nile displacement more than doubles to 257k since year start; drones and Security Council discussion. Source: UN News, ReliefWeb." },
+    { "slug": "haiti-carrefour-displacement", "summary": "Residents flee by boat from Carrefour amid gang fighting; UN concern continues. Source: Euronews." },
+    { "slug": "congo-ebola-ceasefire", "summary": "WHO: 13.5k cases, 6.8k deaths; violence prolonging outbreak in conflict zones. Source: 10 Things News." },
+    { "slug": "iran-israel-escalation", "summary": "Drone strike near Basra kills three Iranians; Tehran blames US; part of broader Iran-Israel escalation. Source: Warnpoint, CBS." }
+  ]
+}
