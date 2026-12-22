@@ -20,7 +20,7 @@ Nothing in the warehouse is deleted. A headline count is not written into a tabl
 
 ## 2026-12-22 pass
 
-Topics recorded: Ukraine war (Zelensky missile strike claims, Kerch Bridge rail halted, EU loan), Gaza conflict (strikes killing Palestinians, Barrot visit claims), Yemen conflict (Taiz siege, Houthi/Saudi), Sudan conflict (Blue Nile displacement doubles to 257k, drones), Haiti Carrefour displacement (boat flights from gangs), Congo Ebola truce call (13.5k cases amid violence), Iran-Israel escalation (Iraq drone strike kills 3 Iranians). No new country-year table; existing conflict/refugee series as context. UNHCR mid-year 2026 noted. Integrity not run locally (no prod DB). Smoke to follow after deploy. Daily process note updated for this pass clarity.
+Topics recorded: Ukraine war (Zelensky missile strike claims, Kerch Bridge rail halted, EU loan), Gaza conflict (strikes killing Palestinians, Barrot visit claims), Yemen conflict (Taiz siege, Houthi/Saudi), Sudan conflict (Blue Nile displacement doubles to 257k, drones), Haiti Carrefour displacement (boat flights from gangs), Congo Ebola truce call (13.5k cases amid violence), Iran-Israel escalation (Iraq drone strike kills 3 Iranians). No new country-year table; existing conflict/refugee series as context. UNHCR mid-year 2026 noted. Integrity file ok (24 series, 215367 cells, 0 corrupt); DB skipped (no local prod). Smoke ok 2026-12-22.
 
 ## 2026-12-21 pass
 
