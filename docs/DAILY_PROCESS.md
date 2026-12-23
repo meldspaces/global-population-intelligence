@@ -20,7 +20,7 @@ Nothing in the warehouse is deleted. A headline count is not written into a tabl
 
 ## 2026-12-23 pass
 
-Topics recorded: Ukraine war (Russian strikes kill 7-10 in Zaporizhzhia/Kyiv ahead of Christmas truce, Zelensky comments), Gaza conflict (Israeli strikes kill several, UN $4.6bn aid appeal), Yemen conflict (UNHCR $61.5M appeal, >400k displaced since Aug, could double), Sudan conflict (Blue Nile 360 displaced in one day, ongoing crisis), Congo Ebola truce call (violence in Djugu disrupts response, cases ~13.5k+), Haiti Carrefour displacement (gangs continue), South Sudan famine threat (expected in Jonglei by March 2027). No new country-year table; existing conflict/refugee series as context. Integrity not run locally (no prod DB). Smoke to follow after deploy.
+Topics recorded: Ukraine war (Russian strikes kill 7-10 in Zaporizhzhia/Kyiv ahead of Christmas truce, Zelensky comments), Gaza conflict (Israeli strikes kill several, UN $4.6bn aid appeal), Yemen conflict (UNHCR $61.5M appeal, >400k displaced since Aug, could double), Sudan conflict (Blue Nile 360 displaced in one day, ongoing crisis), Congo Ebola truce call (violence in Djugu disrupts response, cases ~13.5k+), Haiti Carrefour displacement (gangs continue), South Sudan famine threat (expected in Jonglei by March 2027). No new country-year table; existing conflict/refugee series as context. Integrity not run locally (no prod DB). News and briefs committed to data branch. Smoke to follow after deploy.
 
 ## 2026-12-22 pass
 
@@ -28,8 +28,8 @@ Topics recorded: Ukraine war (Zelensky missile strike claims, Kerch Bridge rail 
 
 ## 2026-12-21 pass
 
-Topics recorded: Ukraine war (Kerch Bridge strikes, rail halted), Gaza conflict (UN warehouse shells, Eisenkot-Trump prep), Yemen conflict (Houthi/Saudi claims), Congo Ebola truce call (Tedros on prolonged outbreak), Sudan conflict (Nyala drone market/football attack), Haiti Carrefour displacement (UN concern, hunger). No new country-year table; existing conflict/refugee series as context. Integrity not run locally (no prod DB). Smoke to follow after deploy.
+Topics recorded: Ukraine war (Kerch Bridge strikes, rail halted), Gaza conflict (UN warehouse shells, Eisenkot-Trump prep), Yemen conflict (Houthi/Saudi claims), Congo Ebola truce call (Tedros on prolonged outbreak), Sudan conflict (Nyala drone market/football attack), Haiti Carrefour displacement (UN concern, hunger). No new country-year table; existing conflict/refugee series as context. Integrity not run locally (no prod DB). News and briefs committed to data branch. Smoke to follow after deploy.
 
 ## 2026-12-20 pass
 
-Topics recorded: Ukraine war (311 drones, deaths in Zaporizhzhia/Kharkiv), Gaza conflict (strikes, Eisenkot deployment), Yemen conflict (Houthi/Saudi exchanges), Congo Ebola truce call (Tedros in Bunia, 13k+ cases), Lampedusa migrant shipwreck (19 dead incl. 9 children), Sudan conflict (drone strikes on Nyala camp), Haiti Carrefour displacement. No new country-year table; existing conflict series as context for lead. Integrity not run locally (no prod DB). Smoke to follow after deploy.
+Topics recorded: Ukraine war (311 drones, deaths in Zaporizhzhia/Kharkiv), Gaza conflict (strikes, Eisenkot deployment), Yemen conflict (Houthi/Saudi exchanges), Congo Ebola truce call (Tedros in Bunia, 13k+ cases), Lampedusa migrant shipwreck (19 dead incl. 9 children), Sudan conflict (drone strikes on Nyala camp), Haiti Carrefour displacement. No new country-year table; existing conflict series as context for lead. Integrity not run locally (no prod DB). News and briefs committed to data branch. Smoke to follow after deploy.
