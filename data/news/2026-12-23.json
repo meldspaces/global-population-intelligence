@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-23",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.independent.co.uk/news/world/europe/russia-ukraine-ceasefire-trump-putin-christmas-b3107534.html",
+      "title": "Russia launches attacks on Ukraine hours before Christmas ceasefire",
+      "summary": "Russia hit Kyiv and Zaporizhzhia with missiles and drones on 23 December, killing at least 10 people, hours before the first of three 48-hour holiday ceasefires was due to start. Zelensky called the strikes senseless evil.",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://www.reuters.com/world/middle-east/un-raises-gaza-appeal-citing-immense-needs-costly-restrictions-2026-12-22/",
+      "title": "UN raises Gaza aid appeal to $4.6 billion for 2027",
+      "summary": "The UN increased its 2027 humanitarian appeal for the occupied Palestinian territories to $4.6 billion, citing continued Israeli access barriers and more than 1.4 million Gazans still in tents.",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://www.newarab.com/news/un-refugee-agency-issues-urgent-yemen-appeal",
+      "title": "UNHCR seeks $61.5 million as Yemen displacement could double",
+      "summary": "UNHCR said more than 400,000 people have been displaced inside Yemen since August and fears the number could reach 800,000 by May if fighting continues. It appealed for $61.5 million.",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://reliefweb.int/report/sudan/dtm-sudan-focused-flash-alert-blue-nile-state-update-007-publication-date-22-december-2026",
+      "title": "IOM: 378,000 displaced in Blue Nile since January",
+      "summary": "IOM DTM reported 378,439 people displaced in Sudan’s Blue Nile state between January and 12 December, a 51 percent rise since late November, with most remaining inside the state.",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://thesudantimes.com/africa/fighting-curbs-aid-work-congo-ebola-area/",
+      "title": "Fighting in Djugu disrupts Congo Ebola response",
+      "summary": "OCHA said fighting forced at least seven aid organisations to suspend work in Djugu, Ituri, where the Ebola outbreak continues. WHO reported about 13,392 confirmed cases and 6,710 deaths by 15 December.",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://caribbeantoday.com/sections/regional/un-expresses-concern-at-displacement-of-haitians-as-fighting-continues-in-carrefour",
+      "title": "UN concerned as nearly 17,000 displaced in Haiti’s Carrefour",
+      "summary": "The UN said nearly 17,000 people have been uprooted in Carrefour and Port-au-Prince since 30 November as fighting continues between security forces and gangs.",
+      "create": false
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://www.wfp.org/news/famine-projected-three-areas-south-sudan-un-agencies-call-urgent-action",
+      "title": "UN projects famine in three South Sudan counties by March 2027",
+      "summary": "FAO, UNICEF and WFP said the IPC Famine Review Committee projects famine with reasonable evidence in Nyirol, Uror and Akobo West in Jonglei State by the end of March 2027.",
+      "create": true
+    }
+  ]
+}
