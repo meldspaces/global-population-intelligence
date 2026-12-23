@@ -10,8 +10,6 @@ The address is the whole app. Filters, the map, the topic, and the chart write `
 
 <img src="docs/screenshots/mobile-home.png" alt="The same home page on an iPhone 14" width="280">
 
-<img src="docs/screenshots/share-card-og.png" alt="Share card drawn from the live chart for that address" width="720">
-
 ## How a visit is assembled
 
 ```mermaid
