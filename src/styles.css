@@ -316,6 +316,26 @@ table button {
   background: transparent;
 }
 
+.chart-frame.is-stacked {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+}
+
+.chart-slices {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.chart-slice-frame {
+  height: 12rem;
+  min-height: 12rem;
+}
+
+.chart-axis-title {
+  margin: 0 0 0.2rem;
+}
+
 .chart-panel {
   width: 100%;
   min-width: 0;

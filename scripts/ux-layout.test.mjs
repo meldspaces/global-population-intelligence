@@ -58,7 +58,7 @@ test("ribbon, search, and calendar keep the page from jumping", () => {
 });
 
 test("the chart is full width and a compare series has its own axis", () => {
-  assert.match(chart, /dualSeriesRows/);
+  assert.match(chart, /groupAxes/);
   assert.match(chart, /yAxisId="right"/);
   assert.match(chart, /citation-list/);
   assert.match(chart, /formatAxis/);

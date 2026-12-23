@@ -43,9 +43,9 @@ export const Route = createFileRoute("/api/og")({
             const place = (countryByCode(iso)?.name ?? iso).replace("Russian Federation", "Russia").replace("United States", "US");
             const seriesName = indicator.short.replace("Refugees by asylum", "Refugees").replace("Refugees by origin", "Refugee origin");
             lines.push({ name: `${place} ${seriesName}`, points });
-            if (lines.length >= 4) break;
+            if (lines.length >= 5) break;
           }
-          if (lines.length >= 4) break;
+          if (lines.length >= 5) break;
         }
         const seriesLabel = codes
           .map((code) => {

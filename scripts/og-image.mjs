@@ -186,7 +186,7 @@ export function renderOgPng(card) {
   fillRect(png, plot.x, plot.y + plot.h, plot.w, 2, INK);
   fillRect(png, plot.x, plot.y, 2, plot.h, INK);
 
-  const lines = (card.lines ?? []).filter((item) => item.points?.length > 1).slice(0, 4);
+  const lines = (card.lines ?? []).filter((item) => item.points?.length > 1).slice(0, 5);
   const years = [...new Set(lines.flatMap((item) => item.points.map((point) => point.year)))].sort((a, b) => a - b);
   if (years.length >= 2) {
     const minYear = years[0];
@@ -208,12 +208,12 @@ export function renderOgPng(card) {
     drawText(png, "Each line indexed 0-100", plot.x + 280, plot.y + plot.h + 10, 3, MUTED);
     lines.forEach((item, index) => {
       const color = SERIES_COLORS[index % SERIES_COLORS.length];
-      const column = index % 2;
-      const row = Math.floor(index / 2);
-      const x = 48 + column * 560;
+      const column = index % 3;
+      const row = Math.floor(index / 3);
+      const x = 48 + column * 370;
       const y = 500 + row * 32;
       fillRect(png, x, y + 4, 22, 22, color);
-      drawText(png, fit(item.name, 500, 3), x + 32, y, 3, INK);
+      drawText(png, fit(item.name, 320, 3), x + 32, y, 3, INK);
     });
   } else {
     drawText(png, "No available data", plot.x + 24, plot.y + 100, 4, INK);

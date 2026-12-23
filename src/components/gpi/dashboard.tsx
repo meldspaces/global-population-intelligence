@@ -27,10 +27,12 @@ export function Dashboard({
   pinnedMode,
   pinnedCompare = null,
   pinnedLog = false,
+  pinnedScale = "raw",
   onMode,
   onCompare,
   onLog,
   onSeries,
+  onScale,
 }: {
   pinnedYear?: number | null;
   pinnedFocus?: string | null;
@@ -40,16 +42,18 @@ export function Dashboard({
   pinnedMode?: ChartMode | null;
   pinnedCompare?: string | null;
   pinnedLog?: boolean;
+  pinnedScale?: "raw" | "index" | "change";
   onMode?: (mode: ChartMode) => void;
   onCompare?: (code: string | null) => void;
   onLog?: (on: boolean) => void;
   onSeries?: (code: string) => void;
+  onScale?: (scale: "raw" | "index" | "change") => void;
 }) {
   const [code, setCode] = useState(pinnedCode || START);
   const [year, setYear] = useState(() => pinnedYear ?? defaultYear(pinnedCode || START));
   const [focus, setFocus] = useState(pinnedFocus || "USA");
   const [compares, setCompares] = useState<string[]>(() => compareList(pinnedCompare));
-  const [scale, setScale] = useState<"raw" | "index" | "change">("raw");
+  const [scale, setScale] = useState<"raw" | "index" | "change">(pinnedScale);
   const [mode, setMode] = useState<ChartMode>(pinnedMode || "trend");
   const [log, setLog] = useState(pinnedLog);
   const [Chart, setChart] = useState<ComponentType<TrendChartProps> | null>(null);
@@ -79,6 +83,10 @@ export function Dashboard({
   useEffect(() => {
     setLog(pinnedLog);
   }, [pinnedLog]);
+
+  useEffect(() => {
+    setScale(pinnedScale);
+  }, [pinnedScale]);
 
   useEffect(() => {
     if (pinnedCode) setCode(pinnedCode);
@@ -174,7 +182,10 @@ export function Dashboard({
             onCompare?.(next.join(",") || null);
           }}
           scale={scale}
-          onScale={setScale}
+          onScale={(next) => {
+            setScale(next);
+            onScale?.(next);
+          }}
           options={INDICATORS.filter((item) => item.code !== code).map((item) => ({ code: item.code, name: item.short }))}
           log={log}
           onLog={(next) => {

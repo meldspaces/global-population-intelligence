@@ -28,6 +28,33 @@ test("a share card is a real PNG of the series", () => {
           { year: 2024, value: 1.1 },
         ],
       },
+      {
+        name: "Ukraine Population",
+        points: [
+          { year: 2014, value: 45 },
+          { year: 2018, value: 44 },
+          { year: 2022, value: 41 },
+          { year: 2024, value: 38 },
+        ],
+      },
+      {
+        name: "Ukraine Urban",
+        points: [
+          { year: 2014, value: 69 },
+          { year: 2018, value: 69.4 },
+          { year: 2022, value: 70 },
+          { year: 2024, value: 70.1 },
+        ],
+      },
+      {
+        name: "Ukraine GDP",
+        points: [
+          { year: 2014, value: 8000 },
+          { year: 2018, value: 9000 },
+          { year: 2022, value: 8500 },
+          { year: 2024, value: 9200 },
+        ],
+      },
     ],
   });
   assert.equal(png[0], 0x89);

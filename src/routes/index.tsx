@@ -519,10 +519,12 @@ function Home() {
         pinnedMode={(search.chart as ChartMode | undefined) ?? null}
         pinnedCompare={search.compare ?? null}
         pinnedLog={search.log === "1"}
+        pinnedScale={scale}
         onMode={(mode) => go({ chart: mode }, true)}
         onCompare={(code) => go({ compare: code || undefined }, true)}
         onLog={(on) => go({ log: on ? "1" : undefined }, true)}
         onSeries={(code) => go({ series: code, compare: compares.filter((item) => item !== code).join(",") || undefined }, true)}
+        onScale={(next) => go({ scale: next === "raw" ? undefined : next }, true)}
       />
     </>
   );
