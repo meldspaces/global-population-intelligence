@@ -28,6 +28,8 @@ export const STORED_TITLES = {
   "uganda-congo-withdrawal": "Uganda Lubero withdrawal",
   "gambia-election": "Gambia election",
   "yemen-conflict": "Yemen conflict",
+  "haiti-carrefour-displacement": "Haiti Carrefour displacement",
+  "south-sudan-famine": "South Sudan famine threat",
   "sant-boi-deaths": "Sant Boi apartment fire",
   "anzali-deaths": "Anzali carrier sinking",
   "jharkhand-deaths": "Jharkhand tanker crash",
