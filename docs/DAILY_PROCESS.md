@@ -20,7 +20,7 @@ Nothing in the warehouse is deleted. A headline count is not written into a tabl
 
 ## 2026-12-23 pass
 
-Topics recorded: Ukraine war (Russian strikes kill 7-10 in Zaporizhzhia/Kyiv ahead of Christmas truce, Zelensky comments), Gaza conflict (Israeli strikes kill several, UN $4.6bn aid appeal), Yemen conflict (UNHCR $61.5M appeal, >400k displaced since Aug, could double), Sudan conflict (Blue Nile 360 displaced in one day, ongoing crisis), Congo Ebola truce call (violence in Djugu disrupts response, cases ~13.5k+), Haiti Carrefour displacement (gangs continue), South Sudan famine threat (expected in Jonglei by March 2027). No new country-year table; existing conflict/refugee series as context. Integrity not run locally (no prod DB). News and briefs committed to data branch. Smoke to follow after deploy.
+Topics recorded: Ukraine war, Gaza conflict, Yemen conflict, Sudan conflict, Congo Ebola truce, Haiti Carrefour displacement, South Sudan famine threat, US China chip curbs, Strait of Hormuz mines. Empty Haiti title came from shortTitle returning blank on a displacement headline; rollup now falls back to the stored name or the headline. The 12:00 UTC cron missed Dec 21-23 because the news file was not on the data branch yet. Later ingest then stopped on Dec 20-22 sample URLs that were news pages, not X status URLs, so stored titles never applied and latestRun stayed on 2026-12-20. Today's interest file still hard-fails a non-X URL; older files drop those URLs and keep the stored rows. Added World Bank high-technology exports (TX.VAL.TECH.MF.ZS) as high_tech_export_share. PostGIS volume backups are 11 against a limit of 10, so no schema migration. Smoke to follow after deploy.
 
 ## 2026-12-22 pass
 

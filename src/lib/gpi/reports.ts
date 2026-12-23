@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
-import { shortTitle, wordCount } from "../../../scripts/short-title.mjs";
+import { publicTopicTitle, shortTitle, wordCount } from "../../../scripts/short-title.mjs";
+import { storedTitle } from "../../../scripts/topic-names.mjs";
 export type ReportCard = {
   slug: string;
   title: string;
@@ -100,7 +101,12 @@ function card(row: Record<string, unknown>): ReportCard {
   const rawTitle = String(row.title ?? "");
   const rawTab = String(row.tab_label ?? rawTitle);
   const long = wordCount(rawTab) > wordCount(rawTitle) ? rawTab : rawTitle;
-  const title = shortTitle(long, String(row.dek ?? row.finding_summary ?? ""));
+  const title = publicTopicTitle(
+    long,
+    String(row.dek ?? row.finding_summary ?? ""),
+    String(row.slug ?? ""),
+    storedTitle(String(row.slug ?? "")),
+  );
   const dek = wordCount(long) > 5 ? long : String(row.dek ?? "");
   return {
     slug: String(row.slug),
@@ -390,7 +396,7 @@ export const listDayStories = createServerFn({ method: "GET" })
       `;
       return rows.map((row) => ({
         slug: String(row.slug),
-        label: shortTitle(String(row.tab_label), String(row.title)),
+        label: publicTopicTitle(String(row.tab_label), String(row.title), String(row.slug), storedTitle(String(row.slug))),
         title: String(row.title),
         url: String(row.url),
         summary: row.summary ? String(row.summary) : null,
@@ -827,7 +833,7 @@ export const getTopicDay = createServerFn({ method: "GET" })
       return {
         day: data.day,
         slug,
-        label: shortTitle(report.title, report.dek),
+        label: publicTopicTitle(report.title, report.dek, slug, storedTitle(slug)),
         summary: report.dek,
         daysOnRecord: covered.length,
         streak: 0,
@@ -883,7 +889,7 @@ export const getTopicDay = createServerFn({ method: "GET" })
     return {
       day: String(row.day).slice(0, 10),
       slug: String(row.report_slug),
-      label: shortTitle(String(row.label), String(row.summary)),
+      label: publicTopicTitle(String(row.label), String(row.summary), String(row.report_slug ?? ""), storedTitle(String(row.report_slug ?? ""))),
       summary: String(row.summary),
       daysOnRecord: Number(row.days_on_record),
       streak: Number(row.streak),

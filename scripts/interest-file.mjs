@@ -1,10 +1,12 @@
 /** Public-interest signals supplied by the daily assistant. No X API key. */
 
+import { newYorkDay } from "./daily-plan.mjs";
+
 const URL_OK = /^https:\/\/.+/;
 const X_POST = /^https:\/\/(?:www\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]+\/status\/\d+/i;
 const EXAMPLE_POST = /^https:\/\/(?:x|twitter)\.com\/example(?:\/|$)/i;
 
-export function parseInterestFile(raw, fileDay) {
+export function parseInterestFile(raw, fileDay, options = {}) {
   const data = typeof raw === "string" ? JSON.parse(raw) : raw;
   if (!data || typeof data !== "object" || Array.isArray(data)) {
     throw new Error("Interest file must be an object");
@@ -14,6 +16,9 @@ export function parseInterestFile(raw, fileDay) {
   if (!Array.isArray(data.signals) && !Array.isArray(data.posts)) {
     throw new Error("Interest file needs a signals or posts array");
   }
+  const today = options.today ?? newYorkDay();
+  const strict = options.strict ?? date >= today;
+  const warnings = [];
   const signals = (Array.isArray(data.signals) ? data.signals : []).map((row, index) => {
     if (!row || typeof row !== "object") throw new Error(`Signal ${index} is not an object`);
     const slug = typeof row.slug === "string" ? row.slug.trim().toLowerCase() : "";
@@ -23,21 +28,28 @@ export function parseInterestFile(raw, fileDay) {
     const engagements = numberOrNull(row.engagements);
     const score = numberOrNull(row.score) ?? derivedScore(posts, engagements);
     const terms = stringList(row.terms);
-    const sampleUrls = stringList(row.sampleUrls ?? row.sample_urls).filter((url) => URL_OK.test(url));
-    sampleUrls.forEach((url, urlIndex) => rejectNonX(url, `sample ${index}.${urlIndex}`));
+    const sampleUrls = [];
+    for (const [urlIndex, url] of stringList(row.sampleUrls ?? row.sample_urls).entries()) {
+      if (!URL_OK.test(url)) continue;
+      if (keepXUrl(url, `sample ${index}.${urlIndex}`, strict, warnings)) sampleUrls.push(url);
+    }
     return { slug, name, posts, engagements, score, terms, sampleUrls };
   });
-  const posts = (Array.isArray(data.posts) ? data.posts : []).map((row, index) => parsePost(row, index));
-  return { date, signals, posts };
+  const posts = [];
+  for (const [index, row] of (Array.isArray(data.posts) ? data.posts : []).entries()) {
+    const parsed = parsePost(row, index, strict, warnings);
+    if (parsed) posts.push(parsed);
+  }
+  return { date, signals, posts, warnings };
 }
 
-function parsePost(row, index) {
+function parsePost(row, index, strict, warnings) {
   if (!row || typeof row !== "object") throw new Error(`Post ${index} is not an object`);
   const slug = typeof row.slug === "string" ? row.slug.trim().toLowerCase() : "";
   const name = typeof row.name === "string" ? row.name.trim() : "";
   const url = String(row.url ?? "").trim();
   if (!URL_OK.test(url)) throw new Error(`Post ${index} needs an https url`);
-  rejectNonX(url, index);
+  if (!keepXUrl(url, index, strict, warnings)) return null;
   if (!slug && !name) throw new Error(`Post ${index} needs slug or name`);
   const fromUrl = url.match(/status\/(\d+)/)?.[1] ?? null;
   const postId = String(row.postId ?? row.post_id ?? fromUrl ?? "").trim() || null;
@@ -49,9 +61,15 @@ function parsePost(row, index) {
   return { slug, name, url, postId, handle, engagements, postedAt, title };
 }
 
-function rejectNonX(url, index) {
-  if (EXAMPLE_POST.test(String(url))) throw new Error(`Interest file rejects example X url at ${index}`);
-  if (!X_POST.test(String(url))) throw new Error(`Interest file rejects a non-X url at ${index}`);
+function keepXUrl(url, index, strict, warnings) {
+  const text = String(url);
+  const example = EXAMPLE_POST.test(text);
+  const real = X_POST.test(text) && !example;
+  if (real) return true;
+  const reason = example ? "example X url" : "non-X url";
+  if (strict) throw new Error(`Interest file rejects ${reason} at ${index}`);
+  warnings.push(`Interest file ignores ${reason} at ${index}`);
+  return false;
 }
 
 function numberOrNull(value) {

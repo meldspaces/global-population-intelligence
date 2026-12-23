@@ -12,6 +12,7 @@ const RULES = [
   { test: /flood|disaster|\bmine\b|crash|explosion|cyclone|storm/, series: ["disaster_deaths", "earthquake_deaths", "population"] },
   { test: /conflict|battle|airstrike|war\b|gaza|ukrain|sudan|yemen|myanmar|strike/, series: ["conflict_deaths", "refugee_origin", "refugee_asylum", "population"] },
   { test: /dengue|measles|ebola|outbreak|epidemic/, series: ["life_expectancy", "population", "median_age"] },
+  { test: /chip|semiconductor|high-tech|high technology/, series: ["high_tech_export_share", "gdp_per_capita", "population"] },
   { test: /cannabis|opioid|cocaine|amphetamine|drug use/, series: ["cannabis_prevalence", "opioid_prevalence", "cocaine_prevalence", "amphetamine_prevalence"] },
   { test: /urban|city/, series: ["urban_population_share", "population", "net_migration"] },
 ];
@@ -48,6 +49,7 @@ const SOURCE_CUES = [
   { test: /opioid/i, series: "opioid_prevalence" },
   { test: /cocaine/i, series: "cocaine_prevalence" },
   { test: /amphetamine/i, series: "amphetamine_prevalence" },
+  { test: /high-tech|high technology|semiconductor|chip curb/i, series: "high_tech_export_share" },
   { test: /population/i, series: "population" },
 ];
 

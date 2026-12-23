@@ -17,6 +17,7 @@ import { storeAssistantBriefs } from "./write-briefs.mjs";
 import { storeParsedInterest, storeParsedNews } from "./store-day-files.mjs";
 import { applyStoredTitles } from "./topic-names.mjs";
 import { slugMismatches } from "./slug-align.mjs";
+import { newYorkDay } from "./daily-plan.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const databaseUrl = process.env.DATABASE_URL;
@@ -41,7 +42,8 @@ try {
   let posts = 0;
   const mismatches = [];
   for (const file of remote.interest ?? []) {
-    const parsed = parseInterestFile(file.text, file.name.replace(/\.json$/, ""));
+    const parsed = parseInterestFile(file.text, file.name.replace(/\.json$/, ""), { today: newYorkDay() });
+    for (const warning of parsed.warnings ?? []) console.log(`[ingest] ${parsed.date} ${warning}`);
     const saved = await storeParsedInterest(client, parsed);
     posts += saved.posts;
     mismatches.push(

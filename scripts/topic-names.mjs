@@ -30,6 +30,8 @@ export const STORED_TITLES = {
   "yemen-conflict": "Yemen conflict",
   "haiti-carrefour-displacement": "Haiti Carrefour displacement",
   "south-sudan-famine": "South Sudan famine threat",
+  "us-china-chip-curbs": "US China chip curbs",
+  "hormuz-mines": "Strait of Hormuz mines",
   "sant-boi-deaths": "Sant Boi apartment fire",
   "anzali-deaths": "Anzali carrier sinking",
   "jharkhand-deaths": "Jharkhand tanker crash",
@@ -61,6 +63,10 @@ export const STORED_TITLES = {
   "british-deaths": "DWP cyberattack",
   "israel-golan-peacekeepers": "Nepali peacekeepers killed",
 };
+
+export function storedTitle(slug) {
+  return STORED_TITLES[String(slug ?? "")] ?? "";
+}
 
 export async function applyStoredTitles(client) {
   let updated = 0;

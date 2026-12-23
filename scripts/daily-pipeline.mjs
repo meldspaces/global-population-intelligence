@@ -40,10 +40,10 @@ import { parseBriefFile } from "./brief-file.mjs";
 import { assignRanks, rankScore } from "./rank-formula.mjs";
 import { applyTopicCleanup } from "./apply-topic-cleanup.mjs";
 import { continuingFor, ensureContinuingTopics, refreshTopicSpan } from "./continuing-topics.mjs";
-import { applyStoredTitles } from "./topic-names.mjs";
+import { applyStoredTitles, STORED_TITLES } from "./topic-names.mjs";
 import { applyTopicPlaces } from "./topic-places.mjs";
 import { flagTitles } from "./title-quality.mjs";
-import { isVagueTitle, shortTitle, wordCount } from "./short-title.mjs";
+import { isVagueTitle, publicTopicTitle, wordCount } from "./short-title.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -180,7 +180,8 @@ if (database && migrate.code === 0) {
       console.log(`[topics] titles skipped: ${error instanceof Error ? error.message : String(error)}`);
     }
     for (const file of remote.interest) {
-      const parsed = parseInterestFile(file.text, file.name.replace(/\.json$/, ""));
+      const parsed = parseInterestFile(file.text, file.name.replace(/\.json$/, ""), { today: day });
+      for (const warning of parsed.warnings ?? []) console.log(`[interest] ${parsed.date} ${warning}`);
       slugFlags.push(
         ...slugMismatches({
           day: parsed.date,
@@ -508,7 +509,8 @@ async function rerankDay(client, day) {
 async function loadInterest(client, day) {
   const path = interestFile(day);
   if (!path) return { stored: 0, unmatched: [], posts: 0, file: null };
-  const parsed = parseInterestFile(await readFile(path, "utf8"), day);
+  const parsed = parseInterestFile(await readFile(path, "utf8"), day, { today: day });
+  for (const warning of parsed.warnings ?? []) console.log(`[interest] ${parsed.date} ${warning}`);
   const saved = await storeParsedInterest(client, parsed);
   return { ...saved, file: path };
 }
@@ -518,7 +520,8 @@ async function shortenStoredTitles(client) {
   let updated = 0;
   for (const row of rows.rows) {
     const canonical = continuingFor(String(row.slug ?? "").replace(/-/g, " "));
-    const next = canonical ? canonical.title : shortTitle(row.title, row.dek ?? "");
+    const stored = STORED_TITLES[row.slug] ?? "";
+    const next = canonical ? canonical.title : publicTopicTitle(row.title, row.dek ?? "", row.slug, stored);
     if (canonical) {
       if (next !== row.title) {
         await client.query(`update reports set title = $2, tab_label = $2 where slug = $1`, [row.slug, next]);

@@ -2,7 +2,8 @@
 /** Upsert one parsed news or interest file. Safe to run twice. Does not delete a row. */
 
 import { matchTopic } from "./topic-match.mjs";
-import { shortTitle } from "./short-title.mjs";
+import { publicTopicTitle } from "./short-title.mjs";
+import { STORED_TITLES } from "./topic-names.mjs";
 
 export async function storeParsedNews(client, parsed) {
   const catalog = await client.query(`select slug, normalized_key as "normalizedKey" from reports`);
@@ -25,12 +26,12 @@ export async function storeParsedNews(client, parsed) {
            (slug, title, dek, tab_label, category, icon_key, priority, evidence, as_of, series_codes, analysis, span)
          values ($1, $2, $3, $4, 'other', 'globe', 70, 60, $5::date, '{}', '[]'::jsonb, 'regular')
          on conflict (slug) do nothing`,
-        [slug, article.title, article.summary, article.title.slice(0, 48), parsed.date],
+        [slug, publicTopicTitle(article.title, article.summary, slug, STORED_TITLES[slug] ?? ""), article.summary, publicTopicTitle(article.title, article.summary, slug, STORED_TITLES[slug] ?? ""), parsed.date],
       );
       known.add(slug);
       catalog.rows.push({ slug, normalizedKey: slug });
     }
-    const topicLabel = shortTitle(article.title, article.summary) || article.title.slice(0, 80);
+    const topicLabel = publicTopicTitle(article.title, article.summary, slug, STORED_TITLES[slug] ?? "");
     await client.query(
       `insert into interest_findings
          (observed_on, topic, category, summary, search_query, priority, source_url, report_slug, pipeline_status, channel)
@@ -53,7 +54,7 @@ export async function storeParsedNews(client, parsed) {
       await client.query(
         `update reports set span = $2, priority = $3, title = case when span = 'minor' then title else $4 end
          where slug = $1`,
-        [slug, article.headline === false ? "minor" : "regular", article.priority ?? 70, article.title],
+        [slug, article.headline === false ? "minor" : "regular", article.priority ?? 70, publicTopicTitle(article.title, article.summary, slug, STORED_TITLES[slug] ?? "")],
       );
     }
     await client.query(

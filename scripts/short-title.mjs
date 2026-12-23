@@ -19,7 +19,11 @@ const RULES = [
   [/ukrain/, "Ukraine conflict"],
   [/yemen|houthi/, "Yemen conflict"],
   [/myanmar/, "Myanmar conflict"],
-  [/sudan/, "Sudan conflict"],
+  [/south sudan/i, "South Sudan famine"],
+  [/sudan/i, "Sudan conflict"],
+  [/haiti|carrefour/i, "Haiti displacement"],
+  [/chip curb|semiconductor|high-tech export/i, "US China chip curbs"],
+  [/hormuz/i, "Strait of Hormuz mines"],
 ];
 
 const FRAGMENT = /\b(including|least|between|after|during|people|killed|injured|reported|several|another|template)\b/i;
@@ -92,4 +96,26 @@ export function shortTitle(title, summary = "") {
   if (!kind) return "";
   const built = `${place ? `${place} ` : ""}${kind}`.split(/\s+/).filter(Boolean).slice(0, 5).join(" ");
   return wordCount(built) >= 2 && !isVagueTitle(built) ? built : "";
+}
+
+/**
+ * A public topic name is never empty when a title, headline, stored name, or slug is present.
+ * @param {string} title
+ * @param {string} [summary]
+ * @param {string} [slug]
+ * @param {string} [stored]
+ */
+export function publicTopicTitle(title, summary = "", slug = "", stored = "") {
+  const named = clean(stored);
+  if (named && !isVagueTitle(named)) return named;
+  const short = shortTitle(title, summary);
+  if (short) return short;
+  for (const candidate of [title, summary]) {
+    const text = clean(candidate);
+    if (!text || isVagueTitle(text)) continue;
+    if (wordCount(text) <= 5) return text;
+    const clipped = text.split(/\s+/).slice(0, 5).join(" ");
+    if (clipped && !isVagueTitle(clipped)) return clipped;
+  }
+  return clean(String(slug ?? "").replace(/-/g, " "));
 }

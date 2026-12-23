@@ -62,6 +62,11 @@ test("drug prevalence and urban share cite the published file and do not invent 
   const migration2025 = seriesReadings("net_migration", 2025, false).find((row) => row.iso3 === "USA");
   assert.equal(migration2024?.value, 1286132);
   assert.equal(migration2025?.value, 1230663);
+  assert.match(indicatorByCode("high_tech_export_share").source, /TX\.VAL\.TECH\.MF\.ZS/);
+  const highTechUsa = seriesReadings("high_tech_export_share", 2025, false).find((row) => row.iso3 === "USA");
+  const highTechChn = seriesReadings("high_tech_export_share", 2025, false).find((row) => row.iso3 === "CHN");
+  assert.equal(highTechUsa?.value, 26.5);
+  assert.equal(highTechChn?.value, 26.73);
 });
 
 test("population and life expectancy keep the published 2023 row and the 1930 file years", () => {

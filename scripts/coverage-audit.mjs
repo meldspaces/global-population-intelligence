@@ -6,9 +6,20 @@ import { fileURLToPath } from "node:url";
 import { listDataFiles } from "./fetch-data-branch.mjs";
 import { auditInterestDays, auditWarehouse } from "./coverage-rules.mjs";
 import { newYorkDay } from "./daily-plan.mjs";
+import { mergeAddedSeries } from "./merge-series.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const warehouse = JSON.parse(await readFile(join(root, "src/lib/gpi/warehouse.json"), "utf8"));
+const drugs = JSON.parse(await readFile(join(root, "src/lib/gpi/drugs.json"), "utf8"));
+const urban = JSON.parse(await readFile(join(root, "src/lib/gpi/urban.json"), "utf8"));
+const demographics = JSON.parse(await readFile(join(root, "src/lib/gpi/demographics.json"), "utf8"));
+const migrantStock = JSON.parse(await readFile(join(root, "src/lib/gpi/migrant-stock.json"), "utf8"));
+const additions = JSON.parse(await readFile(join(root, "src/lib/gpi/published-additions.json"), "utf8"));
+warehouse.indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators, ...migrantStock.indicators, ...(additions.indicators ?? [])];
+warehouse.series = mergeAddedSeries(
+  { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series, ...migrantStock.series },
+  additions.series,
+);
 const today = newYorkDay();
 const annual = auditWarehouse(warehouse);
 

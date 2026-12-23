@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { isVagueTitle, shortTitle, wordCount } from "./short-title.mjs";
+import { isVagueTitle, publicTopicTitle, shortTitle, wordCount } from "./short-title.mjs";
 import { relevantSeries } from "./topic-series.mjs";
 
 test("a topic title is two to five words", () => {
@@ -36,6 +36,12 @@ test("a topic title is two to five words", () => {
   assert.equal(shortTitle("Palestine battle deaths"), "Gaza conflict");
   assert.equal(shortTitle("Yemen conflict", "Talks also mentioned Ukraine."), "Yemen conflict");
   assert.equal(shortTitle("Nepali peacekeepers killed", "Four peacekeepers were killed."), "Nepali peacekeepers killed");
+  assert.equal(shortTitle("UN projects famine in three South Sudan counties by March 2027"), "South Sudan famine");
+  assert.equal(
+    publicTopicTitle("UN concerned as nearly 17,000 displaced in Haiti's Carrefour", "", "haiti-carrefour-displacement", "Haiti Carrefour displacement"),
+    "Haiti Carrefour displacement",
+  );
+  assert.notEqual(publicTopicTitle("UN concerned as nearly 17,000 displaced in Haiti's Carrefour", "", "haiti-carrefour-displacement"), "");
 });
 
 test("a topic picks the published series that match its subject", () => {
@@ -43,4 +49,5 @@ test("a topic picks the published series that match its subject", () => {
   assert.equal(relevantSeries("sudan-battle-deaths Sudan conflict")[0], "conflict_deaths");
   assert.equal(relevantSeries("alaska-earthquake Earthquake deaths")[0], "earthquake_deaths");
   assert.ok(relevantSeries("greece-irregular-migrants Greece migrant arrivals").includes("net_migration"));
+  assert.equal(relevantSeries("us-china-chip-curbs US China chip curbs")[0], "high_tech_export_share");
 });

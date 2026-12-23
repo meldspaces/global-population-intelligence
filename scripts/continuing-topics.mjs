@@ -8,7 +8,7 @@
 export const CONTINUING = [
   { slug: "ukraine-war", title: "Ukraine war", historyStart: 2014, test: /ukrain/i, countries: ["UKR"], series: ["conflict_deaths", "refugee_origin", "refugee_asylum"] },
   { slug: "gaza-conflict", title: "Gaza conflict", historyStart: 2023, test: /gaza|palestin|rafah/i, countries: ["PSE"], series: ["conflict_deaths", "refugee_origin", "refugee_asylum"] },
-  { slug: "sudan-conflict", title: "Sudan conflict", historyStart: 2023, test: /sudan/i, countries: ["SDN"], series: ["conflict_deaths", "refugee_origin"] },
+  { slug: "sudan-conflict", title: "Sudan conflict", historyStart: 2023, test: /(?<!south[-\s])\bsudan\b/i, countries: ["SDN"], series: ["conflict_deaths", "refugee_origin"] },
   { slug: "yemen-conflict", title: "Yemen conflict", historyStart: 2015, test: /yemen|houthi/i, countries: ["YEM"], series: ["conflict_deaths", "refugee_asylum"] },
   { slug: "myanmar-conflict", title: "Myanmar conflict", historyStart: 2021, test: /myanmar/i, countries: ["MMR"], series: ["conflict_deaths"] },
   { slug: "bogor-mine-flood", title: "Bogor mine flood", historyStart: null, test: /bogor/i, countries: ["IDN"], series: ["disaster_deaths"] },

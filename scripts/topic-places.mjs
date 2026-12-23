@@ -7,6 +7,9 @@
 export const TOPIC_PLACES = [
   { slug: "serbia-factory-blast", focus: "SRB", series: ["disaster_deaths"], countries: ["SRB"] },
   { slug: "haiti-carrefour-displacement", focus: "HTI", series: ["refugee_origin", "refugee_asylum"], countries: ["HTI"] },
+  { slug: "south-sudan-famine", focus: "SSD", series: ["food_insecurity", "calorie_supply"], countries: ["SSD"] },
+  { slug: "us-china-chip-curbs", focus: "USA", series: ["high_tech_export_share", "gdp_per_capita"], countries: ["USA", "CHN"] },
+  { slug: "hormuz-mines", focus: "IRN", series: ["conflict_deaths", "gdp_per_capita"], countries: ["IRN"] },
   { slug: "venezuela-tps-case", focus: "VEN", series: ["net_migration", "refugee_origin"], countries: ["VEN"] },
   { slug: "tonga-fiji-drought", focus: "TON", series: ["temperature_anomaly", "calorie_supply"], countries: ["TON", "FJI"] },
   { slug: "telangana-farm-drought", focus: "IND", series: ["temperature_anomaly"], countries: ["IND"] },
