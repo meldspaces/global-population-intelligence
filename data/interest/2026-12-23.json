@@ -1,0 +1,88 @@
+{
+  "date": "2026-12-23",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 110,
+      "engagements": 42000,
+      "score": 92,
+      "terms": ["Zaporizhzhia", "Kyiv strikes", "Christmas truce", "Zelensky"],
+      "sampleUrls": ["https://crispng.com/global-morning-wrap-december-23-2026/"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 85,
+      "engagements": 31000,
+      "score": 86,
+      "terms": ["Israeli strikes", "Palestinians killed", "UN aid $4.6bn"],
+      "sampleUrls": ["https://www.globalsconflicts.com/today/"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 55,
+      "engagements": 16000,
+      "score": 74,
+      "terms": ["UNHCR appeal", "400k displaced", "Houthis", "Taiz"],
+      "sampleUrls": ["https://www.newarab.com/news/un-refugee-agency-issues-urgent-yemen-appeal"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 40,
+      "engagements": 9000,
+      "score": 68,
+      "terms": ["Blue Nile", "displacement", "360 people", "IOM"],
+      "sampleUrls": ["https://en.yenisafak.com/world/estimated-360-people-displaced-in-one-day-in-sudans-blue-nile-state-3727058"]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce call",
+      "posts": 35,
+      "engagements": 7500,
+      "score": 64,
+      "terms": ["violence disrupts", "13.5k cases", "OCHA", "Djugu"],
+      "sampleUrls": ["https://thesudantimes.com/africa/fighting-curbs-aid-work-congo-ebola-area/"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 20,
+      "engagements": 4000,
+      "score": 55,
+      "terms": ["gangs", "boats", "Port-au-Prince"],
+      "sampleUrls": ["https://www.globalsconflicts.com/this-week/"]
+    },
+    {
+      "slug": "south-sudan-famine",
+      "name": "South Sudan famine threat",
+      "posts": 28,
+      "engagements": 6000,
+      "score": 60,
+      "terms": ["famine", "Jonglei", "March 2027", "food security"],
+      "sampleUrls": ["https://anewz.tv/world/world-news/28421/daily-brief-2027-another-year-without-peace/news"]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/ualandforces/status/2135712614751601099",
+      "postId": "2135712614751601099",
+      "handle": "ualandforces",
+      "engagements": 5,
+      "postedAt": "2026-12-23T12:22:21Z",
+      "title": "Captured on paper, burned to the ground in reality."
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/Refugees/status/2135657796704129308",
+      "postId": "2135657796704129308",
+      "handle": "Refugees",
+      "engagements": 120,
+      "postedAt": "2026-12-23T03:44:00Z",
+      "title": "UNHCR seeks urgent new funding as Yemen’s displacement numbers rapidly soar"
+    }
+  ]
+}

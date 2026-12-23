@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-23",
+  "dbChanges": ["No schema change."],
+  "bugfixes": ["None. Smoke pending deploy."],
+  "uiAdjustments": ["None."],
+  "sources": ["No new country-year table. Existing conflict and refugee series assigned as context for lead topics."],
+  "refreshed": ["Rank, bias, and sentiment from new interest signals."]
+}
