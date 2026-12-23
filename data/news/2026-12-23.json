@@ -49,6 +49,20 @@
       "title": "UN projects famine in three South Sudan counties by March 2027",
       "summary": "FAO, UNICEF and WFP said the IPC Famine Review Committee projects famine with reasonable evidence in Nyirol, Uror and Akobo West in Jonglei State by the end of March 2027.",
       "create": true
+    },
+    {
+      "slug": "us-china-chip-curbs",
+      "url": "https://www.reuters.com/world/china/global-markets-global-markets-2026-12-23/",
+      "title": "Stocks stumble as sweeping US chip curbs rattle sentiment",
+      "summary": "Asian stocks slipped on 23 December as proposed US restrictions on AI chip exports weighed on technology shares, with Taiwan's index falling 3.4 percent and Japan's Nikkei dropping over 1 percent ahead of US inflation data.",
+      "create": true
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://www.reuters.com/business/energy/us-iran-war-triggers-profound-shift-energy-markets-iea-chief-tells-ft-2026-12-23/",
+      "title": "US-Iran war triggers profound shift in energy markets, IEA chief tells FT",
+      "summary": "International Energy Agency chief Fatih Birol told the Financial Times on 23 December that restrictions on seaborne oil and gas flows through the Strait of Hormuz during the US-Iran war have reshaped global energy security priorities.",
+      "create": false
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-06",
+  "day": "A Saudi airstrike on a market in Yemen's Taiz Governorate killed 30 people and the toll from an ADF attack in eastern Congo rose to 33, while the US CDC reported its highest annual measles total in 35 years.",
+  "topics": [
+    {
+      "slug": "bangladesh-measles",
+      "summary": "The US CDC reported 5,182 measles cases in 2026, the highest annual total since 1991, with at least eight deaths reported by state health agencies. Source: France 24, CDC."
+    },
+    {
+      "slug": "mexico-security-operations",
+      "summary": "Three armed men were killed in a clash with security forces in Navolato, Sinaloa, Mexico. Source: El Universal."
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "summary": "A Saudi airstrike hit a market in Yemen's Taiz Governorate, killing 30 people and wounding eight. Source: Associated Press."
+    },
+    {
+      "slug": "allied-democratic-forces-deaths",
+      "summary": "The death toll from an attack by suspected Allied Democratic Forces militants on villages in North Kivu, eastern DR Congo, rose to 33. Source: Anadolu Agency."
+    },
+    {
+      "slug": "lent-crash",
+      "summary": "A bus crash in Lent, Ain, France, killed two people and injured 16. Source: Associated Press."
+    },
+    {
+      "slug": "edgar-aar-deaths",
+      "summary": "Nuevo Imperio cartel leader Edgar Aaron Vazquez was killed in a security operation in Naucalpan, State of Mexico. Source: Excelsior."
+    },
+    {
+      "slug": "politician-julio-portillo-deaths",
+      "summary": "Guatemalan politician Julio Portillo and three police officers were killed in an armed attack in Rio Hondo, Zacapa Department. Source: Al Jazeera."
+    }
+  ]
+}

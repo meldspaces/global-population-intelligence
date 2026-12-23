@@ -1,0 +1,228 @@
+{
+  "date": "2026-11-06",
+  "signals": [
+    {
+      "slug": "bangladesh-measles",
+      "name": "US measles surge",
+      "posts": 13,
+      "engagements": 220,
+      "score": 88,
+      "terms": [
+        "US",
+        "measles",
+        "surge"
+      ],
+      "sampleUrls": [
+        "https://x.com/drterrysimpson/status/2118847597746278788",
+        "https://x.com/richardhirschs1/status/2118840308519866369",
+        "https://x.com/grok/status/2118850477055954983"
+      ]
+    },
+    {
+      "slug": "mexico-security-operations",
+      "name": "Sinaloa security clash",
+      "posts": 4,
+      "engagements": 57,
+      "score": 67,
+      "terms": [
+        "Sinaloa",
+        "security",
+        "clash"
+      ],
+      "sampleUrls": [
+        "https://x.com/WorldCrimeIntel/status/2118834869534908490",
+        "https://x.com/brandondarby/status/2118703342343868913",
+        "https://x.com/USArmy_FtBliss/status/2118594181123699178"
+      ]
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "name": "Yemen airstrikes",
+      "posts": 14,
+      "engagements": 83,
+      "score": 74,
+      "terms": [
+        "Yemen",
+        "airstrikes"
+      ],
+      "sampleUrls": [
+        "https://x.com/ByHisGrace/status/2118854330920919095",
+        "https://x.com/ramez_av/status/2118852296335638707",
+        "https://x.com/Handsofftunisia/status/2118851990411427906"
+      ]
+    },
+    {
+      "slug": "allied-democratic-forces-deaths",
+      "name": "ADF attack DRC",
+      "posts": 13,
+      "engagements": 472,
+      "score": 100,
+      "terms": [
+        "ADF",
+        "attack",
+        "DRC"
+      ],
+      "sampleUrls": [
+        "https://x.com/Reuters/status/2118848853256335734",
+        "https://x.com/UBGK12/status/2118813879707013507",
+        "https://x.com/CONDITION1NEWS/status/2118784330856058892"
+      ]
+    },
+    {
+      "slug": "lent-crash",
+      "name": "Lent bus crash",
+      "posts": 15,
+      "engagements": 18,
+      "score": 57,
+      "terms": [
+        "Lent",
+        "bus",
+        "crash"
+      ],
+      "sampleUrls": [
+        "https://x.com/dunyamercegi/status/2118816580209369122",
+        "https://x.com/DWildcard303007/status/2118837115094270449",
+        "https://x.com/BreitbartLondon/status/2118837078498636042"
+      ]
+    },
+    {
+      "slug": "edgar-aar-deaths",
+      "name": "Edgar Aar incident",
+      "posts": 0,
+      "engagements": 0,
+      "score": 0,
+      "terms": [
+        "Edgar",
+        "Aar",
+        "incident"
+      ],
+      "sampleUrls": []
+    },
+    {
+      "slug": "politician-julio-portillo-deaths",
+      "name": "Julio Portillo attack",
+      "posts": 2,
+      "engagements": 27,
+      "score": 55,
+      "terms": [
+        "Julio",
+        "Portillo",
+        "attack"
+      ],
+      "sampleUrls": [
+        "https://x.com/juanVictorCas1/status/2118855756657086847",
+        "https://x.com/5toPoderSM/status/2118854924251304066"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "bangladesh-measles",
+      "url": "https://x.com/drterrysimpson/status/2118847597746278788",
+      "postId": "2118847597746278788",
+      "handle": "drterrysimpson",
+      "engagements": 192,
+      "postedAt": "2026-11-06T23:26:48.000Z",
+      "title": "You ask us to be honest? Excellent. Let’s start with the actual evidence. Wisconsin’s Department of Health Services reports that an infant d"
+    },
+    {
+      "slug": "bangladesh-measles",
+      "url": "https://x.com/richardhirschs1/status/2118840308519866369",
+      "postId": "2118840308519866369",
+      "handle": "richardhirschs1",
+      "engagements": 20,
+      "postedAt": "2026-11-06T22:57:50.000Z",
+      "title": "⚠️Measles update US 🇺🇸: -breaking all records, on track to TRIPLE total 2025 cases, also a record year. 5,182 cases, 43 new outbreaks, 11%"
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://x.com/WorldCrimeIntel/status/2118834869534908490",
+      "postId": "2118834869534908490",
+      "handle": "WorldCrimeIntel",
+      "engagements": 37,
+      "postedAt": "2026-11-06T22:36:13.000Z",
+      "title": "Mexico: Edgar Aarón Vázquez Alvarado, alias “El General”, founder and leader of the Cártel Nuevo Imperio, was killed during a federal police"
+    },
+    {
+      "slug": "mexico-security-operations",
+      "url": "https://x.com/brandondarby/status/2118703342343868913",
+      "postId": "2118703342343868913",
+      "handle": "brandondarby",
+      "engagements": 14,
+      "postedAt": "2026-11-06T13:53:35.000Z",
+      "title": "Border & Cartel update 6 November 2026 THE PRESS •ARTICLE 19 said journalist Quetzalli Vázquez Hernández of QUE Noticias found the gate of h"
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://x.com/ByHisGrace/status/2118854330920919095",
+      "postId": "2118854330920919095",
+      "handle": "ByHisGrace",
+      "engagements": 71,
+      "postedAt": "2026-11-06T23:53:33.000Z",
+      "title": "Shouting \"Allahu Akbar\" while they blow up a vehicle. ⚠️ This is who the Houthis are. They are Iran's proxy army, and their slogan is \"Death"
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://x.com/ramez_av/status/2118852296335638707",
+      "postId": "2118852296335638707",
+      "handle": "ramez_av",
+      "engagements": 4,
+      "postedAt": "2026-11-06T23:45:28.000Z",
+      "title": "@LeftFlank22 @KamalCartoons He says, “We are the Giants.” The Giants are a Saudi-backed military faction fighting in Yemen. There have been "
+    },
+    {
+      "slug": "allied-democratic-forces-deaths",
+      "url": "https://x.com/Reuters/status/2118848853256335734",
+      "postId": "2118848853256335734",
+      "handle": "Reuters",
+      "engagements": 405,
+      "postedAt": "2026-11-06T23:31:47.000Z",
+      "title": "At least 33 civilians were killed when Islamic State-linked Allied Democratic Forces (ADF) militants attacked Cantine-Aloya in North Kivu pr"
+    },
+    {
+      "slug": "allied-democratic-forces-deaths",
+      "url": "https://x.com/UBGK12/status/2118813879707013507",
+      "postId": "2118813879707013507",
+      "handle": "UBGK12",
+      "engagements": 52,
+      "postedAt": "2026-11-06T21:12:49.000Z",
+      "title": "Villagers in Mabalako, in the north-east of the DRC 🇨🇩 were forced to leave their village as the Allied Democratic Forces (ADF), is an Isl"
+    },
+    {
+      "slug": "lent-crash",
+      "url": "https://x.com/dunyamercegi/status/2118816580209369122",
+      "postId": "2118816580209369122",
+      "handle": "dunyamercegi",
+      "engagements": 10,
+      "postedAt": "2026-11-06T21:23:33.000Z",
+      "title": "🚨 FRANCE: DEADLY SCHOOL BUS CRASH Two people, including a 7-year-old girl, were killed and 16 others injured after a school bus crashed in "
+    },
+    {
+      "slug": "lent-crash",
+      "url": "https://x.com/DWildcard303007/status/2118837115094270449",
+      "postId": "2118837115094270449",
+      "handle": "DWildcard303007",
+      "engagements": 5,
+      "postedAt": "2026-11-06T22:45:08.000Z",
+      "title": "BREAKING UPDATE: SUSPECT IDENTIFIED IN DEADLY LAKEWOOD RTD BUS SHOOTING LAKEWOOD, COLORADO | NOVEMBER 6, 2026 The Denver Post is reporting t"
+    },
+    {
+      "slug": "politician-julio-portillo-deaths",
+      "url": "https://x.com/juanVictorCas1/status/2118855756657086847",
+      "postId": "2118855756657086847",
+      "handle": "juanVictorCas1",
+      "engagements": 18,
+      "postedAt": "2026-11-06T23:59:13.000Z",
+      "title": "🚨🚨👉| Urgente | Reportan atentado contra el diputado Julio Portillo en Zacapa👇 https://t.co/44rb4umHTr"
+    },
+    {
+      "slug": "politician-julio-portillo-deaths",
+      "url": "https://x.com/5toPoderSM/status/2118854924251304066",
+      "postId": "2118854924251304066",
+      "handle": "5toPoderSM",
+      "engagements": 9,
+      "postedAt": "2026-11-06T23:55:55.000Z",
+      "title": "ATENTADO CONTRA DIPUTADO PORTILLO Y LOS POLICÍAS DE SU SEGURIDAD #INFORMACION CLASIFICADA Una emboscada al diputado Julio Portillo y su segu"
+    }
+  ]
+}

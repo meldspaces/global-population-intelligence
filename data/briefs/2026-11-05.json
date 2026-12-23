@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-05",
+  "day": "Unions launched a general strike across France while fatal incidents were reported in Pakistan, Turkey, New York, Kenya, and Jordan, and Belarus sentenced a Catholic priest over his opposition to the Ukraine war.",
+  "topics": [
+    {
+      "slug": "ukraine-battle-deaths",
+      "summary": "Belarus sentenced Roman Catholic priest Anatoly Parakhnevich to three years in prison for opposing the war in Ukraine. Source: Associated Press."
+    },
+    {
+      "slug": "pakpattan-district-deaths",
+      "summary": "A passenger bus collided with a truck in Pakpattan District, Punjab, Pakistan, killing 11 people and injuring 33. Source: Associated Press."
+    },
+    {
+      "slug": "afyonkarahisar-province-deaths",
+      "summary": "A shooting spree across three sites in Afyonkarahisar Province, Turkey, killed eight people and injured one before the suspect was arrested. Source: Associated Press."
+    },
+    {
+      "slug": "brooklyn-deaths",
+      "summary": "A fire at a two-story home in Brooklyn, New York City, killed six people and injured nine. Source: Associated Press."
+    },
+    {
+      "slug": "nairobi-deaths",
+      "summary": "Rescuers recovered six more bodies from a collapsed building in Nairobi, Kenya, raising the death toll to eight with 16 missing. Source: Associated Press."
+    },
+    {
+      "slug": "sri-lankan-deaths",
+      "summary": "A stabbing attack outside the Sri Lankan embassy in Amman, Jordan, killed one police officer and wounded another; the suspect was arrested. Source: Ammon News."
+    },
+    {
+      "slug": "france-protests",
+      "summary": "French union syndicates organized a nationwide general strike backed by activists and student protesters. Source: CNN."
+    }
+  ]
+}

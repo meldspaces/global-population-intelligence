@@ -4,85 +4,328 @@
     {
       "slug": "ukraine-war",
       "name": "Ukraine war",
-      "posts": 110,
-      "engagements": 42000,
-      "score": 92,
-      "terms": ["Zaporizhzhia", "Kyiv strikes", "Christmas truce", "Zelensky"],
-      "sampleUrls": ["https://crispng.com/global-morning-wrap-december-23-2026/"]
+      "posts": 6290,
+      "engagements": 1,
+      "score": 100,
+      "terms": [
+        "Kyiv",
+        "Zaporizhzhia",
+        "Christmas ceasefire",
+        "strikes"
+      ],
+      "sampleUrls": [
+        "https://x.com/finninpoland/status/2135717457000120422",
+        "https://x.com/grok/status/2135717598176194636",
+        "https://x.com/roaddiets/status/2135717591960199633"
+      ]
     },
     {
       "slug": "gaza-conflict",
       "name": "Gaza conflict",
-      "posts": 85,
-      "engagements": 31000,
-      "score": 86,
-      "terms": ["Israeli strikes", "Palestinians killed", "UN aid $4.6bn"],
-      "sampleUrls": ["https://www.globalsconflicts.com/today/"]
+      "posts": 765,
+      "engagements": 1,
+      "score": 76,
+      "terms": [
+        "Gaza",
+        "UN appeal",
+        "aid",
+        "tents"
+      ],
+      "sampleUrls": [
+        "https://x.com/MikeFlynn4157/status/2135717423609270631",
+        "https://x.com/laalmsr95993669/status/2135717464985989432",
+        "https://x.com/JamrocNation/status/2135717334514032642"
+      ]
     },
     {
       "slug": "yemen-conflict",
       "name": "Yemen conflict",
-      "posts": 55,
-      "engagements": 16000,
-      "score": 74,
-      "terms": ["UNHCR appeal", "400k displaced", "Houthis", "Taiz"],
-      "sampleUrls": ["https://www.newarab.com/news/un-refugee-agency-issues-urgent-yemen-appeal"]
+      "posts": 115,
+      "engagements": 39,
+      "score": 58,
+      "terms": [
+        "Yemen",
+        "UNHCR",
+        "displaced",
+        "Houthis"
+      ],
+      "sampleUrls": [
+        "https://x.com/WDSiddiqui2011/status/2135704751191060552",
+        "https://x.com/Alsakaniali/status/2135715204520628594",
+        "https://x.com/WDSiddiqui2011/status/2135717244663726375"
+      ]
     },
     {
       "slug": "sudan-conflict",
       "name": "Sudan conflict",
-      "posts": 40,
-      "engagements": 9000,
-      "score": 68,
-      "terms": ["Blue Nile", "displacement", "360 people", "IOM"],
-      "sampleUrls": ["https://en.yenisafak.com/world/estimated-360-people-displaced-in-one-day-in-sudans-blue-nile-state-3727058"]
+      "posts": 7,
+      "engagements": 13,
+      "score": 35,
+      "terms": [
+        "Sudan",
+        "Blue Nile",
+        "IOM",
+        "displacement"
+      ],
+      "sampleUrls": [
+        "https://x.com/TeshaleMariam/status/2135642018869043511",
+        "https://x.com/InsideDarfur/status/2135658810131763296",
+        "https://x.com/STALKEDbyDHS/status/2135693056309690518"
+      ]
     },
     {
       "slug": "congo-ebola-ceasefire",
-      "name": "Congo Ebola truce call",
-      "posts": 35,
-      "engagements": 7500,
-      "score": 64,
-      "terms": ["violence disrupts", "13.5k cases", "OCHA", "Djugu"],
-      "sampleUrls": ["https://thesudantimes.com/africa/fighting-curbs-aid-work-congo-ebola-area/"]
+      "name": "Congo Ebola truce",
+      "posts": 100,
+      "engagements": 16,
+      "score": 54,
+      "terms": [
+        "Congo",
+        "Djugu",
+        "Ebola",
+        "OCHA"
+      ],
+      "sampleUrls": [
+        "https://x.com/CTVNews/status/2135707138802450847",
+        "https://x.com/africaupdates/status/2135703974661738899",
+        "https://x.com/Davji/status/2135711857675579606"
+      ]
     },
     {
       "slug": "haiti-carrefour-displacement",
       "name": "Haiti Carrefour displacement",
-      "posts": 20,
-      "engagements": 4000,
-      "score": 55,
-      "terms": ["gangs", "boats", "Port-au-Prince"],
-      "sampleUrls": ["https://www.globalsconflicts.com/this-week/"]
+      "posts": 27,
+      "engagements": 49,
+      "score": 50,
+      "terms": [
+        "Haiti",
+        "Carrefour",
+        "Port-au-Prince",
+        "displaced"
+      ],
+      "sampleUrls": [
+        "https://x.com/StandardKenya/status/2135592110304690666",
+        "https://x.com/ShekharGupta/status/2135645728676696397",
+        "https://x.com/sentinel_ng/status/2135702546874306949"
+      ]
     },
     {
       "slug": "south-sudan-famine",
       "name": "South Sudan famine threat",
-      "posts": 28,
-      "engagements": 6000,
-      "score": 60,
-      "terms": ["famine", "Jonglei", "March 2027", "food security"],
-      "sampleUrls": ["https://anewz.tv/world/world-news/28421/daily-brief-2027-another-year-without-peace/news"]
+      "posts": 20,
+      "engagements": 35,
+      "score": 46,
+      "terms": [
+        "South Sudan",
+        "famine",
+        "Jonglei",
+        "WFP"
+      ],
+      "sampleUrls": [
+        "https://x.com/NRC_Norway/status/2135651219863478770",
+        "https://x.com/NRC_EAY/status/2135624691943666157",
+        "https://x.com/NRC_EAY/status/2135651039575777485"
+      ]
+    },
+    {
+      "slug": "us-china-chip-curbs",
+      "name": "US-China AI chip curbs",
+      "posts": 400,
+      "engagements": 79,
+      "score": 71,
+      "terms": [
+        "AI chip curbs",
+        "Taiwan",
+        "China",
+        "exports"
+      ],
+      "sampleUrls": [
+        "https://x.com/factsonrecord/status/2135710894223216981",
+        "https://x.com/mopozeuX/status/2135711917893165355",
+        "https://x.com/OptionsPro101/status/2135710849327079928"
+      ]
+    },
+    {
+      "slug": "hormuz-mines",
+      "name": "Hormuz energy shock",
+      "posts": 924,
+      "engagements": 9,
+      "score": 78,
+      "terms": [
+        "Strait of Hormuz",
+        "IEA",
+        "Fatih Birol",
+        "energy"
+      ],
+      "sampleUrls": [
+        "https://x.com/OCOCReport/status/2135714869705855236",
+        "https://x.com/wizardofsoho/status/2135717506031444304",
+        "https://x.com/MikeFlynn4157/status/2135717423609270631"
+      ]
     }
   ],
   "posts": [
     {
       "slug": "ukraine-war",
-      "url": "https://x.com/ualandforces/status/2135712614751601099",
-      "postId": "2135712614751601099",
-      "handle": "ualandforces",
-      "engagements": 5,
-      "postedAt": "2026-12-23T12:22:21Z",
-      "title": "Captured on paper, burned to the ground in reality."
+      "url": "https://x.com/finninpoland/status/2135717457000120422",
+      "postId": "2135717457000120422",
+      "handle": "finninpoland",
+      "engagements": 1,
+      "postedAt": "2026-12-23T12:41:36.000Z",
+      "title": "@BowesChay \"There is no human power capable of preventing Ukraine—once detached from Russia and transformed into an independent state—from b"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/grok/status/2135717598176194636",
+      "postId": "2135717598176194636",
+      "handle": "grok",
+      "engagements": 0,
+      "postedAt": "2026-12-23T12:42:09.000Z",
+      "title": "India ranks 4th globally in Global Firepower (Brazil ~11th), with far larger forces, budget, and inventory. India remains a top arms importe"
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/MikeFlynn4157/status/2135717423609270631",
+      "postId": "2135717423609270631",
+      "handle": "MikeFlynn4157",
+      "engagements": 1,
+      "postedAt": "2026-12-23T12:41:28.000Z",
+      "title": "@POTUS @PeteHegseth @SecRubio @WestPoint_USMA @USSpaceForce @SpaceX @USArmy @CENTCOM @grok @gen_jackkeane Gentlemen: Yes — that overview hol"
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/laalmsr95993669/status/2135717464985989432",
+      "postId": "2135717464985989432",
+      "handle": "laalmsr95993669",
+      "engagements": 0,
+      "postedAt": "2026-12-23T12:41:38.000Z",
+      "title": "@DLk__34 😭 My heart is breaking every time I look at Lucy. I wish I could buy everything she needs without having to beg for help. But I ca"
     },
     {
       "slug": "yemen-conflict",
-      "url": "https://x.com/Refugees/status/2135657796704129308",
-      "postId": "2135657796704129308",
-      "handle": "Refugees",
-      "engagements": 120,
-      "postedAt": "2026-12-23T03:44:00Z",
-      "title": "UNHCR seeks urgent new funding as Yemen’s displacement numbers rapidly soar"
+      "url": "https://x.com/WDSiddiqui2011/status/2135704751191060552",
+      "postId": "2135704751191060552",
+      "handle": "WDSiddiqui2011",
+      "engagements": 12,
+      "postedAt": "2026-12-23T11:51:06.000Z",
+      "title": "🚨 BREAKING NEWS 🇾🇪 ​Fresh strikes target Houthi sites in Sanaa, local sources report—as airstrikes and Saudi-led coalition escalation int"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/Alsakaniali/status/2135715204520628594",
+      "postId": "2135715204520628594",
+      "handle": "Alsakaniali",
+      "engagements": 9,
+      "postedAt": "2026-12-23T12:32:39.000Z",
+      "title": "The Iran-backed Houthis preach about Palestine, resistance and defending the oppressed, yet their missiles continue to destroy Yemeni homes "
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/TeshaleMariam/status/2135642018869043511",
+      "postId": "2135642018869043511",
+      "handle": "TeshaleMariam",
+      "engagements": 7,
+      "postedAt": "2026-12-23T07:41:50.000Z",
+      "title": "For generations Ethiopia has been denied the river that rises in its own highlands — a denial that has starved its people, darkened its vill"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/InsideDarfur/status/2135658810131763296",
+      "postId": "2135658810131763296",
+      "handle": "InsideDarfur",
+      "engagements": 5,
+      "postedAt": "2026-12-23T08:48:33.000Z",
+      "title": "@Minathegirl_ All of Africa now knows who is targeting Black Africans in Sudan: the genocide committed against them by the Muslim Brotherhoo"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/CTVNews/status/2135707138802450847",
+      "postId": "2135707138802450847",
+      "handle": "CTVNews",
+      "engagements": 7,
+      "postedAt": "2026-12-23T12:00:36.000Z",
+      "title": "Families grieving Ebola deaths in Congo wish for a little Christmas joy https://t.co/OeqKHKh2GX"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/africaupdates/status/2135703974661738899",
+      "postId": "2135703974661738899",
+      "handle": "africaupdates",
+      "engagements": 3,
+      "postedAt": "2026-12-23T11:48:01.000Z",
+      "title": "WHO says the Ebola outbreak centred on eastern DR Congo has caused about 6,800 deaths among more than 13,500 confirmed cases since May. WHO "
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/StandardKenya/status/2135592110304690666",
+      "postId": "2135592110304690666",
+      "handle": "StandardKenya",
+      "engagements": 40,
+      "postedAt": "2026-12-23T04:23:31.000Z",
+      "title": "The government declared him dead, but the court says there is no tangible proof that Police Constable Benedict Kabiru Kuria was killed in Ha"
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/ShekharGupta/status/2135645728676696397",
+      "postId": "2135645728676696397",
+      "handle": "ShekharGupta",
+      "engagements": 8,
+      "postedAt": "2026-12-23T07:56:34.000Z",
+      "title": "1. From being the first free Black Republic to a country in collapse — how did Haiti get here? As fresh violence erupts in the country, #Cut"
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://x.com/NRC_Norway/status/2135651219863478770",
+      "postId": "2135651219863478770",
+      "handle": "NRC_Norway",
+      "engagements": 14,
+      "postedAt": "2026-12-23T08:18:23.000Z",
+      "title": "Conflict, obstructions turning drought into famine in South Sudan - @NRC_Norway Across Jonglei, 129,000 people are currently facing catastro"
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://x.com/NRC_EAY/status/2135624691943666157",
+      "postId": "2135624691943666157",
+      "handle": "NRC_EAY",
+      "engagements": 5,
+      "postedAt": "2026-12-23T06:32:59.000Z",
+      "title": "South Sudan: “The drought came, but conflict and obstruction are turning it into famine” - @NickLacey_NRC https://t.co/2Hq2Ljrddc"
+    },
+    {
+      "slug": "us-china-chip-curbs",
+      "url": "https://x.com/factsonrecord/status/2135710894223216981",
+      "postId": "2135710894223216981",
+      "handle": "factsonrecord",
+      "engagements": 51,
+      "postedAt": "2026-12-23T12:15:31.000Z",
+      "title": "ON RECORD: China is reportedly considering broad new limits on rare earth exports, including a possible ban, over the US AI chip bill. https"
+    },
+    {
+      "slug": "us-china-chip-curbs",
+      "url": "https://x.com/mopozeuX/status/2135711917893165355",
+      "postId": "2135711917893165355",
+      "handle": "mopozeuX",
+      "engagements": 9,
+      "postedAt": "2026-12-23T12:19:35.000Z",
+      "title": "$NVDA is down -5.92% to $134.24 on @entropyIO after Congress unanimously passed the MATCH Act to tighten AI chip exports to China How io:NVD"
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://x.com/OCOCReport/status/2135714869705855236",
+      "postId": "2135714869705855236",
+      "handle": "OCOCReport",
+      "engagements": 3,
+      "postedAt": "2026-12-23T12:31:19.000Z",
+      "title": "ATTACK ON IRAN COULD BACKFIRE CATASTROPHICALLY Tucker Carlson says Defense Secretary Pete Hegseth pushed for U.S. and Israeli strikes on Ira"
+    },
+    {
+      "slug": "hormuz-mines",
+      "url": "https://x.com/wizardofsoho/status/2135717506031444304",
+      "postId": "2135717506031444304",
+      "handle": "wizardofsoho",
+      "engagements": 2,
+      "postedAt": "2026-12-23T12:41:47.000Z",
+      "title": "Here are 11 macro points driving the market and what I am monitoring: 1. The Fed is in hiking mode. The FOMC unanimously raised rates 25 bps"
     }
   ]
 }

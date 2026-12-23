@@ -1,13 +1,42 @@
 {
   "date": "2026-12-23",
-  "day": "Russia struck Kyiv and Zaporizhzhia hours before the first Christmas ceasefire window with Ukraine. UN agencies issued appeals on Yemen displacement and Gaza aid needs, while fighting continued to disrupt the Congo Ebola response and displace people in Sudan’s Blue Nile and Haiti’s Carrefour. South Sudan faces a famine projection in three Jonglei counties.",
+  "day": "Russian strikes hit Kyiv and Zaporizhzhia ahead of the first Christmas ceasefire window, while Asian markets fell on proposed US AI chip export curbs and the IEA warned of a lasting shift in global energy security around the Strait of Hormuz. UN agencies also raised appeals for Gaza, Yemen, Sudan, South Sudan, Haiti, and eastern Congo.",
   "topics": [
-    { "slug": "ukraine-war", "summary": "Russian strikes killed at least 10 in Zaporizhzhia and Kyiv on 23 December, hours before the agreed 48-hour Christmas ceasefire. Source: The Independent, RBC-Ukraine." },
-    { "slug": "gaza-conflict", "summary": "UN raised its 2027 aid appeal for the occupied Palestinian territories to $4.6 billion amid ongoing restrictions and tent living for 1.4 million. Source: Reuters." },
-    { "slug": "yemen-conflict", "summary": "UNHCR appealed for $61.5 million as more than 400,000 have been newly displaced in Yemen since August, with the total possibly doubling by May. Source: The New Arab, UNHCR." },
-    { "slug": "sudan-conflict", "summary": "IOM reported 378,439 people displaced in Blue Nile state since January, up 51 percent since late November. Source: ReliefWeb, IOM DTM." },
-    { "slug": "congo-ebola-ceasefire", "summary": "Fighting in Djugu forced aid organisations to suspend work, disrupting the Ebola response that has recorded over 13,000 confirmed cases. Source: Sudan Times, WHO." },
-    { "slug": "haiti-carrefour-displacement", "summary": "Nearly 17,000 people displaced in Carrefour since 30 November as gang fighting continues. Source: Caribbean Today, UN." },
-    { "slug": "south-sudan-famine", "summary": "IPC projects famine in Nyirol, Uror and Akobo West by March 2027; 8.7 million people expected in crisis or worse by July. Source: WFP, FAO, UNICEF." }
+    {
+      "slug": "ukraine-war",
+      "summary": "Russian missile and drone strikes killed at least 10 people in Kyiv and Zaporizhzhia on 23 December hours before a planned 48-hour holiday ceasefire. Source: The Independent."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "The United Nations raised its 2027 humanitarian appeal for the occupied Palestinian territories to $4.6 billion, citing access barriers and more than 1.4 million Gazans in tents. Source: Reuters."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "UNHCR appealed for $61.5 million as internal displacement in Yemen passed 400,000 since August and could reach 800,000 by May. Source: The New Arab, UNHCR."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "IOM reported 378,439 people displaced in Sudan's Blue Nile state between January and mid-December, up 51 percent since late November. Source: ReliefWeb, IOM DTM."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "Fighting in Djugu forced at least seven aid organisations to suspend work in eastern Congo's Ebola zone, where WHO reported 13,392 confirmed cases and 6,710 deaths by 15 December. Source: Sudan Times, WHO."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "The United Nations reported nearly 17,000 people displaced in Carrefour and Port-au-Prince since 30 November amid gang fighting. Source: Caribbean Today, UN."
+    },
+    {
+      "slug": "south-sudan-famine",
+      "summary": "UN agencies warned of projected famine in three Jonglei counties of South Sudan by March 2027. Source: WFP, FAO, UNICEF."
+    },
+    {
+      "slug": "us-china-chip-curbs",
+      "summary": "Asian equities slid on 23 December as proposed US curbs on AI chip exports rattled tech markets, sending Taiwan's index down 3.4 percent and Japan's Nikkei down over 1 percent. Source: Reuters."
+    },
+    {
+      "slug": "hormuz-mines",
+      "summary": "IEA Executive Director Fatih Birol told the Financial Times that disruptions to oil and gas shipments through the Strait of Hormuz during the US-Iran war have permanently reshaped global energy markets. Source: Reuters, Financial Times."
+    }
   ]
 }

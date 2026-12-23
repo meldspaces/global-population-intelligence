@@ -1,0 +1,249 @@
+{
+  "date": "2026-11-05",
+  "signals": [
+    {
+      "slug": "ukraine-battle-deaths",
+      "name": "Ukraine war",
+      "posts": 8,
+      "engagements": 5,
+      "score": 45,
+      "terms": [
+        "Ukraine",
+        "war"
+      ],
+      "sampleUrls": [
+        "https://x.com/CraryAP/status/2118409864468705395",
+        "https://x.com/DunnBilly87734/status/2118235103990305236",
+        "https://x.com/CatholicFaith1/status/2118453520450113980"
+      ]
+    },
+    {
+      "slug": "pakpattan-district-deaths",
+      "name": "Pakpattan bus crash",
+      "posts": 4,
+      "engagements": 1,
+      "score": 30,
+      "terms": [
+        "Pakpattan",
+        "bus",
+        "crash"
+      ],
+      "sampleUrls": [
+        "https://x.com/Baba5656a/status/2118386843062612063",
+        "https://x.com/LiveAccidentHQ/status/2118445269805105253",
+        "https://x.com/ShaheenEBaloch/status/2118437366167646608"
+      ]
+    },
+    {
+      "slug": "afyonkarahisar-province-deaths",
+      "name": "Afyonkarahisar crash",
+      "posts": 9,
+      "engagements": 10,
+      "score": 51,
+      "terms": [
+        "Afyonkarahisar",
+        "crash"
+      ],
+      "sampleUrls": [
+        "https://x.com/demir_cebbar/status/2118491422072475797",
+        "https://x.com/busra_dim/status/2118488225379709005",
+        "https://x.com/istanbulpost26/status/2118493535674445837"
+      ]
+    },
+    {
+      "slug": "brooklyn-deaths",
+      "name": "Brooklyn home fire",
+      "posts": 14,
+      "engagements": 358,
+      "score": 100,
+      "terms": [
+        "Brooklyn",
+        "home",
+        "fire"
+      ],
+      "sampleUrls": [
+        "https://x.com/SusanBEdelman/status/2118476385886912828",
+        "https://x.com/bern_hogan/status/2118472655695467001",
+        "https://x.com/createcraig/status/2118468452898017299"
+      ]
+    },
+    {
+      "slug": "nairobi-deaths",
+      "name": "Nairobi building collapse",
+      "posts": 15,
+      "engagements": 154,
+      "score": 87,
+      "terms": [
+        "Nairobi",
+        "building",
+        "collapse"
+      ],
+      "sampleUrls": [
+        "https://x.com/johnmtongoi/status/2118437928267375082",
+        "https://x.com/AdanGny/status/2118386681468395652",
+        "https://x.com/Mudanemaxamed/status/2118411119970652462"
+      ]
+    },
+    {
+      "slug": "sri-lankan-deaths",
+      "name": "Sri Lanka incident",
+      "posts": 15,
+      "engagements": 159,
+      "score": 87,
+      "terms": [
+        "Sri",
+        "Lanka",
+        "incident"
+      ],
+      "sampleUrls": [
+        "https://x.com/TamilGuardian/status/2118377449792700538",
+        "https://x.com/TamilGuardian/status/2118289427122295295",
+        "https://x.com/surlydave_40/status/2118459023246651799"
+      ]
+    },
+    {
+      "slug": "france-protests",
+      "name": "France protests",
+      "posts": 14,
+      "engagements": 207,
+      "score": 91,
+      "terms": [
+        "France",
+        "protests"
+      ],
+      "sampleUrls": [
+        "https://x.com/cnni/status/2118486034505666695",
+        "https://x.com/left_voice/status/2118488306090738110",
+        "https://x.com/sphavisha/status/2118491187267219548"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/CraryAP/status/2118409864468705395",
+      "postId": "2118409864468705395",
+      "handle": "CraryAP",
+      "engagements": 4,
+      "postedAt": "2026-11-05T18:27:24.000Z",
+      "title": "Belarus sentences Catholic priest to 3 years after he opposed the Ukraine war https://t.co/CmBQGhPdeB"
+    },
+    {
+      "slug": "ukraine-battle-deaths",
+      "url": "https://x.com/DunnBilly87734/status/2118235103990305236",
+      "postId": "2118235103990305236",
+      "handle": "DunnBilly87734",
+      "engagements": 1,
+      "postedAt": "2026-11-05T06:52:58.000Z",
+      "title": "“ ‘JERUSALEM WILL BE GIVEN TO THE HOLY SEE:’ Said That Italy Will Take Holy Land and Present it to the Vatican for Properties Taken by the S"
+    },
+    {
+      "slug": "pakpattan-district-deaths",
+      "url": "https://x.com/Baba5656a/status/2118386843062612063",
+      "postId": "2118386843062612063",
+      "handle": "Baba5656a",
+      "engagements": 1,
+      "postedAt": "2026-11-05T16:55:55.000Z",
+      "title": "@ankurwriter Pakpattan (Pakistan) A collision between a passenger bus and a potato-loaded trailer on Depalpur Road killed 11 people, while 3"
+    },
+    {
+      "slug": "pakpattan-district-deaths",
+      "url": "https://x.com/LiveAccidentHQ/status/2118445269805105253",
+      "postId": "2118445269805105253",
+      "handle": "LiveAccidentHQ",
+      "engagements": 0,
+      "postedAt": "2026-11-05T20:48:05.000Z",
+      "title": "Eleven people were killed and 33 injured when a passenger bus travelling from Multan to Kasur collided with a truck on Depalpur Road near Pa"
+    },
+    {
+      "slug": "afyonkarahisar-province-deaths",
+      "url": "https://x.com/demir_cebbar/status/2118491422072475797",
+      "postId": "2118491422072475797",
+      "handle": "demir_cebbar",
+      "engagements": 9,
+      "postedAt": "2026-11-05T23:51:29.000Z",
+      "title": "AFYONKARAHİSAR’DAKİ VAHŞETİ LANETLİYORUM! Sekiz vatandaşımızın hayatını kaybettiği bu korkunç katliam, vicdanları derinden yaralamıştır. Hiç"
+    },
+    {
+      "slug": "afyonkarahisar-province-deaths",
+      "url": "https://x.com/busra_dim/status/2118488225379709005",
+      "postId": "2118488225379709005",
+      "handle": "busra_dim",
+      "engagements": 1,
+      "postedAt": "2026-11-05T23:38:47.000Z",
+      "title": "Afyonkarahisar’da neler oluyor ya inanamıyorum 🥺 #Afyonkarahisar"
+    },
+    {
+      "slug": "brooklyn-deaths",
+      "url": "https://x.com/SusanBEdelman/status/2118476385886912828",
+      "postId": "2118476385886912828",
+      "handle": "SusanBEdelman",
+      "engagements": 172,
+      "postedAt": "2026-11-05T22:51:44.000Z",
+      "title": "PLUS FOUR: FDNY commissioner Lillian Bonsignore took her chief of staff and three fire marshals on the trip to San Juan, with the first depu"
+    },
+    {
+      "slug": "brooklyn-deaths",
+      "url": "https://x.com/bern_hogan/status/2118472655695467001",
+      "postId": "2118472655695467001",
+      "handle": "bern_hogan",
+      "engagements": 129,
+      "postedAt": "2026-11-05T22:36:55.000Z",
+      "title": "At the SOMOS conference in San Juan, PR — @FDNY Commissioner wouldn’t take questions about the Brooklyn fire that killed 6 &amp; injured oth"
+    },
+    {
+      "slug": "nairobi-deaths",
+      "url": "https://x.com/johnmtongoi/status/2118437928267375082",
+      "postId": "2118437928267375082",
+      "handle": "johnmtongoi",
+      "engagements": 44,
+      "postedAt": "2026-11-05T20:18:55.000Z",
+      "title": "The death toll from the Eastleigh building collapse in Nairobi now stands at eight after six more bodies were retrieved from the rubble on T"
+    },
+    {
+      "slug": "nairobi-deaths",
+      "url": "https://x.com/AdanGny/status/2118386681468395652",
+      "postId": "2118386681468395652",
+      "handle": "AdanGny",
+      "engagements": 40,
+      "postedAt": "2026-11-05T16:55:17.000Z",
+      "title": "A recently completed building in Eastleigh was feared to collapse today. Citing to the recently collapsed building in 9 street,the residents"
+    },
+    {
+      "slug": "sri-lankan-deaths",
+      "url": "https://x.com/TamilGuardian/status/2118377449792700538",
+      "postId": "2118377449792700538",
+      "handle": "TamilGuardian",
+      "engagements": 82,
+      "postedAt": "2026-11-05T16:18:36.000Z",
+      "title": "🚨 Sri Lanka to spend Rs 4.26 billion on Israeli military drones as defence ties deepen Sri Lanka’s parliament has approved Rs 4.26 billion "
+    },
+    {
+      "slug": "sri-lankan-deaths",
+      "url": "https://x.com/TamilGuardian/status/2118289427122295295",
+      "postId": "2118289427122295295",
+      "handle": "TamilGuardian",
+      "engagements": 53,
+      "postedAt": "2026-11-05T10:28:49.000Z",
+      "title": "🚨Sri Lanka blocks Black July inquiry, picks its own committee National People’s Power (NPP) Jaffna MP Rajeevan Jeyachandramoorthy has propo"
+    },
+    {
+      "slug": "france-protests",
+      "url": "https://x.com/cnni/status/2118486034505666695",
+      "postId": "2118486034505666695",
+      "handle": "cnni",
+      "engagements": 139,
+      "postedAt": "2026-11-05T23:30:04.000Z",
+      "title": "About 575,000 protesters participated in demonstrations across France on Thursday, according to government estimates, marking the biggest si"
+    },
+    {
+      "slug": "france-protests",
+      "url": "https://x.com/left_voice/status/2118488306090738110",
+      "postId": "2118488306090738110",
+      "handle": "left_voice",
+      "engagements": 58,
+      "postedAt": "2026-11-05T23:39:06.000Z",
+      "title": "📍FRANCE: A striking English teacher discusses the reasons teachers are in the streets as part of the general strike. Follow us and our comr"
+    }
+  ]
+}
