@@ -1,8 +1,23 @@
 {
   "date": "2026-12-23",
-  "dbChanges": ["No schema change."],
-  "bugfixes": ["Smoke failed: rollup topics missing a title (haiti-carrefour-displacement empty). Added stored title; deploy pending application."],
-  "uiAdjustments": ["None."],
-  "sources": ["No new country-year table. Existing conflict and refugee series assigned as context for lead topics."],
-  "refreshed": ["Rank, bias, and sentiment from new interest signals. News and briefs committed."]
+  "dbChanges": [
+    "No schema migration. PostGIS volume backups are 11 against a limit of 10.",
+    "Inserted 2827 World Bank high-technology export country-year rows into observations / fact_observation with date_key and country_code."
+  ],
+  "bugfixes": [
+    "Haiti Carrefour displacement no longer publishes an empty title.",
+    "Rollup and ingest fall back to a stored name or headline when shortTitle is blank.",
+    "latestRun.day advanced to 2026-12-23 after gpi:daily. Cron on Dec 21-23 failed because the news file was not on the data branch at 12:00 UTC; later ingest then stopped on Dec 20-22 non-X sample URLs.",
+    "Today's interest file still rejects a non-X URL. Older files drop those URLs and keep stored rows."
+  ],
+  "uiAdjustments": [
+    "None. Header pills stayed 28px."
+  ],
+  "sources": [
+    "World Bank WDI TX.VAL.TECH.MF.ZS high-technology exports, percent of manufactured exports, 2007-2025, 187 countries, 2827 cells. Short name High-tech exports."
+  ],
+  "refreshed": [
+    "Ingested data branch news, interest, and briefs for 2026-12-23, including Nov 5-6 backfill.",
+    "gpi:daily ok=true for 2026-12-23. Rank, bias, sentiment, coverage, and keys ran. Duplicates 0."
+  ]
 }
