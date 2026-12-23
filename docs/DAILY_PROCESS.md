@@ -18,6 +18,10 @@ When the site starts, after migrations, `scripts/server-maintain.mjs` fills any 
 
 Nothing in the warehouse is deleted. A headline count is not written into a table unless it is the same measure. Coordinates are not stored.
 
+## 2026-12-23 pass
+
+Topics recorded: Ukraine war (Russian strikes kill 7-10 in Zaporizhzhia/Kyiv ahead of Christmas truce, Zelensky comments), Gaza conflict (Israeli strikes kill several, UN $4.6bn aid appeal), Yemen conflict (UNHCR $61.5M appeal, >400k displaced since Aug, could double), Sudan conflict (Blue Nile 360 displaced in one day, ongoing crisis), Congo Ebola truce call (violence in Djugu disrupts response, cases ~13.5k+), Haiti Carrefour displacement (gangs continue), South Sudan famine threat (expected in Jonglei by March 2027). No new country-year table; existing conflict/refugee series as context. Integrity not run locally (no prod DB). Smoke to follow after deploy.
+
 ## 2026-12-22 pass
 
 Topics recorded: Ukraine war (Zelensky missile strike claims, Kerch Bridge rail halted, EU loan), Gaza conflict (strikes killing Palestinians, Barrot visit claims), Yemen conflict (Taiz siege, Houthi/Saudi), Sudan conflict (Blue Nile displacement doubles to 257k, drones), Haiti Carrefour displacement (boat flights from gangs), Congo Ebola truce call (13.5k cases amid violence), Iran-Israel escalation (Iraq drone strike kills 3 Iranians). No new country-year table; existing conflict/refugee series as context. UNHCR mid-year 2026 noted. Integrity file ok (24 series, 215367 cells, 0 corrupt); DB skipped (no local prod). Smoke ok 2026-12-22.
