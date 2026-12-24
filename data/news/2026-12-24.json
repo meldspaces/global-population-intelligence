@@ -1,1 +1,61 @@
-PLACEHOLDER
+{
+  "date": "2026-12-24",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.reuters.com/world/europe/us-monitor-christmas-ceasefire-ukraine-kyiv-says-2026-12-24/",
+      "title": "Christmas truce takes hold in Ukraine, West calls for longer ceasefire",
+      "summary": "The first of three US-brokered holiday ceasefires appeared to be mostly holding on 24 December after Russian strikes the previous day killed at least 20 people. Kyiv proposed extending the pauses.",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/24/israeli-strike-kills-two-in-gaza-as-childrens-hospital-generator-fails",
+      "title": "Israeli strike kills two in Gaza as children’s hospital generator fails",
+      "summary": "An Israeli strike on a house in Khan Younis killed a Palestinian man and his wife. The second main generator at al-Rantisi Children’s Hospital failed for lack of parts.",
+      "create": false
+    },
+    {
+      "slug": "us-population-slowdown",
+      "url": "https://www.census.gov/newsroom/press-releases/2026/net-international-migration-historic-low.html",
+      "title": "US population grew 0.15% as net international migration turned negative",
+      "summary": "Census Vintage 2026 estimates show the US population rose by 507,881 people (0.15%) to 342.3 million in the year to 1 July 2026. Net international migration was a loss of 28,344, the first in decades.",
+      "create": true
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://www.wfp.org/stories/no-escape-families-caught-south-sudans-deepening-hunger-crisis",
+      "title": "Families caught in South Sudan’s deepening hunger crisis",
+      "summary": "WFP reported families cutting meals as famine is projected in three Jonglei counties by March 2027. More than half the population faces crisis-level hunger.",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://www.unhcr.org/news/press-releases/unhcr-seeks-urgent-new-funding-yemen-s-displacement-numbers-rapidly-soar",
+      "title": "UNHCR seeks $61.5 million as Yemen displacement could double",
+      "summary": "More than 400,000 people displaced inside Yemen since August; UNHCR fears the total could exceed 800,000 by May 2027 if fighting continues.",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.globalissues.org/news/2026/12/23/44916",
+      "title": "Sudan: 380,000 people now displaced by the escalation amid colossal needs",
+      "summary": "Escalating violence in Blue Nile and other states has displaced more than 378,000 people in Blue Nile alone since the start of the year.",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://news.un.org/en/story/2026/12/1169058",
+      "title": "DR Congo Ebola response disrupted by fighting",
+      "summary": "Renewed violence in eastern DRC, including reported drone attacks, is disrupting the Ebola response. At least six responders were injured in Mambasa.",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://caribbeantoday.com/sections/regional/un-expresses-concern-at-displacement-of-haitians-as-fighting-continues-in-carrefour",
+      "title": "UN concerned as nearly 17,000 displaced in Haiti’s Carrefour",
+      "summary": "Nearly 17,000 people uprooted in Carrefour and Port-au-Prince since 30 November as fighting continues between security forces and gangs.",
+      "create": false
+    }
+  ]
+}

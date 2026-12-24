@@ -1,1 +1,38 @@
-PLACEHOLDER
+{
+  "date": "2026-12-24",
+  "day": "A US-brokered Christmas ceasefire largely held in Ukraine after deadly pre-truce strikes, while Census data showed US population growth slowing to a historic 0.15 percent as net migration turned negative. UN agencies continued to warn of famine risks in South Sudan and rising displacement in Yemen and Sudan.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "The first of three holiday ceasefires appeared to be mostly holding on 24 December after Russian strikes the previous day killed at least 20 people in Kyiv and other cities. Source: Reuters."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "An Israeli strike killed a man and his wife in Khan Younis as the second generator failed at al-Rantisi Children’s Hospital for lack of spare parts. Source: Al Jazeera."
+    },
+    {
+      "slug": "us-population-slowdown",
+      "summary": "US Census Vintage 2026 estimates put population growth at 0.15 percent to 342.3 million in the year to July 2026, with net international migration a loss of 28,344 people. Source: US Census Bureau."
+    },
+    {
+      "slug": "south-sudan-famine",
+      "summary": "Families in Jonglei are cutting meals as UN agencies project famine in three counties by March 2027. Source: WFP."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "UNHCR appealed for $61.5 million after more than 400,000 people were displaced in Yemen since August, with the total possibly exceeding 800,000 by May. Source: UNHCR."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "IOM reported more than 378,000 people displaced in Sudan’s Blue Nile state since the start of the year amid escalating violence. Source: UN News, IOM."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "Fighting in eastern Congo disrupted the Ebola response, with responders injured and aid work suspended in parts of Ituri. Source: UN News."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "The UN reported nearly 17,000 people displaced in Carrefour and Port-au-Prince since late November. Source: Caribbean Today."
+    }
+  ]
+}
