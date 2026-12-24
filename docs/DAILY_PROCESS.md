@@ -18,6 +18,10 @@ When the site starts, after migrations, `scripts/server-maintain.mjs` fills any 
 
 Nothing in the warehouse is deleted. A headline count is not written into a table unless it is the same measure. Coordinates are not stored.
 
+## 2026-12-24 pass
+
+Topics recorded: Ukraine war (Christmas ceasefire holding after deadly strikes), Gaza conflict (strike kills two, children's hospital generator fails), US population slowdown (Census: 0.15% growth, net migration negative), South Sudan famine threat, Yemen conflict (UNHCR: displacement could exceed 800k by May), Sudan conflict (Blue Nile displacement), Congo Ebola truce (fighting disrupts response), Haiti Carrefour displacement. New topic us-population-slowdown from Census Vintage 2026. No new country-year series imported (population and net migration already on file; Census is US-specific). Interest, news, and briefs committed to data branch. Integrity not run locally (no prod DB). Smoke to follow after deploy.
+
 ## 2026-12-23 pass
 
 Topics recorded: Ukraine war, Gaza conflict, Yemen conflict, Sudan conflict, Congo Ebola truce, Haiti Carrefour displacement, South Sudan famine threat, US China chip curbs, Strait of Hormuz mines. Empty Haiti title came from shortTitle returning blank on a displacement headline; rollup now falls back to the stored name or the headline. The 12:00 UTC cron missed Dec 21-23 because the news file was not on the data branch yet. Later ingest then stopped on Dec 20-22 sample URLs that were news pages, not X status URLs, so stored titles never applied and latestRun stayed on 2026-12-20. Today's interest file still hard-fails a non-X URL; older files drop those URLs and keep the stored rows. Added World Bank high-technology exports (TX.VAL.TECH.MF.ZS) as high_tech_export_share. PostGIS volume backups are 11 against a limit of 10, so no schema migration. Smoke to follow after deploy.
