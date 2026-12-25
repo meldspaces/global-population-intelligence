@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-25",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.theguardian.com/world/2026/dec/25/ukraine-war-briefing-russia-has-received-no-other-truce-requests-putin-says-as-first-ceasefire-appears-to-hold",
+      "title": "Christmas ceasefire a ‘breath of fresh air’ say soldiers on the frontline",
+      "summary": "The Christmas truce appeared to be largely holding on 25 December, with Ukrainian soldiers welcoming the temporary pause as a breath of fresh air while both sides reported some violations. Putin said no other requests for extension had been received.",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/antonioguterres/status/2135820348385857802",
+      "title": "Babies dying from hypothermia in Gaza amid cold and flooding",
+      "summary": "UN Secretary-General António Guterres said babies are dying from hypothermia in Gaza where nearly 1.4 million people endure rain, flooding, and bitter cold in tents.",
+      "create": false
+    },
+    {
+      "slug": "us-population-slowdown",
+      "url": "https://www.census.gov/newsroom/press-releases/2026/net-international-migration-historic-low.html",
+      "title": "US population grew 0.15% as net international migration turned negative",
+      "summary": "Census Vintage 2026 estimates put US population growth at 0.15 percent to about 342.3 million in the year to July 2026, with net migration negative for the first time in the series.",
+      "create": false
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://www.who.int/news/item/22-12-2026-ipc-south-sudan-food-insecurity-and-malnutrition--analysis",
+      "title": "IPC projects famine in three South Sudan counties by March 2027",
+      "summary": "The IPC analysis warned of famine projected in Nyirol, Uror and Akobo West by March 2027, with nearly 7.3 million people facing high acute food insecurity.",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://www.unhcr.org/news/press-releases/unhcr-seeks-urgent-new-funding-yemen-s-displacement-numbers-rapidly-soar",
+      "title": "UNHCR seeks funding as Yemen displacement could double",
+      "summary": "More than 400,000 newly displaced since August; total could exceed 800,000 by May if current pace continues.",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://news.un.org/en/story/2026/12/1168997",
+      "title": "Escalating violence in Sudan’s Blue Nile displaces thousands",
+      "summary": "Insecurity in Blue Nile has displaced more than 257,000 people this year, including over 137,000 in six weeks from mid-October.",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://news.un.org/en/story/2026/12/1169058",
+      "title": "DR Congo Ebola response disrupted by fighting",
+      "summary": "Renewed fighting is disrupting the Ebola response, with responders injured and aid work suspended in parts of Ituri and other areas.",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://news.un.org/en/story/2026/12/1169018",
+      "title": "Haiti: Over 30,000 displaced in two weeks as violence grips the capital",
+      "summary": "More than 30,000 people have fled violence in the Port-au-Prince area since 30 November, with thousands remaining in Carrefour.",
+      "create": false
+    }
+  ]
+}
