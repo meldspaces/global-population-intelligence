@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-25",
+  "day": "The Christmas ceasefire in Ukraine largely held on 25 December amid reported front-line violations, while UN agencies maintained warnings on famine risks in South Sudan and ongoing displacement in Yemen, Sudan, and Haiti.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "The first of three holiday ceasefires was mostly holding on Christmas Day, with both sides reporting limited violations along the front line. Putin said no other requests for extension had been received. Source: The Guardian, Reuters."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "UN Secretary-General António Guterres noted babies dying from hypothermia in Gaza amid rain, flooding, and cold in tents. Source: X post by @antonioguterres."
+    },
+    {
+      "slug": "us-population-slowdown",
+      "summary": "US Census Vintage 2026 estimates continued to show population growth at a historic low of 0.15 percent with net international migration negative. Source: US Census Bureau."
+    },
+    {
+      "slug": "south-sudan-famine",
+      "summary": "IPC analysis projected famine in three Jonglei counties by March 2027, with nearly half the population facing high acute food insecurity. Source: WHO, IPC."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "UNHCR continued its appeal as displacement since August could exceed 800,000 by May if fighting persists. Source: UNHCR."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "Violence in Blue Nile and other states continued to displace hundreds of thousands, with drone strikes affecting civilians. Source: UN News."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "Fighting continued to disrupt the Ebola response in eastern DRC, with aid organizations suspending work in some areas. Source: UN News."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "Displacement in Carrefour and Port-au-Prince remained elevated as fighting between security forces and gangs continued. Source: UN."
+    }
+  ]
+}
