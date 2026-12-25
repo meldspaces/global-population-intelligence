@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-25",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 3800,
+      "engagements": 950,
+      "score": 92,
+      "terms": ["Christmas ceasefire", "truce holding", "violations", "extension"],
+      "sampleUrls": ["https://x.com/TayTailore/status/2136436802764329051"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 650,
+      "engagements": 280,
+      "score": 65,
+      "terms": ["Gaza", "hypothermia", "cold", "tents"],
+      "sampleUrls": ["https://x.com/antonioguterres/status/2135820348385857802"]
+    },
+    {
+      "slug": "us-population-slowdown",
+      "name": "US population slowdown",
+      "posts": 120,
+      "engagements": 90,
+      "score": 55,
+      "terms": ["Census", "0.15%", "net migration", "slowdown"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "south-sudan-famine",
+      "name": "South Sudan famine threat",
+      "posts": 40,
+      "engagements": 30,
+      "score": 42,
+      "terms": ["South Sudan", "famine", "Jonglei", "IPC"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 80,
+      "engagements": 40,
+      "score": 50,
+      "terms": ["Yemen", "displacement", "UNHCR"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 25,
+      "engagements": 15,
+      "score": 38,
+      "terms": ["Sudan", "Blue Nile", "displacement"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce",
+      "posts": 30,
+      "engagements": 12,
+      "score": 45,
+      "terms": ["Congo", "Ebola", "fighting", "response"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 15,
+      "engagements": 20,
+      "score": 40,
+      "terms": ["Haiti", "Carrefour", "displaced", "UN"],
+      "sampleUrls": []
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/TayTailore/status/2136436802764329051",
+      "postId": "2136436802764329051",
+      "handle": "TayTailore",
+      "engagements": 0,
+      "postedAt": "2026-12-25T12:20:01Z",
+      "title": "THE RUSSIA-UKRAINE CHRISTMAS CEASEFIRE IS DUE TO END TONIGHT."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/antonioguterres/status/2135820348385857802",
+      "postId": "2135820348385857802",
+      "handle": "antonioguterres",
+      "engagements": 13676,
+      "postedAt": "2026-12-23T19:30:27Z",
+      "title": "Babies are dying from hypothermia in Gaza, where nearly 1.4 million people are enduring torrential rain, flooding & bitter cold in tents & makeshift shelters."
+    }
+  ]
+}
