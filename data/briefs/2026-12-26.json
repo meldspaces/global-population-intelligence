@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-26",
+  "day": "Russia resumed missile and drone strikes on Kyiv after the Christmas ceasefire ended, killing one and injuring 13, while Congo reported Ebola deaths surpassing 7,000 and UN agencies maintained famine and displacement warnings in South Sudan, Yemen, and Sudan.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "The 48-hour Christmas ceasefire ended overnight, after which Russia launched ballistic missiles and 73 drones at Ukraine, killing one person and wounding 13 in Kyiv and cutting power in parts of the capital. Both sides had reported violations during the truce. Source: CNN, CNBC, Ukrainian authorities."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "Government data on 26 December put the Ebola death toll at 7,021 with nearly 14,000 confirmed cases across eight provinces. The Bundibugyo outbreak continues amid fighting that disrupts response teams. Source: Reuters, DRC health ministry."
+    },
+    {
+      "slug": "south-sudan-famine",
+      "summary": "IPC analysis continues to project famine in three Jonglei counties by March 2027, with 7.3 million people facing high acute food insecurity between December and March. Source: WHO, IPC."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "UNHCR and UN experts warned that displacement since August exceeds 400,000 and could top 800,000 by May, with one million civilians trapped by fighting in Taiz. Source: UNHCR, UN experts."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "IOM reported 378,439 people displaced in Blue Nile state since January, up 51 percent since late November, as clashes continued near the Ethiopia border. Source: IOM."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "Pope Leo XIV's Christmas message highlighted suffering of children in Gaza, Ukraine and Sudan amid ongoing cold and aid shortfalls. Source: Times of Israel, Vatican."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "UN continued to express concern over displacement in Carrefour, with nearly 17,000 people uprooted since late November as security operations against gangs continue. Source: UN, Caribbean Today."
+    },
+    {
+      "slug": "us-population-slowdown",
+      "summary": "US Census Vintage 2026 estimates remain the latest published figures showing 0.15 percent population growth and the first negative net international migration in the series. Source: US Census Bureau."
+    }
+  ]
+}
