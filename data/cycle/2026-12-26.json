@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-26",
+  "dbChanges": [
+    "No schema migration. PostGIS volume backups are 11 against a plan limit of 10. Volume use is about 1.1 GB of 50 GB.",
+    "Inserted 6054 UNHCR conflict IDP country-year rows into observations / fact_observation. generate-keys fills date_key and country_code."
+  ],
+  "bugfixes": [
+    "2026-12-26 ingest stopped after five topics because the Gaza headline also named Ukraine and reused the Ukraine public title, hitting interest_findings_observed_on_topic_key.",
+    "publicTopicTitle now keeps a continuing slug's own name. Ingest continues after a file error.",
+    "A batch of vague stored titles was renamed from the stored headline. Title quality no longer flags a specific 3+ word name that ends in deaths, attack, or event.",
+    "gpi:daily ok=true for 2026-12-26. News file stored 8 articles. Vague titles remaining: 0. Duplicates 0/0."
+  ],
+  "uiAdjustments": [
+    "None on the page chrome. The series ribbon now lists Conflict IDPs."
+  ],
+  "sources": [
+    "UNHCR internally displaced people due to conflict, via Our World in Data, 1993-2025, 213 countries, 6054 cells including published zeros. Short name Conflict IDPs."
+  ],
+  "refreshed": [
+    "Ingested data branch news, interest, and briefs for 2026-12-26, plus 2026-11-03/04/07/08 backfill.",
+    "Health coverage now includes migrant_stock_share (8 published years through 2024) and conflict_idps (33 years through 2025).",
+    "Live rollup for 2026-12-26 lists 8 topics. Smoke ok 2026-12-26."
+  ]
+}
