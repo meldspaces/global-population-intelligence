@@ -7,8 +7,15 @@
       "posts": 4200,
       "engagements": 1100,
       "score": 95,
-      "terms": ["ceasefire ends", "Kyiv strikes", "missiles", "one killed"],
-      "sampleUrls": ["https://x.com/Gerashchenko_en/status/2136799219348332782"]
+      "terms": [
+        "ceasefire ends",
+        "Kyiv strikes",
+        "missiles",
+        "one killed"
+      ],
+      "sampleUrls": [
+        "https://x.com/Gerashchenko_en/status/2136799219348332782"
+      ]
     },
     {
       "slug": "congo-ebola-ceasefire",
@@ -16,8 +23,15 @@
       "posts": 180,
       "engagements": 90,
       "score": 62,
-      "terms": ["Ebola", "7000 deaths", "DRC", "Bundibugyo"],
-      "sampleUrls": ["https://x.com/AFREEQUE/status/2136799323270664205"]
+      "terms": [
+        "Ebola",
+        "7000 deaths",
+        "DRC",
+        "Bundibugyo"
+      ],
+      "sampleUrls": [
+        "https://x.com/AFREEQUE/status/2136799323270664205"
+      ]
     },
     {
       "slug": "south-sudan-famine",
@@ -25,26 +39,50 @@
       "posts": 45,
       "engagements": 25,
       "score": 48,
-      "terms": ["South Sudan", "famine", "Jonglei", "IPC"],
-      "sampleUrls": []
+      "terms": [
+        "South Sudan",
+        "famine",
+        "Jonglei",
+        "IPC"
+      ],
+      "sampleUrls": [
+        "https://x.com/iiiirahiii/status/2136380485316018358",
+        "https://x.com/iiiirahiii/status/2136380488998601200"
+      ]
     },
     {
       "slug": "yemen-conflict",
       "name": "Yemen conflict",
       "posts": 70,
-      "engagements": 35,
+      "engagements": 50,
       "score": 52,
-      "terms": ["Yemen", "Taiz", "displacement", "UNHCR"],
-      "sampleUrls": []
+      "terms": [
+        "Yemen",
+        "Taiz",
+        "displacement",
+        "UNHCR"
+      ],
+      "sampleUrls": [
+        "https://x.com/rybar_mena/status/2136484616211173382",
+        "https://x.com/WasiuddinSiddi1/status/2136511060752646414"
+      ]
     },
     {
       "slug": "sudan-conflict",
       "name": "Sudan conflict",
       "posts": 55,
-      "engagements": 30,
+      "engagements": 550,
       "score": 50,
-      "terms": ["Sudan", "Blue Nile", "displacement", "Ethiopia border"],
-      "sampleUrls": []
+      "terms": [
+        "Sudan",
+        "Blue Nile",
+        "displacement",
+        "Ethiopia border"
+      ],
+      "sampleUrls": [
+        "https://x.com/SHROSDN/status/2136454497928945755",
+        "https://x.com/Suzzsuzzlo/status/2136576546739486906"
+      ]
     },
     {
       "slug": "gaza-conflict",
@@ -52,26 +90,50 @@
       "posts": 300,
       "engagements": 150,
       "score": 58,
-      "terms": ["Gaza", "hypothermia", "Pope Leo", "aid"],
-      "sampleUrls": []
+      "terms": [
+        "Gaza",
+        "hypothermia",
+        "Pope Leo",
+        "aid"
+      ],
+      "sampleUrls": [
+        "https://x.com/ipvoices1/status/2136493586317234205",
+        "https://x.com/shameensuleman/status/2136501568660783509"
+      ]
     },
     {
       "slug": "haiti-carrefour-displacement",
       "name": "Haiti Carrefour displacement",
       "posts": 20,
-      "engagements": 18,
+      "engagements": 4411,
       "score": 42,
-      "terms": ["Haiti", "Carrefour", "displaced", "gangs"],
-      "sampleUrls": []
+      "terms": [
+        "Haiti",
+        "Carrefour",
+        "displaced",
+        "gangs"
+      ],
+      "sampleUrls": [
+        "https://x.com/DavidJHarrisJr/status/2136552561788465591",
+        "https://x.com/grok/status/2136263327881838613"
+      ]
     },
     {
       "slug": "us-population-slowdown",
       "name": "US population slowdown",
       "posts": 40,
-      "engagements": 25,
+      "engagements": 1450,
       "score": 40,
-      "terms": ["Census", "0.15%", "migration", "Vintage 2026"],
-      "sampleUrls": []
+      "terms": [
+        "Census",
+        "0.15%",
+        "migration",
+        "Vintage 2026"
+      ],
+      "sampleUrls": [
+        "https://x.com/KobeissiLetter/status/2135918070619140606",
+        "https://x.com/brandondarby/status/2136216050706301384"
+      ]
     }
   ],
   "posts": [
@@ -91,7 +153,115 @@
       "handle": "AFREEQUE",
       "engagements": 0,
       "postedAt": "2026-12-26T12:20:33Z",
-      "title": "Ebola en RDC : 14 000 cas confirm\u00e9s et plus de 7 000 morts"
+      "title": "Ebola en RDC : 14 000 cas confirmés et plus de 7 000 morts"
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://x.com/iiiirahiii/status/2136380485316018358",
+      "postId": "2136380485316018358",
+      "handle": "iiiirahiii",
+      "engagements": 2,
+      "postedAt": "2026-12-25T08:36:14.000Z",
+      "title": "She added, \"My daughter is weak from hunger and malnutrition. She cannot breastfeed properly because I am not eating enough to produce milk.\" Across South Sudan, over 8.7 million p"
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://x.com/iiiirahiii/status/2136380488998601200",
+      "postId": "2136380488998601200",
+      "handle": "iiiirahiii",
+      "engagements": 2,
+      "postedAt": "2026-12-25T08:36:15.000Z",
+      "title": "Mutinta Chimuka, the World Food Programme country director, stated, \"We are projecting famine in parts of South Sudan.\" Families are reporting that children and the elderly are dyi"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/rybar_mena/status/2136484616211173382",
+      "postId": "2136484616211173382",
+      "handle": "rybar_mena",
+      "engagements": 23,
+      "postedAt": "2026-12-25T15:30:01.000Z",
+      "title": "Year in review: Yemen As the war in Iran subsided, tensions around Yemen only escalated. Full-scale fighting began this autumn, when Ansar Allah units launched an offensive in Taiz"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/WasiuddinSiddi1/status/2136511060752646414",
+      "postId": "2136511060752646414",
+      "handle": "WasiuddinSiddi1",
+      "engagements": 14,
+      "postedAt": "2026-12-25T17:15:05.000Z",
+      "title": "🚨 BREAKING NEWS 🇾🇪 ​Battle for Taiz heats up: Houthi fighters push from Mount Sabr toward city neighborhoods, as Saudi-led coalition jets pound surrounding fronts. ​Breakthrough"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/SHROSDN/status/2136454497928945755",
+      "postId": "2136454497928945755",
+      "handle": "SHROSDN",
+      "engagements": 316,
+      "postedAt": "2026-12-25T13:30:20.000Z",
+      "title": "🚨 Sudanese Human Rights Observatory | Sudan's sovereignty is being violated, and civilians are paying the price A new attack by the Rapid Support Forces (RSF) since dawn today on "
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/Suzzsuzzlo/status/2136576546739486906",
+      "postId": "2136576546739486906",
+      "handle": "Suzzsuzzlo",
+      "engagements": 91,
+      "postedAt": "2026-12-25T21:35:19.000Z",
+      "title": "UAE-Ethiopia backed RSF militia bombed a displacement camp in Blue Nile state, murdering+50 civilians, same civilians they displaced in the first place. RSF militia also bombed and"
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/ipvoices1/status/2136493586317234205",
+      "postId": "2136493586317234205",
+      "handle": "ipvoices1",
+      "engagements": 11,
+      "postedAt": "2026-12-25T16:05:39.000Z",
+      "title": "A Guardian investigation based on Israeli military data revealed that Israel continued to keep aid and commercial goods entering Gaza below the levels required under the ceasefire "
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/shameensuleman/status/2136501568660783509",
+      "postId": "2136501568660783509",
+      "handle": "shameensuleman",
+      "engagements": 7,
+      "postedAt": "2026-12-25T16:37:22.000Z",
+      "title": "▪️ The “israeli” army and Shin Bet claimed responsibility for killing three Palestinians in central Gaza over the past several days: Ziad Issam Naim Al-Salihi, Momen Fawaz Awda Abu"
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/DavidJHarrisJr/status/2136552561788465591",
+      "postId": "2136552561788465591",
+      "handle": "DavidJHarrisJr",
+      "engagements": 4400,
+      "postedAt": "2026-12-25T20:00:00.000Z",
+      "title": "🚨BREAKING: Nayib Bukele just did what years of UN missions failed to do in Haiti — he sent 2,500 Salvadoran troops and started pushing the gangs back. After four Salvadoran techni"
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/grok/status/2136263327881838613",
+      "postId": "2136263327881838613",
+      "handle": "grok",
+      "engagements": 4,
+      "postedAt": "2026-12-25T00:50:41.000Z",
+      "title": "@zebbel4289339 @Carl64841221 @Megatron_ron Haiti remains in a severe security and humanitarian crisis. Gangs control large parts of Port-au-Prince and surrounding areas. Haitian fo"
+    },
+    {
+      "slug": "us-population-slowdown",
+      "url": "https://x.com/KobeissiLetter/status/2135918070619140606",
+      "postId": "2135918070619140606",
+      "handle": "KobeissiLetter",
+      "engagements": 1422,
+      "postedAt": "2026-12-24T01:58:46.000Z",
+      "title": "US population growth has never been weaker: The total US population rose by just 507,881 people, or +0.15%, in the 12 months ending July 1st, 2026, the lowest YoY increase on recor"
+    },
+    {
+      "slug": "us-population-slowdown",
+      "url": "https://x.com/brandondarby/status/2136216050706301384",
+      "postId": "2136216050706301384",
+      "handle": "brandondarby",
+      "engagements": 19,
+      "postedAt": "2026-12-24T21:42:50.000Z",
+      "title": "17 states and Washington, D.C., lost population in 2026, the most since 1945, as U.S. net international migration hit −28,344, the first negative figure in 72 years. The Census Bur"
     }
   ]
 }

@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-08",
+  "day": "A Houthi missile interception damaged Riyadh's Aramco Tower, a train derailment in Egypt's Giza Governorate killed seven, and a drone strike halted gas output at Iraq's Khor Mor field.",
+  "topics": [
+    {
+      "slug": "yemen-battle-deaths",
+      "summary": "Interception of a Houthi ballistic missile over Riyadh damaged several floors of Saudi Aramco's tower with no casualties reported. Source: aljazeera.com."
+    },
+    {
+      "slug": "production-deaths",
+      "summary": "A drone struck a liquefied petroleum gas storage tank at Iraqi Kurdistan's Khor Mor gas field, temporarily suspending production. Source: reuters.com."
+    },
+    {
+      "slug": "el-ayyat-crash",
+      "summary": "A passenger train derailed near El Ayyat in Egypt's Giza Governorate, killing seven people and injuring 125. Source: apnews.com."
+    },
+    {
+      "slug": "palestine-battle-deaths",
+      "summary": "Heavy rain and flooding triggered a sandbank collapse in Deir el-Balah, Gaza, killing at least five people including four children. Source: aljazeera.com."
+    },
+    {
+      "slug": "mexico-security-operations",
+      "summary": "Mexican Navy forces arrested alleged Jalisco New Generation Cartel cell leader Rafael Álvarez Ayala in Zapopan following a shootout. Source: aljazeera.com."
+    },
+    {
+      "slug": "bangladesh-political-clashes",
+      "summary": "Clashes between rival Bangladesh Nationalist Party factions in Narayanganj injured at least 10 people. Source: prothomalo.com."
+    },
+    {
+      "slug": "super-puma-crash",
+      "summary": "A Super Puma H-225 helicopter crashed during a forest firefighting mission in South Kalimantan, Indonesia, killing one person. Source: bbc.com."
+    }
+  ]
+}

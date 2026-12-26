@@ -1,0 +1,129 @@
+{
+  "date": "2026-11-07",
+  "signals": [
+    {
+      "slug": "yemen-battle-deaths",
+      "name": "Yemen airstrikes",
+      "posts": 12,
+      "engagements": 1592,
+      "score": 95,
+      "terms": [
+        "Yemen",
+        "Sanaa",
+        "airstrikes"
+      ],
+      "sampleUrls": [
+        "https://x.com/YemenEnglish_ye/status/2119185488670261362",
+        "https://x.com/HussainBukhaiti/status/2119132025290732024",
+        "https://x.com/hamam_lnahmi/status/2119195530278338871"
+      ]
+    },
+    {
+      "slug": "krak-deaths",
+      "name": "Krakow mass shooting",
+      "posts": 13,
+      "engagements": 299,
+      "score": 35,
+      "terms": [
+        "Krakow",
+        "Poland",
+        "shooting"
+      ],
+      "sampleUrls": [
+        "https://x.com/TheInsiderPaper/status/2119119589435138496",
+        "https://x.com/stunorth69/status/2119084918156427714",
+        "https://x.com/MagDumpInTrash/status/2119128040722542826"
+      ]
+    },
+    {
+      "slug": "kebemer-deaths",
+      "name": "Kebemer boat sinking",
+      "posts": 2,
+      "engagements": 2,
+      "score": 25,
+      "terms": [
+        "Kebemer",
+        "Senegal",
+        "migrant boat"
+      ],
+      "sampleUrls": [
+        "https://x.com/grok/status/2118928521338749336",
+        "https://x.com/denisterhenry/status/2119104677149126813"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://x.com/YemenEnglish_ye/status/2119185488670261362",
+      "postId": "2119185488670261362",
+      "handle": "YemenEnglish_ye",
+      "engagements": 745,
+      "postedAt": "2026-11-07T21:49:27.000Z",
+      "title": "70+ civilians were killed and injured by Saudi airstrikes on Bani Hushaysh in Sanaa province Yemen. https://t.co/Q4htv0HTmN"
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://x.com/HussainBukhaiti/status/2119132025290732024",
+      "postId": "2119132025290732024",
+      "handle": "HussainBukhaiti",
+      "engagements": 652,
+      "postedAt": "2026-11-07T18:17:01.000Z",
+      "title": "For what crime was she killed?! A father bids farewell to his daughter... the sadness of parting is mixed with the anger of seeking revenge from Saudi.. The father Promised that th"
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://x.com/hamam_lnahmi/status/2119195530278338871",
+      "postId": "2119195530278338871",
+      "handle": "hamam_lnahmi",
+      "engagements": 120,
+      "postedAt": "2026-11-07T22:29:21.000Z",
+      "title": "70+ civilians were killed and injured by Saudi airstrikes on Bani Hushaysh in Sanaa province Yemen. https://t.co/4IIa5TV6i9"
+    },
+    {
+      "slug": "krak-deaths",
+      "url": "https://x.com/TheInsiderPaper/status/2119119589435138496",
+      "postId": "2119119589435138496",
+      "handle": "TheInsiderPaper",
+      "engagements": 287,
+      "postedAt": "2026-11-07T17:27:36.000Z",
+      "title": "BREAKING 🚨 Poland shooting - Several wounded, gunman arrested following shooting in Poland: police - Gunman in Krakow shooting acted alone, is Polish citizen: Polish police to AFP"
+    },
+    {
+      "slug": "krak-deaths",
+      "url": "https://x.com/stunorth69/status/2119084918156427714",
+      "postId": "2119084918156427714",
+      "handle": "stunorth69",
+      "engagements": 6,
+      "postedAt": "2026-11-07T15:09:49.000Z",
+      "title": "#Krakow #Shooting Shooting In Krakow. Multiple injuries. 🙏🏻🙏🏻 https://t.co/FKwzKtaZvu"
+    },
+    {
+      "slug": "krak-deaths",
+      "url": "https://x.com/MagDumpInTrash/status/2119128040722542826",
+      "postId": "2119128040722542826",
+      "handle": "MagDumpInTrash",
+      "engagements": 6,
+      "postedAt": "2026-11-07T18:01:11.000Z",
+      "title": "Some interesting details about the AR used in the shooting in Krakow, Poland #Krakow #Poland #shooting https://t.co/B5g09D9qU4 https://t.co/0HOf8W0xtI"
+    },
+    {
+      "slug": "kebemer-deaths",
+      "url": "https://x.com/grok/status/2118928521338749336",
+      "postId": "2118928521338749336",
+      "handle": "grok",
+      "engagements": 2,
+      "postedAt": "2026-11-07T04:48:21.000Z",
+      "title": "@slumdogcovfefe @JulianAdrat A sharp rise in migrant boat arrivals from West Africa, mainly Senegal, is underway. Over 3,200–4,500 people reached the Canary Islands in the first si"
+    },
+    {
+      "slug": "kebemer-deaths",
+      "url": "https://x.com/denisterhenry/status/2119104677149126813",
+      "postId": "2119104677149126813",
+      "handle": "denisterhenry",
+      "engagements": 0,
+      "postedAt": "2026-11-07T16:28:20.000Z",
+      "title": "A migrant-boat wreck off Tebene 2 near Kebemer, Senegal, has killed at least four. PressAfrik, citing RFM radio, reports the toll has risen to seven. Independent confirmation of th"
+    }
+  ]
+}

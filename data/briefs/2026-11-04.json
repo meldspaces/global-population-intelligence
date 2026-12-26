@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-04",
+  "day": "Bangladesh's garment wage board agreed to raise minimum pay after five days of protests, UK data showed cocaine deaths overtaking heroin, and strikes hit North Kordofan in Sudan.",
+  "topics": [
+    {
+      "slug": "sudan-battle-deaths",
+      "summary": "An airstrike by Sudan's military on a water source in Umm Badr, North Kordofan, killed two women. Source: sudantribune.com."
+    },
+    {
+      "slug": "bangladesh-garment-protests",
+      "summary": "Bangladesh's garment industry wage board agreed to increase minimum wages after five days of worker protests and clashes with police. Source: afp.com."
+    },
+    {
+      "slug": "united-kingdom-deaths",
+      "summary": "The UK Office for National Statistics reported that cocaine-linked deaths surpassed heroin-linked deaths in England and Wales for the first time on record. Source: bbc.co.uk."
+    },
+    {
+      "slug": "malasiqui-explosion",
+      "summary": "An explosion at a suspected illegal fireworks factory in Malasiqui, Philippines, killed five people and injured two. Source: philstar.com."
+    },
+    {
+      "slug": "panasonic-explosion",
+      "summary": "A fire and explosion at a Panasonic subsidiary factory in Hsinchu County, Taiwan, killed two employees and injured five. Source: reuters.com."
+    }
+  ]
+}

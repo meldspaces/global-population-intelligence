@@ -1,0 +1,139 @@
+{
+  "date": "2026-11-08",
+  "signals": [
+    {
+      "slug": "yemen-battle-deaths",
+      "name": "Yemen airstrikes",
+      "posts": 14,
+      "engagements": 637,
+      "score": 95,
+      "terms": [
+        "Riyadh",
+        "Aramco Tower",
+        "Houthi"
+      ],
+      "sampleUrls": [
+        "https://x.com/DD_Geopolitics/status/2119374502849388725",
+        "https://x.com/TGD_06/status/2119390647757201768",
+        "https://x.com/Qais_99k2/status/2119414176934486448"
+      ]
+    },
+    {
+      "slug": "production-deaths",
+      "name": "Khor Mor gas attack",
+      "posts": 14,
+      "engagements": 418,
+      "score": 62,
+      "terms": [
+        "Khor Mor",
+        "gas field",
+        "Iraq"
+      ],
+      "sampleUrls": [
+        "https://x.com/BrettErickson28/status/2119528594540232962",
+        "https://x.com/XSrodX/status/2119529614859182426",
+        "https://x.com/KurdistanWatch/status/2119537887297278461"
+      ]
+    },
+    {
+      "slug": "el-ayyat-crash",
+      "name": "El Ayyat train derailment",
+      "posts": 14,
+      "engagements": 30,
+      "score": 30,
+      "terms": [
+        "El Ayyat",
+        "Egypt",
+        "train derailment"
+      ],
+      "sampleUrls": [
+        "https://x.com/KlaxonWire/status/2119407151353401359",
+        "https://x.com/geotechwar/status/2119456410425823532",
+        "https://x.com/MiddleEstJstNow/status/2119466435332444258"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://x.com/DD_Geopolitics/status/2119374502849388725",
+      "postId": "2119374502849388725",
+      "handle": "DD_Geopolitics",
+      "engagements": 576,
+      "postedAt": "2026-11-08T10:20:32.000Z",
+      "title": "🇾🇪🇸🇦 Aramco Tower Damaged in Yemeni Missile Attack on Riyadh! Footage shows damage to Aramco Tower in Riyadh’s King Abdullah Financial District. Saudi authorities are claiming "
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://x.com/TGD_06/status/2119390647757201768",
+      "postId": "2119390647757201768",
+      "handle": "TGD_06",
+      "engagements": 17,
+      "postedAt": "2026-11-08T11:24:41.000Z",
+      "title": "🇾🇪🇸🇦 Aramco Tower Damaged in Yemeni Missile Attack on Riyadh! Footage shows damage to Aramco Tower in Riyadh’s King Abdullah Financial District. Saudi authorities are claiming "
+    },
+    {
+      "slug": "yemen-battle-deaths",
+      "url": "https://x.com/Qais_99k2/status/2119414176934486448",
+      "postId": "2119414176934486448",
+      "handle": "Qais_99k2",
+      "engagements": 16,
+      "postedAt": "2026-11-08T12:58:11.000Z",
+      "title": "🚨BIG: Aramco Tower in Riyadh hit by debris from a Houthi missile attempt. 🇸🇦 Saudi air defenses intercepted the missiles, yet debris still reached the Aramco Tower. Is this the "
+    },
+    {
+      "slug": "production-deaths",
+      "url": "https://x.com/BrettErickson28/status/2119528594540232962",
+      "postId": "2119528594540232962",
+      "handle": "BrettErickson28",
+      "engagements": 209,
+      "postedAt": "2026-11-08T20:32:50.000Z",
+      "title": "BREAKING: New video from an alleged Iranian strike in recent minutes shows the Khor Mor Gas Field in Iraq conducted emergency flaring amidst a raging fire. Khor Mor is the LARGEST "
+    },
+    {
+      "slug": "production-deaths",
+      "url": "https://x.com/XSrodX/status/2119529614859182426",
+      "postId": "2119529614859182426",
+      "handle": "XSrodX",
+      "engagements": 86,
+      "postedAt": "2026-11-08T20:36:53.000Z",
+      "title": "Attack on Khor Mor gas field tonight Khor Mor is the largest natural gas field in Kurdistan and Iraq. It supplies the gas that generates roughly 80% of Kurdistan’s electricity http"
+    },
+    {
+      "slug": "production-deaths",
+      "url": "https://x.com/KurdistanWatch/status/2119537887297278461",
+      "postId": "2119537887297278461",
+      "handle": "KurdistanWatch",
+      "engagements": 59,
+      "postedAt": "2026-11-08T21:09:46.000Z",
+      "title": "A drone attack targeted the Khor Mor natural gas field in the Chamchamal area, west of Sulaimani, tonight, striking an LPG storage facility. LPG is separate from the natural gas us"
+    },
+    {
+      "slug": "el-ayyat-crash",
+      "url": "https://x.com/KlaxonWire/status/2119407151353401359",
+      "postId": "2119407151353401359",
+      "handle": "KlaxonWire",
+      "engagements": 15,
+      "postedAt": "2026-11-08T12:30:16.000Z",
+      "title": "BREAKING: At least 4 train carriages derail in El Ayyat (العياط), Giza, Egypt; dozens reportedly injured https://t.co/ES0oDQQTCO"
+    },
+    {
+      "slug": "el-ayyat-crash",
+      "url": "https://x.com/geotechwar/status/2119456410425823532",
+      "postId": "2119456410425823532",
+      "handle": "geotechwar",
+      "engagements": 12,
+      "postedAt": "2026-11-08T15:46:00.000Z",
+      "title": "Egypt: A train crash/collide in El Ayyat, Giza Governorate, has killed 4 people and injured at least 88. Authorities said a Giza–Fayoum train crashed into the rear of another servi"
+    },
+    {
+      "slug": "el-ayyat-crash",
+      "url": "https://x.com/MiddleEstJstNow/status/2119466435332444258",
+      "postId": "2119466435332444258",
+      "handle": "MiddleEstJstNow",
+      "engagements": 1,
+      "postedAt": "2026-11-08T16:25:50.000Z",
+      "title": "Breaking: Egypt’s Ministry of Health reports the death toll from the El‑Ayyat train crash in Giza Governorate has climbed to seven, with 112 people injured."
+    }
+  ]
+}

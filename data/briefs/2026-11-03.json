@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-03",
+  "day": "Garment wage protests injured police in Dhaka, an ambush killed security personnel in Nigeria's Zamfara State, and a vessel strike off Oman killed a crew member.",
+  "topics": [
+    {
+      "slug": "bangladesh-garment-protests",
+      "summary": "Ten police officers were injured in Dhaka during clashes with garment workers protesting low pay and rising living costs. Source: dhakatribune.com."
+    },
+    {
+      "slug": "unidentified-deaths",
+      "summary": "Attackers ambushed a police convoy near Gidan-Giye in Zamfara State, Nigeria, killing at least five police officers and three community guards. Source: reuters.com."
+    },
+    {
+      "slug": "musandam-governorate-deaths",
+      "summary": "An unidentified projectile struck a commercial vessel off Oman's Musandam Governorate, killing one Indian crew member while 13 others were rescued. Source: reuters.com."
+    },
+    {
+      "slug": "air-dynasty-deaths",
+      "summary": "Two helicopters collided while landing near Mount Everest in Nepal's Solukhumbu District, killing one tourist and injuring another. Source: timesofmalta.com."
+    },
+    {
+      "slug": "bacoor-deaths",
+      "summary": "Five suspected robbers, including two former police officers, were killed in police shootouts in Bacoor, Philippines. Source: tribune.net.ph."
+    },
+    {
+      "slug": "bomb-deaths",
+      "summary": "Bomb hoaxes targeted seven commercial flights departing from several European countries. Source: bbc.com."
+    },
+    {
+      "slug": "spanish-deaths",
+      "summary": "Spanish author Cristina Fernández Cubas received the 2026 Cervantes Prize for Spanish-language literature. Source: euronews.com."
+    }
+  ]
+}

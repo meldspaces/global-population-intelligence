@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-07",
+  "day": "Saudi airstrikes near Sanaa killed at least 27 people in Yemen, a migrant boat sank off Senegal killing 21, and a drive-by shooting in Kraków left six dead.",
+  "topics": [
+    {
+      "slug": "yemen-battle-deaths",
+      "summary": "Saudi airstrikes hit homes near Sanaa, killing at least 27 people and wounding 36 others. Source: apnews.com."
+    },
+    {
+      "slug": "krak-deaths",
+      "summary": "A drive-by shooting in central Kraków, Poland, killed six people and wounded 15 before police wounded and arrested the suspect. Source: reuters.com."
+    },
+    {
+      "slug": "kebemer-deaths",
+      "summary": "A migrant boat sank off Kebemer in Senegal's Louga region, leaving 21 people dead and one rescued. Source: english.news.cn."
+    },
+    {
+      "slug": "maradun-deaths",
+      "summary": "A bandit raid and arson attack in Maradun, Zamfara State, Nigeria, killed a family of twelve and led to seven kidnappings. Source: nigeriainfo.fm."
+    },
+    {
+      "slug": "atalaya-deaths",
+      "summary": "A multi-vehicle collision near Atalaya in Chile's Valparaíso Region killed at least 12 people and injured 13. Source: thesun.my."
+    },
+    {
+      "slug": "van-province-deaths",
+      "summary": "A truck collided with a minibus in Özalp, Van Province, Turkey, killing nine people and injuring five. Source: dailysabah.com."
+    },
+    {
+      "slug": "santa-rosa-deaths",
+      "summary": "A drone strike hit a military base in Santa Rosa del Sur, Colombia, killing three soldiers and wounding 16. Source: apnews.com."
+    },
+    {
+      "slug": "bangladesh-political-clashes",
+      "summary": "Factional clashes within the Bangladesh Nationalist Party in Sunamganj injured at least 12 people. Source: tbsnews.net."
+    }
+  ]
+}
