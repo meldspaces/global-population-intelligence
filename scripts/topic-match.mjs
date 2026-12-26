@@ -17,6 +17,9 @@ export function normalizeKey(value) {
  */
 export function matchTopic(candidate, topics) {
   const slug = normalizeKey(candidate?.slug || candidate?.name || "");
+  const rows = topics ?? [];
+  const exact = rows.find((row) => row.slug === slug || row.normalizedKey === slug || row.normalized_key === slug);
+  if (exact) return { slug: exact.slug, matched: true, created: false };
   const named =
     continuingFor(String(candidate?.slug ?? "").replace(/-/g, " ")) ||
     continuingFor(String(candidate?.name ?? ""));
@@ -25,9 +28,6 @@ export function matchTopic(candidate, topics) {
   const family = continuingFor(described);
   if (family) return { slug: family.slug, matched: true, created: false };
   if (!slug) return { slug: null, matched: false, created: false };
-  const rows = topics ?? [];
-  const exact = rows.find((row) => row.slug === slug || row.normalizedKey === slug || row.normalized_key === slug);
-  if (exact) return { slug: exact.slug, matched: true, created: false };
 
   const tokens = new Set(slug.split("-").filter((token) => token.length > 3));
   let best = null;

@@ -90,6 +90,7 @@ const SERIES_ALIAS = {
   "migrant-stock": "migrant_stock_share",
   maddison: "maddison_gdp_per_capita",
   "high-tech": "high_tech_export_share",
+  idps: "conflict_idps",
 };
 const SERIES_SHORT = Object.fromEntries(Object.entries(SERIES_ALIAS).map(([short, code]) => [code, short]));
 const SERIES_CODES = new Set(Object.values(SERIES_ALIAS));

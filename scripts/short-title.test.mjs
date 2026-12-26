@@ -42,6 +42,10 @@ test("a topic title is two to five words", () => {
     "Haiti Carrefour displacement",
   );
   assert.notEqual(publicTopicTitle("UN concerned as nearly 17,000 displaced in Haiti's Carrefour", "", "haiti-carrefour-displacement"), "");
+  assert.equal(
+    publicTopicTitle("Pope Leo calls for compassion for those suffering in Ukraine, Gaza and Sudan", "", "gaza-conflict"),
+    "Gaza conflict",
+  );
 });
 
 test("a topic picks the published series that match its subject", () => {

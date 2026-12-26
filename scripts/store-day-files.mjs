@@ -31,20 +31,39 @@ export async function storeParsedNews(client, parsed) {
       known.add(slug);
       catalog.rows.push({ slug, normalizedKey: slug });
     }
-    const topicLabel = publicTopicTitle(article.title, article.summary, slug, STORED_TITLES[slug] ?? "");
-    await client.query(
-      `insert into interest_findings
-         (observed_on, topic, category, summary, search_query, priority, source_url, report_slug, pipeline_status, channel)
-       values ($1::date, $2, 'other', $3, $4, $5, $6, $4, 'shipped', 'press')
-       on conflict (observed_on, report_slug) do update set
-         topic = excluded.topic,
-         summary = excluded.summary,
-         source_url = excluded.source_url,
-         priority = excluded.priority,
-         pipeline_status = 'shipped',
-         channel = 'press'`,
-      [parsed.date, topicLabel, article.summary, slug, article.priority ?? 70, article.url],
-    );
+    let topicLabel = publicTopicTitle(article.title, article.summary, slug, STORED_TITLES[slug] ?? "");
+    try {
+      await client.query(
+        `insert into interest_findings
+           (observed_on, topic, category, summary, search_query, priority, source_url, report_slug, pipeline_status, channel)
+         values ($1::date, $2, 'other', $3, $4, $5, $6, $4, 'shipped', 'press')
+         on conflict (observed_on, report_slug) do update set
+           topic = excluded.topic,
+           summary = excluded.summary,
+           source_url = excluded.source_url,
+           priority = excluded.priority,
+           pipeline_status = 'shipped',
+           channel = 'press'`,
+        [parsed.date, topicLabel, article.summary, slug, article.priority ?? 70, article.url],
+      );
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      if (!/interest_findings_observed_on_topic_key/.test(message)) throw error;
+      topicLabel = `${topicLabel} ${slug.replace(/-/g, " ")}`.split(/\s+/).slice(0, 5).join(" ");
+      await client.query(
+        `insert into interest_findings
+           (observed_on, topic, category, summary, search_query, priority, source_url, report_slug, pipeline_status, channel)
+         values ($1::date, $2, 'other', $3, $4, $5, $6, $4, 'shipped', 'press')
+         on conflict (observed_on, report_slug) do update set
+           topic = excluded.topic,
+           summary = excluded.summary,
+           source_url = excluded.source_url,
+           priority = excluded.priority,
+           pipeline_status = 'shipped',
+           channel = 'press'`,
+        [parsed.date, topicLabel, article.summary, slug, article.priority ?? 70, article.url],
+      );
+    }
     await client.query(
       `update interest_findings set priority = $3
        where observed_on = $1::date and report_slug = $2`,

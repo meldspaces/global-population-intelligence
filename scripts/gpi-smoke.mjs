@@ -152,8 +152,64 @@ if (process.env.GPI_BROWSER === "1") {
 }
 
 await browserUx(base);
+await performanceHold(base);
 
 console.log(`smoke ok ${ny} ${country[2]} ${country[3]} ${country[1]}`);
+
+async function performanceHold(base) {
+  let chromium;
+  try {
+    ({ chromium } = await import("playwright"));
+  } catch {
+    console.log("performance smoke skipped: playwright is not installed");
+    return;
+  }
+  const executablePath = process.env.GPI_CHROME || "/usr/bin/google-chrome";
+  const browser = await chromium.launch({
+    headless: true,
+    executablePath,
+    args: ["--no-sandbox", "--disable-dev-shm-usage"],
+  });
+  try {
+    const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    await desktop.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await desktop.waitForSelector(".topic-rail, .empty-data", { timeout: 20000 });
+    await desktop.evaluate(() => window.scrollTo(0, 480));
+    const desktopBefore = await desktop.evaluate(() => window.scrollY);
+    await desktop.locator(".topic-tab, .ticker-card").first().click({ force: true }).catch(() => undefined);
+    await desktop.waitForTimeout(400);
+    const desktopAfter = await desktop.evaluate(() => window.scrollY);
+    if (Math.abs(desktopAfter - desktopBefore) > 10) fail(`desktop scroll hold ${desktopBefore} -> ${desktopAfter}`);
+
+    const mobile = await browser.newPage({
+      viewport: { width: 390, height: 844 },
+      isMobile: true,
+      hasTouch: true,
+      userAgent:
+        "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1",
+    });
+    const client = await mobile.context().newCDPSession(mobile);
+    await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    await mobile.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
+    await mobile.waitForSelector(".topic-rail, .empty-data", { timeout: 20000 });
+    await mobile.evaluate(() => window.scrollTo(0, 480));
+    const mobileBefore = await mobile.evaluate(() => window.scrollY);
+    await mobile.locator(".topic-tab, .ticker-card").first().click({ force: true }).catch(() => undefined);
+    await mobile.waitForTimeout(500);
+    const mobileAfter = await mobile.evaluate(() => window.scrollY);
+    if (Math.abs(mobileAfter - mobileBefore) > 10) fail(`mobile scroll hold ${mobileBefore} -> ${mobileAfter}`);
+    const longTasks = await mobile.evaluate(() =>
+      performance.getEntriesByType("longtask").map((entry) => Math.round(entry.duration)),
+    );
+    const worst = longTasks.length ? Math.max(...longTasks) : 0;
+    if (worst >= 200) fail(`mobile long task ${worst}ms`);
+    console.log(`performance ok desktop hold ${Math.abs(desktopAfter - desktopBefore)}px mobile hold ${Math.abs(mobileAfter - mobileBefore)}px longtask ${worst}ms`);
+    await desktop.close();
+    await mobile.close();
+  } finally {
+    await browser.close();
+  }
+}
 
 async function browserUx(base) {
   let puppeteer;

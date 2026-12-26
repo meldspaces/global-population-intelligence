@@ -20,7 +20,7 @@ function loadJson(name) {
 }
 
 function storedValue(code, iso, year) {
-  const packs = ["warehouse.json", "drugs.json", "urban.json", "demographics.json", "migrant-stock.json", "published-additions.json"];
+  const packs = ["warehouse.json", "drugs.json", "urban.json", "demographics.json", "migrant-stock.json", "idp.json", "published-additions.json"];
   for (const pack of packs) {
     const data = loadJson(pack);
     const point = (data.series?.[code]?.[iso] ?? []).find((row) => row[0] === year);
@@ -30,7 +30,7 @@ function storedValue(code, iso, year) {
 }
 
 function indicator(code) {
-  const packs = ["warehouse.json", "drugs.json", "urban.json", "demographics.json", "migrant-stock.json", "published-additions.json"];
+  const packs = ["warehouse.json", "drugs.json", "urban.json", "demographics.json", "migrant-stock.json", "idp.json", "published-additions.json"];
   for (const pack of packs) {
     const found = (loadJson(pack).indicators ?? []).find((item) => item.code === code);
     if (found) return found;

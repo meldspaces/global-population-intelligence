@@ -31,6 +31,7 @@ export const SERIES_RULES = {
   net_migration: { modernStart: 1960, unit: [-20_000_000, 20_000_000], daily: false, publisher: "World Bank WDI SM.POP.NETM" },
   migrant_stock_share: { modernStart: 1990, unit: [0, 100], daily: false, publisher: "UN DESA via Our World in Data" },
   high_tech_export_share: { modernStart: 2007, unit: [0, 100], daily: false, publisher: "World Bank WDI TX.VAL.TECH.MF.ZS" },
+  conflict_idps: { modernStart: 1993, unit: [0, 50_000_000], daily: false, publisher: "UNHCR via Our World in Data" },
 };
 
 export function daySpan(start, end) {

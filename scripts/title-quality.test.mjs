@@ -13,6 +13,9 @@ test("empty, sentence, numeric, report, and generic titles are flagged", () => {
   assert.deepEqual(titleProblems("Denmark event"), ["generic"]);
   assert.deepEqual(titleProblems("Yemen conflict"), []);
   assert.deepEqual(titleProblems("Brooklyn home fire"), []);
+  assert.deepEqual(titleProblems("UK heat deaths"), []);
+  assert.deepEqual(titleProblems("Niger guard attack"), []);
+  assert.deepEqual(titleProblems("Kyiv drone attack"), []);
 });
 
 test("the run report can list the slugs that still need a name", () => {

@@ -17,10 +17,11 @@ const drugs = JSON.parse(await readFile(join(root, "src/lib/gpi/drugs.json"), "u
 const urban = JSON.parse(await readFile(join(root, "src/lib/gpi/urban.json"), "utf8"));
 const demographics = JSON.parse(await readFile(join(root, "src/lib/gpi/demographics.json"), "utf8"));
 const migrantStock = JSON.parse(await readFile(join(root, "src/lib/gpi/migrant-stock.json"), "utf8"));
+const idp = JSON.parse(await readFile(join(root, "src/lib/gpi/idp.json"), "utf8"));
 const additions = JSON.parse(await readFile(join(root, "src/lib/gpi/published-additions.json"), "utf8"));
-warehouse.indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators, ...migrantStock.indicators, ...(additions.indicators ?? [])];
+warehouse.indicators = [...warehouse.indicators, ...drugs.indicators, ...urban.indicators, ...demographics.indicators, ...migrantStock.indicators, ...idp.indicators, ...(additions.indicators ?? [])];
 warehouse.series = mergeAddedSeries(
-  { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series, ...migrantStock.series },
+  { ...warehouse.series, ...drugs.series, ...urban.series, ...demographics.series, ...migrantStock.series, ...idp.series },
   additions.series,
 );
 const indicators = new Map(warehouse.indicators.map((item) => [item.code, item]));

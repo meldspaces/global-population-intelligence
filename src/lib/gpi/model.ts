@@ -1,18 +1,19 @@
 import { mergeAddedSeries } from "../../../scripts/merge-series.mjs";
 
-async function readSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "additions"): Promise<unknown> {
+async function readSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "idp" | "additions"): Promise<unknown> {
   const nodeServer = typeof window === "undefined";
   const loaded = import.meta.env?.SSR || nodeServer ? await serverSeries(kind) : await clientSeries(kind);
   await new Promise((resolve) => setTimeout(resolve, 0));
   return (loaded as { default: unknown }).default;
 }
 
-function serverSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "additions") {
+function serverSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "idp" | "additions") {
   if (kind === "warehouse") return import("./warehouse.json", { with: { type: "json" } });
   if (kind === "drugs") return import("./drugs.json", { with: { type: "json" } });
   if (kind === "urban") return import("./urban.json", { with: { type: "json" } });
   if (kind === "demographics") return import("./demographics.json", { with: { type: "json" } });
   if (kind === "migrant") return import("./migrant-stock.json", { with: { type: "json" } });
+  if (kind === "idp") return import("./idp.json", { with: { type: "json" } });
   return import("./published-additions.json", { with: { type: "json" } });
 }
 
@@ -62,12 +63,13 @@ async function seriesUrl(kind: "warehouse" | "demographics") {
   return new URL(relative, window.location.href).href;
 }
 
-async function clientSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "additions") {
+async function clientSeries(kind: "warehouse" | "drugs" | "urban" | "demographics" | "migrant" | "idp" | "additions") {
   if (kind === "warehouse") return parseOffThread(await seriesUrl("warehouse"));
   if (kind === "demographics") return parseOffThread(await seriesUrl("demographics"));
   if (kind === "drugs") return import("./drugs.json");
   if (kind === "urban") return import("./urban.json");
   if (kind === "migrant") return import("./migrant-stock.json");
+  if (kind === "idp") return import("./idp.json");
   return import("./published-additions.json");
 }
 
@@ -105,6 +107,7 @@ const drugs = (await readSeries("drugs")) as unknown as Pick<Warehouse, "indicat
 const urban = (await readSeries("urban")) as unknown as Pick<Warehouse, "indicators" | "series">;
 const demographics = (await readSeries("demographics")) as unknown as Pick<Warehouse, "indicators" | "series">;
 const migrantStock = (await readSeries("migrant")) as unknown as Pick<Warehouse, "indicators" | "series">;
+const idp = (await readSeries("idp")) as unknown as Pick<Warehouse, "indicators" | "series">;
 const additions = (await readSeries("additions")) as unknown as Pick<Warehouse, "indicators" | "series">;
 const seriesByCode: Record<string, Record<string, Point[]>> = mergeAddedSeries(
   {
@@ -113,6 +116,7 @@ const seriesByCode: Record<string, Record<string, Point[]>> = mergeAddedSeries(
     ...urban.series,
     ...demographics.series,
     ...migrantStock.series,
+    ...idp.series,
   },
   additions.series,
 );
@@ -130,6 +134,7 @@ export const INDICATORS: Indicator[] = [
   ...urban.indicators,
   ...demographics.indicators,
   ...migrantStock.indicators,
+  ...idp.indicators,
   ...additions.indicators,
 ];
 export const COUNTRIES: Country[] = warehouse.countries;

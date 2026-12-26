@@ -23,7 +23,10 @@ export function titleProblems(title) {
   if (/[.!?]/.test(text)) problems.push("sentence");
   if (/^\d+$/.test(list.at(-1))) problems.push("numeric-suffix");
   if (list.at(-1).toLowerCase() === "report") problems.push("trailing-report");
-  if (GENERIC.has(list.at(-1).toLowerCase())) problems.push("generic");
+  const last = list.at(-1).toLowerCase();
+  if (GENERIC.has(last) && (list.length <= 2 || list.every((word) => GENERIC.has(word.toLowerCase()) || word.toLowerCase() === "the"))) {
+    problems.push("generic");
+  }
   return problems;
 }
 

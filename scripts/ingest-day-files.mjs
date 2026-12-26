@@ -33,11 +33,15 @@ try {
   const newsByDay = new Map();
   let news = 0;
   for (const file of remote.news ?? []) {
-    const parsed = parseNewsFile(file.text, file.name.replace(/\.json$/, ""));
-    const saved = await storeParsedNews(client, parsed);
-    news += saved.articles;
-    newsByDay.set(parsed.date, parsed.articles.map((article) => article.slug));
-    console.log(`[ingest] news ${parsed.date} stored=${saved.articles} skipped=${saved.skipped}`);
+    try {
+      const parsed = parseNewsFile(file.text, file.name.replace(/\.json$/, ""));
+      const saved = await storeParsedNews(client, parsed);
+      news += saved.articles;
+      newsByDay.set(parsed.date, parsed.articles.map((article) => article.slug));
+      console.log(`[ingest] news ${parsed.date} stored=${saved.articles} skipped=${saved.skipped}`);
+    } catch (error) {
+      console.error(`[ingest] news ${file.name} ${error instanceof Error ? error.message : String(error)}`);
+    }
   }
   let posts = 0;
   const mismatches = [];

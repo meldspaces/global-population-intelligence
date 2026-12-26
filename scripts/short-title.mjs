@@ -1,7 +1,7 @@
 // @ts-nocheck
 /** A topic title is a short name. The sentence that produced it stays the summary. */
 
-import { continuingFor } from "./continuing-topics.mjs";
+import { continuingFor, CONTINUING } from "./continuing-topics.mjs";
 
 const RULES = [
   [/old-age dependency|old age dependency|aging world|ageing world|dependency ratio|aging accelerates/, "Aging world dependency"],
@@ -108,6 +108,8 @@ export function shortTitle(title, summary = "") {
 export function publicTopicTitle(title, summary = "", slug = "", stored = "") {
   const named = clean(stored);
   if (named && !isVagueTitle(named)) return named;
+  const continuing = CONTINUING.find((topic) => topic.slug === String(slug ?? "").trim().toLowerCase());
+  if (continuing) return continuing.title;
   const short = shortTitle(title, summary);
   if (short) return short;
   for (const candidate of [title, summary]) {

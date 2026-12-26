@@ -21,6 +21,7 @@ import { parseInterestFile } from "./interest-file.mjs";
 import { parseNewsFile } from "./news-file.mjs";
 import { storeParsedInterest, storeParsedNews } from "./store-day-files.mjs";
 import { slugMismatches } from "./slug-align.mjs";
+import { titleFromHeadline } from "./headline-title.mjs";
 import { pullDataBranch } from "./fetch-data-branch.mjs";
 import { matchTopic } from "./topic-match.mjs";
 import {
@@ -138,12 +139,33 @@ if (database && migrate.code === 0) {
     let newsArticles = 0;
     const newsSlugsByDay = new Map();
     for (const file of remote.news ?? []) {
-      const parsed = parseNewsFile(file.text, file.name.replace(/\.json$/, ""));
-      newsSlugsByDay.set(parsed.date, parsed.articles.map((article) => article.slug));
-      const saved = await storeParsedNews(client, parsed);
-      newsArticles += saved.articles;
-      console.log(`[news] ${parsed.date} file=${file.name} parsed=${parsed.articles.length} stored=${saved.articles} skipped=${saved.skipped}`);
-      if (saved.articles) ingestedDays.add(parsed.date);
+      try {
+        const parsed = parseNewsFile(file.text, file.name.replace(/\.json$/, ""));
+        newsSlugsByDay.set(parsed.date, parsed.articles.map((article) => article.slug));
+        const saved = await storeParsedNews(client, parsed);
+        newsArticles += saved.articles;
+        console.log(`[news] ${parsed.date} file=${file.name} parsed=${parsed.articles.length} stored=${saved.articles} skipped=${saved.skipped}`);
+        if (saved.articles) ingestedDays.add(parsed.date);
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        console.error(`[news] ${file.name} ${message}`);
+        validationFailures.push(`News file ${file.name} was not stored: ${message}`);
+      }
+    }
+    for (const file of remote.interest ?? []) {
+      const date = file.name.replace(/\.json$/, "");
+      const newsSlugs = newsSlugsByDay.get(date) ?? [];
+      if (!newsSlugs.length) continue;
+      const parsed = parseInterestFile(file.text, date, { today: day });
+      const preview = slugMismatches({
+        day: date,
+        newsSlugs,
+        interestSlugs: [...parsed.signals.map((row) => row.slug), ...parsed.posts.map((row) => row.slug)],
+        briefSlugs: [],
+      });
+      if (preview.length) {
+        console.log(`[slug-check] ${date} interest ${preview.map((row) => row.slug).join(",")}`);
+      }
     }
     const newsDays = new Set((remote.news ?? []).map((file) => file.name.replace(/\.json$/, "")));
     if (!newsDays.has(day)) {
@@ -174,8 +196,25 @@ if (database && migrate.code === 0) {
       const titledRows = await client.query(
         `select slug, title from reports where coalesce(span, 'regular') not in ('redirect')`,
       );
-      titleFlags = flagTitles(titledRows.rows);
-      console.log(`[titles] renamed ${named} focus ${placed} vague ${titleFlags.length}`);
+      const headlines = await client.query(
+        `select r.slug, r.title, coalesce(r.dek, '') as dek
+         from reports r
+         where coalesce(r.span, 'regular') not in ('redirect')`,
+      );
+      let cleaned = 0;
+      for (const row of headlines.rows) {
+        if (!flagTitles([{ slug: row.slug, title: row.title }]).length) continue;
+        const next = titleFromHeadline(row.dek || row.title, row.slug);
+        if (!next || next === row.title || flagTitles([{ slug: row.slug, title: next }]).length) continue;
+        await client.query(`update reports set title = $2, tab_label = $2 where slug = $1`, [row.slug, next]);
+        await client.query(`update interest_findings set topic = $2 where report_slug = $1`, [row.slug, next]);
+        cleaned += 1;
+      }
+      const refreshed = await client.query(
+        `select slug, title from reports where coalesce(span, 'regular') not in ('redirect')`,
+      );
+      titleFlags = flagTitles(refreshed.rows);
+      console.log(`[titles] renamed ${named} cleaned ${cleaned} focus ${placed} vague ${titleFlags.length}`);
     } catch (error) {
       console.log(`[topics] titles skipped: ${error instanceof Error ? error.message : String(error)}`);
     }
