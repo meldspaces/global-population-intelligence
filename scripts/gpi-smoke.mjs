@@ -173,10 +173,12 @@ async function performanceHold(base) {
   try {
     const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await desktop.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
-    await desktop.waitForSelector(".topic-rail, .empty-data", { timeout: 20000 });
+    await desktop.waitForSelector(".series-ticker .ticker-card", { timeout: 20000 });
+    await desktop.waitForTimeout(800);
     await desktop.evaluate(() => window.scrollTo(0, 480));
+    await desktop.waitForTimeout(300);
     const desktopBefore = await desktop.evaluate(() => window.scrollY);
-    await desktop.locator(".topic-tab, .ticker-card").first().click({ force: true }).catch(() => undefined);
+    await desktop.locator(".ticker-card").nth(1).click({ force: true }).catch(() => undefined);
     await desktop.waitForTimeout(400);
     const desktopAfter = await desktop.evaluate(() => window.scrollY);
     if (Math.abs(desktopAfter - desktopBefore) > 10) fail(`desktop scroll hold ${desktopBefore} -> ${desktopAfter}`);
@@ -191,10 +193,12 @@ async function performanceHold(base) {
     const client = await mobile.context().newCDPSession(mobile);
     await client.send("Emulation.setCPUThrottlingRate", { rate: 4 });
     await mobile.goto(`${base}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
-    await mobile.waitForSelector(".topic-rail, .empty-data", { timeout: 20000 });
+    await mobile.waitForSelector(".series-ticker .ticker-card", { timeout: 20000 });
+    await mobile.waitForTimeout(800);
     await mobile.evaluate(() => window.scrollTo(0, 480));
+    await mobile.waitForTimeout(300);
     const mobileBefore = await mobile.evaluate(() => window.scrollY);
-    await mobile.locator(".topic-tab, .ticker-card").first().click({ force: true }).catch(() => undefined);
+    await mobile.locator(".ticker-card").nth(1).click({ force: true }).catch(() => undefined);
     await mobile.waitForTimeout(500);
     const mobileAfter = await mobile.evaluate(() => window.scrollY);
     if (Math.abs(mobileAfter - mobileBefore) > 10) fail(`mobile scroll hold ${mobileBefore} -> ${mobileAfter}`);
