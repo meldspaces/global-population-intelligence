@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-26",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.cnn.com/2026/12/25/europe/russia-ukraine-attacks-ceasefire-ends-intl-hnk",
+      "title": "Russian missiles and drones pummel Ukraine as Christmas truce ends",
+      "summary": "Russia resumed missile and drone assaults on Ukraine early Saturday after the Christmas ceasefire elapsed, killing one person and injuring 13 others in Kyiv, Ukrainian authorities said.",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/congo-ebola-death-toll-surpasses-7000-government-data-shows-2026-12-26/",
+      "title": "Congo says Ebola outbreak death toll tops 7,000",
+      "summary": "Government data showed the death toll from Congo's Ebola outbreak had risen to 7,021 with nearly 14,000 confirmed cases across eight provinces, as fighting continues to disrupt the response.",
+      "create": false
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://www.who.int/news/item/22-12-2026-ipc-south-sudan-food-insecurity-and-malnutrition--analysis",
+      "title": "IPC projects famine in three South Sudan counties by March 2027",
+      "summary": "Nearly 7.3 million people face high acute food insecurity, with famine projected in Nyirol, Uror and Akobo West by March 2027 amid conflict and dry spells.",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://www.unhcr.org/news/press-releases/unhcr-seeks-urgent-new-funding-yemen-s-displacement-numbers-rapidly-soar",
+      "title": "UNHCR seeks funding as Yemen displacement could exceed 800,000",
+      "summary": "More than 400,000 newly displaced since August; total could exceed 800,000 by May if the current pace continues, with one million trapped in Taiz.",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.newarab.com/news/more-378000-displaced-sudans-blue-nile-state-iom",
+      "title": "More than 378,000 displaced in Sudan's Blue Nile state",
+      "summary": "IOM reported 378,439 people displaced in Blue Nile state since January, a 51 percent increase since late November, as clashes intensify near the Ethiopia border.",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://www.timesofisrael.com/liveblog_entry/in-christmas-address-pope-leo-calls-for-worlds-compassion-for-those-suffering-in-ukraine-gaza-and-sudan/",
+      "title": "Pope Leo calls for compassion for those suffering in Ukraine, Gaza and Sudan",
+      "summary": "In his Christmas message, Pope Leo XIV lamented the darkness and cold suffered by children in Ukraine, Gaza and Sudan, calling for an awakening of conscience.",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://caribbeantoday.com/sections/regional/un-expresses-concern-at-displacement-of-haitians-as-fighting-continues-in-carrefour",
+      "title": "UN concerned as nearly 17,000 displaced in Haiti’s Carrefour",
+      "summary": "Nearly 17,000 people uprooted in Carrefour and Port-au-Prince since 30 November as fighting continues between security forces and gangs.",
+      "create": false
+    },
+    {
+      "slug": "us-population-slowdown",
+      "url": "https://www.census.gov/newsroom/press-releases/2026/net-international-migration-historic-low.html",
+      "title": "US population grew 0.15% as net international migration turned negative",
+      "summary": "Census Vintage 2026 estimates show the US population rose by 507,881 people (0.15%) to 342.3 million in the year to 1 July 2026. Net international migration was a loss of 28,344.",
+      "create": false
+    }
+  ]
+}
