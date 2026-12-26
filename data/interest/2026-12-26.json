@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-26",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 4200,
+      "engagements": 1100,
+      "score": 95,
+      "terms": ["ceasefire ends", "Kyiv strikes", "missiles", "one killed"],
+      "sampleUrls": ["https://x.com/Gerashchenko_en/status/2136799219348332782"]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce",
+      "posts": 180,
+      "engagements": 90,
+      "score": 62,
+      "terms": ["Ebola", "7000 deaths", "DRC", "Bundibugyo"],
+      "sampleUrls": ["https://x.com/AFREEQUE/status/2136799323270664205"]
+    },
+    {
+      "slug": "south-sudan-famine",
+      "name": "South Sudan famine threat",
+      "posts": 45,
+      "engagements": 25,
+      "score": 48,
+      "terms": ["South Sudan", "famine", "Jonglei", "IPC"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 70,
+      "engagements": 35,
+      "score": 52,
+      "terms": ["Yemen", "Taiz", "displacement", "UNHCR"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 55,
+      "engagements": 30,
+      "score": 50,
+      "terms": ["Sudan", "Blue Nile", "displacement", "Ethiopia border"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 300,
+      "engagements": 150,
+      "score": 58,
+      "terms": ["Gaza", "hypothermia", "Pope Leo", "aid"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 20,
+      "engagements": 18,
+      "score": 42,
+      "terms": ["Haiti", "Carrefour", "displaced", "gangs"],
+      "sampleUrls": []
+    },
+    {
+      "slug": "us-population-slowdown",
+      "name": "US population slowdown",
+      "posts": 40,
+      "engagements": 25,
+      "score": 40,
+      "terms": ["Census", "0.15%", "migration", "Vintage 2026"],
+      "sampleUrls": []
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/Gerashchenko_en/status/2136799219348332782",
+      "postId": "2136799219348332782",
+      "handle": "Gerashchenko_en",
+      "engagements": 1,
+      "postedAt": "2026-12-26T12:20:08Z",
+      "title": "Last night, Russia launched a large number of ballistic missiles on Kyiv alone."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/AFREEQUE/status/2136799323270664205",
+      "postId": "2136799323270664205",
+      "handle": "AFREEQUE",
+      "engagements": 0,
+      "postedAt": "2026-12-26T12:20:33Z",
+      "title": "Ebola en RDC : 14 000 cas confirm\u00e9s et plus de 7 000 morts"
+    }
+  ]
+}
