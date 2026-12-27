@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-27",
+  "dbChanges": [
+    "No new country-year series imported. Existing conflict, refugee, and population series used as context."
+  ],
+  "bugfixes": [
+    "None identified requiring code change."
+  ],
+  "uiAdjustments": [
+    "None."
+  ],
+  "sources": [
+    "No new published country-year table added this pass. Lead topic Ukraine war uses existing conflict series as context."
+  ],
+  "refreshed": [
+    "Interest, news, and briefs for 2026-12-27 committed to data branch. Topics: Ukraine war, Gaza conflict, Sudan conflict, Yemen conflict, Haiti Carrefour, South Sudan famine, US population slowdown."
+  ]
+}

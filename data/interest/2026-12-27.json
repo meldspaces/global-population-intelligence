@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-27",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 5100,
+      "engagements": 1400,
+      "score": 96,
+      "terms": [
+        "massive attacks",
+        "Zelensky warning",
+        "Kyiv",
+        "energy infrastructure",
+        "New Year"
+      ],
+      "sampleUrls": [
+        "https://x.com/JayinKyiv/status/2137160860229369975"
+      ]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 280,
+      "engagements": 120,
+      "score": 55,
+      "terms": [
+        "Gaza",
+        "Israeli strikes",
+        "9 killed",
+        "child"
+      ],
+      "sampleUrls": [
+        "https://x.com/ipvoices1/status/2136493586317234205"
+      ]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 85,
+      "engagements": 420,
+      "score": 53,
+      "terms": [
+        "Gallabat",
+        "Ethiopia border",
+        "RSF",
+        "displacement"
+      ],
+      "sampleUrls": [
+        "https://x.com/SHROSDN/status/2136454497928945755"
+      ]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 65,
+      "engagements": 40,
+      "score": 49,
+      "terms": [
+        "Taiz",
+        "air raids",
+        "Houthi",
+        "school strike"
+      ],
+      "sampleUrls": [
+        "https://x.com/rybar_mena/status/2136484616211173382"
+      ]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 25,
+      "engagements": 800,
+      "score": 41,
+      "terms": [
+        "Haiti",
+        "Carrefour",
+        "340000",
+        "urgent assistance"
+      ],
+      "sampleUrls": [
+        "https://x.com/DavidJHarrisJr/status/2136552561788465591"
+      ]
+    },
+    {
+      "slug": "south-sudan-famine",
+      "name": "South Sudan famine threat",
+      "posts": 30,
+      "engagements": 20,
+      "score": 46,
+      "terms": [
+        "South Sudan",
+        "famine",
+        "Jonglei",
+        "IPC"
+      ],
+      "sampleUrls": [
+        "https://x.com/iiiirahiii/status/2136380485316018358"
+      ]
+    },
+    {
+      "slug": "us-population-slowdown",
+      "name": "US population slowdown",
+      "posts": 35,
+      "engagements": 900,
+      "score": 38,
+      "terms": [
+        "Census",
+        "0.15%",
+        "net migration",
+        "Vintage 2026"
+      ],
+      "sampleUrls": [
+        "https://x.com/KobeissiLetter/status/2135918070619140606"
+      ]
+    }
+  ],
+  "posts": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/JayinKyiv/status/2137160860229369975",
+      "postId": "2137160860229369975",
+      "handle": "JayinKyiv",
+      "engagements": 24,
+      "postedAt": "2026-12-27T12:17:10Z",
+      "title": "Ukrainian long-range drones also attacked Russia’s Khanskaya military airbase near Maykop."
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://x.com/ipvoices1/status/2136493586317234205",
+      "postId": "2136493586317234205",
+      "handle": "ipvoices1",
+      "engagements": 11,
+      "postedAt": "2026-12-25T16:05:39Z",
+      "title": "A Guardian investigation based on Israeli military data revealed that Israel continued to keep aid and commercial goods entering Gaza below the levels required under the ceasefire."
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/SHROSDN/status/2136454497928945755",
+      "postId": "2136454497928945755",
+      "handle": "SHROSDN",
+      "engagements": 316,
+      "postedAt": "2026-12-25T13:30:20Z",
+      "title": "Sudanese Human Rights Observatory | Sudan's sovereignty is being violated, and civilians are paying the price A new attack by the Rapid Support Forces (RSF)"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/rybar_mena/status/2136484616211173382",
+      "postId": "2136484616211173382",
+      "handle": "rybar_mena",
+      "engagements": 23,
+      "postedAt": "2026-12-25T15:30:01Z",
+      "title": "Year in review: Yemen As the war in Iran subsided, tensions around Yemen only escalated."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://x.com/DavidJHarrisJr/status/2136552561788465591",
+      "postId": "2136552561788465591",
+      "handle": "DavidJHarrisJr",
+      "engagements": 4400,
+      "postedAt": "2026-12-25T20:00:00Z",
+      "title": "Nayib Bukele just did what years of UN missions failed to do in Haiti — he sent 2,500 Salvadoran troops and started pushing the gangs back."
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://x.com/iiiirahiii/status/2136380485316018358",
+      "postId": "2136380485316018358",
+      "handle": "iiiirahiii",
+      "engagements": 2,
+      "postedAt": "2026-12-25T08:36:14Z",
+      "title": "She added, \"My daughter is weak from hunger and malnutrition. She cannot breastfeed properly because I am not eating enough to produce milk.\""
+    },
+    {
+      "slug": "us-population-slowdown",
+      "url": "https://x.com/KobeissiLetter/status/2135918070619140606",
+      "postId": "2135918070619140606",
+      "handle": "KobeissiLetter",
+      "engagements": 1422,
+      "postedAt": "2026-12-24T01:58:46Z",
+      "title": "US population growth has never been weaker: The total US population rose by just 507,881 people, or +0.15%, in the 12 months ending July 1st, 2026"
+    }
+  ]
+}

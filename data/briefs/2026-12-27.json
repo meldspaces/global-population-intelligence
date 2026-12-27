@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-27",
+  "day": "Zelensky warned of possible massive Russian attacks before New Year after continued strikes on Kyiv and other areas following the Christmas ceasefire, while fighting displaced thousands near the Sudan-Ethiopia border and Yemeni government forces struck Houthi positions in Taiz.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "President Zelenskyy warned of possible massive Russian attacks a few days before New Year after strikes resumed almost immediately after the Christmas ceasefire ended, killing at least five people and damaging energy infrastructure in multiple regions. Source: The Guardian, CNN, RFE/RL."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "Israeli strikes killed nine Palestinians including one child in Gaza on Saturday, according to the Palestinian Civil Defence, as near-daily attacks continued under the Eisenkot government. Source: Dawn, Al Jazeera."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "Thousands of people fled the border town of Gallabat as the Sudanese army and RSF fought near the Ethiopia border, with an estimated 4,975 people displaced from Gallabat in one day. Source: Al Jazeera, IOM."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Yemen’s government forces carried out air raids on Houthi positions in Taiz, Marib and Lahij provinces. A Houthi drone strike on a school sheltering displaced people in Taiz killed seven civilians and wounded 60. Source: Al Jazeera, Reuters."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "The UN warned that about 340,000 people in Haiti need urgent assistance following the offensive against gangs in Carrefour, with more than 39,000 displaced by the fighting. Source: UN News, Jamaica Observer."
+    },
+    {
+      "slug": "south-sudan-famine",
+      "summary": "The IPC projection for famine in three Jonglei counties by March 2027 continues to stand, with nearly 7.3 million people facing high acute food insecurity. Source: WHO, IPC."
+    },
+    {
+      "slug": "us-population-slowdown",
+      "summary": "US Census Vintage 2026 estimates show population growth of 0.15 percent to about 342.3 million, with net international migration negative for the first time in the series. Source: US Census Bureau."
+    }
+  ]
+}
