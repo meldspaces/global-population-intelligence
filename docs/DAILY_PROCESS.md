@@ -49,3 +49,4 @@ Topics recorded: Ukraine war (Kerch Bridge strikes, rail halted), Gaza conflict 
 ## 2026-12-20 pass
 
 Topics recorded: Ukraine war (311 drones, deaths in Zaporizhzhia/Kharkiv), Gaza conflict (strikes, Eisenkot deployment), Yemen conflict (Houthi/Saudi exchanges), Congo Ebola truce call (Tedros in Bunia, 13k+ cases), Lampedusa migrant shipwreck (19 dead incl. 9 children), Sudan conflict (drone strikes on Nyala camp), Haiti Carrefour displacement. No new country-year table; existing conflict series as context for lead. Integrity not run locally (no prod DB). News and briefs committed to data branch. Smoke to follow after deploy.
+ 
