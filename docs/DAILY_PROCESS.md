@@ -18,6 +18,10 @@ When the site starts, after migrations, `scripts/server-maintain.mjs` fills any 
 
 Nothing in the warehouse is deleted. A headline count is not written into a table unless it is the same measure. Coordinates are not stored.
 
+## 2026-12-27 pass
+
+Topics recorded: Ukraine war (Zelensky warns of massive Russian attacks before New Year; continued strikes after Christmas ceasefire killed at least 5, damaged energy infrastructure), Gaza conflict (Israeli strikes kill 9 including child), Sudan conflict (thousands flee Gallabat as army and RSF battle near Ethiopia border; ~5k displaced in one day), Yemen conflict (gov forces air raids on Houthis in Taiz/Marib/Lahij; Houthi drone on Taiz school kills 7), Haiti Carrefour displacement (UN: 340k need urgent assistance), South Sudan famine threat (IPC projection holds), US population slowdown (Census Vintage 2026 0.15% growth, net migration negative). No new country-year series imported. Interest, briefs, and cycle committed to data branch. Integrity not run locally (no prod DB). Smoke to follow after deploy.
+
 ## 2026-12-26 pass
 
 Topics recorded: Ukraine war (Christmas ceasefire ended; Russia resumed missile and drone strikes on Kyiv, one killed and 13 injured), Congo Ebola truce (death toll tops 7,021 with ~14,000 confirmed cases), South Sudan famine threat (IPC projection for three Jonglei counties by March 2027 holds), Yemen conflict (displacement >400k since August, Taiz siege), Sudan conflict (Blue Nile displacement 378k, border clashes), Gaza conflict (Pope Leo Christmas message on suffering), Haiti Carrefour displacement (UN concern ongoing), US population slowdown (Census Vintage 2026 figures). No new country-year series imported. Interest, news, and briefs committed to data branch. Integrity not run locally (no prod DB). Smoke to follow after deploy.
