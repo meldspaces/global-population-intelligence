@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-27",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.cnn.com/2026/12/25/europe/russia-ukraine-attacks-ceasefire-ends-intl-hnk",
+      "title": "Ukraine war",
+      "summary": "Zelensky warns of more Russian attacks after strikes left much of Kyiv without water and power; renewed assaults after the Christmas truce killed at least four, and a second night of attacks killed at least nine.",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/congo-ebola-cases-top-14000-government-data-show-2026-12-27/",
+      "title": "Congo Ebola truce",
+      "summary": "Congo has confirmed 14,001 Ebola cases across eight provinces, with the death toll reaching 7,066, according to government data.",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://www.business-standard.com/world-news/israeli-fire-kills-at-least-10-people-in-gaza-as-west-asia-tensions-persist-126122700045_1.html",
+      "title": "Gaza conflict",
+      "summary": "Israeli fire killed at least 10 people in Gaza, bringing to at least 87 the number of Palestinians killed since Gadi Eisenkot became prime minister.",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/27/thousands-flee-sudans-gallabat-as-army-rsf-battle-near-ethiopia-border",
+      "title": "Sudan conflict",
+      "summary": "Thousands flee Gallabat in Gadarif state as the army and RSF battle near the Ethiopia border; IOM said 4,975 people fled the town on Friday alone.",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/27/yemen-govt-forces-launch-air-raids-on-houthi-targets-in-several-provinces",
+      "title": "Yemen conflict",
+      "summary": "Government forces say they carried out air raids on Houthi positions in Taiz, Marib and Lahij, while the Houthis said Saudi-led forces made almost 200 air attacks in 24 hours.",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/",
+      "title": "Haiti Carrefour displacement",
+      "summary": "The UN warned that about 340,000 people in Haiti need urgent assistance after a major offensive against gangs launched three weeks ago.",
+      "create": false
+    },
+    {
+      "slug": "israel-hezbollah-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut",
+      "title": "Israel-Hezbollah conflict",
+      "summary": "A targeted Israeli strike near Beirut killed Hezbollah's chief of staff, followed by Israeli strikes in Lebanon's Bekaa Valley.",
+      "create": true
+    },
+    {
+      "slug": "lake-chad-boko-haram",
+      "url": "https://www.bbc.co.uk/news/articles/cm700e9dg8xwo",
+      "title": "Lake Chad insurgency",
+      "summary": "Boko Haram killed 56 Chadian soldiers and injured 145 in cross-border attacks in the Lake Chad area near the Niger border, the army said, adding that more than 200 militants were killed.",
+      "create": true
+    }
+  ]
+}

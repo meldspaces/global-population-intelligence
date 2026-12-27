@@ -2,182 +2,263 @@
   "date": "2026-12-27",
   "signals": [
     {
-      "slug": "ukraine-war",
-      "name": "Ukraine war",
-      "posts": 5100,
-      "engagements": 1400,
+      "slug": "israel-hezbollah-conflict",
+      "name": "Israel-Hezbollah conflict",
+      "posts": 3113,
+      "engagements": 488,
       "score": 96,
       "terms": [
-        "massive attacks",
-        "Zelensky warning",
-        "Kyiv",
-        "energy infrastructure",
-        "New Year"
+        "Hezbollah",
+        "chief of staff",
+        "Beirut",
+        "Bekaa"
       ],
       "sampleUrls": [
-        "https://x.com/JayinKyiv/status/2137160860229369975"
+        "https://x.com/DeItaone/status/2137127657686851699",
+        "https://x.com/AlexCrawfordSky/status/2137116582228664470"
+      ]
+    },
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 3504,
+      "engagements": 70,
+      "score": 74,
+      "terms": [
+        "Kyiv",
+        "drones",
+        "missiles",
+        "New Year ceasefire"
+      ],
+      "sampleUrls": [
+        "https://x.com/Beefeater_Fella/status/2136986574973796575",
+        "https://x.com/thetect0nic/status/2137134303720976436"
       ]
     },
     {
       "slug": "gaza-conflict",
       "name": "Gaza conflict",
-      "posts": 280,
-      "engagements": 120,
-      "score": 55,
+      "posts": 1700,
+      "engagements": 190,
+      "score": 60,
       "terms": [
         "Gaza",
-        "Israeli strikes",
-        "9 killed",
-        "child"
+        "killed",
+        "ceasefire"
       ],
       "sampleUrls": [
-        "https://x.com/ipvoices1/status/2136493586317234205"
+        "https://x.com/academic_la/status/2137041867846091031"
+      ]
+    },
+    {
+      "slug": "lake-chad-boko-haram",
+      "name": "Lake Chad insurgency",
+      "posts": 742,
+      "engagements": 365,
+      "score": 55,
+      "terms": [
+        "Boko Haram",
+        "Chad",
+        "Lake Chad"
+      ],
+      "sampleUrls": [
+        "https://x.com/scorpion_intel/status/2137022156353782058",
+        "https://x.com/Armylucifer001/status/2137126833480949766"
       ]
     },
     {
       "slug": "sudan-conflict",
       "name": "Sudan conflict",
-      "posts": 85,
-      "engagements": 420,
-      "score": 53,
+      "posts": 987,
+      "engagements": 171,
+      "score": 48,
       "terms": [
-        "Gallabat",
-        "Ethiopia border",
         "RSF",
-        "displacement"
+        "Gallabat",
+        "Gadarif",
+        "Ethiopia border"
       ],
       "sampleUrls": [
-        "https://x.com/SHROSDN/status/2136454497928945755"
+        "https://x.com/MadaMasr/status/2136823326722986426",
+        "https://x.com/sov_media/status/2136930044438344077"
       ]
     },
     {
       "slug": "yemen-conflict",
       "name": "Yemen conflict",
-      "posts": 65,
-      "engagements": 40,
-      "score": 49,
+      "posts": 1115,
+      "engagements": 86,
+      "score": 45,
       "terms": [
+        "Houthis",
         "Taiz",
-        "air raids",
-        "Houthi",
-        "school strike"
+        "Lahij",
+        "air raids"
       ],
       "sampleUrls": [
-        "https://x.com/rybar_mena/status/2136484616211173382"
+        "https://x.com/BashaReport/status/2136978895681224864",
+        "https://x.com/WasiuddinSiddi1/status/2136923207555011024"
+      ]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce",
+      "posts": 717,
+      "engagements": 110,
+      "score": 38,
+      "terms": [
+        "Ebola",
+        "DRC",
+        "14,001 cases",
+        "7,066 deaths"
+      ],
+      "sampleUrls": [
+        "https://x.com/AfricaCDC/status/2136848964351668624",
+        "https://x.com/carpe_diem0820/status/2136994707976909001"
       ]
     },
     {
       "slug": "haiti-carrefour-displacement",
       "name": "Haiti Carrefour displacement",
-      "posts": 25,
-      "engagements": 800,
-      "score": 41,
+      "posts": 135,
+      "engagements": 254,
+      "score": 29,
       "terms": [
         "Haiti",
         "Carrefour",
-        "340000",
-        "urgent assistance"
+        "displaced"
       ],
       "sampleUrls": [
-        "https://x.com/DavidJHarrisJr/status/2136552561788465591"
-      ]
-    },
-    {
-      "slug": "south-sudan-famine",
-      "name": "South Sudan famine threat",
-      "posts": 30,
-      "engagements": 20,
-      "score": 46,
-      "terms": [
-        "South Sudan",
-        "famine",
-        "Jonglei",
-        "IPC"
-      ],
-      "sampleUrls": [
-        "https://x.com/iiiirahiii/status/2136380485316018358"
-      ]
-    },
-    {
-      "slug": "us-population-slowdown",
-      "name": "US population slowdown",
-      "posts": 35,
-      "engagements": 900,
-      "score": 38,
-      "terms": [
-        "Census",
-        "0.15%",
-        "net migration",
-        "Vintage 2026"
-      ],
-      "sampleUrls": [
-        "https://x.com/KobeissiLetter/status/2135918070619140606"
+        "https://x.com/HaitiInfoProj/status/2136915502396318125"
       ]
     }
   ],
   "posts": [
     {
       "slug": "ukraine-war",
-      "url": "https://x.com/JayinKyiv/status/2137160860229369975",
-      "postId": "2137160860229369975",
-      "handle": "JayinKyiv",
-      "engagements": 24,
-      "postedAt": "2026-12-27T12:17:10Z",
-      "title": "Ukrainian long-range drones also attacked Russia’s Khanskaya military airbase near Maykop."
+      "url": "https://x.com/Beefeater_Fella/status/2136986574973796575",
+      "postId": "2136986574973796575",
+      "handle": "Beefeater_Fella",
+      "engagements": 55,
+      "postedAt": "2026-12-27T00:44:37Z",
+      "title": "Zelensky: Russia is stockpiling missiles for a strike before the New Year ceasefire"
+    },
+    {
+      "slug": "ukraine-war",
+      "url": "https://x.com/thetect0nic/status/2137134303720976436",
+      "postId": "2137134303720976436",
+      "handle": "thetect0nic",
+      "engagements": 2,
+      "postedAt": "2026-12-27T10:31:38Z",
+      "title": "Russia sent 229 attack drones into Ukraine overnight into Sunday"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/AfricaCDC/status/2136848964351668624",
+      "postId": "2136848964351668624",
+      "handle": "AfricaCDC",
+      "engagements": 87,
+      "postedAt": "2026-12-26T15:37:48Z",
+      "title": "Ebola situation update, 26 December 2026"
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://x.com/carpe_diem0820/status/2136994707976909001",
+      "postId": "2136994707976909001",
+      "handle": "carpe_diem0820",
+      "engagements": 13,
+      "postedAt": "2026-12-27T01:16:56Z",
+      "title": "Ebola death toll surpasses 7,000 in DR Congo"
     },
     {
       "slug": "gaza-conflict",
-      "url": "https://x.com/ipvoices1/status/2136493586317234205",
-      "postId": "2136493586317234205",
-      "handle": "ipvoices1",
-      "engagements": 11,
-      "postedAt": "2026-12-25T16:05:39Z",
-      "title": "A Guardian investigation based on Israeli military data revealed that Israel continued to keep aid and commercial goods entering Gaza below the levels required under the ceasefire."
+      "url": "https://x.com/academic_la/status/2137041867846091031",
+      "postId": "2137041867846091031",
+      "handle": "academic_la",
+      "engagements": 127,
+      "postedAt": "2026-12-27T04:24:20Z",
+      "title": "List of people killed in Gaza on 26 December"
     },
     {
       "slug": "sudan-conflict",
-      "url": "https://x.com/SHROSDN/status/2136454497928945755",
-      "postId": "2136454497928945755",
-      "handle": "SHROSDN",
-      "engagements": 316,
-      "postedAt": "2026-12-25T13:30:20Z",
-      "title": "Sudanese Human Rights Observatory | Sudan's sovereignty is being violated, and civilians are paying the price A new attack by the Rapid Support Forces (RSF)"
+      "url": "https://x.com/MadaMasr/status/2136823326722986426",
+      "postId": "2136823326722986426",
+      "handle": "MadaMasr",
+      "engagements": 58,
+      "postedAt": "2026-12-26T13:55:56Z",
+      "title": "RSF launches first ground assault along Sudan's eastern border"
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://x.com/sov_media/status/2136930044438344077",
+      "postId": "2136930044438344077",
+      "handle": "sov_media",
+      "engagements": 58,
+      "postedAt": "2026-12-26T20:59:59Z",
+      "title": "Thread on Ethiopian PM Abiy Ahmed's statement on Sudan"
     },
     {
       "slug": "yemen-conflict",
-      "url": "https://x.com/rybar_mena/status/2136484616211173382",
-      "postId": "2136484616211173382",
-      "handle": "rybar_mena",
-      "engagements": 23,
-      "postedAt": "2026-12-25T15:30:01Z",
-      "title": "Year in review: Yemen As the war in Iran subsided, tensions around Yemen only escalated."
+      "url": "https://x.com/BashaReport/status/2136978895681224864",
+      "postId": "2136978895681224864",
+      "handle": "BashaReport",
+      "engagements": 60,
+      "postedAt": "2026-12-27T00:14:06Z",
+      "title": "Coalition shaping operations and clashes in Lahj"
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://x.com/WasiuddinSiddi1/status/2136923207555011024",
+      "postId": "2136923207555011024",
+      "handle": "WasiuddinSiddi1",
+      "engagements": 10,
+      "postedAt": "2026-12-26T20:32:49Z",
+      "title": "Coalition aircraft strike Houthi headquarters in Taiz"
     },
     {
       "slug": "haiti-carrefour-displacement",
-      "url": "https://x.com/DavidJHarrisJr/status/2136552561788465591",
-      "postId": "2136552561788465591",
-      "handle": "DavidJHarrisJr",
-      "engagements": 4400,
-      "postedAt": "2026-12-25T20:00:00Z",
-      "title": "Nayib Bukele just did what years of UN missions failed to do in Haiti — he sent 2,500 Salvadoran troops and started pushing the gangs back."
+      "url": "https://x.com/HaitiInfoProj/status/2136915502396318125",
+      "postId": "2136915502396318125",
+      "handle": "HaitiInfoProj",
+      "engagements": 41,
+      "postedAt": "2026-12-26T20:02:12Z",
+      "title": "Carrefour families sleeping on the ground in Champ-de-Mars"
     },
     {
-      "slug": "south-sudan-famine",
-      "url": "https://x.com/iiiirahiii/status/2136380485316018358",
-      "postId": "2136380485316018358",
-      "handle": "iiiirahiii",
-      "engagements": 2,
-      "postedAt": "2026-12-25T08:36:14Z",
-      "title": "She added, \"My daughter is weak from hunger and malnutrition. She cannot breastfeed properly because I am not eating enough to produce milk.\""
+      "slug": "israel-hezbollah-conflict",
+      "url": "https://x.com/DeItaone/status/2137127657686851699",
+      "postId": "2137127657686851699",
+      "handle": "DeItaone",
+      "engagements": 265,
+      "postedAt": "2026-12-27T10:05:14Z",
+      "title": "Israel launches airstrikes on Lebanon as Hezbollah commander killed"
     },
     {
-      "slug": "us-population-slowdown",
-      "url": "https://x.com/KobeissiLetter/status/2135918070619140606",
-      "postId": "2135918070619140606",
-      "handle": "KobeissiLetter",
-      "engagements": 1422,
-      "postedAt": "2026-12-24T01:58:46Z",
-      "title": "US population growth has never been weaker: The total US population rose by just 507,881 people, or +0.15%, in the 12 months ending July 1st, 2026"
+      "slug": "israel-hezbollah-conflict",
+      "url": "https://x.com/AlexCrawfordSky/status/2137116582228664470",
+      "postId": "2137116582228664470",
+      "handle": "AlexCrawfordSky",
+      "engagements": 102,
+      "postedAt": "2026-12-27T09:21:13Z",
+      "title": "Lebanese president condemns Israeli attacks as a violation of agreements"
+    },
+    {
+      "slug": "lake-chad-boko-haram",
+      "url": "https://x.com/scorpion_intel/status/2137022156353782058",
+      "postId": "2137022156353782058",
+      "handle": "scorpion_intel",
+      "engagements": 52,
+      "postedAt": "2026-12-27T03:06:00Z",
+      "title": "Boko Haram attacks Chadian military patrol near the Niger border"
+    },
+    {
+      "slug": "lake-chad-boko-haram",
+      "url": "https://x.com/Armylucifer001/status/2137126833480949766",
+      "postId": "2137126833480949766",
+      "handle": "Armylucifer001",
+      "engagements": 285,
+      "postedAt": "2026-12-27T10:01:57Z",
+      "title": "Boko Haram and Chadian troops exchange fire around Lake Chad"
     }
   ]
 }
