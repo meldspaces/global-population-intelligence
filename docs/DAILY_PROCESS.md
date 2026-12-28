@@ -18,6 +18,10 @@ When the site starts, after migrations, `scripts/server-maintain.mjs` fills any 
 
 Nothing in the warehouse is deleted. A headline count is not written into a table unless it is the same measure. Coordinates are not stored.
 
+## 2026-12-28 pass
+
+Topics recorded: Ukraine war (Zelenskyy hails Ukrainian-made missile strike on Bryansk electronics factory; Russian strikes kill 11, blackouts continue; next truce 31 Dec-2 Jan), Sudan conflict (UN: thousands flee Gedaref fighting; 55k refugees + 150k IDPs at risk), Gaza conflict (ongoing strikes under fragile ceasefire), Yemen conflict (Taiz advances and air raids continue), Haiti Carrefour displacement (UN: 340k need urgent assistance), South Sudan famine threat (IPC projection holds), Congo Ebola truce (cases >14k, deaths >7k), Israel-Hezbollah conflict (Beirut strike on chief of staff). No new country-year series imported. Interest, news, and briefs committed to data branch. Integrity not run locally (no prod DB). Smoke to follow after deploy.
+
 ## 2026-12-27 pass
 
 Topics recorded: Ukraine war (Zelensky warns of massive Russian attacks before New Year; continued strikes after Christmas ceasefire killed at least 5, damaged energy infrastructure), Gaza conflict (Israeli strikes kill 9 including child), Sudan conflict (thousands flee Gallabat as army and RSF battle near Ethiopia border; ~5k displaced in one day), Yemen conflict (gov forces air raids on Houthis in Taiz/Marib/Lahij; Houthi drone on Taiz school kills 7), Haiti Carrefour displacement (UN: 340k need urgent assistance), South Sudan famine threat (IPC projection holds), US population slowdown (Census Vintage 2026 0.15% growth, net migration negative). No new country-year series imported. Interest, briefs, and cycle committed to data branch. Integrity not run locally (no prod DB). Smoke to follow after deploy.
@@ -49,4 +53,3 @@ Topics recorded: Ukraine war (Kerch Bridge strikes, rail halted), Gaza conflict 
 ## 2026-12-20 pass
 
 Topics recorded: Ukraine war (311 drones, deaths in Zaporizhzhia/Kharkiv), Gaza conflict (strikes, Eisenkot deployment), Yemen conflict (Houthi/Saudi exchanges), Congo Ebola truce call (Tedros in Bunia, 13k+ cases), Lampedusa migrant shipwreck (19 dead incl. 9 children), Sudan conflict (drone strikes on Nyala camp), Haiti Carrefour displacement. No new country-year table; existing conflict series as context for lead. Integrity not run locally (no prod DB). News and briefs committed to data branch. Smoke to follow after deploy.
- 
