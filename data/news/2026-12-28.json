@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-28",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://www.theguardian.com/world/2026/dec/28/ukraine-war-briefing-strike-russia-ukrainian-made-missiles",
+      "title": "Ukraine war",
+      "summary": "Zelenskyy hails an important strike inside Russia using only Ukrainian-made cruise and ballistic missiles on the Elektrodetal factory in Bryansk. Russian attacks killed 11 people across Ukraine in the past 24 hours. Next holiday truce planned 31 December to 2 January.",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.okaynews.com/un-gedaref-sudan-displacement-conflict-december-2026/",
+      "title": "Sudan conflict",
+      "summary": "UN says thousands of civilians have fled fighting in Gedaref State. More than 55,000 refugees and 150,000 displaced people already in the state are at risk. Denise Brown warned of expansion of the conflict.",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/22/deadly-israeli-attacks-on-gaza-surge-as-eisenkot-set-to-meet-trump-in-us",
+      "title": "Gaza conflict",
+      "summary": "Israeli attacks continue in Gaza under the fragile ceasefire. Cumulative tolls remain high; Gaza Health Ministry figures show thousands killed since October 2023, with additional deaths since Eisenkot took office.",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://www.newarab.com/news/five-mena-conflicts-threatening-further-instability-2027",
+      "title": "Yemen conflict",
+      "summary": "Houthi advances continue around Taiz and the Red Sea coast; government and Saudi-led forces conduct air raids. Conflict remains a major source of displacement and instability.",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/",
+      "title": "Haiti Carrefour displacement",
+      "summary": "UN warned that about 340,000 people in Haiti need urgent assistance after the major offensive against gangs launched three weeks ago. Displacement in Carrefour and Port-au-Prince continues.",
+      "create": false
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://www.who.int/news/item/22-12-2026-ipc-south-sudan-food-insecurity-and-malnutrition--analysis",
+      "title": "South Sudan famine threat",
+      "summary": "IPC projects famine in three South Sudan counties (Nyirol, Uror, Akobo West) by March 2027. Nearly 7.3 million people face high acute food insecurity amid conflict and dry spells.",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/congo-ebola-cases-top-14000-government-data-show-2026-12-27/",
+      "title": "Congo Ebola truce",
+      "summary": "Congo confirmed 14,001 Ebola cases across eight provinces, with death toll reaching 7,066. Fighting continues to disrupt response efforts.",
+      "create": false
+    },
+    {
+      "slug": "israel-hezbollah-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut",
+      "title": "Israel-Hezbollah conflict",
+      "summary": "Israeli strike near Beirut killed Hezbollah's chief of staff; followed by strikes in Bekaa Valley. Lebanon condemned the attacks.",
+      "create": false
+    }
+  ]
+}
