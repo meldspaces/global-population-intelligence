@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-28",
+  "day": "Zelenskyy hails Ukrainian-made missile strike on Russian electronics factory in Bryansk as Russian attacks kill 11 and cut power; UN warns thousands flee fighting in Sudan's Gedaref state where 55,000 refugees and 150,000 displaced are at risk.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "Ukrainian president Volodymyr Zelenskyy hailed an important strike inside Russia using only domestically built cruise and ballistic missiles targeting the Elektrodetal factory in Bryansk. Russian attacks across Ukraine in the past 24 hours killed 11 people. Two more holiday pauses are planned, next from 31 December to 2 January. Source: The Guardian, Ukrinform."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "The UN said thousands of civilians have fled fighting in Gedaref State. More than 55,000 refugees and 150,000 displaced people already in the state are at risk. Denise Brown, UN resident and humanitarian coordinator, warned of further expansion of the conflict. Source: Okay News, UN."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "Israeli strikes continue in Gaza under the fragile ceasefire. Gaza Health Ministry reports cumulative high death tolls since October 2023, with additional killings since Gadi Eisenkot became prime minister. Source: Al Jazeera."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Houthi forces continue advances around Taiz and the Red Sea coast; government forces and Saudi-led coalition conduct air raids. Displacement remains elevated. Source: The New Arab."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "The UN warned that about 340,000 people in Haiti need urgent assistance following the major offensive against gangs. Displacement in Carrefour and Port-au-Prince continues. Source: Jamaica Observer."
+    },
+    {
+      "slug": "south-sudan-famine",
+      "summary": "IPC projects famine in three Jonglei counties by March 2027. Nearly 7.3 million people face high acute food insecurity. Source: WHO, IPC."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "Congo confirmed over 14,000 Ebola cases with more than 7,000 deaths. Fighting continues to disrupt the response. Source: Reuters."
+    },
+    {
+      "slug": "israel-hezbollah-conflict",
+      "summary": "Israeli strike near Beirut killed Hezbollah's chief of staff; additional strikes in Bekaa. Lebanon condemned the attacks as violations. Source: Al Jazeera."
+    }
+  ]
+}
