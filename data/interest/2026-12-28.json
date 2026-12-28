@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-28",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 4200,
+      "engagements": 150,
+      "score": 85,
+      "terms": ["Zelensky", "Ukrainian missiles", "Bryansk", "strikes", "truce"],
+      "sampleUrls": ["https://www.theguardian.com/world/2026/dec/28/ukraine-war-briefing-strike-russia-ukrainian-made-missiles"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 850,
+      "engagements": 90,
+      "score": 52,
+      "terms": ["Gedaref", "Gallabat", "UN", "displaced", "Ethiopia"],
+      "sampleUrls": ["https://www.okaynews.com/un-gedaref-sudan-displacement-conflict-december-2026/"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 1600,
+      "engagements": 120,
+      "score": 58,
+      "terms": ["Gaza", "Eisenkot", "strikes", "ceasefire"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/22/deadly-israeli-attacks-on-gaza-surge-as-eisenkot-set-to-meet-trump-in-us"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 900,
+      "engagements": 70,
+      "score": 40,
+      "terms": ["Houthis", "Taiz", "Saudi", "air raids"],
+      "sampleUrls": ["https://www.newarab.com/news/five-mena-conflicts-threatening-further-instability-2027"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 400,
+      "engagements": 30,
+      "score": 35,
+      "terms": ["Haiti", "UN", "displaced", "gangs"],
+      "sampleUrls": ["https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/"]
+    },
+    {
+      "slug": "south-sudan-famine",
+      "name": "South Sudan famine threat",
+      "posts": 300,
+      "engagements": 25,
+      "score": 30,
+      "terms": ["South Sudan", "famine", "IPC", "Jonglei"],
+      "sampleUrls": ["https://www.who.int/news/item/22-12-2026-ipc-south-sudan-food-insecurity-and-malnutrition--analysis"]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce",
+      "posts": 250,
+      "engagements": 20,
+      "score": 28,
+      "terms": ["Ebola", "Congo", "cases", "deaths"],
+      "sampleUrls": ["https://www.reuters.com/business/healthcare-pharmaceuticals/congo-ebola-cases-top-14000-government-data-show-2026-12-27/"]
+    },
+    {
+      "slug": "israel-hezbollah-conflict",
+      "name": "Israel-Hezbollah conflict",
+      "posts": 1100,
+      "engagements": 60,
+      "score": 45,
+      "terms": ["Hezbollah", "Beirut", "strike"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut"]
+    }
+  ]
+}
