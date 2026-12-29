@@ -18,6 +18,10 @@ When the site starts, after migrations, `scripts/server-maintain.mjs` fills any 
 
 Nothing in the warehouse is deleted. A headline count is not written into a table unless it is the same measure. Coordinates are not stored.
 
+## 2026-12-29 pass
+
+Topics recorded: Ukraine war (air defenses down 130 of 169 Russian drones overnight; strikes at 23 locations; preparations for large missile attack ahead of next truce), Sudan conflict (UN warns of wider regional conflict as thousands flee Gedaref/Gallabat near Ethiopia border; 55k refugees + 150k IDPs at risk), Gaza conflict (Health Ministry reports Palestinian death toll reaches 75,000; ongoing strikes and flooding), Yemen conflict (Houthi ministry: strike in Mokha kills at least 28), South Sudan famine threat (IPC projection for three Jonglei counties by March 2027 holds), Congo Ebola truce (cases >14k, deaths >7k), Haiti Carrefour displacement (UN: 340k need urgent assistance), Israel-Hezbollah conflict (ongoing strikes). No new country-year series imported. Interest, news, and briefs committed to data branch. Integrity not run locally (no prod DB). Smoke to follow after deploy.
+
 ## 2026-12-28 pass
 
 Topics recorded: Ukraine war (Zelenskyy hails Ukrainian-made missile strike on Bryansk electronics factory; Russian strikes kill 11, blackouts continue; next truce 31 Dec-2 Jan), Sudan conflict (UN: thousands flee Gedaref fighting; 55k refugees + 150k IDPs at risk), Gaza conflict (ongoing strikes under fragile ceasefire), Yemen conflict (Taiz advances and air raids continue), Haiti Carrefour displacement (UN: 340k need urgent assistance), South Sudan famine threat (IPC projection holds), Congo Ebola truce (cases >14k, deaths >7k), Israel-Hezbollah conflict (Beirut strike on chief of staff). No new country-year series imported. Interest, news, and briefs committed to data branch. Integrity not run locally (no prod DB). Smoke to follow after deploy.
