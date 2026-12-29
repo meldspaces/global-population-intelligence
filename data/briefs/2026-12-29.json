@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-29",
+  "day": "Ukraine intercepts 130 of 169 Russian drones as strikes hit 23 locations; UN warns Sudan conflict risks wider regional spread as thousands flee eastern border areas; Gaza Health Ministry reports death toll reaches 75,000.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "Ukraine's air defenses shot down or jammed 130 of 169 Russian drones overnight into 29 December, with hits at 23 locations. Intelligence warns of a possible large missile attack before the next planned ceasefire. Source: NV, Ukrinform."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "UN Humanitarian Chief Tom Fletcher warned of alarming reports from Gedaref state as fighting near the Ethiopia border drives thousands to flee. More than 55,000 refugees and 150,000 displaced people are at risk. IOM reported 4,975 fled Gallabat on Friday. Source: Firstpost, UPI, The Star."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "Gaza's Health Ministry said the Palestinian death toll from the war has reached 75,000. Ongoing strikes and flooding continue; residents fear further bloodshed as Israel sets deadlines for Hamas disarmament. Source: The National, AP."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Houthi-run health ministry reported a strike in Mokha killed at least 28 people. Fighting between Houthis and Saudi-backed forces continues. Source: AP."
+    },
+    {
+      "slug": "south-sudan-famine",
+      "summary": "IPC projects famine in three Jonglei counties by March 2027. Nearly 7.3 million people face high acute food insecurity. Source: UN News, WHO."
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "summary": "Congo confirmed over 14,000 Ebola cases with more than 7,000 deaths. Fighting continues to disrupt the response. Source: Reuters."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "UN warned that about 340,000 people in Haiti need urgent assistance. Displacement continues. Source: Jamaica Observer."
+    },
+    {
+      "slug": "israel-hezbollah-conflict",
+      "summary": "Israeli strikes continue targeting Hezbollah in Lebanon. Source: Al Jazeera."
+    }
+  ]
+}
