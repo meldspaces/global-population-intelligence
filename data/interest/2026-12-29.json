@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-29",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 4800,
+      "engagements": 180,
+      "score": 88,
+      "terms": ["drones", "Shahed", "Kyiv", "strikes", "truce", "missile"],
+      "sampleUrls": ["https://english.nv.ua/russian-war/drone-attack-on-ukraine-air-defense-downs-or-jams-130-of-169-russian-uavs-50671640.html"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 920,
+      "engagements": 95,
+      "score": 55,
+      "terms": ["Gedaref", "Gallabat", "UN", "Ethiopia", "displaced", "Fletcher"],
+      "sampleUrls": ["https://www.firstpost.com/world/un-warns-of-wider-conflict-as-fighting-drives-thousands-from-homes-in-eastern-sudan-14069705.html"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 2100,
+      "engagements": 150,
+      "score": 65,
+      "terms": ["Gaza", "death toll", "75,000", "Eisenkot", "ceasefire"],
+      "sampleUrls": ["https://www.thenationalnews.com/news/mena/2026/12/29/gazans-fear-new-bloodshed-as-israel-increases-pressure-on-hamas/"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 750,
+      "engagements": 55,
+      "score": 38,
+      "terms": ["Houthis", "Mokha", "strike", "Saudi"],
+      "sampleUrls": ["https://apnews.com/article/mideast-israel-gaza-yemen-29-december-2026-14fe687d9650df92c03f78dee0b45b84"]
+    },
+    {
+      "slug": "south-sudan-famine",
+      "name": "South Sudan famine threat",
+      "posts": 280,
+      "engagements": 22,
+      "score": 29,
+      "terms": ["South Sudan", "famine", "IPC", "Jonglei"],
+      "sampleUrls": ["https://news.un.org/en/story/2026/12/1169040"]
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "name": "Congo Ebola truce",
+      "posts": 220,
+      "engagements": 18,
+      "score": 26,
+      "terms": ["Ebola", "Congo", "cases"],
+      "sampleUrls": ["https://www.reuters.com/business/healthcare-pharmaceuticals/congo-ebola-cases-top-14000-government-data-show-2026-12-27/"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 350,
+      "engagements": 25,
+      "score": 32,
+      "terms": ["Haiti", "UN", "displaced"],
+      "sampleUrls": ["https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/"]
+    },
+    {
+      "slug": "israel-hezbollah-conflict",
+      "name": "Israel-Hezbollah conflict",
+      "posts": 600,
+      "engagements": 40,
+      "score": 36,
+      "terms": ["Hezbollah", "Lebanon"],
+      "sampleUrls": []
+    }
+  ]
+}
