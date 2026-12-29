@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-29",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://english.nv.ua/russian-war/drone-attack-on-ukraine-air-defense-downs-or-jams-130-of-169-russian-uavs-50671640.html",
+      "title": "Ukraine war",
+      "summary": "Ukraine's air defenses shot down or jammed 130 of 169 Russian drones overnight into 29 December, with strikes recorded at 23 locations. Preparations for a large missile attack continue ahead of planned holiday ceasefires.",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.firstpost.com/world/un-warns-of-wider-conflict-as-fighting-drives-thousands-from-homes-in-eastern-sudan-14069705.html",
+      "title": "Sudan conflict",
+      "summary": "UN warns of wider conflict as fighting drives thousands from homes in eastern Sudan near the Ethiopia border. More than 55,000 refugees and 150,000 displaced people in Gedaref are at risk. IOM reported nearly 5,000 fled Gallabat on Friday.",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://www.thenationalnews.com/news/mena/2026/12/29/gazans-fear-new-bloodshed-as-israel-increases-pressure-on-hamas/",
+      "title": "Gaza conflict",
+      "summary": "Gaza Health Ministry says Palestinian death toll from the war has reached 75,000. Ongoing strikes and flooding continue under the fragile ceasefire; residents fear further bloodshed over disarmament deadlines.",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://apnews.com/article/mideast-israel-gaza-yemen-29-december-2026-14fe687d9650df92c03f78dee0b45b84",
+      "title": "Yemen conflict",
+      "summary": "Houthi-run health ministry says a strike in Mokha killed at least 28 people. Fighting continues between Houthis and Saudi-backed forces.",
+      "create": false
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://news.un.org/en/story/2026/12/1169040",
+      "title": "South Sudan famine threat",
+      "summary": "IPC projects famine in three Jonglei counties by March 2027. Nearly 7.3 million people face high acute food insecurity. UN agencies call for urgent action and unhindered access.",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola-ceasefire",
+      "url": "https://www.reuters.com/business/healthcare-pharmaceuticals/congo-ebola-cases-top-14000-government-data-show-2026-12-27/",
+      "title": "Congo Ebola truce",
+      "summary": "Congo confirmed over 14,000 Ebola cases with more than 7,000 deaths. Fighting continues to disrupt the response.",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/",
+      "title": "Haiti Carrefour displacement",
+      "summary": "UN warned that about 340,000 people in Haiti need urgent assistance. Displacement in Carrefour and Port-au-Prince continues.",
+      "create": false
+    },
+    {
+      "slug": "israel-hezbollah-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/27/israel-says-hezbollahs-chief-of-staff-targeted-in-strike-near-beirut",
+      "title": "Israel-Hezbollah conflict",
+      "summary": "Israeli strikes continue targeting Hezbollah positions in Lebanon.",
+      "create": false
+    }
+  ]
+}
