@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-30",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 5200,
+      "engagements": 210,
+      "score": 92,
+      "terms": ["missiles", "drones", "Kyiv", "power", "truce", "miners"],
+      "sampleUrls": ["https://apnews.com/article/russia-ukraine-war-attack-prisoner-swap-ceasefire-d0b8232d8d353420dae9849ba5166116"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 2400,
+      "engagements": 160,
+      "score": 68,
+      "terms": ["Gaza", "death toll", "75,000", "Eisenkot"],
+      "sampleUrls": ["https://www.independent.co.uk/news/world/middle-east/gaza-israel-war-palestine-death-b3109911.html"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 880,
+      "engagements": 85,
+      "score": 52,
+      "terms": ["Gedaref", "RSF", "Ethiopia", "drones"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/30/sudans-year-of-war-in-numbers-drones-displacement-and-hunger"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 820,
+      "engagements": 60,
+      "score": 42,
+      "terms": ["Houthis", "Saudi", "Jazan", "Red Sea"],
+      "sampleUrls": ["https://www.reuters.com/world/middle-east/saudi-civil-defence-lifts-danger-warning-jazan-after-houthi-threats-2026-12-30/"]
+    },
+    {
+      "slug": "us-cuba-strikes",
+      "name": "US Cuba strikes",
+      "posts": 1500,
+      "engagements": 120,
+      "score": 58,
+      "terms": ["Cuba", "Trump", "strikes", "Rubio", "UN"],
+      "sampleUrls": ["https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 310,
+      "engagements": 20,
+      "score": 28,
+      "terms": ["Haiti", "UN", "displaced"],
+      "sampleUrls": ["https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/"]
+    },
+    {
+      "slug": "south-sudan-famine",
+      "name": "South Sudan famine threat",
+      "posts": 250,
+      "engagements": 18,
+      "score": 25,
+      "terms": ["South Sudan", "famine", "IPC"],
+      "sampleUrls": ["https://news.un.org/en/story/2026/12/1169040"]
+    }
+  ]
+}

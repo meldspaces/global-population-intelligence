@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-30",
+  "day": "Russia launched about 55 missiles and 350 drones at Ukraine's energy infrastructure hours before a New Year truce, cutting power to hundreds of thousands and trapping miners; Gaza death toll crossed 75,000; Houthis claimed strikes on Saudi sites and warned Red Sea ports.",
+  "topics": [
+    {
+      "slug": "ukraine-war",
+      "summary": "Russian forces launched around 55 missiles and nearly 350 drones targeting energy, heating, and water infrastructure overnight, knocking out power in Kyiv and other regions. One person was killed in the Kyiv region; 223 miners were trapped in Kryvyi Rih after a blackout. Air defenses downed or jammed hundreds of projectiles. Source: AP, Reuters."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "Gaza's Health Ministry said the Palestinian death toll from the war has reached 75,000, with a 10-year-old girl among recent victims. Strikes and flooding continue under the fragile ceasefire; about two million people shelter in the remaining territory. Source: The Independent, Guardian."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "Sudan faces the world's largest humanitarian crisis at year-end, with 33.7 million needing aid and nearly 8.7 million displaced. Drones caused most confirmed civilian deaths. Fighting near the Ethiopia border in Gedaref continues to drive displacement. Source: Al Jazeera."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Houthis claimed attacks on Saudi energy facilities in Najran, Jazan, and near Yanbu and called for evacuation of seven Red Sea ports. UKMTO reported a tanker struck by a projectile at the Jazan refinery; crew was safe. Source: Reuters, Al Jazeera."
+    },
+    {
+      "slug": "us-cuba-strikes",
+      "summary": "Trump said Secretary Rubio held good talks with Cuba after the US strikes on Havana shipyard warehouses targeting alleged drone facilities. Cuba denied offensive weapons and cut ties; UN debated the action. One injury reported. Source: Guardian, Al Jazeera."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "UN warning of urgent assistance needed for about 340,000 people in Haiti remains in effect amid ongoing displacement. Source: Jamaica Observer."
+    },
+    {
+      "slug": "south-sudan-famine",
+      "summary": "IPC continues to project famine in three Jonglei counties by March 2027. Source: UN News."
+    }
+  ]
+}

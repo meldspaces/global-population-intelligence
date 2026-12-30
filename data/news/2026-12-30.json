@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-30",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "url": "https://apnews.com/article/russia-ukraine-war-attack-prisoner-swap-ceasefire-d0b8232d8d353420dae9849ba5166116",
+      "title": "Ukraine war",
+      "summary": "Russian missile and drone barrages knocked out power and water in parts of Kyiv and other regions hours before a planned POW exchange and New Year truce. More than 420,000 households lost light; 223 miners were trapped in Kryvyi Rih after power loss. Zelenskyy said Russia used about 55 missiles and 350 drones targeting energy infrastructure.",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "url": "https://www.independent.co.uk/news/world/middle-east/gaza-israel-war-palestine-death-b3109911.html",
+      "title": "Gaza conflict",
+      "summary": "Gaza Health Ministry reports Palestinian death toll has crossed 75,000 since 2023. A 10-year-old girl was among recent victims as strikes continue under the fragile ceasefire. Nearly two million people shelter in remaining areas amid cold and flooding.",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "url": "https://www.aljazeera.com/news/2026/12/30/sudans-year-of-war-in-numbers-drones-displacement-and-hunger",
+      "title": "Sudan conflict",
+      "summary": "Sudan ends 2026 with the world's largest humanitarian crisis: 33.7 million need assistance, nearly 8.7 million internally displaced. Drones accounted for 73 percent of confirmed civilian deaths in the first ten months. Fighting near the Ethiopia border continues to displace people in Gedaref.",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "url": "https://www.reuters.com/world/middle-east/saudi-civil-defence-lifts-danger-warning-jazan-after-houthi-threats-2026-12-30/",
+      "title": "Yemen conflict",
+      "summary": "Houthis claimed attacks on Saudi energy sites in Najran, Jazan, and Yanbu and warned shipping away from seven Red Sea ports. UKMTO reported an unidentified projectile struck a tanker at the Jazan refinery; crew safe. Saudi civil defence lifted a brief alert in Jazan.",
+      "create": false
+    },
+    {
+      "slug": "us-cuba-strikes",
+      "url": "https://www.theguardian.com/world/live/2026/dec/30/cuba-strikes-us-donald-trump-marco-rubio-latest-news-updates",
+      "title": "US Cuba strikes",
+      "summary": "Trump claimed Rubio held good talks with Cuba after Monday's US strikes on Havana shipyard warehouses. UN Security Council debated the action; Cuba denied possessing offensive weapons targeting the US and cut diplomatic ties. One person injured, according to Cuban authorities.",
+      "create": true
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "url": "https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/",
+      "title": "Haiti Carrefour displacement",
+      "summary": "UN continued to warn that about 340,000 people in Haiti need urgent assistance amid ongoing displacement in Carrefour and Port-au-Prince.",
+      "create": false
+    },
+    {
+      "slug": "south-sudan-famine",
+      "url": "https://news.un.org/en/story/2026/12/1169040",
+      "title": "South Sudan famine threat",
+      "summary": "IPC projection for famine in three Jonglei counties by March 2027 holds. Nearly 7.3 million people face high acute food insecurity.",
+      "create": false
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-30",
+  "dbChanges": ["No schema change. New topic us-cuba-strikes created from news."],
+  "bugfixes": ["None."],
+  "uiAdjustments": ["None."],
+  "sources": ["No new country-year series imported. Conflict and refugee series used as context for continuing topics."],
+  "refreshed": ["Interest, news, and briefs for 2026-12-30 committed to data branch. Rank and coverage to be refreshed by cron."]
+}
