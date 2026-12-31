@@ -1,0 +1,68 @@
+{
+  "date": "2026-12-31",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 4800,
+      "engagements": 195,
+      "score": 88,
+      "terms": ["ceasefire", "New Year", "POW", "Kyiv", "Kursk"],
+      "sampleUrls": ["https://www.bbc.co.uk/news/articles/ckz66dxqwvqyo"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 2100,
+      "engagements": 140,
+      "score": 62,
+      "terms": ["Gaza", "death toll", "75,000", "strikes"],
+      "sampleUrls": ["https://sitmap.live/gaza"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 920,
+      "engagements": 90,
+      "score": 55,
+      "terms": ["Gedaref", "RSF", "Ethiopia", "cameraman"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2026/12/31/on-the-streets-of-sudan-hopes-of-unity-fade-as-war-barrels-into-2027"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 750,
+      "engagements": 55,
+      "score": 40,
+      "terms": ["Houthis", "Saudi", "Taiz", "Red Sea"],
+      "sampleUrls": ["https://www.cfr.org/articles/how-renewed-civil-war-in-yemen-is-deepening-the-humanitarian-crisis"]
+    },
+    {
+      "slug": "south-sudan-famine",
+      "name": "South Sudan famine threat",
+      "posts": 280,
+      "engagements": 22,
+      "score": 28,
+      "terms": ["South Sudan", "famine", "IPC", "Jonglei"],
+      "sampleUrls": ["https://news.un.org/en/story/2026/12/1169040"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 290,
+      "engagements": 18,
+      "score": 26,
+      "terms": ["Haiti", "UN", "displaced", "Carrefour"],
+      "sampleUrls": ["https://www.afp.com/en/urgent-assistance-needed-340000-people-haiti-un"]
+    },
+    {
+      "slug": "congo-ebola",
+      "name": "Congo Ebola outbreak",
+      "posts": 420,
+      "engagements": 35,
+      "score": 32,
+      "terms": ["Ebola", "Congo", "cases", "deaths"],
+      "sampleUrls": ["https://news.un.org/en/story/2026/12/1169090"]
+    }
+  ]
+}
