@@ -1,0 +1,13 @@
+{
+  "date": "2026-12-31",
+  "day": "New Year ceasefire in Ukraine holds after deadly strikes and POW exchange; Gaza strikes continue with death toll near 75,000; Sudan border fighting and humanitarian crisis deepen; Yemen Houthi-Saudi exchanges and Taiz siege persist; South Sudan famine projections hold; Haiti displacement and Congo Ebola outbreak continue.",
+  "topics": [
+    { "slug": "ukraine-war", "summary": "Second New Year ceasefire began after Russia and Ukraine exchanged 350 POWs each and conducted deadly strikes; truce appears to hold with no major air raids overnight. Source: bbc.co.uk." },
+    { "slug": "gaza-conflict", "summary": "Israeli strikes continue in Gaza under fragile ceasefire; Health Ministry death toll crosses 75,000. Source: sitmap.live." },
+    { "slug": "sudan-conflict", "summary": "Fighting near Ethiopia border continues; Al Jazeera cameraman killed in Gedaref; 33.7 million need aid. Source: aljazeera.com." },
+    { "slug": "yemen-conflict", "summary": "Houthis claim strikes on Saudi sites; Taiz siege and advances continue; humanitarian crisis worsens. Source: cfr.org." },
+    { "slug": "south-sudan-famine", "summary": "IPC projects famine in three Jonglei counties by March 2027; 7.3 million face high acute food insecurity. Source: news.un.org." },
+    { "slug": "haiti-carrefour-displacement", "summary": "UN estimates 340,000 need urgent assistance after Carrefour fighting; 1.5 million IDPs overall. Source: afp.com." },
+    { "slug": "congo-ebola", "summary": "Ebola outbreak surpasses 14,000 confirmed cases and 7,000 deaths across eight provinces. Source: news.un.org." }
+  ]
+}
