@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-31",
+  "dbChanges": ["No schema change."],
+  "bugfixes": ["None."],
+  "uiAdjustments": ["None."],
+  "sources": ["No new country-year series imported. Existing conflict, refugee, and food insecurity series used as context."],
+  "refreshed": ["Rank, bias, and sentiment from day's findings."]
+}
