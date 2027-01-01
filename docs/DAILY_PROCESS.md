@@ -18,6 +18,10 @@ When the site starts, after migrations, `scripts/server-maintain.mjs` fills any 
 
 Nothing in the warehouse is deleted. A headline count is not written into a table unless it is the same measure. Coordinates are not stored.
 
+## 2027-01-01 pass
+
+Topics recorded: Ukraine war (General Staff reports 5,726 Russian ceasefire violations killing 6 civilians and injuring 15 during New Year truce; frontline fighting continues), Gaza conflict (Israeli strikes kill 13-15 including children on New Year's Day; Health Ministry toll exceeds 75,000), Sudan conflict (fighting shifts to Ethiopian border in Gedaref; drone attack kills Al Jazeera cameraman; Sudan accuses Ethiopia of allowing RSF attacks), Yemen conflict (Yemeni forces report 120 Houthi fighters killed in Taiz amid efforts to lift siege; Saudi airstrikes continue), South Sudan famine threat (IPC projection for three Jonglei counties by March 2027 holds; 7.3 million face high acute food insecurity), Congo Ebola outbreak (over 13,000 confirmed cases, more than 6,600 deaths; risk of becoming deadliest ever), Haiti Carrefour displacement (UN 340k need assistance holds). No new country-year series imported. Interest, news, and briefs committed to data branch. Integrity not run locally (no prod DB). Smoke to follow after deploy.
+
 ## 2026-12-31 pass
 
 Topics recorded: Ukraine war (New Year ceasefire began after deadly strikes killing 18 in Kursk and one in Kyiv; 350 POWs exchanged each side; truce appears to hold), Gaza conflict (ongoing strikes; Health Ministry death toll crosses 75,000), Sudan conflict (border fighting in Gedaref continues; Al Jazeera cameraman killed; 33.7m need aid holds), Yemen conflict (Houthi claims on Saudi sites and Taiz siege continue; humanitarian crisis deepens), South Sudan famine threat (IPC projection for three Jonglei counties by March 2027 holds), Haiti Carrefour displacement (UN 340k need assistance holds), Congo Ebola outbreak (cases surpass 14,000, deaths over 7,000). No new country-year series imported. Interest, briefs, and cycle committed to data branch. Integrity not run locally (no prod DB). Smoke to follow after deploy.
