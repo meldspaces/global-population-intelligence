@@ -1,0 +1,12 @@
+{
+  "date": "2027-01-01",
+  "articles": [
+    {"slug": "ukraine-war", "title": "Russia kills six in violation of ceasefire, Ukraine says", "url": "https://www.reuters.com/world/europe/russia-kills-six-violation-ceasefire-ukraine-says-2027-01-01/", "outlet": "Reuters", "published": "2027-01-01"},
+    {"slug": "gaza-conflict", "title": "Israeli attacks in Gaza kill 13 including two children", "url": "https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children", "outlet": "Al Jazeera", "published": "2027-01-01"},
+    {"slug": "sudan-conflict", "title": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount", "url": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount", "outlet": "Al Jazeera", "published": "2027-01-01"},
+    {"slug": "yemen-conflict", "title": "Yemeni army says at least 120 Houthi fighters killed in Taiz", "url": "https://www.aa.com.tr/en/middle-east/yemeni-army-says-at-least-120-houthi-fighters-killed-in-taiz-amid-efforts-to-lift-siege/4177937", "outlet": "Anadolu Agency", "published": "2027-01-01"},
+    {"slug": "south-sudan-famine", "title": "Famine projected in three areas of South Sudan by March", "url": "https://news.un.org/en/story/2026/12/1169040", "outlet": "UN News", "published": "2026-12-21"},
+    {"slug": "congo-ebola", "title": "DR Congo’s Ebola outbreak could become the deadliest ever in 2027", "url": "https://www.independent.co.uk/news/world/africa/ebola-virus-outbreak-congo-aid-b3104624.html", "outlet": "Independent", "published": "2027-01-01"},
+    {"slug": "haiti-carrefour-displacement", "title": "Urgent assistance needed for 340,000 people in Haiti, UN says", "url": "https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/", "outlet": "Jamaica Observer", "published": "2026-12-27"}
+  ]
+}
