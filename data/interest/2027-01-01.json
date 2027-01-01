@@ -1,0 +1,68 @@
+{
+  "date": "2027-01-01",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 5200,
+      "engagements": 210,
+      "score": 90,
+      "terms": ["ceasefire", "New Year", "violations", "Kyiv", "Kharkiv"],
+      "sampleUrls": ["https://www.reuters.com/world/europe/russia-kills-six-violation-ceasefire-ukraine-says-2027-01-01/"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 2400,
+      "engagements": 160,
+      "score": 70,
+      "terms": ["Gaza", "strikes", "New Year", "75,000"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2027/1/1/israeli-attacks-in-gaza-kill-13-including-two-children"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 1100,
+      "engagements": 95,
+      "score": 58,
+      "terms": ["Gedaref", "Ethiopia", "RSF", "drones"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 850,
+      "engagements": 60,
+      "score": 42,
+      "terms": ["Taiz", "Houthis", "Saudi", "siege"],
+      "sampleUrls": ["https://www.aa.com.tr/en/middle-east/yemeni-army-says-at-least-120-houthi-fighters-killed-in-taiz-amid-efforts-to-lift-siege/4177937"]
+    },
+    {
+      "slug": "south-sudan-famine",
+      "name": "South Sudan famine threat",
+      "posts": 320,
+      "engagements": 25,
+      "score": 30,
+      "terms": ["South Sudan", "famine", "IPC", "Jonglei"],
+      "sampleUrls": ["https://news.un.org/en/story/2026/12/1169040"]
+    },
+    {
+      "slug": "congo-ebola",
+      "name": "Congo Ebola outbreak",
+      "posts": 480,
+      "engagements": 40,
+      "score": 35,
+      "terms": ["Ebola", "Congo", "cases", "deaths"],
+      "sampleUrls": ["https://www.independent.co.uk/news/world/africa/ebola-virus-outbreak-congo-aid-b3104624.html"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 300,
+      "engagements": 20,
+      "score": 25,
+      "terms": ["Haiti", "UN", "displaced", "Carrefour"],
+      "sampleUrls": ["https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/"]
+    }
+  ]
+}
