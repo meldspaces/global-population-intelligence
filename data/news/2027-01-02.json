@@ -1,11 +1,85 @@
 {
   "date": "2027-01-02",
   "articles": [
-    {"url": "https://www.kyivpost.com/post/94366", "title": "Russian Drones, Bombers Attack Ukraine as Ceasefire Ends", "summary": "Russia resumed long-range attacks on Ukraine immediately after the New Year ceasefire ended, launching 107 strike aircraft and drones, of which 92 were downed. A Shahed hit a Sumy apartment block, injuring 11.", "create": false},
-    {"url": "https://www.arkansasonline.com/news/2027/jan/02/at-least-18-killed-in-israeli-strikes-on-gaza/", "title": "At least 18 killed in Israeli strikes on Gaza", "summary": "Israeli strikes killed at least 18 people across Gaza on Friday, including seven members of the same family.", "create": false},
-    {"url": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount", "title": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount", "summary": "Fighting and drone attacks near the Ethiopia border continue amid mutual accusations.", "create": false},
-    {"url": "https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz", "title": "Government accuses Houthis of shelling mosque in Yemen’s Taiz", "summary": "Shelling hit a mosque in Taiz; government forces report counterattacks and airstrikes.", "create": false},
-    {"url": "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran", "title": "The U.S. and Israel have launched new strikes against Iran", "summary": "US and Israel launched large-scale strikes on Iran, dropping a MOAB on an IRGC island; targeting military and nuclear sites.", "create": false},
-    {"url": "https://www.eurasiareview.com/02012027-dr-congo-un-chief-urges-all-sides-to-honor-one-month-humanitarian-pause/", "title": "DR Congo: UN Chief Urges All Sides To Honor One-Month ‘Humanitarian Pause’", "summary": "UN welcomes one-month humanitarian pause; Ebola response hampered by insecurity.", "create": false}
+    {
+      "slug": "ukraine-war",
+      "title": "Russian Drones, Bombers Attack Ukraine as Ceasefire Ends",
+      "summary": "Russia resumed long-range attacks on Ukraine immediately after the New Year ceasefire ended, launching 107 strike aircraft and drones, of which 92 were downed. A Shahed hit a Sumy apartment block, injuring 11.",
+      "url": "https://www.kyivpost.com/post/94366",
+      "outlet": "Kyiv Post",
+      "published": "2027-01-02",
+      "publishedOn": "2027-01-02",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "title": "At least 18 killed in Israeli strikes on Gaza",
+      "summary": "Israeli strikes killed at least 18 people across Gaza on Friday, including seven members of the same family.",
+      "url": "https://www.arkansasonline.com/news/2027/jan/02/at-least-18-killed-in-israeli-strikes-on-gaza/",
+      "outlet": "Arkansas Democrat-Gazette",
+      "published": "2027-01-02",
+      "publishedOn": "2027-01-02",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "title": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount",
+      "summary": "Fighting and drone attacks near the Ethiopia border continue amid mutual accusations.",
+      "url": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount",
+      "outlet": "Al Jazeera",
+      "published": "2027-01-01",
+      "publishedOn": "2027-01-01",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "title": "Government accuses Houthis of shelling mosque in Yemen's Taiz",
+      "summary": "Shelling hit a mosque in Taiz; government forces report counterattacks and airstrikes.",
+      "url": "https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz",
+      "outlet": "Al Jazeera",
+      "published": "2027-01-01",
+      "publishedOn": "2027-01-01",
+      "create": false
+    },
+    {
+      "slug": "iran-israel-escalation",
+      "title": "The U.S. and Israel have launched new strikes against Iran",
+      "summary": "US and Israel launched large-scale strikes on Iran, dropping a MOAB on an IRGC island; targeting military and nuclear sites.",
+      "url": "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran",
+      "outlet": "NPR",
+      "published": "2027-01-01",
+      "publishedOn": "2027-01-01",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola",
+      "title": "DR Congo: UN chief urges all sides to honour one-month humanitarian pause",
+      "summary": "UN welcomes a one-month humanitarian pause; Ebola response hampered by insecurity, with more than 14,000 confirmed cases.",
+      "url": "https://news.un.org/en/story/2027/01/1169099",
+      "outlet": "UN News",
+      "published": "2027-01-01",
+      "publishedOn": "2027-01-01",
+      "create": false
+    },
+    {
+      "slug": "south-sudan-famine",
+      "title": "Famine projected in three areas of South Sudan by March",
+      "summary": "UN agencies warn famine is projected in three Jonglei counties by March 2027.",
+      "url": "https://news.un.org/en/story/2026/12/1169040",
+      "outlet": "UN News",
+      "published": "2026-12-21",
+      "publishedOn": "2026-12-21",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "title": "Haiti: 47,000 people displaced near the capital since clashes with gangs",
+      "summary": "OCHA says violence in Carrefour has displaced more than 47,000 people, the largest mass displacement since March 2025.",
+      "url": "https://lenouvelliste.com/en/article/275438/haiti-47000-people-displaced-near-the-capital-since-the-start-of-clashes-with-gangs",
+      "outlet": "Le Nouvelliste",
+      "published": "2027-01-02",
+      "publishedOn": "2027-01-02",
+      "create": false
+    }
   ]
 }

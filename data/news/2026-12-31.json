@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-31",
+  "articles": [
+    {
+      "slug": "ukraine-war",
+      "title": "Russia and Ukraine exchange prisoners as new year ceasefire holds",
+      "summary": "A New Year ceasefire appears to be largely holding despite claims of violations, as Russia and Ukraine exchange more prisoners.",
+      "url": "https://www.bbc.com/news/articles/ckz66dxqwvqyo",
+      "outlet": "BBC",
+      "published": "2026-12-31",
+      "publishedOn": "2026-12-31",
+      "create": false
+    },
+    {
+      "slug": "gaza-conflict",
+      "title": "Death toll from Israeli aggression on Gaza surges to 75,009",
+      "summary": "Gaza's Health Ministry says the death toll since October 2023 has risen to 75,009, with hospitals receiving five fatalities in the past 24 hours.",
+      "url": "https://english.wafa.ps/Pages/Details/178281",
+      "outlet": "WAFA",
+      "published": "2026-12-31",
+      "publishedOn": "2026-12-31",
+      "create": false
+    },
+    {
+      "slug": "sudan-conflict",
+      "title": "On the streets of Sudan, hopes of unity fade as war barrels into 2027",
+      "summary": "Fighting near the Ethiopia border continues as the war enters 2027.",
+      "url": "https://www.aljazeera.com/news/2026/12/31/on-the-streets-of-sudan-hopes-of-unity-fade-as-war-barrels-into-2027",
+      "outlet": "Al Jazeera",
+      "published": "2026-12-31",
+      "publishedOn": "2026-12-31",
+      "create": false
+    },
+    {
+      "slug": "yemen-conflict",
+      "title": "How renewed civil war in Yemen is deepening the humanitarian crisis",
+      "summary": "Renewed fighting in Yemen is deepening the humanitarian crisis.",
+      "url": "https://www.cfr.org/articles/how-renewed-civil-war-in-yemen-is-deepening-the-humanitarian-crisis",
+      "outlet": "Council on Foreign Relations",
+      "published": "2026-12-31",
+      "publishedOn": "2026-12-31",
+      "create": false
+    },
+    {
+      "slug": "south-sudan-famine",
+      "title": "Famine projected in three areas of South Sudan by March",
+      "summary": "IPC projects famine in three Jonglei counties by March 2027; 7.3 million face high acute food insecurity.",
+      "url": "https://news.un.org/en/story/2026/12/1169040",
+      "outlet": "UN News",
+      "published": "2026-12-21",
+      "publishedOn": "2026-12-21",
+      "create": false
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "title": "Urgent assistance needed for 340,000 people in Haiti, says UN",
+      "summary": "The UN says 340,000 people need urgent assistance after fighting in Carrefour.",
+      "url": "https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/",
+      "outlet": "Jamaica Observer",
+      "published": "2026-12-27",
+      "publishedOn": "2026-12-27",
+      "create": false
+    },
+    {
+      "slug": "congo-ebola",
+      "title": "Ebola outbreak surpasses 14,000 cases and 7,000 deaths in DR Congo",
+      "summary": "The Ebola outbreak has surpassed 14,000 confirmed cases and 7,000 deaths across eight provinces.",
+      "url": "https://news.un.org/en/story/2026/12/1169090",
+      "outlet": "UN News",
+      "published": "2026-12-31",
+      "publishedOn": "2026-12-31",
+      "create": false
+    }
+  ]
+}

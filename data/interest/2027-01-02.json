@@ -1,77 +1,163 @@
 {
   "date": "2027-01-02",
+  "method": "X recent post counts (get_posts_counts_recent, 24h window) and top-10 relevancy sample engagement (likes+reposts+replies); score = log-scaled relative to the day's max",
   "signals": [
     {
       "slug": "ukraine-war",
       "name": "Ukraine war",
-      "posts": 4500,
-      "engagements": 180,
-      "score": 85,
-      "terms": ["ceasefire ends", "Sumy", "drones", "Kharkiv"],
-      "sampleUrls": ["https://www.kyivpost.com/post/94366"]
+      "posts": 2142,
+      "engagements": 85,
+      "score": 71,
+      "terms": [
+        "ceasefire ends",
+        "Sumy",
+        "drones",
+        "Kharkiv"
+      ],
+      "query": "(Ukraine OR Sumy OR Kharkiv) (drones OR ceasefire OR Shahed) lang:en -is:retweet",
+      "window": "2027-01-01T12:00Z to 2027-01-02T12:40Z",
+      "sampleUrls": [
+        "https://x.com/KyivPost/status/2139326428311404559",
+        "https://x.com/IuliiaMendel/status/2139313812763275622",
+        "https://x.com/dana916/status/2139027375421558794"
+      ]
     },
     {
       "slug": "gaza-conflict",
       "name": "Gaza conflict",
-      "posts": 2200,
-      "engagements": 150,
-      "score": 65,
-      "terms": ["Gaza", "18 killed", "Eisenkot", "75,000"],
-      "sampleUrls": ["https://www.arkansasonline.com/news/2027/jan/02/at-least-18-killed-in-israeli-strikes-on-gaza/"]
+      "posts": 3267,
+      "engagements": 65,
+      "score": 75,
+      "terms": [
+        "Gaza",
+        "18 killed",
+        "Eisenkot",
+        "75,000"
+      ],
+      "query": "Gaza (strikes OR killed) lang:en -is:retweet",
+      "window": "2027-01-01T12:00Z to 2027-01-02T12:40Z",
+      "sampleUrls": [
+        "https://x.com/ShieldOfTruth_/status/2139149273942077733",
+        "https://x.com/WCLNews247/status/2138973734119604662",
+        "https://x.com/Speedybriefnews/status/2139101641362313260"
+      ]
     },
     {
       "slug": "sudan-conflict",
       "name": "Sudan conflict",
-      "posts": 1000,
-      "engagements": 85,
-      "score": 52,
-      "terms": ["Gedaref", "Ethiopia", "RSF", "border"],
-      "sampleUrls": ["https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount"]
+      "posts": 1591,
+      "engagements": 13,
+      "score": 68,
+      "terms": [
+        "Gedaref",
+        "Ethiopia",
+        "RSF",
+        "border"
+      ],
+      "query": "Sudan (RSF OR Ethiopia OR Gedaref) lang:en -is:retweet",
+      "window": "2027-01-01T12:00Z to 2027-01-02T12:40Z",
+      "sampleUrls": [
+        "https://x.com/TheNation1993/status/2139111996985336153",
+        "https://x.com/Jibako44/status/2139171777062523035",
+        "https://x.com/VasilescuSergiu/status/2139294033700651501"
+      ]
     },
     {
       "slug": "yemen-conflict",
       "name": "Yemen conflict",
-      "posts": 800,
-      "engagements": 50,
-      "score": 38,
-      "terms": ["Taiz", "Houthis", "mosque", "airstrikes"],
-      "sampleUrls": ["https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz"]
+      "posts": 3899,
+      "engagements": 13,
+      "score": 76,
+      "terms": [
+        "Taiz",
+        "Houthis",
+        "mosque",
+        "airstrikes"
+      ],
+      "query": "(Houthis OR Houthi OR Taiz) lang:en -is:retweet",
+      "window": "2027-01-01T12:00Z to 2027-01-02T12:40Z",
+      "sampleUrls": [
+        "https://x.com/MedAtlanticX/status/2138971548648161412",
+        "https://x.com/sabatvyeen/status/2139099351943114855",
+        "https://x.com/FAB87F/status/2139014592441328095"
+      ]
     },
     {
       "slug": "iran-israel-escalation",
       "name": "Iran-Israel escalation",
-      "posts": 3200,
-      "engagements": 220,
-      "score": 78,
-      "terms": ["Iran", "US strikes", "MOAB", "Khamenei"],
-      "sampleUrls": ["https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran"]
+      "posts": 49668,
+      "engagements": 97,
+      "score": 100,
+      "terms": [
+        "Iran",
+        "US strikes",
+        "MOAB",
+        "Khamenei"
+      ],
+      "query": "Iran (strikes OR MOAB OR IRGC) lang:en -is:retweet",
+      "window": "2027-01-01T12:00Z to 2027-01-02T12:40Z",
+      "sampleUrls": [
+        "https://x.com/TimesNow/status/2139185629720424594",
+        "https://x.com/TimesNow/status/2139185606916026535",
+        "https://x.com/gabriel67891734/status/2139071285304991920"
+      ]
     },
     {
       "slug": "south-sudan-famine",
       "name": "South Sudan famine threat",
-      "posts": 250,
-      "engagements": 18,
+      "posts": 14,
+      "engagements": 16,
       "score": 25,
-      "terms": ["South Sudan", "famine", "IPC"],
-      "sampleUrls": ["https://news.un.org/en/story/2026/12/1169040"]
+      "terms": [
+        "South Sudan",
+        "famine",
+        "IPC"
+      ],
+      "query": "\"South Sudan\" (famine OR hunger) -is:retweet",
+      "window": "2027-01-01T12:00Z to 2027-01-02T12:40Z",
+      "sampleUrls": [
+        "https://x.com/w_nicht/status/2139082338093183465",
+        "https://x.com/UNOCHA_ROSEA/status/2139315773365510247",
+        "https://x.com/AdamGenesisEden/status/2138975883935305776"
+      ]
     },
     {
       "slug": "congo-ebola",
       "name": "Congo Ebola outbreak",
-      "posts": 400,
-      "engagements": 30,
-      "score": 30,
-      "terms": ["Ebola", "Congo", "humanitarian pause"],
-      "sampleUrls": ["https://www.eurasiareview.com/02012027-dr-congo-un-chief-urges-all-sides-to-honor-one-month-humanitarian-pause/"]
+      "posts": 203,
+      "engagements": 116,
+      "score": 49,
+      "terms": [
+        "Ebola",
+        "Congo",
+        "humanitarian pause"
+      ],
+      "query": "(Congo OR DRC) (Ebola OR \"humanitarian pause\") -is:retweet",
+      "window": "2027-01-01T12:00Z to 2027-01-02T12:40Z",
+      "sampleUrls": [
+        "https://x.com/MahoroMpa/status/2139094626162331654",
+        "https://x.com/KrutikaKuppalli/status/2139122949126787075",
+        "https://x.com/imxpacom/status/2139060292873318673"
+      ]
     },
     {
       "slug": "haiti-carrefour-displacement",
       "name": "Haiti Carrefour displacement",
-      "posts": 280,
-      "engagements": 15,
-      "score": 22,
-      "terms": ["Haiti", "UN", "displaced"],
-      "sampleUrls": ["https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/"]
+      "posts": 193,
+      "engagements": 17,
+      "score": 49,
+      "terms": [
+        "Haiti",
+        "UN",
+        "displaced"
+      ],
+      "query": "Haiti (displaced OR Carrefour OR gangs) -is:retweet",
+      "window": "2027-01-01T12:00Z to 2027-01-02T12:40Z",
+      "sampleUrls": [
+        "https://x.com/OCHAHaiti/status/2138982366378942653",
+        "https://x.com/la1ere/status/2139280275628834940",
+        "https://x.com/LeQUOTIDIENNEWS/status/2139187914131050584"
+      ]
     }
   ]
 }

@@ -2,13 +2,37 @@
   "date": "2027-01-02",
   "day": "New Year ceasefire ends as Russia resumes drone and bomber attacks on Ukraine; Israeli strikes kill at least 18 in Gaza; US and Israel launch large-scale strikes on Iran; Sudan-Ethiopia border fighting continues. Source: Kyiv Post, AP, NPR, Al Jazeera.",
   "topics": [
-    {"slug": "ukraine-war", "summary": "Russia resumes long-range attacks after New Year ceasefire ends, launching 107 drones and aircraft; 92 downed. Shahed hits Sumy apartment building, injuring 11. Source: Kyiv Post."},
-    {"slug": "gaza-conflict", "summary": "Israeli strikes kill at least 18 people across Gaza on Friday, including seven from one family, the highest daily toll since Eisenkot took office. Overall death toll exceeds 75,000. Source: AP, Al Jazeera."},
-    {"slug": "sudan-conflict", "summary": "Fighting shifts to Ethiopian border in Gedaref; drone attacks and mutual accusations of cross-border strikes continue. Source: Al Jazeera."},
-    {"slug": "yemen-conflict", "summary": "Government forces and Houthis report fighting in Taiz; claims of mosque shelling and airstrikes. Source: Al Jazeera, sitmap.live."},
-    {"slug": "iran-israel-escalation", "summary": "US and Israel resume large-scale airstrikes on Iran, including MOAB on IRGC island outpost; targeting leadership and nuclear sites. Iran reports casualties and vows response. Source: NPR, Air & Space Forces."},
-    {"slug": "south-sudan-famine", "summary": "IPC projection for famine in three Jonglei counties by March 2027 holds. Source: UN."},
-    {"slug": "congo-ebola", "summary": "UN chief urges parties to honor one-month humanitarian pause; Ebola cases exceed 14,000 with over 7,000 deaths. Source: Eurasia Review."},
-    {"slug": "haiti-carrefour-displacement", "summary": "UN continues to warn of urgent assistance needed for about 340,000 people amid displacement in Carrefour. Source: Jamaica Observer."}
+    {
+      "slug": "ukraine-war",
+      "summary": "Russia resumes long-range attacks after New Year ceasefire ends, launching 107 drones and aircraft; 92 downed. Shahed hits Sumy apartment building, injuring 11. Source: Kyiv Post."
+    },
+    {
+      "slug": "gaza-conflict",
+      "summary": "Israeli strikes kill at least 18 people across Gaza on Friday, including seven from one family, the highest daily toll since Eisenkot took office. Overall death toll exceeds 75,000. Source: AP, Al Jazeera."
+    },
+    {
+      "slug": "sudan-conflict",
+      "summary": "Fighting shifts to Ethiopian border in Gedaref; drone attacks and mutual accusations of cross-border strikes continue. Source: Al Jazeera."
+    },
+    {
+      "slug": "yemen-conflict",
+      "summary": "Government forces and Houthis report fighting in Taiz; claims of mosque shelling and airstrikes. Source: Al Jazeera, sitmap.live."
+    },
+    {
+      "slug": "iran-israel-escalation",
+      "summary": "US and Israel resume large-scale airstrikes on Iran, including MOAB on IRGC island outpost; targeting leadership and nuclear sites. Iran reports casualties and vows response. Source: NPR, Air & Space Forces."
+    },
+    {
+      "slug": "south-sudan-famine",
+      "summary": "UN agencies say famine is projected in three Jonglei counties by March 2027. Source: UN News."
+    },
+    {
+      "slug": "congo-ebola",
+      "summary": "The UN chief urges all sides to honour a one-month humanitarian pause; Ebola cases exceed 14,000. Source: UN News."
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "summary": "OCHA says violence in Carrefour has displaced more than 47,000 people, the largest mass displacement since March 2025. Source: Le Nouvelliste."
+    }
   ]
 }
