@@ -1,0 +1,11 @@
+{
+  "date": "2027-01-02",
+  "articles": [
+    {"url": "https://www.kyivpost.com/post/94366", "title": "Russian Drones, Bombers Attack Ukraine as Ceasefire Ends", "summary": "Russia resumed long-range attacks on Ukraine immediately after the New Year ceasefire ended, launching 107 strike aircraft and drones, of which 92 were downed. A Shahed hit a Sumy apartment block, injuring 11.", "create": false},
+    {"url": "https://www.arkansasonline.com/news/2027/jan/02/at-least-18-killed-in-israeli-strikes-on-gaza/", "title": "At least 18 killed in Israeli strikes on Gaza", "summary": "Israeli strikes killed at least 18 people across Gaza on Friday, including seven members of the same family.", "create": false},
+    {"url": "https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount", "title": "As Sudan war shifts to Ethiopian border, fears of a wider conflict mount", "summary": "Fighting and drone attacks near the Ethiopia border continue amid mutual accusations.", "create": false},
+    {"url": "https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz", "title": "Government accuses Houthis of shelling mosque in Yemen’s Taiz", "summary": "Shelling hit a mosque in Taiz; government forces report counterattacks and airstrikes.", "create": false},
+    {"url": "https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran", "title": "The U.S. and Israel have launched new strikes against Iran", "summary": "US and Israel launched large-scale strikes on Iran, dropping a MOAB on an IRGC island; targeting military and nuclear sites.", "create": false},
+    {"url": "https://www.eurasiareview.com/02012027-dr-congo-un-chief-urges-all-sides-to-honor-one-month-humanitarian-pause/", "title": "DR Congo: UN Chief Urges All Sides To Honor One-Month ‘Humanitarian Pause’", "summary": "UN welcomes one-month humanitarian pause; Ebola response hampered by insecurity.", "create": false}
+  ]
+}

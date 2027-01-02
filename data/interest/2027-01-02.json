@@ -1,0 +1,77 @@
+{
+  "date": "2027-01-02",
+  "signals": [
+    {
+      "slug": "ukraine-war",
+      "name": "Ukraine war",
+      "posts": 4500,
+      "engagements": 180,
+      "score": 85,
+      "terms": ["ceasefire ends", "Sumy", "drones", "Kharkiv"],
+      "sampleUrls": ["https://www.kyivpost.com/post/94366"]
+    },
+    {
+      "slug": "gaza-conflict",
+      "name": "Gaza conflict",
+      "posts": 2200,
+      "engagements": 150,
+      "score": 65,
+      "terms": ["Gaza", "18 killed", "Eisenkot", "75,000"],
+      "sampleUrls": ["https://www.arkansasonline.com/news/2027/jan/02/at-least-18-killed-in-israeli-strikes-on-gaza/"]
+    },
+    {
+      "slug": "sudan-conflict",
+      "name": "Sudan conflict",
+      "posts": 1000,
+      "engagements": 85,
+      "score": 52,
+      "terms": ["Gedaref", "Ethiopia", "RSF", "border"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2027/1/1/as-sudan-war-shifts-to-ethiopian-border-fears-of-a-wider-conflict-mount"]
+    },
+    {
+      "slug": "yemen-conflict",
+      "name": "Yemen conflict",
+      "posts": 800,
+      "engagements": 50,
+      "score": 38,
+      "terms": ["Taiz", "Houthis", "mosque", "airstrikes"],
+      "sampleUrls": ["https://www.aljazeera.com/news/2027/1/1/government-accuses-houthis-of-shelling-mosque-in-yemens-taiz"]
+    },
+    {
+      "slug": "iran-israel-escalation",
+      "name": "Iran-Israel escalation",
+      "posts": 3200,
+      "engagements": 220,
+      "score": 78,
+      "terms": ["Iran", "US strikes", "MOAB", "Khamenei"],
+      "sampleUrls": ["https://www.npr.org/2027/01/01/nx-s1-6099077/us-israel-strike-iran"]
+    },
+    {
+      "slug": "south-sudan-famine",
+      "name": "South Sudan famine threat",
+      "posts": 250,
+      "engagements": 18,
+      "score": 25,
+      "terms": ["South Sudan", "famine", "IPC"],
+      "sampleUrls": ["https://news.un.org/en/story/2026/12/1169040"]
+    },
+    {
+      "slug": "congo-ebola",
+      "name": "Congo Ebola outbreak",
+      "posts": 400,
+      "engagements": 30,
+      "score": 30,
+      "terms": ["Ebola", "Congo", "humanitarian pause"],
+      "sampleUrls": ["https://www.eurasiareview.com/02012027-dr-congo-un-chief-urges-all-sides-to-honor-one-month-humanitarian-pause/"]
+    },
+    {
+      "slug": "haiti-carrefour-displacement",
+      "name": "Haiti Carrefour displacement",
+      "posts": 280,
+      "engagements": 15,
+      "score": 22,
+      "terms": ["Haiti", "UN", "displaced"],
+      "sampleUrls": ["https://www.jamaicaobserver.com/2026/12/27/urgent-assistance-needed-340000-people-haiti-says-un/"]
+    }
+  ]
+}
